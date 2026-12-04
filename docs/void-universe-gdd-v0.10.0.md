@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.9.0 |
+| Versión del documento | 0.10.0 |
 | Fecha | 4 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
 | Bloque actual | 01 — Jugador y civilizaciones |
@@ -451,13 +451,13 @@ La Gran Ruptura causó la desaparición de flotas nómadas, la incomunicación d
 
 **Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
 
-### 3.7. Ficha 06 — Kryon (propuesta pendiente de aprobación)
+### 3.7. Ficha 06 — Kryon (aprobada a nivel conceptual)
 
-**Identidad:** civilización jugable de seres cristalinos de origen natural, especializada en resistencia y defensa. Lema propuesto: «Las estrellas se apagan. Las montañas se desvanecen. Lo que protegemos perdura». Color principal: dorado. Sistema natal propuesto: Litharis; planeta de origen propuesto: Krysal, mundo montañoso con cavernas y grandes formaciones cristalinas.
+**Identidad:** civilización jugable de seres cristalinos de origen natural, especializada en resistencia y defensa. Lema: «Las estrellas se apagan. Las montañas se desvanecen. Lo que protegemos perdura». Color principal: dorado. Sistema natal: Litharis; planeta de origen: Krysal, mundo montañoso con cavernas y grandes formaciones cristalinas.
 
 **Descripción:** seres conscientes de naturaleza mineral, cuyos cuerpos transmiten energía e información a través de estructuras cristalinas. No son máquinas ni fueron creados por otra civilización. Su longevidad y distinta percepción del tiempo favorecen una cultura paciente y reflexiva. Destacan por su conocimiento de la materia y el desarrollo de materiales resistentes.
 
-**Historia propuesta:** los primeros Kryon surgieron en las profundidades de Krysal, donde la presión, la actividad geotérmica y las propiedades de los minerales favorecieron estructuras cada vez más complejas. A lo largo de millones de años desarrollaron reacción al entorno, comunicación y consciencia. Sus asentamientos se integraron en cavernas y formaciones geológicas; desarrollaron estructuras minerales capaces de conservar información durante generaciones.
+**Historia:** los primeros Kryon surgieron en las profundidades de Krysal, donde la presión, la actividad geotérmica y las propiedades de los minerales favorecieron estructuras cada vez más complejas. A lo largo de millones de años desarrollaron reacción al entorno, comunicación y consciencia. Sus asentamientos se integraron en cavernas y formaciones geológicas; desarrollaron estructuras minerales capaces de conservar información durante generaciones.
 
 Crearon los Custodios de la Memoria, institución dedicada a preservar registros, conocimientos y lugares esenciales para la identidad Kryon. No gobiernan directamente toda la sociedad, pero poseen una gran influencia cultural. El encuentro con los Elyth dio lugar al intercambio de mapas y conocimientos sobre materiales, instrumentos científicos y almacenamiento. El Pacto del Conocimiento (alianza y motivo general aprobados) expresa la complementariedad entre descubrir y preservar.
 
@@ -465,17 +465,43 @@ Durante la Convergencia, las explotaciones mineras Varkhan en mundos reclamados 
 
 La Gran Ruptura aisló centros de almacenamiento y dejó registros abandonados en planetas y estaciones de otros sistemas. Durante el Silencio protegieron los archivos de Litharis y reconstruyeron su tecnología. En el Redescubrimiento aspiran a recuperar la memoria perdida, restablecer el contacto con los Elyth y protegerse frente a nuevas amenazas.
 
-**Cultura propuesta:** paciencia, memoria, perseverancia y protección; resistencia y reflexión como fortalezas, lentitud para aceptar cambios y rigidez como debilidades. Comunidades autónomas con decisiones colectivas y gran respeto por los Custodios de la Memoria. Tecnología de materiales, estructuras cristalinas, blindajes y conservación de información. No implica profesiones obligatorias ni capacidades de memoria especiales para el jugador.
+**Cultura:** paciencia, memoria, perseverancia y protección; resistencia y reflexión como fortalezas, lentitud para aceptar cambios y rigidez como debilidades. Comunidades autónomas con decisiones colectivas y gran respeto por los Custodios de la Memoria. Tecnología de materiales, estructuras cristalinas, blindajes y conservación de información. No implica profesiones obligatorias ni capacidades de memoria especiales para el jugador.
 
-**Aspecto y estética propuestos:** cuerpos bípedos robustos de roca y cristal, facetas y placas minerales integradas, ojos o núcleos luminosos discretos; diversidad de formaciones cristalinas, tonalidades ámbar, doradas, grises y terrosas. Vestimenta o equipamiento adaptado a la anatomía mineral, bandas y placas técnicas, sin ocultar completamente su naturaleza. Naves macizas, facetadas y blindadas; arquitectura integrada en cavernas y roca, con pilares cristalinos. Emblema conceptual: cristal facetado que representa resistencia y memoria. Paleta de trabajo: dorado `#C0A054`, arena clara `#E5D2A0`, mineral oscuro `#514333`. Referencias artísticas, no reglas físicas ni instalaciones aprobadas.
+**Aspecto y estética:** cuerpos bípedos robustos de roca y cristal, facetas y placas minerales integradas, ojos o núcleos luminosos discretos; diversidad de formaciones cristalinas, tonalidades ámbar, doradas, grises y terrosas. Vestimenta o equipamiento adaptado a la anatomía mineral, bandas y placas técnicas, sin ocultar completamente su naturaleza. Naves macizas, facetadas y blindadas; arquitectura integrada en cavernas y roca, con pilares cristalinos. Emblema conceptual: cristal facetado que representa resistencia y memoria. Paleta de trabajo: dorado `#C0A054`, arena clara `#E5D2A0`, mineral oscuro `#514333`. Referencias artísticas, no reglas físicas ni instalaciones aprobadas.
 
 **Relaciones confirmadas:** aliados Elyth; enemigos Varkhan; neutrales Humanos, Nexari y Aqualis; hostilidad común hacia los Nul.
 
-**Modificadores propuestos:** mayor capacidad defensiva de la nave y menor velocidad de navegación. Los atributos defensivos concretos (blindaje, escudo u otra estadística), los tipos de viaje afectados y los porcentajes quedan pendientes. No implica inmunidad, bonificaciones adicionales de minería ni restricciones profesionales.
+**Modificadores de trabajo:** mayor capacidad defensiva de la nave y menor velocidad de navegación. Los atributos defensivos concretos (blindaje, escudo u otra estadística), los tipos de viaje afectados y los porcentajes quedan pendientes. No implica inmunidad, bonificaciones adicionales de minería ni restricciones profesionales.
 
 **Avatares:** seis retratos adultos Kryon: custodio de ámbar, guardiana de basalto, explorador de cuarzo, archivista veterana, artesano mineral y joven viajero adulto. Variaciones de estructura corporal, facetas, pigmentación mineral y equipamiento. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
 
-### 3.8. Vestigios históricos y descubrimiento de lore
+### 3.8. Ficha 07 — Nul (propuesta pendiente de aprobación)
+
+**Identidad:** séptima civilización, no jugable, enemiga de las seis razas jugables. Sin sistema natal y con origen desconocido (confirmado). Color principal: rojo. Frase identificativa propuesta: «No responden. No negocian. No se detienen», advertencia atribuida a los primeros exploradores supervivientes; no es un lema de los propios Nul. Su nombre se propone como denominación externa, no como nombre que ellos utilicen.
+
+**Descripción propuesta:** civilización enigmática de naturaleza aparentemente mecánica, sin pruebas concluyentes de que sea artificial. No se ha establecido comunicación con ellos. Las naves muestran tecnologías desconocidas y capacidad de autorreparación; atacan a quienes entran en sus sistemas, sin distinguir razas. La apariencia no determina su verdadera naturaleza. No se presupone que sean moralmente malvados.
+
+**Historia conocida (ampliación propuesta de la cronología aprobada):** durante los últimos años de la Convergencia desaparecieron expediciones científicas, comerciantes y exploradores en regiones alejadas de los sistemas natales. Se atribuyeron inicialmente a accidentes, fallos de navegación o conflictos entre civilizaciones. Algunos supervivientes regresaron con registros de naves desconocidas que no respondían a comunicaciones, atacaban sin advertencias comprensibles y parecían reparar sus estructuras. Los testimonios son incompletos y contradictorios.
+
+El descubrimiento de los territorios Nul interrumpió rutas esenciales y contribuyó a la crisis que culminó en la Gran Ruptura. No se conoce la causalidad exacta ni se establece que los Nul provocaran deliberadamente el colapso. Durante la Era del Silencio, escasearon los registros fiables; algunas tradiciones afirmaban que habían desaparecido y otras que seguían en los sistemas perdidos. En el Redescubrimiento, los exploradores comprueban que los Nul siguen presentes y atacan a los visitantes de sus sistemas.
+
+**Naturaleza y cultura:** no se define su antigüedad, consciencia individual o colectiva, organización, lenguaje, gobierno, cultura ni motivaciones. Su origen permanece deliberadamente sin resolver, incluso para los diseñadores. Los rumores de NPC y vestigios históricos pueden contradecirse; no son hechos canónicos. No hay un secreto definitivo que los jugadores deban descubrir para acabar con los Nul.
+
+**Aspecto y estética propuestos:** siluetas mecánicas inquietantes, asimetrías controladas, superficies negras o grafito casi negro, placas segmentadas sin tornillería reconocible, elementos rojos y granates luminosos, rostros sin expresión ni rasgos humanos claros en posibles representaciones de unidades. No se confirma que exista una anatomía humanoide. Naves angulares de geometría extraña, sin cabinas o ventanas identificables y con segmentos que parecen recomponerse; se evitará la estética industrial y los rasgos individualizados de los Nexari. Posibles estructuras Nul de geometría abstracta únicamente como referencia artística, sin aprobar instalaciones explorables. Paleta de trabajo: rojo `#D35A55`, granate `#842F39`, negro `#14151B`. Emblema conceptual: anillo interrumpido alrededor de un núcleo angular, como símbolo de amenaza asignado por las otras civilizaciones para identificar su presencia; no se presupone que sea un símbolo creado por los Nul.
+
+**Relaciones confirmadas:** hostiles a Humanos, Nexari, Varkhan, Aqualis, Elyth y Kryon; ninguna alianza conocida. Se mantiene la propuesta de no ofrecer comercio, diplomacia ni reputación modificable con los Nul. No hay ventajas o desventajas raciales seleccionables ni avatares de jugador Nul. Se propone crear una ilustración representativa y, en el futuro, imágenes de las naves enemigas cuando se definan sus tipos.
+
+**Comportamiento confirmado:** territorios fijos, sin conquista ni liberación; recursos exclusivos; descubrimiento y marcado de hostilidad al entrar; ataques PvE automáticos, cuenta atrás inicial y periodo de autorreparación individual más largo tras victoria; enemigo no compartido; reinicio de la alerta inicial al reconectar o reentrar; protección de jugadores desconectados; dificultad variable por sistema y posibles recompensas de recursos distintos o escasos. Véanse §2.10 y §2.11 para las reglas y cuestiones pendientes. La estética de las naves no determina estadísticas ni introduce unidades terrestres, abordajes, invasiones, jefes o nuevas mecánicas.
+
+**Vestigios y rumores (ejemplos no canónicos, no constituyen todavía un catálogo definitivo):**
+
+- Registro técnico Nexari: «La estructura dañada comenzó a recomponerse sin asistencia externa. No encontramos indicios de un piloto. Eso no significa que no hubiera alguien a bordo».
+- Diario Varkhan: «Nos siguieron hasta el límite del sistema. En cuanto cruzamos al siguiente, dejaron de perseguirnos. No parecían interesados en conquistarnos, sino en impedirnos permanecer allí».
+- Fragmento Elyth: «Dos copias de un mismo mapa sitúan el primer contacto en épocas diferentes. Una de ellas es anterior a la fecha aceptada por el Gran Archivo. No podemos determinar cuál es auténtica».
+
+Estos textos ilustran cómo contar el misterio desde perspectivas distintas. No fijan un origen, una cronología exacta ni una regla de persecución entre sistemas. Los vestigios relacionados con los Nul pueden proceder de cualquiera de las seis civilizaciones y encontrarse fuera de territorios Nul, siguiendo §3.9. No se presupone que los propios Nul hayan dejado mensajes traducibles.
+
+### 3.9. Vestigios históricos y descubrimiento de lore
 
 **Concepto confirmado:** las actividades de búsqueda y extracción de recursos en planetas podrán proporcionar, además de minerales u otros recursos, objetos que contienen fragmentos de historia. Se contempla extender el hallazgo a las lunas. El jugador podrá encontrar información sobre cualquier civilización, independientemente de su propia raza; no se vinculará obligatoriamente el origen del fragmento a la raza propietaria del sistema. Los textos se prepararán como contenido narrativo de las distintas civilizaciones y épocas. Los relativos a los Nul podrán transmitir rumores e hipótesis contradictorias, sin confirmar su origen ni resolver definitivamente su misterio.
 
@@ -489,7 +515,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 
 | Bloque | Temática | Estado |
 |---|---|---|
-| 01 | Jugador y civilizaciones | Reglas generales acordadas; fichas y detalles pendientes |
+| 01 | Jugador y civilizaciones | Seis fichas jugables aprobadas; Nul en revisión; documentación y recursos pendientes |
 | 02 | Universo y generación procedural | Pendiente |
 | 03 | Estrellas, planetas y lunas | Pendiente |
 | 04 | Tiempo, acciones y navegación | Pendiente |
@@ -524,7 +550,7 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0, v0.7.0 y v0.8.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0, v0.7.0, v0.8.0 y v0.9.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
@@ -532,25 +558,33 @@ El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube 
 
 Mantener una única copia maestra del GDD en el repositorio frontend (ruta sugerida: `docs/void-universe-gdd.md`) mientras dure el diseño. Evitar duplicar el documento en ambos repositorios; el backend puede enlazar a la copia maestra cuando proceda.
 
-Estructura sugerida, ampliable conforme se creen recursos:
+El usuario propone agrupar los documentos y recursos de cada civilización en una carpeta propia dentro de `docs/`. Esta preferencia sustituye la estructura anterior que separaba los recursos de todas las razas en directorios globales. La estructura siguiente es una propuesta para el próximo paso, no una reorganización realizada:
 
 ```text
 Void/
   docs/
     void-universe-gdd.md
     lore/
-      races/
-    assets/
-      concept-art/
-        races/
-      avatars/
+      history.md
+    races/
+      humans/
+        race.md
+        fragments.md
+        images/
+        avatars/
+      nexari/
+      varkhan/
+      aqualis/
+      elyth/
+      kryon/
+      nul/
 ```
 
-El usuario propone separar las fichas de cada raza en documentos independientes y preparar textos de fragmentos históricos. Se acuerda dedicar un paso específico a la reorganización documental después de revisar las siete civilizaciones; esta versión todavía mantiene las fichas dentro del GDD. La estructura final, rutas y división de contenidos se decidirán entonces. Los directorios de recursos son una propuesta, no archivos ya creados. Se sugiere mantener los materiales conceptuales separados de los futuros recursos de producción. Cada actualización del GDD incrementará la versión del documento y conservará un historial breve de cambios; Git conservará el historial completo.
+Cada carpeta racial podrá conservar su ficha, textos históricos, emblemas, ilustraciones y avatares; Nul no tendrá avatares de jugador. La historia común se mantendrá independiente para evitar duplicaciones. La organización exacta, nombres de archivo, referencias cruzadas y distinción entre materiales conceptuales y recursos de producción se acordarán después de aprobar la séptima ficha. Por ahora se mantiene el GDD unificado. Cada actualización incrementará la versión del documento y conservará un historial breve de cambios; Git conservará el historial completo.
 
 ## 7. Próximo paso
 
-Humanos, Nexari, Varkhan, Aqualis y Elyth aprobados a nivel conceptual. Validar la ficha propuesta de los Kryon (§3.7), especialmente Litharis/Krysal, los Custodios de la Memoria, su cultura e identidad visual. Continuar con Nul y, tras aprobar las siete fichas, dedicar un paso específico a dividir la documentación en GDD general, fichas individuales y contenido histórico. Concretar posteriormente la mecánica de vestigios históricos (§3.8). Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
+Las seis fichas jugables (Humanos, Nexari, Varkhan, Aqualis, Elyth y Kryon) están aprobadas a nivel conceptual. Validar la ficha propuesta de los Nul (§3.8), en particular su estética, símbolo identificativo y ampliación narrativa, sin resolver su origen. A continuación dedicar un paso específico a reorganizar la documentación en GDD general, historia común y carpetas por civilización con documentos y recursos propios. Concretar posteriormente la mecánica de vestigios históricos (§3.9). Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
 
 ## 8. Historial de versiones
 
@@ -565,3 +599,4 @@ Humanos, Nexari, Varkhan, Aqualis y Elyth aprobados a nivel conceptual. Validar 
 | 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
 | 0.8.0 | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario. |
 | 0.9.0 | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario. |
+| 0.10.0 | 2026-12-04 | Aprobación conceptual de Kryon, Litharis y Krysal; propuesta de ficha Nul, estética, símbolo de advertencia y ejemplos de vestigios históricos. Preferencia por carpetas documentales y gráficas por raza; reorganización aplazada hasta validar Nul. Constancia de la subida del GDD v0.9.0 comunicada por el usuario. |
