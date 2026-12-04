@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.8.0 |
+| Versión del documento | 0.9.0 |
 | Fecha | 4 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
 | Bloque actual | 01 — Jugador y civilizaciones |
@@ -427,13 +427,13 @@ La aparición de los Nul interrumpió rutas de suministro y aisló numerosas ins
 
 **Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. Pendiente crear ilustración y avatares originales con el estilo común.
 
-### 3.6. Ficha 05 — Elyth (propuesta pendiente de aprobación)
+### 3.6. Ficha 05 — Elyth (aprobada a nivel conceptual)
 
-**Identidad:** civilización jugable de humanoides nómadas, especializada en exploración y navegación. Lema propuesto: «El universo no nos pertenece. Somos nosotros quienes pertenecemos a él». Color principal: violeta. Sistema natal propuesto: Aetheris; planeta de origen propuesto: Elyria, un mundo templado de grandes bosques, montañas y llanuras.
+**Identidad:** civilización jugable de humanoides nómadas, especializada en exploración y navegación. Lema: «El universo no nos pertenece. Somos nosotros quienes pertenecemos a él». Color principal: violeta. Sistema natal: Aetheris; planeta de origen: Elyria, un mundo templado de grandes bosques, montañas y llanuras.
 
 **Descripción:** civilización antigua de constitución esbelta, cuya cultura se formó alrededor de la observación, el aprendizaje y la transmisión del conocimiento. Pioneros de la cartografía interestelar, contribuyeron a conectar regiones aisladas. Poseen un sistema natal, pero numerosas comunidades adoptaron históricamente un modo de vida nómada a bordo de sus flotas. Consideran el conocimiento su posesión más valiosa.
 
-**Historia propuesta:** antes de alcanzar el espacio, construyeron grandes observatorios en las montañas de Elyria. La tradición de registrar fenómenos celestes dio lugar al Gran Archivo, institución dedicada a recopilar, preservar y compartir conocimientos, mapas y relatos de expediciones. Durante la Era del Encuentro sus expediciones facilitaron las primeras rutas entre civilizaciones y surgieron las grandes flotas nómadas. Sus mapas favorecieron el comercio y los intercambios científicos durante la Convergencia.
+**Historia:** antes de alcanzar el espacio, construyeron grandes observatorios en las montañas de Elyria. La tradición de registrar fenómenos celestes dio lugar al Gran Archivo, institución dedicada a recopilar, preservar y compartir conocimientos, mapas y relatos de expediciones. Durante la Era del Encuentro sus expediciones facilitaron las primeras rutas entre civilizaciones y surgieron las grandes flotas nómadas. Sus mapas favorecieron el comercio y los intercambios científicos durante la Convergencia.
 
 Los Elyth y los Kryon colaboraron en instrumentos científicos, observatorios y naves de exploración, intercambiando cartografía y conocimientos sobre materia y materiales resistentes. El Pacto del Conocimiento (alianza y motivo general aprobados) expresa su convicción de que comprender el universo es más importante que dominarlo.
 
@@ -441,15 +441,47 @@ Durante la Convergencia identificaron mundos de valor científico, natural e his
 
 La Gran Ruptura causó la desaparición de flotas nómadas, la incomunicación de observatorios y la pérdida de buena parte de los registros del Gran Archivo. Durante el Silencio, los Elyth de Aetheris preservaron fragmentos de sus registros y recuperaron la navegación interestelar. Los mapas antiguos incompletos no permiten establecer rutas fiables. En el Redescubrimiento aspiran a recuperar los conocimientos perdidos y comprender la Gran Ruptura, sin conocer el verdadero origen de los Nul.
 
-**Cultura propuesta:** conocimiento, curiosidad, libertad y preservación; observación y orientación como fortalezas, idealismo excesivo como debilidad. Comunidades nómadas y centros de conocimiento; tradición de documentar expediciones y compartir descubrimientos. Tecnología especializada en navegación, sensores y cartografía. No implica profesiones obligatorias ni que todas las acciones de extracción estén mal vistas.
+**Cultura:** conocimiento, curiosidad, libertad y preservación; observación y orientación como fortalezas, idealismo excesivo como debilidad. Comunidades nómadas y centros de conocimiento; tradición de documentar expediciones y compartir descubrimientos. Tecnología especializada en navegación, sensores y cartografía. No implica profesiones obligatorias ni que todas las acciones de extracción estén mal vistas.
 
-**Aspecto y estética propuestos:** humanoides altos y esbeltos, rasgos finos, cráneos ligeramente alargados, ojos almendrados con iris violeta, gris o plateado, piel de tonalidades pálidas, grises, azuladas o lavanda; marcas naturales sutiles en algunos individuos. Vestuario de exploración elegante, tejidos técnicos y capas ligeras, tonos violeta y plata. Naves ligeras de silueta estilizada, superficies continuas y anillos o elementos de sensores; arquitectura de observatorios, archivos y espacios abiertos con geometría arqueada. Emblema conceptual: estrella de cuatro puntas con órbita elíptica, símbolo de navegación y búsqueda del conocimiento. Paleta de trabajo: violeta `#A283CB`, lavanda `#DED2EF`, violeta oscuro `#352A49`. Referencias artísticas, no estadísticas ni instalaciones aprobadas.
+**Aspecto y estética:** humanoides altos y esbeltos, rasgos finos, cráneos ligeramente alargados, ojos almendrados con iris violeta, gris o plateado, piel de tonalidades pálidas, grises, azuladas o lavanda; marcas naturales sutiles en algunos individuos. Vestuario de exploración elegante, tejidos técnicos y capas ligeras, tonos violeta y plata. Naves ligeras de silueta estilizada, superficies continuas y anillos o elementos de sensores; arquitectura de observatorios, archivos y espacios abiertos con geometría arqueada. Emblema conceptual: estrella de cuatro puntas con órbita elíptica, símbolo de navegación y búsqueda del conocimiento. Paleta de trabajo: violeta `#A283CB`, lavanda `#DED2EF`, violeta oscuro `#352A49`. Referencias artísticas, no estadísticas ni instalaciones aprobadas.
 
 **Relaciones confirmadas:** aliados Kryon; enemigos Nexari; neutrales Humanos, Varkhan y Aqualis; hostilidad común hacia los Nul.
 
-**Modificadores propuestos:** mayor velocidad de navegación (menor duración de viajes) y menor capacidad de carga de la nave. Los tipos de viaje afectados, porcentajes y aplicación a la capacidad de carga quedan pendientes del diseño de navegación y naves. No concede mapas completos ni acceso privilegiado a descubrimientos, ni restringe el comercio, la minería o el combate.
+**Modificadores de trabajo:** mayor velocidad de navegación (menor duración de viajes) y menor capacidad de carga de la nave. Los tipos de viaje afectados, porcentajes y aplicación a la capacidad de carga quedan pendientes del diseño de navegación y naves. No concede mapas completos ni acceso privilegiado a descubrimientos, ni restringe el comercio, la minería o el combate.
 
 **Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
+
+### 3.7. Ficha 06 — Kryon (propuesta pendiente de aprobación)
+
+**Identidad:** civilización jugable de seres cristalinos de origen natural, especializada en resistencia y defensa. Lema propuesto: «Las estrellas se apagan. Las montañas se desvanecen. Lo que protegemos perdura». Color principal: dorado. Sistema natal propuesto: Litharis; planeta de origen propuesto: Krysal, mundo montañoso con cavernas y grandes formaciones cristalinas.
+
+**Descripción:** seres conscientes de naturaleza mineral, cuyos cuerpos transmiten energía e información a través de estructuras cristalinas. No son máquinas ni fueron creados por otra civilización. Su longevidad y distinta percepción del tiempo favorecen una cultura paciente y reflexiva. Destacan por su conocimiento de la materia y el desarrollo de materiales resistentes.
+
+**Historia propuesta:** los primeros Kryon surgieron en las profundidades de Krysal, donde la presión, la actividad geotérmica y las propiedades de los minerales favorecieron estructuras cada vez más complejas. A lo largo de millones de años desarrollaron reacción al entorno, comunicación y consciencia. Sus asentamientos se integraron en cavernas y formaciones geológicas; desarrollaron estructuras minerales capaces de conservar información durante generaciones.
+
+Crearon los Custodios de la Memoria, institución dedicada a preservar registros, conocimientos y lugares esenciales para la identidad Kryon. No gobiernan directamente toda la sociedad, pero poseen una gran influencia cultural. El encuentro con los Elyth dio lugar al intercambio de mapas y conocimientos sobre materiales, instrumentos científicos y almacenamiento. El Pacto del Conocimiento (alianza y motivo general aprobados) expresa la complementariedad entre descubrir y preservar.
+
+Durante la Convergencia, las explotaciones mineras Varkhan en mundos reclamados por los Kryon amenazaron formaciones cristalinas de valor cultural e histórico. Las negociaciones fracasaron y una larga guerra enfrentó las capacidades ofensivas Varkhan y las defensas Kryon, sin vencedor definitivo (enemistad y motivo general aprobados). La desconfianza perdura.
+
+La Gran Ruptura aisló centros de almacenamiento y dejó registros abandonados en planetas y estaciones de otros sistemas. Durante el Silencio protegieron los archivos de Litharis y reconstruyeron su tecnología. En el Redescubrimiento aspiran a recuperar la memoria perdida, restablecer el contacto con los Elyth y protegerse frente a nuevas amenazas.
+
+**Cultura propuesta:** paciencia, memoria, perseverancia y protección; resistencia y reflexión como fortalezas, lentitud para aceptar cambios y rigidez como debilidades. Comunidades autónomas con decisiones colectivas y gran respeto por los Custodios de la Memoria. Tecnología de materiales, estructuras cristalinas, blindajes y conservación de información. No implica profesiones obligatorias ni capacidades de memoria especiales para el jugador.
+
+**Aspecto y estética propuestos:** cuerpos bípedos robustos de roca y cristal, facetas y placas minerales integradas, ojos o núcleos luminosos discretos; diversidad de formaciones cristalinas, tonalidades ámbar, doradas, grises y terrosas. Vestimenta o equipamiento adaptado a la anatomía mineral, bandas y placas técnicas, sin ocultar completamente su naturaleza. Naves macizas, facetadas y blindadas; arquitectura integrada en cavernas y roca, con pilares cristalinos. Emblema conceptual: cristal facetado que representa resistencia y memoria. Paleta de trabajo: dorado `#C0A054`, arena clara `#E5D2A0`, mineral oscuro `#514333`. Referencias artísticas, no reglas físicas ni instalaciones aprobadas.
+
+**Relaciones confirmadas:** aliados Elyth; enemigos Varkhan; neutrales Humanos, Nexari y Aqualis; hostilidad común hacia los Nul.
+
+**Modificadores propuestos:** mayor capacidad defensiva de la nave y menor velocidad de navegación. Los atributos defensivos concretos (blindaje, escudo u otra estadística), los tipos de viaje afectados y los porcentajes quedan pendientes. No implica inmunidad, bonificaciones adicionales de minería ni restricciones profesionales.
+
+**Avatares:** seis retratos adultos Kryon: custodio de ámbar, guardiana de basalto, explorador de cuarzo, archivista veterana, artesano mineral y joven viajero adulto. Variaciones de estructura corporal, facetas, pigmentación mineral y equipamiento. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
+
+### 3.8. Vestigios históricos y descubrimiento de lore
+
+**Concepto confirmado:** las actividades de búsqueda y extracción de recursos en planetas podrán proporcionar, además de minerales u otros recursos, objetos que contienen fragmentos de historia. Se contempla extender el hallazgo a las lunas. El jugador podrá encontrar información sobre cualquier civilización, independientemente de su propia raza; no se vinculará obligatoriamente el origen del fragmento a la raza propietaria del sistema. Los textos se prepararán como contenido narrativo de las distintas civilizaciones y épocas. Los relativos a los Nul podrán transmitir rumores e hipótesis contradictorias, sin confirmar su origen ni resolver definitivamente su misterio.
+
+**Propuestas de trabajo:** denominar esta categoría «vestigios históricos»; incluir tablillas, registros digitales, diarios de expedición, documentos diplomáticos, registros científicos, transmisiones recuperadas y fragmentos de origen desconocido. Crear un archivo histórico personal consultable por civilización, época y colección, con posibles historias divididas en piezas que puedan descubrirse en distinto orden. Sería una forma de descubrimiento y colección independiente de la experiencia. Los registros de memoria cristalina Kryon y los documentos del Gran Archivo Elyth son posibles fuentes narrativas; no se ha creado todavía un catálogo definitivo.
+
+**Pendiente:** frecuencia y probabilidades de hallazgo, reglas de disponibilidad y duplicados, inventario y ocupación de espacio, comercio o transferencia de objetos, persistencia del texto leído, interfaz de consulta, estructura de las colecciones, requisitos de acceso y relación con misiones y otras recompensas. No se presupone que los fragmentos otorguen créditos, experiencia, reputación o ventajas jugables. Los valores y contenidos de ejemplo en la conversación no son definitivos.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -492,7 +524,7 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0 y v0.7.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0, v0.7.0 y v0.8.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
@@ -514,11 +546,11 @@ Void/
       avatars/
 ```
 
-Los directorios de recursos son una propuesta, no archivos ya creados. Se sugiere mantener los materiales conceptuales separados de los futuros recursos de producción. Cada actualización del GDD incrementará la versión del documento y conservará un historial breve de cambios; Git conservará el historial completo.
+El usuario propone separar las fichas de cada raza en documentos independientes y preparar textos de fragmentos históricos. Se acuerda dedicar un paso específico a la reorganización documental después de revisar las siete civilizaciones; esta versión todavía mantiene las fichas dentro del GDD. La estructura final, rutas y división de contenidos se decidirán entonces. Los directorios de recursos son una propuesta, no archivos ya creados. Se sugiere mantener los materiales conceptuales separados de los futuros recursos de producción. Cada actualización del GDD incrementará la versión del documento y conservará un historial breve de cambios; Git conservará el historial completo.
 
 ## 7. Próximo paso
 
-Humanos, Nexari, Varkhan y Aqualis aprobados a nivel conceptual. Validar la ficha propuesta de los Elyth (§3.6), especialmente Aetheris/Elyria, el Gran Archivo, su cultura y su identidad visual. Continuar con Kryon y Nul. Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
+Humanos, Nexari, Varkhan, Aqualis y Elyth aprobados a nivel conceptual. Validar la ficha propuesta de los Kryon (§3.7), especialmente Litharis/Krysal, los Custodios de la Memoria, su cultura e identidad visual. Continuar con Nul y, tras aprobar las siete fichas, dedicar un paso específico a dividir la documentación en GDD general, fichas individuales y contenido histórico. Concretar posteriormente la mecánica de vestigios históricos (§3.8). Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
 
 ## 8. Historial de versiones
 
@@ -532,3 +564,4 @@ Humanos, Nexari, Varkhan y Aqualis aprobados a nivel conceptual. Validar la fich
 | 0.6.0 | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores. |
 | 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
 | 0.8.0 | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario. |
+| 0.9.0 | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario. |
