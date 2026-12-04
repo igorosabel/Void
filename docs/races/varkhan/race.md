@@ -1,0 +1,27 @@
+# Varkhan — Ficha de civilización
+
+**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+
+[Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
+
+**Identidad:** civilización jugable de reptilianos humanoides, especializada en combate ofensivo y fortaleza militar. Lema: «La fuerza nos permite vencer. El honor nos hace dignos de la victoria». Color principal: naranja. Sistema natal: Kharos; planeta de origen: Varkara.
+
+**Descripción:** originarios de un planeta árido, volcánico y de temperaturas extremas. Las dificultades de supervivencia favorecieron la fortaleza, la cooperación y la protección mutua. Su sociedad de clanes valora el honor, la disciplina, la estrategia y el cumplimiento de la palabra dada. La fuerza es una herramienta para proteger aquello que consideran valioso, no un fin en sí mismo.
+
+**Historia:** durante miles de años los clanes compitieron por los escasos recursos de Varkara. Una sucesión de catástrofes naturales les obligó a cooperar y dio origen al Consejo de los Clanes, encargado de representar intereses comunes respetando la autonomía y las tradiciones de cada clan. Desarrollaron una tecnología resistente a condiciones extremas y alcanzaron la navegación interestelar.
+
+Durante la Convergencia protegieron a los Aqualis y sus rutas comerciales a cambio de recursos gaseosos y conocimientos químicos e industriales, formalizando el Pacto de las Mareas (alianza y motivo general aprobados). A pesar de sus orígenes ambientales opuestos, ambas especies establecieron una relación de respeto y lealtad. Abandonar a un aliado en dificultades se considera una deshonra.
+
+La tentativa de establecer explotaciones mineras en mundos reclamados por los Kryon provocó una larga guerra (enemistad y motivo general aprobados). La ofensiva Varkhan y la resistencia defensiva Kryon impidieron una victoria definitiva. El conflicto dejó heridas históricas y un respeto por la determinación del adversario.
+
+Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para investigar a los Nul y mantener las rutas abiertas, sin conseguir impedir su colapso. Durante el Silencio reconstruyeron sus capacidades tecnológicas y militares. En el Redescubrimiento buscan reencontrarse con sus aliados y conocer el destino de sus antepasados.
+
+**Cultura:** honor, lealtad, disciplina y valentía; determinación y capacidad estratégica como fortalezas; orgullo y dificultad para ceder como debilidades. Los clanes conservan sus tradiciones y transmiten historias y hazañas de sus antepasados. Proteger a los suyos y demostrar su valía son motivaciones culturales, no restricciones al jugador ni profesiones obligatorias.
+
+**Aspecto y estética:** reptilianos bípedos de constitución robusta, escamas de tonos verdes apagados, ocres, marrones o grises, ojos de pupila vertical y rasgos craneales diferenciados (crestas o pequeñas protuberancias). Vestuario y armaduras funcionales de placas oscuras, cuero técnico y detalles cobrizos y naranjas. Naves angulares de silueta contundente y blindaje visible; arquitectura de fortalezas y complejos industriales integrados en roca volcánica. Emblema conceptual: escudo angular con motivo de tres colmillos o puntas, asociado a la unión de los clanes, fuerza y protección. Paleta de trabajo: naranja `#CE8753`, cobre `#854B35`, marrón oscuro `#302820`. Los diseños son estéticos, no estadísticas ni instalaciones aprobadas.
+
+**Relaciones confirmadas:** aliados Aqualis; enemigos Kryon; neutrales Humanos, Nexari y Elyth; hostilidad común hacia los Nul.
+
+**Modificadores de trabajo:** ventaja de capacidad ofensiva de la nave y desventaja comercial en transacciones con NPC (precios de compra menos favorables y precios de venta menos favorables, sujeto al futuro diseño de precios y equilibrio). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto, porcentajes y compatibilidad con reputación quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
+
+**Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. Pendiente crear ilustración y avatares originales con el estilo común.

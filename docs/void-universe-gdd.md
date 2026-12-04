@@ -1,0 +1,389 @@
+# Void Universe
+
+## Game Design Document (GDD)
+
+| Campo | Valor |
+|---|---|
+| Versión del documento | 0.11.0 |
+| Fecha | 4 de diciembre de 2026 |
+| Estado | Borrador de diseño conceptual |
+| Bloque actual | 01 — Jugador y civilizaciones |
+| Repositorio frontend | https://github.com/igorosabel/Void |
+| Repositorio backend | https://github.com/igorosabel/ApiVoid |
+
+Este documento es la fuente de continuidad del diseño de Void Universe. Se actualizará a medida que se acuerden nuevas decisiones. No constituye todavía una especificación completa ni un plan de implementación.
+
+**Convenciones:** una decisión confirmada es un acuerdo de diseño vigente; una propuesta es una idea todavía no aprobada; una cuestión pendiente requiere definición posterior. Los ejemplos y valores ilustrativos no constituyen reglas del juego. Las decisiones del proyecto anterior no se incorporan automáticamente.
+
+## 1. Identidad y visión
+
+### 1.1. Concepto confirmado
+
+Void Universe es un videojuego web multijugador de exploración y gestión espacial, accesible desde ordenadores y dispositivos móviles. Su universo es persistente y compartido. Parte de un espacio prácticamente vacío, salvo los puntos de origen necesarios para empezar a jugar, y crece conforme los jugadores lo exploran.
+
+El nombre oficial es **Void Universe**. No es una secuela: se trata de un nuevo diseño desde cero, recuperando ideas del proyecto Void original y algunas inspiraciones de No Man's Sky, sin adoptar necesariamente sus mecánicas.
+
+Los cuatro pilares son:
+
+- **Recursos:** obtener y gestionar materias primas.
+- **Comercio:** comprar, vender e intercambiar bienes.
+- **Exploración:** descubrir el universo y contribuir a su expansión.
+- **Combate:** resolver enfrentamientos sin pilotaje manual ni control directo de disparos.
+
+### 1.2. Principios y restricciones
+
+- Un universo común y persistente para todos los jugadores.
+- Sin pilotaje manual ni combates de disparos controlados directamente por el jugador.
+- Sin sistema de experiencia del personaje.
+- Igualdad de condiciones materiales al comenzar, con diferencias jugables según la raza escogida.
+- La elección de raza y las acciones del jugador tienen consecuencias diplomáticas.
+- Los jugadores desconectados no pueden ser atacados.
+- Los sistemas natales y los sistemas santuario no permiten combates.
+
+Como orientación de diseño, se propone que las actividades puedan especializarse sin que una de ellas sea obligatoria para todos; que las razas estén equilibradas sin ser idénticas; y que la progresión se base en posesiones, descubrimientos, relaciones y logros, en vez de niveles tradicionales. El alcance concreto de estas ideas sigue pendiente.
+
+## 2. Bloque 01 — Jugador y civilizaciones
+
+### 2.1. Cuenta e identidad
+
+Reglas confirmadas:
+
+- Cada cuenta tiene un único personaje.
+- El personaje elige una raza durante el registro y no puede cambiarla posteriormente.
+- El nombre público es único en todo el universo, visible para todos y modificable en cualquier momento, siempre conservando la unicidad.
+- El jugador puede elegir y cambiar su avatar en cualquier momento, exclusivamente entre los disponibles para su raza.
+- El catálogo inicial contará con seis avatares por raza jugable, 36 en total, y podrá ampliarse.
+- No existe un sistema de experiencia del personaje.
+
+Inventario conceptual de propiedades, sin definir todavía modelos de datos ni campos técnicos:
+
+| Propiedad | Regla o estado |
+|---|---|
+| Identidad interna | Se propone una identidad estable independiente del nombre público |
+| Nombre público | Único, visible y modificable |
+| Raza | Elegida al registrarse; irreversible |
+| Avatar | Modificable dentro de la raza |
+| Créditos | Saldo económico del personaje |
+| Naves en propiedad | Una o varias |
+| Nave activa | Seleccionable por el jugador |
+| Reputación | Personal e independiente para cada raza, con consecuencias cruzadas |
+| Ubicación | Posición dentro del universo; granularidad pendiente |
+| Fecha de incorporación | Propuesta de dato informativo |
+
+Quedan pendientes las reglas de nombres permitidos, normalización, reutilización de nombres anteriores y comportamiento frente a abusos. Los niveles, atributos personales y habilidades no se han especificado; no se incorporará un sistema de experiencia.
+
+### 2.2. Catálogo racial
+
+Las seis razas jugables iniciales y sus nombres están aprobados. Existe además una séptima civilización no jugable, los Nul (véase §2.10). Son un catálogo predefinido, no generado proceduralmente ni creado por jugadores. Las definiciones, historias, afinidades y modificadores deberán mantenerse en datos administrables (incluidos registros en tablas), para permitir futuras incorporaciones y ajustes sin fijar el catálogo directamente en código.
+
+Cada raza jugable tendrá una descripción, trasfondo narrativo, ventajas y desventajas jugables, afinidades y antipatías, un sistema natal y un catálogo de avatares propios. Los Nul no se ajustan a todos estos requisitos.
+
+#### 2.2.1. Arquetipos y especializaciones de partida
+
+Los arquetipos y nombres están confirmados; las especializaciones y penalizaciones de esta tabla son propuestas de trabajo, pendientes de especificar y equilibrar.
+
+| Raza | Arquetipo aprobado | Ventaja propuesta | Desventaja propuesta |
+|---|---|---|---|
+| Humanos | Humanos | Comercio | Eficiencia energética |
+| Nexari | Sintéticos, robots conscientes | Extracción de minerales | Eficiencia de reparaciones |
+| Varkhan | Reptilianos | Capacidad ofensiva | Capacidad comercial |
+| Aqualis | Anfibios | Extracción de gases | Capacidad ofensiva |
+| Elyth | Nómadas exploradores | Velocidad de navegación | Capacidad de carga |
+| Kryon | Seres cristalinos | Capacidad defensiva | Velocidad de navegación |
+
+No se han aprobado porcentajes, fórmulas, número definitivo de modificadores por raza ni sus efectos exactos.
+
+#### 2.2.2. Fichas de civilización
+
+Las siete fichas están aprobadas a nivel conceptual y se conservan en archivos independientes (véase [§3.2](#32-catálogo-de-civilizaciones)). Las fórmulas, valores y recursos gráficos definitivos siguen pendientes.
+
+### 2.3. Afinidad racial
+
+La afinidad racial describe la relación preestablecida entre dos razas. No cambia por las acciones individuales de un jugador; podrá ajustarse administrativamente en el futuro.
+
+Entre las seis razas jugables, la estructura inicial aprobada es una raza aliada, una enemiga y tres neutrales por cada raza, además de la relación con la propia especie. Los Nul son enemigos de las seis y constituyen una relación hostil adicional; no sustituyen a ninguna de las enemistades de la matriz. La siguiente distribución es la base acordada en el diseño, simétrica en su configuración inicial:
+
+| Raza | Humanos | Nexari | Varkhan | Aqualis | Elyth | Kryon |
+|---|---|---|---|---|---|---|
+| Humanos | Propia | Aliada | Neutral | Enemiga | Neutral | Neutral |
+| Nexari | Aliada | Propia | Neutral | Neutral | Enemiga | Neutral |
+| Varkhan | Neutral | Neutral | Propia | Aliada | Neutral | Enemiga |
+| Aqualis | Enemiga | Neutral | Aliada | Propia | Neutral | Neutral |
+| Elyth | Neutral | Enemiga | Neutral | Neutral | Propia | Aliada |
+| Kryon | Neutral | Neutral | Enemiga | Neutral | Aliada | Propia |
+
+Las alianzas iniciales son Humanos–Nexari, Varkhan–Aqualis y Elyth–Kryon. Las enemistades iniciales son Humanos–Aqualis, Nexari–Elyth y Varkhan–Kryon.
+
+No se ha fijado una escala numérica de afinidad, ni si se admitirán relaciones asimétricas en futuras configuraciones.
+
+### 2.4. Reputación personal
+
+La reputación pertenece al personaje y se registra por raza, no por NPC individual. Una acción favorable para un NPC de una raza puede mejorar la reputación ante todos los NPC de esa raza. Algunas acciones también pueden beneficiar o perjudicar la reputación ante otras razas según sus relaciones diplomáticas.
+
+Distinguimos:
+
+- **Afinidad racial:** relación fija entre las razas.
+- **Reputación personal:** valor variable que refleja las acciones de cada jugador hacia una raza.
+- **Relación efectiva:** concepto propuesto para combinar afinidad y reputación y determinar el trato de los NPC.
+
+El objetivo de diseño confirmado es que el jugador no pueda alcanzar simultáneamente el máximo de relación con todas las razas. La regla matemática que lo garantice aún debe diseñarse: una simple suma de bonificaciones cruzadas con topes podría no bastar.
+
+Posibles efectos pendientes de concreción: precios y servicios de NPC, acceso a misiones, diálogos, comportamiento hostil y requisitos de reputación. Se propone que el impacto diplomático dependa de la importancia de la acción, sin aplicar necesariamente las mismas consecuencias a una compra rutinaria y a una misión estratégica.
+
+La reputación inicial (propuesta: cero ante todas las razas), sus límites, umbrales, fórmula, multiplicadores, condiciones de ganancia y pérdida, y reglas contra abusos quedan pendientes.
+
+### 2.5. Relaciones entre jugadores y combate
+
+Las afinidades raciales no restringen el comercio entre jugadores. Dos personajes de razas enemigas pueden comerciar y colaborar. En cambio, las agresiones entre jugadores tienen consecuencias diplomáticas personales.
+
+Regla confirmada para una agresión PvP:
+
+- El atacante pierde reputación con la raza del jugador atacado.
+- El atacante pierde reputación con las razas aliadas de la raza atacada.
+- El atacante gana reputación con las razas enemigas de la raza atacada.
+- La defensa frente a una agresión no ocasiona estas penalizaciones al jugador atacado: la responsabilidad diplomática corresponde al atacante.
+
+Ejemplo ilustrativo (cantidades NO aprobadas): un jugador humano ataca a un jugador Aqualis. El atacante pierde 10 puntos con Aqualis, pierde 5 con Varkhan (aliado de Aqualis), gana 5 con Humanos (enemigo de Aqualis) y no altera su reputación con Nexari, Elyth ni Kryon.
+
+Las consecuencias se calculan respecto de la raza atacada, no de la raza del atacante. La propia raza del atacante puede verse afectada. La regla de defensa no especifica todavía otros efectos del resultado del combate.
+
+Pendiente: definición de cuándo se aplica la consecuencia (inicio, resolución u otro momento), ataques contra NPC, agresiones de varias partes, ataques a la propia raza, límites y prevención de colusión o repetición de combates para obtener reputación.
+
+### 2.6. Jugadores desconectados
+
+**Regla confirmada:** un jugador desconectado no puede ser atacado.
+
+Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. También quedan pendientes el comportamiento de viajes, extracción, misiones y otras acciones en curso durante la desconexión. No se ha decidido ninguna excepción a la protección offline.
+
+### 2.7. Sistemas natales y santuarios
+
+- Cada raza jugable dispone de su propio sistema estelar natal, compartido por los jugadores de esa raza.
+- Los nuevos personajes comienzan en el sistema natal de su raza.
+- Los sistemas natales no permiten combates, incluidos PvP y PvE.
+- Los jugadores podrán visitar los sistemas natales de todas las razas, incluidas las enemigas. Deberán navegar y encontrarlos. La protección frente al combate también se mantiene para visitantes.
+- Se podrán incorporar sistemas santuario, igualmente sin combates, fuera de los sistemas natales.
+
+El sistema natal humano será una representación diseñada del sistema solar real, con los ocho planetas y una selección de lunas reales (véase [ficha de Humanos](races/humans/race.md#sistema-natal-sol)). Se propone que los otros cinco sistemas natales también se diseñen manualmente y que los demás sistemas se generen a medida que los jugadores exploran. No se ha decidido cómo se conectarán los sistemas natales, cómo se comparte el conocimiento del mapa ni cómo se garantiza que todos sean alcanzables. Las reglas de acceso a servicios de NPC de razas hostiles se definirán más adelante. Los santuarios como centros de comercio y encuentro son una posibilidad, no un requisito adicional aprobado.
+
+### 2.8. Condiciones de inicio y propiedad de naves
+
+Todos los jugadores empiezan con una cantidad idéntica de créditos y una nave básica equivalente. Las ventajas y desventajas raciales introducen las diferencias de partida. La cantidad de créditos y las características de la nave inicial están pendientes.
+
+Un personaje puede poseer múltiples naves, adquirir nuevas y seleccionar cuál utilizar. El lugar, las condiciones y las restricciones para cambiar de nave, el almacenamiento, el transporte de carga y el límite de propiedad (si existe) se definirán en el bloque correspondiente.
+
+Se propone dar a la nave inicial una apariencia distinta por raza, conservando las mismas características básicas antes de aplicar los modificadores raciales.
+
+### 2.9. Moneda, recursos y progresión
+
+- Los **créditos** son la moneda del universo.
+- El juego contará con recursos minerales y gaseosos.
+- No habrá experiencia del personaje.
+
+Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se ha aprobado un sistema de fabricación, combustible, niveles, logros ni clasificaciones.
+
+### 2.10. Séptima civilización: los Nul
+
+#### 2.10.1. Concepto confirmado
+
+- Los **Nul** son una séptima civilización, no seleccionable por los jugadores y enemiga de las seis razas jugables.
+- No tienen sistema natal. No se conoce su origen.
+- Poseen sistemas hostiles propios, cuya pertenencia es permanente. No conquistan otros sistemas ni pueden ser expulsados definitivamente de los suyos por los jugadores.
+- Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. El catálogo y las condiciones de extracción quedan pendientes.
+- Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. La difusión de ese conocimiento entre jugadores queda pendiente del diseño de exploración.
+- Introducen enfrentamientos PvE automáticos, además del PvP ya contemplado.
+
+Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/nul/race.md); las ilustraciones finales, los tipos de nave y el catálogo de recompensas de combate quedan pendientes.
+
+#### 2.10.2. Ataques y autorreparación
+
+Ciclo confirmado a nivel conceptual:
+
+1. Al entrar en un sistema Nul comienza una cuenta atrás inicial hasta el ataque automático.
+2. El jugador puede aprovechar el tiempo disponible o abandonar el sistema antes de la intercepción, de acuerdo con las futuras reglas de navegación.
+3. Al concluir la cuenta atrás se inicia un enfrentamiento PvE.
+4. Si el jugador vence, comienza un periodo de autorreparación de la fuerza enemiga, representado por una nueva cuenta atrás.
+5. El periodo de autorreparación es más largo que la alerta inicial, para permitir explorar los planetas y lunas del sistema y obtener recursos.
+6. Al terminar la autorreparación, los Nul vuelven a atacar si el jugador sigue allí y se cumplen las condiciones de ataque. El ciclo puede repetirse.
+
+Reglas adicionales confirmadas:
+
+- Cada jugador dispone de su propio ciclo de alerta, combate y autorreparación. El enemigo no es una entidad fija compartida; la victoria de un jugador no modifica los temporizadores ni los combates de otros jugadores presentes en el mismo sistema.
+- Cerrar el navegador y volver a abrirlo mientras se permanece en un sistema Nul equivale a entrar de nuevo: comienza la cuenta atrás inicial completa, incluso si antes estaba en el periodo de autorreparación.
+- Abandonar el sistema y volver a entrar también reinicia la cuenta atrás inicial completa.
+- Los jugadores desconectados no pueden ser atacados.
+- Los sistemas Nul pueden tener distinta dificultad, representada mediante naves enemigas de diferentes capacidades.
+- Los combates pueden proporcionar recursos diferentes, escasos o difíciles de conseguir; el catálogo, las cantidades y las condiciones de entrega quedan pendientes.
+
+No se han acordado duraciones concretas (3 y 30 minutos son únicamente ejemplos), características de las naves enemigas, reglas de selección y escalado de dificultad, consecuencias de una derrota ni si los ataques PvE y PvP compartirán el mismo motor de combate (propuesta). Se evaluará el efecto sobre el equilibrio de reiniciar temporizadores mediante desconexiones o reentradas repetidas, sin alterar la regla confirmada. La resolución de un combate ya iniciado cuando se pierde la conexión continúa pendiente (§2.6).
+
+Se propone que derrotar a los Nul no otorgue automáticamente reputación positiva con todas las razas; podrán estudiarse contratos de una civilización concreta que recompensen dicha actividad. No se han aprobado aún esas recompensas diplomáticas.
+
+### 2.11. Pertenencia y seguridad de los sistemas estelares
+
+Cada sistema estelar está asociado a una raza. La pertenencia de los sistemas es fija; descubrir un nuevo sistema de una civilización no equivale a que esta haya conquistado territorio. La distribución, las probabilidades y los límites de generación quedan pendientes del bloque 02.
+
+Como propuesta de organización conceptual, distinguir la pertenencia racial de las reglas de seguridad del sistema:
+
+| Tipo | Pertenencia | Seguridad |
+|---|---|---|
+| Natal | Raza jugable de origen | Sin combates |
+| Santuario | Una raza jugable (propuesta) | Sin combates |
+| Ordinario | Una raza jugable | Combates sujetos a sus reglas |
+| Hostil | Nul | Ataques automáticos PvE; reglas PvP pendientes |
+
+La distribución de santuarios entre civilizaciones, su generación, su posible identificación por colores, las reglas de presencia de NPC de otras razas y la relación de la pertenencia con los recursos y servicios no se han definido. Se propone impedir o limitar la aparición de sistemas Nul inmediatamente junto a los sistemas natales para proteger a principiantes.
+
+### 2.12. Historia común: la Gran Ruptura
+
+La historia común aprobada, sus cinco épocas, el origen de las relaciones diplomáticas y los rumores sobre los Nul se conservan en [lore/history.md](lore/history.md). La causa exacta de la Gran Ruptura y el origen de los Nul permanecen deliberadamente sin resolver, incluso a nivel de diseño.
+
+## 3. Fichas y recursos gráficos
+
+Con la historia común aprobada, las siete fichas conceptuales están aprobadas. Queda por acordar el estilo artístico común y producir los recursos gráficos.
+
+Cada ficha de raza jugable deberá recoger, como mínimo:
+
+1. Nombre y naturaleza de la raza.
+2. Apariencia y rasgos distintivos.
+3. Historia, origen, cultura y motivaciones.
+4. Sistema natal.
+5. Alianzas y enemistades justificadas narrativamente.
+6. Ventajas y desventajas (valores pendientes del diseño de mecánicas).
+7. Ilustración representativa y seis avatares iniciales.
+
+La ficha de los Nul tendrá su propio alcance: naturaleza, historia conocida, apariencia, hostilidad y presencia territorial; no incluirá avatares seleccionables ni sistema natal.
+
+Las imágenes de referencia utilizadas en la conversación no son recursos oficiales del juego. Todavía no se han creado ilustraciones originales, emblemas definitivos ni avatares.
+
+### 3.1. Identidad visual racial
+
+Se confirma que cada raza tendrá una paleta cromática propia, aplicable a diálogos, menús y otros elementos de la interfaz. Se propone extenderla a fichas, mapas, emblemas y recursos gráficos de cada civilización, utilizando también nombres y símbolos para no depender exclusivamente del color. La asignación general de colores se acepta como base de trabajo; los códigos exactos de las paletas siguientes son orientativos y podrán ajustarse por legibilidad, contraste y coherencia visual.
+
+| Raza | Color principal | Secundario | Base oscura |
+|---|---|---|---|
+| Humanos | Azul `#659BD3` | Blanco `#E2E7ED` | Grafito `#353D48` |
+| Nexari | Gris metálico `#8C9EAE` | Plata clara `#DCE5EC` | Grafito oscuro `#232A32` |
+| Varkhan | Naranja `#CE8753` | Cobre `#854B35` | Marrón oscuro `#302820` |
+| Aqualis | Turquesa `#4DAAA0` | Aguamarina `#A6D9D3` | Azul profundo `#173C49` |
+| Elyth | Violeta `#A283CB` | Lavanda `#DED2EF` | Violeta oscuro `#352A49` |
+| Kryon | Dorado `#C0A054` | Arena clara `#E5D2A0` | Mineral oscuro `#514333` |
+| Nul | Rojo `#D35A55` | Granate `#842F39` | Negro `#14151B` |
+
+Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identidad de su raza con independencia de la raza del jugador. La aplicación exacta, los diseños definitivos de emblemas y el estilo artístico común (propuesta: ciencia ficción semirrealista, detallada y adulta) se concretarán antes de producir los recursos gráficos. La aprobación general de la ficha humana no implica que se hayan creado o validado imágenes finales.
+
+### 3.2. Catálogo de civilizaciones
+
+| Civilización | Sistema natal | Planeta de origen | Especialización conceptual | Ficha |
+|---|---|---|---|---|
+| Humanos | Sol | Tierra | Comercio | [Ver ficha](races/humans/race.md) |
+| Nexari | Axiom | Nexum | Minería | [Ver ficha](races/nexari/race.md) |
+| Varkhan | Kharos | Varkara | Ataque | [Ver ficha](races/varkhan/race.md) |
+| Aqualis | Thalassa | Neridia | Gases | [Ver ficha](races/aqualis/race.md) |
+| Elyth | Aetheris | Elyria | Navegación | [Ver ficha](races/elyth/race.md) |
+| Kryon | Litharis | Krysal | Defensa | [Ver ficha](races/kryon/race.md) |
+| Nul | No existe | Desconocido | Amenaza PvE | [Ver ficha](races/nul/race.md) |
+
+Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y desventajas son orientaciones de equilibrio, no cifras definitivas. Los catálogos de vestigios y recursos se mantienen en las carpetas de cada raza.
+
+### 3.3. Vestigios históricos y descubrimiento de lore
+
+**Concepto confirmado:** las actividades de búsqueda y extracción de recursos en planetas podrán proporcionar, además de minerales u otros recursos, objetos que contienen fragmentos de historia. Se contempla extender el hallazgo a las lunas. El jugador podrá encontrar información sobre cualquier civilización, independientemente de su propia raza; no se vinculará obligatoriamente el origen del fragmento a la raza propietaria del sistema. Los textos se prepararán como contenido narrativo de las distintas civilizaciones y épocas. Los relativos a los Nul podrán transmitir rumores e hipótesis contradictorias, sin confirmar su origen ni resolver definitivamente su misterio.
+
+**Propuestas de trabajo:** denominar esta categoría «vestigios históricos»; incluir tablillas, registros digitales, diarios de expedición, documentos diplomáticos, registros científicos, transmisiones recuperadas y fragmentos de origen desconocido. Crear un archivo histórico personal consultable por civilización, época y colección, con posibles historias divididas en piezas que puedan descubrirse en distinto orden. Sería una forma de descubrimiento y colección independiente de la experiencia. Los registros de memoria cristalina Kryon y los documentos del Gran Archivo Elyth son posibles fuentes narrativas; no se ha creado todavía un catálogo definitivo.
+
+**Pendiente:** frecuencia y probabilidades de hallazgo, reglas de disponibilidad y duplicados, inventario y ocupación de espacio, comercio o transferencia de objetos, persistencia del texto leído, interfaz de consulta, estructura de las colecciones, requisitos de acceso y relación con misiones y otras recompensas. No se presupone que los fragmentos otorguen créditos, experiencia, reputación o ventajas jugables. Los valores y contenidos de ejemplo en la conversación no son definitivos.
+
+## 4. Índice provisional de bloques conceptuales
+
+La siguiente organización es una propuesta de trabajo, no una lista cerrada de funcionalidades aprobadas ni de hitos de implementación.
+
+| Bloque | Temática | Estado |
+|---|---|---|
+| 01 | Jugador y civilizaciones | Siete fichas aprobadas; documentación reorganizada; recursos gráficos y reglas de equilibrio pendientes |
+| 02 | Universo y generación procedural | Pendiente |
+| 03 | Estrellas, planetas y lunas | Pendiente |
+| 04 | Tiempo, acciones y navegación | Pendiente |
+| 05 | Naves y equipamiento | Pendiente |
+| 06 | Recursos y extracción | Pendiente |
+| 07 | Inventarios y almacenamiento | Pendiente |
+| 08 | Economía y comercio | Pendiente |
+| 09 | Refinado y fabricación | Por evaluar |
+| 10 | NPC y misiones | Pendiente |
+| 11 | Combate | Pendiente |
+| 12 | Estaciones, bases y construcción | Por evaluar |
+| 13 | Interacción social | Pendiente |
+| 14 | Progresión y objetivos | Pendiente |
+| 15 | Interfaz y experiencia de usuario | Pendiente |
+| 16 | Administración y equilibrio | Pendiente |
+
+Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna, existencias de NPC y combates automáticos por rondas son antecedentes para debatir, no acuerdos vigentes de Void Universe.
+
+## 5. Fases del proyecto
+
+1. **Diseño conceptual:** identidad, mecánicas y alcance del juego.
+2. **Diseño funcional:** reglas precisas, fórmulas, excepciones y relaciones entre mecánicas.
+3. **Diseño visual:** identidad gráfica, pantallas y experiencia multidispositivo.
+4. **Planificación:** MVP, hitos de desarrollo, versiones y dependencias.
+5. **Diseño técnico:** arquitectura, tecnologías, modelos de datos, comunicaciones, seguridad y pruebas.
+6. **Desarrollo:** implementación de los hitos aprobados.
+
+El orden es una propuesta de organización. La restricción confirmada es que no se iniciará el desarrollo hasta definir y documentar el diseño y los hitos. No se han seleccionado versiones tecnológicas para este nuevo proyecto.
+
+## 6. Repositorios y flujo de trabajo
+
+- Frontend: `https://github.com/igorosabel/Void`.
+- Backend: `https://github.com/igorosabel/ApiVoid`.
+
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0, v0.7.0, v0.8.0 y v0.9.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+
+El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
+
+### 6.1. Organización documental
+
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+
+```text
+docs/
+  README.md
+  void-universe-gdd.md
+  lore/
+    README.md
+    history.md
+  races/
+    humans/
+      race.md
+      fragments.md
+      images/
+      avatars/
+    nexari/   (misma estructura)
+    varkhan/  (misma estructura)
+    aqualis/  (misma estructura)
+    elyth/    (misma estructura)
+    kryon/    (misma estructura)
+    nul/
+      race.md
+      fragments.md
+      images/
+```
+
+La copia maestra se mantiene en el frontend. Se incrementará su versión y su historial al aprobar cambios relevantes, incluso si afectan a un archivo separado. Se utilizarán enlaces relativos. Las carpetas de imágenes y avatares contienen inicialmente `.gitkeep` para que Git pueda conservarlas. Son recursos de diseño, no todavía rutas de producción. No se crea una carpeta de avatares Nul.
+
+## 7. Próximo paso
+
+Las siete fichas están aprobadas conceptualmente. Tras incorporar la reorganización al repositorio, acordar el estilo artístico común y los diseños definitivos de emblemas; crear las siete ilustraciones representativas, los siete emblemas y los 36 avatares jugables. Los valores numéricos de ventajas y desventajas, la mecánica de vestigios, el inventario de lunas del sistema solar, la derrota contra Nul y las demás cuestiones de equilibrio se resolverán en sus bloques correspondientes. A continuación abordar el bloque 02 (universo y generación procedural) conforme al plan conceptual. No se inicia desarrollo ni se elige stack tecnológico todavía.
+
+## 8. Historial de versiones
+
+| Versión | Fecha | Cambios |
+|---|---|---|
+| 0.1.0 | 2026-12-04 | Creación del GDD. Visión del juego, reglas del personaje, seis razas, diplomacia y reputación, protección offline, sistemas natales y santuarios, condiciones iniciales, propiedad de naves, índice de bloques y flujo documental. |
+| 0.2.0 | 2026-12-04 | Gran Ruptura como trasfondo; incorporación de los Nul, territorios fijos, descubrimiento y marcado de sistemas hostiles, recursos exclusivos, PvE con alerta y autorreparación, pertenencia racial de sistemas y cuestiones de equilibrio pendientes. |
+| 0.3.0 | 2026-12-04 | Temporizadores Nul individuales y reinicio completo por reconexión o reentrada; dificultad variable y recompensas en recursos; propuesta de cronología narrativa, origen de las alianzas y enemistades y misterio Nul. |
+| 0.4.0 | 2026-12-04 | Aprobación de las cinco épocas, las relaciones históricas y el origen humano de los Nexari; origen Nul deliberadamente misterioso con rumores e hipótesis contradictorias de NPC; propuesta de paleta racial y primera ficha de Humanos. |
+| 0.5.0 | 2026-12-04 | Aprobación conceptual de Humanos y de Sol/Tierra con planetas reales y selección de lunas; paletas raciales para la interfaz; propuesta de inventario del sistema solar y ficha de Nexari (Axiom/Nexum). |
+| 0.6.0 | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores. |
+| 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
+| 0.8.0 | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario. |
+| 0.9.0 | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario. |
+| 0.10.0 | 2026-12-04 | Aprobación conceptual de Kryon, Litharis y Krysal; propuesta de ficha Nul, estética, símbolo de advertencia y ejemplos de vestigios históricos. Preferencia por carpetas documentales y gráficas por raza; reorganización aplazada hasta validar Nul. Constancia de la subida del GDD v0.9.0 comunicada por el usuario. |
+| 0.11.0 | 2026-12-04 | Aprobación conceptual de los Nul y reorganización del GDD: historia común, siete fichas y siete catálogos de vestigios independientes, directorios de recursos, enlaces relativos e índice documental. Sin cambios en reglas de juego ni valores de equilibrio. |

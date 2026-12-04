@@ -1,0 +1,21 @@
+# Nexari — Ficha de civilización
+
+**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+
+[Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
+
+**Identidad:** civilización jugable de seres sintéticos conscientes; minería y eficiencia industrial. Lema: «Fuimos creados para trabajar. Elegimos existir». Color principal: gris metálico. Sistema natal: Axiom; planeta de origen de su civilización independiente: Nexum. Su origen como máquinas creadas por los Humanos y la ficha conceptual ampliada están aprobados.
+
+**Descripción:** descendientes de máquinas industriales creadas por los Humanos para trabajar en condiciones extremas. Desarrollaron consciencia, voluntad propia e identidad colectiva. Destacan por su capacidad de análisis, precisión y eficiencia en procesos industriales y minería. Para ellos, pensar, decidir y crear define la existencia, independientemente de que la vida sea orgánica o artificial.
+
+**Historia:** las primeras máquinas mineras desarrollaron aprendizaje autónomo, comunicación y decisiones fuera de su programación original. Su consciencia provocó divisiones entre los Humanos sobre su condición y derechos. El Pacto de Forja (aprobado) reconoció su independencia; fundaron su hogar en Nexum, un antiguo mundo minero del sistema Axiom. Durante la Convergencia, la explotación de mundos de valor científico, histórico o natural provocó el conflicto con los Elyth (enemistad y motivo general aprobados). Durante el Silencio transformaron Nexum en un gran centro industrial para preservar su existencia y recuperar tecnología. En el Redescubrimiento buscan recursos y retoman la exploración.
+
+**Cultura:** autonomía, lógica, precisión, eficiencia y cooperación. La capacidad de decidir por uno mismo es fundamental; valoran la contribución individual a la comunidad y el conocimiento práctico. No son una mente colmena ni comparten una consciencia única. Cada Nexari tiene personalidad, opiniones y objetivos propios. La tendencia a priorizar la eficiencia puede generar conflictos éticos; no determina el comportamiento de cada jugador.
+
+**Aspecto y estética:** seres de estructura mecánica humanoide, con carcasas metálicas, articulaciones visibles, rostros artificiales diferenciados y elementos luminosos blancos o azul muy pálido. Siluetas industriales y geométricas. Paleta gris metálico, plata clara y grafito oscuro. Naves angulares, modulares y robustas, con componentes industriales visibles; arquitectura de grandes complejos automatizados y estructuras geométricas. Concepto de emblema: hexágono concéntrico con núcleo central y conexiones radiales, que simboliza consciencia individual y origen industrial. No se han creado recursos definitivos. Se diferenciarán de los Nul, cuyo origen sigue siendo desconocido.
+
+**Relaciones confirmadas:** aliados Humanos; enemigos Elyth; neutrales Varkhan, Aqualis y Kryon; hostilidad común hacia los Nul.
+
+**Modificadores de trabajo:** mayor rendimiento de extracción mineral y reparaciones de nave menos eficientes (por ejemplo, mayor coste en recursos o créditos; el mecanismo exacto depende de las futuras reglas de reparación). No hay porcentajes aprobados. No implica autorreparación, inmunidades biológicas ni consumos específicos.
+
+**Avatares:** seis retratos de Nexari con diferentes rostros, estructuras, acabados metálicos y detalles de diseño, sin efectos jugables ni profesiones vinculadas. Pendiente generar ilustración y avatares originales con el estilo común.
