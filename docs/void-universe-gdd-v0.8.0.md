@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.7.0 |
+| Versión del documento | 0.8.0 |
 | Fecha | 4 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
 | Bloque actual | 01 — Jugador y civilizaciones |
@@ -403,13 +403,13 @@ Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para inv
 
 **Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. Pendiente crear ilustración y avatares originales con el estilo común.
 
-### 3.5. Ficha 04 — Aqualis (propuesta pendiente de aprobación)
+### 3.5. Ficha 04 — Aqualis (aprobada a nivel conceptual)
 
-**Identidad:** civilización jugable de anfibios humanoides, especializada en química y extracción de gases. Lema propuesto: «Todo cambia, todo fluye. Solo perdura aquello que sabe adaptarse». Color principal: turquesa. Sistema natal propuesto: Thalassa; planeta de origen propuesto: Neridia, un mundo cubierto casi en su totalidad por océanos.
+**Identidad:** civilización jugable de anfibios humanoides, especializada en química y extracción de gases. Lema: «Todo cambia, todo fluye. Solo perdura aquello que sabe adaptarse». Color principal: turquesa. Sistema natal: Thalassa; planeta de origen: Neridia, un mundo cubierto casi en su totalidad por océanos.
 
 **Descripción:** su evolución en entornos submarinos favoreció el conocimiento de la química, los gases, las presiones extremas y la transformación de la materia. Son pacientes, observadores y cooperativos; prefieren la negociación, aunque defienden sus intereses cuando se ven amenazados. Destacan por la extracción y manipulación de sustancias gaseosas.
 
-**Historia propuesta:** los primeros asentamientos se desarrollaron en las profundidades de Neridia alrededor de fuentes hidrotermales. El calor, los minerales disueltos y los gases del interior del planeta favorecieron una tecnología basada en reacciones químicas y diferencias de temperatura y presión. Construyeron ciudades submarinas conectadas por túneles y redes de transporte. Sus conocimientos sobre entornos herméticos y soporte vital facilitaron finalmente su llegada al espacio.
+**Historia:** los primeros asentamientos se desarrollaron en las profundidades de Neridia alrededor de fuentes hidrotermales. El calor, los minerales disueltos y los gases del interior del planeta favorecieron una tecnología basada en reacciones químicas y diferencias de temperatura y presión. Construyeron ciudades submarinas conectadas por túneles y redes de transporte. Sus conocimientos sobre entornos herméticos y soporte vital facilitaron finalmente su llegada al espacio.
 
 Durante la Convergencia descubrieron mundos oceánicos y atmósferas ricas en gases industriales. Establecieron instalaciones de extracción y suministraron materias primas a otras civilizaciones. La creciente demanda atrajo a comerciantes e industriales humanos; las disputas por el control de recursos y la explotación de territorios reclamados por los Aqualis originaron su enemistad (motivo general aprobado). Los Aqualis defendían el equilibrio de los mundos oceánicos; los Humanos defendían la apertura de recursos al comercio y la explotación.
 
@@ -417,15 +417,39 @@ Los Aqualis buscaron protección de los Varkhan para sus instalaciones y rutas, 
 
 La aparición de los Nul interrumpió rutas de suministro y aisló numerosas instalaciones. Durante el Silencio se refugiaron en las ciudades oceánicas de Neridia y perfeccionaron su producción y reciclaje. Con el Redescubrimiento buscan mundos ricos en recursos gaseosos y reencontrarse con sus antiguos aliados.
 
-**Cultura propuesta:** cooperación, equilibrio y conocimiento; paciencia y adaptación como fortalezas; cautela excesiva ante lo desconocido como debilidad. Tecnología química, biotecnológica y especializada en fluidos. Comunidades coordinadas por consejos científicos y civiles, con tradición de preservar el conocimiento y respetar sus océanos. Defienden el aprovechamiento responsable de recursos, no la prohibición de extraerlos. No son restricciones para los jugadores.
+**Cultura:** cooperación, equilibrio y conocimiento; paciencia y adaptación como fortalezas; cautela excesiva ante lo desconocido como debilidad. Tecnología química, biotecnológica y especializada en fluidos. Comunidades coordinadas por consejos científicos y civiles, con tradición de preservar el conocimiento y respetar sus océanos. Defienden el aprovechamiento responsable de recursos, no la prohibición de extraerlos. No son restricciones para los jugadores.
 
-**Aspecto y estética propuestos:** anfibios bípedos de piel lisa con tonos azules, turquesas, verdes y grises; ojos grandes, branquias visibles, membranas o aletas discretas y distintos patrones de pigmentación. Trajes técnicos ajustados de superficies suaves, cuello adaptable y detalles translúcidos y luminosos. Naves de formas hidrodinámicas y curvas, con líneas fluidas y depósitos integrados; arquitectura de cúpulas, túneles presurizados y estructuras de inspiración marina. Emblema conceptual: gota enmarcada por un círculo y atravesada por ondas, en referencia al océano, la química y la adaptación. Paleta de trabajo: turquesa `#4DAAA0`, aguamarina `#A6D9D3`, azul profundo `#173C49`. Son referencias estéticas, no reglas físicas ni instalaciones aprobadas.
+**Aspecto y estética:** anfibios bípedos de piel lisa con tonos azules, turquesas, verdes y grises; ojos grandes, branquias visibles, membranas o aletas discretas y distintos patrones de pigmentación. Trajes técnicos ajustados de superficies suaves, cuello adaptable y detalles translúcidos y luminosos. Naves de formas hidrodinámicas y curvas, con líneas fluidas y depósitos integrados; arquitectura de cúpulas, túneles presurizados y estructuras de inspiración marina. Emblema conceptual: gota enmarcada por un círculo y atravesada por ondas, en referencia al océano, la química y la adaptación. Paleta de trabajo: turquesa `#4DAAA0`, aguamarina `#A6D9D3`, azul profundo `#173C49`. Son referencias estéticas, no reglas físicas ni instalaciones aprobadas.
 
 **Relaciones confirmadas:** aliados Varkhan; enemigos Humanos; neutrales Nexari, Elyth y Kryon; hostilidad común hacia los Nul.
 
-**Modificadores propuestos:** mayor rendimiento de extracción de gases y menor capacidad ofensiva de la nave. El efecto exacto sobre la extracción (cantidad por acción o rendimiento temporal), el atributo ofensivo y los porcentajes quedan pendientes. No implica bonificaciones comerciales, restricciones al combate ni necesidades especiales de soporte vital.
+**Modificadores de trabajo:** mayor rendimiento de extracción de gases y menor capacidad ofensiva de la nave. El efecto exacto sobre la extracción (cantidad por acción o rendimiento temporal), el atributo ofensivo y los porcentajes quedan pendientes. No implica bonificaciones comerciales, restricciones al combate ni necesidades especiales de soporte vital.
 
 **Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. Pendiente crear ilustración y avatares originales con el estilo común.
+
+### 3.6. Ficha 05 — Elyth (propuesta pendiente de aprobación)
+
+**Identidad:** civilización jugable de humanoides nómadas, especializada en exploración y navegación. Lema propuesto: «El universo no nos pertenece. Somos nosotros quienes pertenecemos a él». Color principal: violeta. Sistema natal propuesto: Aetheris; planeta de origen propuesto: Elyria, un mundo templado de grandes bosques, montañas y llanuras.
+
+**Descripción:** civilización antigua de constitución esbelta, cuya cultura se formó alrededor de la observación, el aprendizaje y la transmisión del conocimiento. Pioneros de la cartografía interestelar, contribuyeron a conectar regiones aisladas. Poseen un sistema natal, pero numerosas comunidades adoptaron históricamente un modo de vida nómada a bordo de sus flotas. Consideran el conocimiento su posesión más valiosa.
+
+**Historia propuesta:** antes de alcanzar el espacio, construyeron grandes observatorios en las montañas de Elyria. La tradición de registrar fenómenos celestes dio lugar al Gran Archivo, institución dedicada a recopilar, preservar y compartir conocimientos, mapas y relatos de expediciones. Durante la Era del Encuentro sus expediciones facilitaron las primeras rutas entre civilizaciones y surgieron las grandes flotas nómadas. Sus mapas favorecieron el comercio y los intercambios científicos durante la Convergencia.
+
+Los Elyth y los Kryon colaboraron en instrumentos científicos, observatorios y naves de exploración, intercambiando cartografía y conocimientos sobre materia y materiales resistentes. El Pacto del Conocimiento (alianza y motivo general aprobados) expresa su convicción de que comprender el universo es más importante que dominarlo.
+
+Durante la Convergencia identificaron mundos de valor científico, natural e histórico cuya preservación consideraban esencial. La explotación industrial de algunos de ellos por los Nexari provocó protestas, negociaciones e incidentes. Su enemistad responde a dos concepciones distintas del progreso: preservación del conocimiento frente a aprovechamiento eficiente de recursos (motivo general aprobado).
+
+La Gran Ruptura causó la desaparición de flotas nómadas, la incomunicación de observatorios y la pérdida de buena parte de los registros del Gran Archivo. Durante el Silencio, los Elyth de Aetheris preservaron fragmentos de sus registros y recuperaron la navegación interestelar. Los mapas antiguos incompletos no permiten establecer rutas fiables. En el Redescubrimiento aspiran a recuperar los conocimientos perdidos y comprender la Gran Ruptura, sin conocer el verdadero origen de los Nul.
+
+**Cultura propuesta:** conocimiento, curiosidad, libertad y preservación; observación y orientación como fortalezas, idealismo excesivo como debilidad. Comunidades nómadas y centros de conocimiento; tradición de documentar expediciones y compartir descubrimientos. Tecnología especializada en navegación, sensores y cartografía. No implica profesiones obligatorias ni que todas las acciones de extracción estén mal vistas.
+
+**Aspecto y estética propuestos:** humanoides altos y esbeltos, rasgos finos, cráneos ligeramente alargados, ojos almendrados con iris violeta, gris o plateado, piel de tonalidades pálidas, grises, azuladas o lavanda; marcas naturales sutiles en algunos individuos. Vestuario de exploración elegante, tejidos técnicos y capas ligeras, tonos violeta y plata. Naves ligeras de silueta estilizada, superficies continuas y anillos o elementos de sensores; arquitectura de observatorios, archivos y espacios abiertos con geometría arqueada. Emblema conceptual: estrella de cuatro puntas con órbita elíptica, símbolo de navegación y búsqueda del conocimiento. Paleta de trabajo: violeta `#A283CB`, lavanda `#DED2EF`, violeta oscuro `#352A49`. Referencias artísticas, no estadísticas ni instalaciones aprobadas.
+
+**Relaciones confirmadas:** aliados Kryon; enemigos Nexari; neutrales Humanos, Varkhan y Aqualis; hostilidad común hacia los Nul.
+
+**Modificadores propuestos:** mayor velocidad de navegación (menor duración de viajes) y menor capacidad de carga de la nave. Los tipos de viaje afectados, porcentajes y aplicación a la capacidad de carga quedan pendientes del diseño de navegación y naves. No concede mapas completos ni acceso privilegiado a descubrimientos, ni restringe el comercio, la minería o el combate.
+
+**Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -468,7 +492,7 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido el documento v0.6.0. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0 y v0.7.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
@@ -494,7 +518,7 @@ Los directorios de recursos son una propuesta, no archivos ya creados. Se sugier
 
 ## 7. Próximo paso
 
-Humanos, Nexari y Varkhan aprobados a nivel conceptual. Validar la ficha propuesta de los Aqualis (§3.5), especialmente Thalassa/Neridia, su cultura y su identidad visual. Continuar con Elyth, Kryon y Nul. Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
+Humanos, Nexari, Varkhan y Aqualis aprobados a nivel conceptual. Validar la ficha propuesta de los Elyth (§3.6), especialmente Aetheris/Elyria, el Gran Archivo, su cultura y su identidad visual. Continuar con Kryon y Nul. Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
 
 ## 8. Historial de versiones
 
@@ -507,3 +531,4 @@ Humanos, Nexari y Varkhan aprobados a nivel conceptual. Validar la ficha propues
 | 0.5.0 | 2026-12-04 | Aprobación conceptual de Humanos y de Sol/Tierra con planetas reales y selección de lunas; paletas raciales para la interfaz; propuesta de inventario del sistema solar y ficha de Nexari (Axiom/Nexum). |
 | 0.6.0 | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores. |
 | 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
+| 0.8.0 | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario. |
