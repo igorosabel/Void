@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.6.0 |
+| Versión del documento | 0.7.0 |
 | Fecha | 4 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
 | Bloque actual | 01 — Jugador y civilizaciones |
@@ -379,13 +379,13 @@ El inventario propuesto suma una estrella, ocho planetas y doce lunas. La inclus
 
 **Avatares:** seis retratos de Nexari con diferentes rostros, estructuras, acabados metálicos y detalles de diseño, sin efectos jugables ni profesiones vinculadas. Pendiente generar ilustración y avatares originales con el estilo común.
 
-### 3.4. Ficha 03 — Varkhan (propuesta pendiente de aprobación)
+### 3.4. Ficha 03 — Varkhan (aprobada a nivel conceptual)
 
-**Identidad:** civilización jugable de reptilianos humanoides, especializada en combate ofensivo y fortaleza militar. Lema propuesto: «La fuerza nos permite vencer. El honor nos hace dignos de la victoria». Color principal: naranja. Sistema natal propuesto: Kharos; planeta de origen propuesto: Varkara.
+**Identidad:** civilización jugable de reptilianos humanoides, especializada en combate ofensivo y fortaleza militar. Lema: «La fuerza nos permite vencer. El honor nos hace dignos de la victoria». Color principal: naranja. Sistema natal: Kharos; planeta de origen: Varkara.
 
 **Descripción:** originarios de un planeta árido, volcánico y de temperaturas extremas. Las dificultades de supervivencia favorecieron la fortaleza, la cooperación y la protección mutua. Su sociedad de clanes valora el honor, la disciplina, la estrategia y el cumplimiento de la palabra dada. La fuerza es una herramienta para proteger aquello que consideran valioso, no un fin en sí mismo.
 
-**Historia propuesta:** durante miles de años los clanes compitieron por los escasos recursos de Varkara. Una sucesión de catástrofes naturales les obligó a cooperar y dio origen al Consejo de los Clanes, encargado de representar intereses comunes respetando la autonomía y las tradiciones de cada clan. Desarrollaron una tecnología resistente a condiciones extremas y alcanzaron la navegación interestelar.
+**Historia:** durante miles de años los clanes compitieron por los escasos recursos de Varkara. Una sucesión de catástrofes naturales les obligó a cooperar y dio origen al Consejo de los Clanes, encargado de representar intereses comunes respetando la autonomía y las tradiciones de cada clan. Desarrollaron una tecnología resistente a condiciones extremas y alcanzaron la navegación interestelar.
 
 Durante la Convergencia protegieron a los Aqualis y sus rutas comerciales a cambio de recursos gaseosos y conocimientos químicos e industriales, formalizando el Pacto de las Mareas (alianza y motivo general aprobados). A pesar de sus orígenes ambientales opuestos, ambas especies establecieron una relación de respeto y lealtad. Abandonar a un aliado en dificultades se considera una deshonra.
 
@@ -393,15 +393,39 @@ La tentativa de establecer explotaciones mineras en mundos reclamados por los Kr
 
 Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para investigar a los Nul y mantener las rutas abiertas, sin conseguir impedir su colapso. Durante el Silencio reconstruyeron sus capacidades tecnológicas y militares. En el Redescubrimiento buscan reencontrarse con sus aliados y conocer el destino de sus antepasados.
 
-**Cultura propuesta:** honor, lealtad, disciplina y valentía; determinación y capacidad estratégica como fortalezas; orgullo y dificultad para ceder como debilidades. Los clanes conservan sus tradiciones y transmiten historias y hazañas de sus antepasados. Proteger a los suyos y demostrar su valía son motivaciones culturales, no restricciones al jugador ni profesiones obligatorias.
+**Cultura:** honor, lealtad, disciplina y valentía; determinación y capacidad estratégica como fortalezas; orgullo y dificultad para ceder como debilidades. Los clanes conservan sus tradiciones y transmiten historias y hazañas de sus antepasados. Proteger a los suyos y demostrar su valía son motivaciones culturales, no restricciones al jugador ni profesiones obligatorias.
 
-**Aspecto y estética propuestos:** reptilianos bípedos de constitución robusta, escamas de tonos verdes apagados, ocres, marrones o grises, ojos de pupila vertical y rasgos craneales diferenciados (crestas o pequeñas protuberancias). Vestuario y armaduras funcionales de placas oscuras, cuero técnico y detalles cobrizos y naranjas. Naves angulares de silueta contundente y blindaje visible; arquitectura de fortalezas y complejos industriales integrados en roca volcánica. Emblema conceptual: escudo angular con motivo de tres colmillos o puntas, asociado a la unión de los clanes, fuerza y protección. Paleta de trabajo: naranja `#CE8753`, cobre `#854B35`, marrón oscuro `#302820`. Los diseños son estéticos, no estadísticas ni instalaciones aprobadas.
+**Aspecto y estética:** reptilianos bípedos de constitución robusta, escamas de tonos verdes apagados, ocres, marrones o grises, ojos de pupila vertical y rasgos craneales diferenciados (crestas o pequeñas protuberancias). Vestuario y armaduras funcionales de placas oscuras, cuero técnico y detalles cobrizos y naranjas. Naves angulares de silueta contundente y blindaje visible; arquitectura de fortalezas y complejos industriales integrados en roca volcánica. Emblema conceptual: escudo angular con motivo de tres colmillos o puntas, asociado a la unión de los clanes, fuerza y protección. Paleta de trabajo: naranja `#CE8753`, cobre `#854B35`, marrón oscuro `#302820`. Los diseños son estéticos, no estadísticas ni instalaciones aprobadas.
 
 **Relaciones confirmadas:** aliados Aqualis; enemigos Kryon; neutrales Humanos, Nexari y Elyth; hostilidad común hacia los Nul.
 
-**Modificadores propuestos:** ventaja de capacidad ofensiva de la nave y desventaja comercial en transacciones con NPC (precios de compra menos favorables y precios de venta menos favorables, sujeto al futuro diseño de precios y equilibrio). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto, porcentajes y compatibilidad con reputación quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
+**Modificadores de trabajo:** ventaja de capacidad ofensiva de la nave y desventaja comercial en transacciones con NPC (precios de compra menos favorables y precios de venta menos favorables, sujeto al futuro diseño de precios y equilibrio). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto, porcentajes y compatibilidad con reputación quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
 
 **Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. Pendiente crear ilustración y avatares originales con el estilo común.
+
+### 3.5. Ficha 04 — Aqualis (propuesta pendiente de aprobación)
+
+**Identidad:** civilización jugable de anfibios humanoides, especializada en química y extracción de gases. Lema propuesto: «Todo cambia, todo fluye. Solo perdura aquello que sabe adaptarse». Color principal: turquesa. Sistema natal propuesto: Thalassa; planeta de origen propuesto: Neridia, un mundo cubierto casi en su totalidad por océanos.
+
+**Descripción:** su evolución en entornos submarinos favoreció el conocimiento de la química, los gases, las presiones extremas y la transformación de la materia. Son pacientes, observadores y cooperativos; prefieren la negociación, aunque defienden sus intereses cuando se ven amenazados. Destacan por la extracción y manipulación de sustancias gaseosas.
+
+**Historia propuesta:** los primeros asentamientos se desarrollaron en las profundidades de Neridia alrededor de fuentes hidrotermales. El calor, los minerales disueltos y los gases del interior del planeta favorecieron una tecnología basada en reacciones químicas y diferencias de temperatura y presión. Construyeron ciudades submarinas conectadas por túneles y redes de transporte. Sus conocimientos sobre entornos herméticos y soporte vital facilitaron finalmente su llegada al espacio.
+
+Durante la Convergencia descubrieron mundos oceánicos y atmósferas ricas en gases industriales. Establecieron instalaciones de extracción y suministraron materias primas a otras civilizaciones. La creciente demanda atrajo a comerciantes e industriales humanos; las disputas por el control de recursos y la explotación de territorios reclamados por los Aqualis originaron su enemistad (motivo general aprobado). Los Aqualis defendían el equilibrio de los mundos oceánicos; los Humanos defendían la apertura de recursos al comercio y la explotación.
+
+Los Aqualis buscaron protección de los Varkhan para sus instalaciones y rutas, a cambio de gases y conocimientos químicos. El Pacto de las Mareas (alianza y motivo general aprobados) evolucionó hacia una relación de confianza y respeto mutuo. Los Aqualis valoran la firmeza y lealtad Varkhan; los Varkhan respetan la inteligencia, paciencia y fiabilidad Aqualis.
+
+La aparición de los Nul interrumpió rutas de suministro y aisló numerosas instalaciones. Durante el Silencio se refugiaron en las ciudades oceánicas de Neridia y perfeccionaron su producción y reciclaje. Con el Redescubrimiento buscan mundos ricos en recursos gaseosos y reencontrarse con sus antiguos aliados.
+
+**Cultura propuesta:** cooperación, equilibrio y conocimiento; paciencia y adaptación como fortalezas; cautela excesiva ante lo desconocido como debilidad. Tecnología química, biotecnológica y especializada en fluidos. Comunidades coordinadas por consejos científicos y civiles, con tradición de preservar el conocimiento y respetar sus océanos. Defienden el aprovechamiento responsable de recursos, no la prohibición de extraerlos. No son restricciones para los jugadores.
+
+**Aspecto y estética propuestos:** anfibios bípedos de piel lisa con tonos azules, turquesas, verdes y grises; ojos grandes, branquias visibles, membranas o aletas discretas y distintos patrones de pigmentación. Trajes técnicos ajustados de superficies suaves, cuello adaptable y detalles translúcidos y luminosos. Naves de formas hidrodinámicas y curvas, con líneas fluidas y depósitos integrados; arquitectura de cúpulas, túneles presurizados y estructuras de inspiración marina. Emblema conceptual: gota enmarcada por un círculo y atravesada por ondas, en referencia al océano, la química y la adaptación. Paleta de trabajo: turquesa `#4DAAA0`, aguamarina `#A6D9D3`, azul profundo `#173C49`. Son referencias estéticas, no reglas físicas ni instalaciones aprobadas.
+
+**Relaciones confirmadas:** aliados Varkhan; enemigos Humanos; neutrales Nexari, Elyth y Kryon; hostilidad común hacia los Nul.
+
+**Modificadores propuestos:** mayor rendimiento de extracción de gases y menor capacidad ofensiva de la nave. El efecto exacto sobre la extracción (cantidad por acción o rendimiento temporal), el atributo ofensivo y los porcentajes quedan pendientes. No implica bonificaciones comerciales, restricciones al combate ni necesidades especiales de soporte vital.
+
+**Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. Pendiente crear ilustración y avatares originales con el estilo común.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -444,7 +468,7 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario vaciará ambos repositorios para empezar de cero. No es necesario revisar ni recuperar su código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido el documento v0.6.0. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
@@ -470,7 +494,7 @@ Los directorios de recursos son una propuesta, no archivos ya creados. Se sugier
 
 ## 7. Próximo paso
 
-Humanos y Nexari aprobados a nivel conceptual. Validar la ficha propuesta de los Varkhan (§3.4), especialmente Kharos/Varkara, el Consejo de los Clanes y su identidad visual. Continuar con Aqualis, Elyth, Kryon y Nul. Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
+Humanos, Nexari y Varkhan aprobados a nivel conceptual. Validar la ficha propuesta de los Aqualis (§3.5), especialmente Thalassa/Neridia, su cultura y su identidad visual. Continuar con Elyth, Kryon y Nul. Concretar el inventario de lunas del sistema solar en el bloque de sistemas natales. Acordar los emblemas y el estilo artístico definitivo antes de generar las ilustraciones y avatares originales. Mantener pendientes los valores de equilibrio que dependan de las mecánicas de combate, comercio, extracción y navegación.
 
 ## 8. Historial de versiones
 
@@ -482,3 +506,4 @@ Humanos y Nexari aprobados a nivel conceptual. Validar la ficha propuesta de los
 | 0.4.0 | 2026-12-04 | Aprobación de las cinco épocas, las relaciones históricas y el origen humano de los Nexari; origen Nul deliberadamente misterioso con rumores e hipótesis contradictorias de NPC; propuesta de paleta racial y primera ficha de Humanos. |
 | 0.5.0 | 2026-12-04 | Aprobación conceptual de Humanos y de Sol/Tierra con planetas reales y selección de lunas; paletas raciales para la interfaz; propuesta de inventario del sistema solar y ficha de Nexari (Axiom/Nexum). |
 | 0.6.0 | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores. |
+| 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
