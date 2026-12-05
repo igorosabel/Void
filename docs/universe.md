@@ -1,6 +1,6 @@
 # Bloque 02 — Universo y generación procedural
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.15.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.16.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Historia común](lore/history.md)
 
@@ -42,7 +42,7 @@ Los seis sistemas natales son seguros y no permiten combates. Sus estrellas, pla
 - Coordenadas X e Y enteras, positivas, negativas o cero; Sol en (0, 0). Una unidad equivale a un año luz (al).
 - Separación mínima de 10 al entre cualquier par de sistemas, incluidas las posiciones reservadas. Conexiones directas de entre 10 y 30 al, ambos extremos incluidos.
 - Distancia euclídea: `d = sqrt((x2 - x1)^2 + (y2 - y1)^2)`. La cercanía física no implica una conexión. No se fija todavía la precisión de presentación de distancias.
-- Duración de un salto: `t = d / v`, con distancia en al, velocidad en al/s y tiempo en segundos. Ejemplo: 10 al / 0,5 al/s = 20 s. Las velocidades concretas, el redondeo, los costes y los saltos múltiples quedan para los bloques 04 y 05.
+- Duración de un salto: `t = d / v`, con distancia en al, velocidad en al/s y tiempo en segundos. Ejemplo: 10 al / 0,5 al/s = 20 s. Las velocidades concretas, el redondeo, los costes y los saltos múltiples quedan para los bloques 04 y 05. Se confirma una velocidad interna independiente en UA/s; véase [Tiempo, acciones y navegación](time-actions-navigation.md) para las reglas de llegada, órbitas y viajes internos.
 
 ### 2.2. Probabilidades iniciales (confirmado)
 

@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.15.0 |
+| Versión del documento | 0.16.0 |
 | Fecha | 5 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 04 — Tiempo, acciones y navegación (siguiente) |
+| Bloque actual | 04 — Tiempo, acciones y navegación (en curso) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -67,7 +67,7 @@ Inventario conceptual de propiedades, sin definir todavía modelos de datos ni c
 | Naves en propiedad | Una o varias |
 | Nave activa | Seleccionable por el jugador |
 | Reputación | Personal e independiente para cada raza, con consecuencias cruzadas |
-| Ubicación | Posición dentro del universo; granularidad pendiente |
+| Ubicación | Sistema, punto de entrada, planeta, luna o viaje en curso (véase [bloque 04](time-actions-navigation.md)) |
 | Fecha de incorporación | Propuesta de dato informativo |
 
 Quedan pendientes las reglas de nombres permitidos, normalización, reutilización de nombres anteriores y comportamiento frente a abusos. Los niveles, atributos personales y habilidades no se han especificado; no se incorporará un sistema de experiencia.
@@ -153,7 +153,7 @@ Pendiente: definición de cuándo se aplica la consecuencia (inicio, resolución
 
 **Regla confirmada:** un jugador desconectado no puede ser atacado.
 
-Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. También quedan pendientes el comportamiento de viajes, extracción, misiones y otras acciones en curso durante la desconexión. No se ha decidido ninguna excepción a la protección offline.
+Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. Los viajes, la exploración, la extracción y las reparaciones en curso continúan aunque se cierre el navegador, según el [bloque 04](time-actions-navigation.md). El tratamiento de misiones y combates ya iniciados, la resolución de resultados offline y la llegada a sistemas hostiles estando desconectado quedan pendientes. No se ha decidido ninguna excepción a la protección offline.
 
 ### 2.7. Sistemas natales y santuarios
 
@@ -319,7 +319,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recorte de lienzos y reglas de equilibrio diferidos |
 | 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
 | 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
-| 04 | Tiempo, acciones y navegación | Siguiente bloque |
+| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | En curso; tiempo, acción individual, navegación orbital y pantalla Sistema aprobados; combustible, cancelación y rutas pendientes |
 | 05 | Naves y equipamiento | Pendiente |
 | 06 | Recursos y extracción | Pendiente |
 | 07 | Inventarios y almacenamiento | Pendiente |
@@ -351,13 +351,13 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario ha comunicado que la v0.13.0 está subida al repositorio; la v0.14.0 estaba pendiente de subir al continuar el bloque 03. La v0.15.0 se prepara acumulativamente a partir de la v0.14.0. El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario ha comunicado que la v0.13.0 está subida al repositorio; la v0.14.0 estaba pendiente de subir al continuar el bloque 03. Las versiones 0.14.0 y 0.15.0 estaban pendientes de subir según el último estado comunicado; la v0.16.0 se prepara acumulativamente a partir del ZIP v0.15.0. El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, ambos enlazados desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
 
 ```text
 docs/
@@ -365,6 +365,7 @@ docs/
   void-universe-gdd.md
   universe.md
   celestial-bodies.md
+  time-actions-navigation.md
   lore/
     README.md
     history.md
@@ -389,7 +390,9 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 ## 7. Próximo paso
 
-Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cinco lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, las fórmulas de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG. El próximo paso es el bloque 04 — Tiempo, acciones y navegación. No se inicia desarrollo ni se elige stack tecnológico todavía.
+Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cinco lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
+
+El bloque 04 está en curso: aprobados tiempo persistente, acciones individuales sin colas, barra global, motores con velocidades independientes, exploración temporal gratuita, órbitas circulares persistentes, distancias internas dinámicas y duración fijada al iniciar el viaje, y pantalla Sistema de tres niveles con zoom, migas de pan y escala relativa. Próximo paso: aclarar el alcance estético de los objetos centrales respecto a la generación planetaria y completar combustible, cancelación, rutas y finalización offline. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -410,3 +413,4 @@ Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 202
 | 0.13.0 | 2026-12-05 | Inicio del bloque 02: universo bidimensional sin límites visibles, seis sistemas natales, objetivo de 20–30 saltos, descubrimiento y renombrado, escáner, conexiones de 1–3 sistemas, mapas personales e intercambio completo, zonas de influencia y presencia Nul progresiva. Nuevo documento de diseño del universo, con propuestas y pendientes identificados. Incluye la actualización v0.12.0 sin necesidad de aplicarla previamente. |
 | 0.14.0 | 2026-12-05 | Cierre conceptual del bloque 02: coordenadas enteras en años luz, distancias de 10–30 al, tiempo distancia/velocidad, disposición natal hexagonal con 20–30 saltos entre vecinos, protección inicial frente a Nul, santuarios neutrales, ausencia de estaciones espaciales jugables, escaneo gratuito e instantáneo, reserva de destinos y generación a la primera llegada, probabilidades de conexiones 15/45/40 y destinos nuevos/existentes 85/15, configuración administrativa y garantías de expansión. Próximo bloque: estrellas, planetas y lunas. |
 | 0.15.0 | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04. |
+| 0.16.0 | 2026-12-05 | Avance del bloque 04: tiempo real persistente, acciones individuales sin colas, barra global, navegación interestelar e interna con velocidades independientes, exploración por radio con límites configurables, órbitas circulares dinámicas, duración de viaje fijada al inicio, pantalla Sistema con tres niveles, panel contextual, migas de pan, indicador de nave y escala visual relativa. Nuevo time-actions-navigation.md y actualización de reglas transversales. Bloque 04 en curso. |

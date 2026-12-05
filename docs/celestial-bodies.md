@@ -1,16 +1,16 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.15.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.16.0.
 
-[Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md)
+[Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
 Las reglas aprobadas se distinguen de los valores pendientes y de las asignaciones manuales de categorías de lunas, preparadas para revisión. No se inicia implementación.
 
 ## 1. Composición y generación
 
 - Cada sistema procedural tiene de 1 a 3 objetos estelares, de 0 a 10 planetas y de 0 a 5 lunas por planeta. Se permiten sistemas sin planetas. Los sistemas natales se diseñan manualmente y pueden constituir excepciones.
-- Las estrellas son exclusivamente visuales e informativas: no se visitan, exploran ni extraen recursos de ellas. No se simulan movimientos orbitales ni gravedad. Los planetas pertenecen al sistema en su conjunto, incluso en sistemas múltiples.
-- Los objetos estelares y cuerpos celestes se generan al llegar el primer jugador al sistema. Su contenido es común a todos y persistente. El tipo estelar y la posición orbital condicionan las probabilidades planetarias; las reglas precisas de coherencia y de sistemas múltiples quedan pendientes.
+- Las estrellas son exclusivamente visuales e informativas: no se visitan, exploran ni extraen recursos de ellas. No se simula la gravedad; los planetas y lunas sí tienen movimiento orbital circular, bidimensional y persistente según el bloque 04. Los planetas pertenecen al sistema en su conjunto, incluso en sistemas múltiples, y orbitan un centro común con los objetos estelares agrupados.
+- Los objetos estelares y cuerpos celestes se generan al llegar el primer jugador al sistema. Su contenido es común a todos y persistente. En el bloque 03 se aprobó que el tipo estelar y la posición orbital condicionen las probabilidades planetarias. En el bloque 04 se confirmó que los objetos centrales son puramente estéticos en la navegación; se debe aclarar si ello elimina también el condicionante del tipo estelar en la generación. Las reglas precisas de coherencia siguen pendientes.
 - Las probabilidades iniciales son configurables administrativamente y no modifican cuerpos existentes. Son distribuciones nominales antes de condicionantes, no cuotas exactas.
 
 ### 1.1. Número de objetos estelares
@@ -95,7 +95,7 @@ La categoría, composición atmosférica y reglas de generación condicionan el 
 
 ## 4. Exploración, cartografía y nombres
 
-- Al llegar a un sistema, el jugador puede ver los cuerpos celestes, su imagen y categoría, pero los recursos e instalaciones de los planetas y lunas no conocidos están ocultos. Cada cuerpo requiere exploración individual. Explorar es gratuito y tiene una duración dependiente de su tamaño; fórmula y tiempos pendientes del bloque 04. Al completar la acción se revelan todos sus recursos e instalaciones. No hay búsqueda adicional obligatoria de instalaciones.
+- Al llegar a un sistema, el jugador puede ver los cuerpos celestes, su imagen y categoría, pero los recursos e instalaciones de los planetas y lunas no conocidos están ocultos. Cada cuerpo requiere exploración individual. Explorar es gratuito y tiene una duración dependiente de su tamaño; la fórmula basada en el radio con límites mínimo y máximo configurables está aprobada en el [bloque 04](time-actions-navigation.md); los parámetros definitivos siguen pendientes. Al completar la acción se revelan todos sus recursos e instalaciones. No hay búsqueda adicional obligatoria de instalaciones.
 - La existencia global de un cuerpo y su primer descubrimiento son independientes del conocimiento personal. El descubridor del sistema no se convierte automáticamente en descubridor de sus planetas o lunas. El primer jugador que completa la exploración de cada cuerpo recibe la recompensa correspondiente, una sola vez globalmente. Se mantiene la recompensa variable del sistema; la escala aprobada es sistema > planeta > luna, sin importes fijados. Los seis planetas natales no conceden recompensa de primer descubrimiento; los restantes cuerpos natales sí. Las visitas posteriores no repiten la recompensa.
 - Los mapas completos compartidos incluyen sistemas, conexiones y toda la información planetaria descubierta, incluidos recursos e instalaciones. Conocer por intercambio no implica haber visitado físicamente el cuerpo ni concede autoría o recompensa; se requiere viajar para usar servicios y recursos. Las reglas de uso de información recibida respecto a exploración personal, primer descubrimiento y estados de interfaz se concretarán posteriormente.
 - Nombres iniciales automáticos: números romanos I, II, III… para planetas y letras minúsculas a, b, c… para lunas de un planeta. Ejemplo: `S-132#-87 II-a`. Los nombres de sistema, planeta y luna son individuales, globales para todos los jugadores y no se cambian en cascada. El prefijo basado en coordenadas originales es una convención de implementación propuesta, no una regla adicional ratificada.
@@ -197,4 +197,4 @@ Confirmado: generador gráfico común basado en SVG para estrellas, planetas y l
 
 ## 8. Cierre y cuestiones diferidas
 
-Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; fórmulas de exploración y navegación (04); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Siguiente: bloque 04 — Tiempo, acciones y navegación.
+Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 — Tiempo, acciones y navegación en curso.
