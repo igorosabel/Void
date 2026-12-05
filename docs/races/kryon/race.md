@@ -1,6 +1,6 @@
 # Kryon — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -24,4 +24,10 @@ La Gran Ruptura aisló centros de almacenamiento y dejó registros abandonados e
 
 **Modificadores de trabajo:** mayor capacidad defensiva de la nave y menor velocidad de navegación. Los atributos defensivos concretos (blindaje, escudo u otra estadística), los tipos de viaje afectados y los porcentajes quedan pendientes. No implica inmunidad, bonificaciones adicionales de minería ni restricciones profesionales.
 
-**Avatares:** seis retratos adultos Kryon: custodio de ámbar, guardiana de basalto, explorador de cuarzo, archivista veterana, artesano mineral y joven viajero adulto. Variaciones de estructura corporal, facetas, pigmentación mineral y equipamiento. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
+**Avatares:** seis retratos adultos Kryon: custodio de ámbar, guardiana de basalto, explorador de cuarzo, archivista veterana, artesano mineral y joven viajero adulto. Variaciones de estructura corporal, facetas, pigmentación mineral y equipamiento. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. La ilustración y los seis diseños de avatares están aprobados.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.

@@ -1,6 +1,6 @@
 # Humanos — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -12,13 +12,13 @@
 
 **Cultura:** libertad individual, progreso, innovación e iniciativa; sociedad diversa y descentralizada. Comerciantes, exploradores, ingenieros, industriales y combatientes pueden coexistir. Son tendencias culturales y no restricciones para los jugadores.
 
-**Aspecto y estética:** humanos reconocibles, con diversidad de edades adultas, rasgos y tonos de piel. Vestuario funcional de ciencia ficción, trajes de trabajo y exploración, materiales blancos, gris grafito y detalles azules; tecnología modular e industrial. Naves de líneas funcionales, estaciones modulares y concepto de emblema inspirado en un globo atravesado por meridianos. Los diseños no determinan estadísticas ni arquitectura definitiva del juego; los recursos gráficos originales quedan pendientes.
+**Aspecto y estética:** humanos reconocibles, con diversidad de edades adultas, rasgos y tonos de piel. Vestuario funcional de ciencia ficción, trajes de trabajo y exploración, materiales blancos, gris grafito y detalles azules; tecnología modular e industrial. Naves de líneas funcionales, estaciones modulares y concepto de emblema inspirado en un globo atravesado por meridianos. Los diseños no determinan estadísticas ni arquitectura definitiva del juego; los recursos gráficos originales están aprobados.
 
 **Relaciones confirmadas:** aliados Nexari; enemigos Aqualis; neutrales Varkhan, Elyth y Kryon; hostilidad común hacia los Nul.
 
 **Modificadores de trabajo:** ventaja comercial (compra y venta a NPC) y menor eficiencia energética. Si se incorporan consumo de energía o combustible, la penalización podría expresarse mediante mayor consumo; en caso contrario deberá reconsiderarse. No hay porcentajes aprobados ni un sistema de combustible aprobado.
 
-**Avatares:** seis por raza. Para Humanos, una selección de seis personajes adultos diversos con distintas apariencias y vestuario, sin ventajas ni profesiones vinculadas al retrato. Pendiente concretar estilo visual común y generar recursos originales.
+**Avatares:** seis por raza. Para Humanos, una selección de seis personajes adultos diversos con distintas apariencias y vestuario, sin ventajas ni profesiones vinculadas al retrato. La ilustración y los seis diseños de avatares están aprobados.
 
 ## Sistema natal: Sol
 
@@ -36,3 +36,9 @@ Confirmado: el sistema natal humano será el sistema solar real, con el Sol, los
 | Neptuno | Tritón |
 
 El inventario propuesto suma una estrella, ocho planetas y doce lunas. La inclusión de Plutón como planeta enano se podrá estudiar si se incorpora esa categoría. No se han definido recursos, instalaciones, NPC, órbitas, distancias, escala ni punto preciso de aparición del jugador. El sistema natal mantiene la prohibición de combates.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- Avatares individuales: [avatar-01.png](avatars/avatar-01.png), [avatar-02.png](avatars/avatar-02.png), [avatar-03.png](avatars/avatar-03.png), [avatar-04.png](avatars/avatar-04.png), [avatar-05.png](avatars/avatar-05.png), [avatar-06.png](avatars/avatar-06.png).

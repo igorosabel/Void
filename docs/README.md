@@ -1,10 +1,12 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.11.0 · 4 de diciembre de 2026.
+**Versión del conjunto:** 0.13.0 · 5 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
 [Historia común](lore/history.md) · [Guía y catálogo de vestigios](lore/README.md)
+
+[Universo y generación procedural — bloque 02](universe.md) — diseño de estructura, conexiones, exploración y expansión.
 
 ## Civilizaciones
 
@@ -16,12 +18,12 @@
 | Aqualis | [Ficha](races/aqualis/race.md) | [Fragmentos](races/aqualis/fragments.md) | [Imágenes](races/aqualis/images/) · [Avatares](races/aqualis/avatars/) |
 | Elyth | [Ficha](races/elyth/race.md) | [Fragmentos](races/elyth/fragments.md) | [Imágenes](races/elyth/images/) · [Avatares](races/elyth/avatars/) |
 | Kryon | [Ficha](races/kryon/race.md) | [Fragmentos](races/kryon/fragments.md) | [Imágenes](races/kryon/images/) · [Avatares](races/kryon/avatars/) |
-| Nul | [Ficha](races/nul/race.md) | [Fragmentos](races/nul/fragments.md) | [Imágenes](races/nul/images/) |
+| Nul | [Ficha](races/_nul/race.md) | [Fragmentos](races/_nul/fragments.md) | [Imágenes](races/_nul/images/) |
 
 ## Convenciones de mantenimiento
 
-- Las reglas generales se modifican en el GDD. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
+- Las reglas generales se modifican en el GDD. El diseño detallado del bloque 02 se conserva en `universe.md`. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
 - En `fragments.md` se conservan los textos coleccionables y su estado editorial. No confundir un rumor con un hecho aprobado.
-- `images/` alojará emblemas e ilustraciones; `avatars/` alojará los seis retratos de cada raza jugable. La convención de nombres y formatos gráficos se acordará antes de producirlos. Los `.gitkeep` solo mantienen las carpetas vacías en Git y pueden retirarse al incorporar los recursos.
+- `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Los Humanos ya tienen los archivos individuales; las otras cinco razas tienen su colección aprobada en `avatar-lienzo.png`, pendiente de recorte por el usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Los `.gitkeep` solo mantienen las carpetas vacías en Git y pueden retirarse al incorporar los recursos.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
-- El usuario es quien incorpora y publica los archivos en los repositorios. No hay código de juego ni recursos gráficos definitivos en esta entrega.
+- El usuario es quien incorpora y publica los archivos en los repositorios. Los 50 diseños gráficos iniciales están aprobados; todavía no hay código de juego en esta fase.

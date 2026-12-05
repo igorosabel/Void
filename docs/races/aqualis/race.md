@@ -1,6 +1,6 @@
 # Aqualis — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -24,4 +24,10 @@ La aparición de los Nul interrumpió rutas de suministro y aisló numerosas ins
 
 **Modificadores de trabajo:** mayor rendimiento de extracción de gases y menor capacidad ofensiva de la nave. El efecto exacto sobre la extracción (cantidad por acción o rendimiento temporal), el atributo ofensivo y los porcentajes quedan pendientes. No implica bonificaciones comerciales, restricciones al combate ni necesidades especiales de soporte vital.
 
-**Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. Pendiente crear ilustración y avatares originales con el estilo común.
+**Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. La ilustración y los seis diseños de avatares están aprobados.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.

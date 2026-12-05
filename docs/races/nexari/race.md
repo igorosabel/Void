@@ -1,6 +1,6 @@
 # Nexari — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -12,10 +12,16 @@
 
 **Cultura:** autonomía, lógica, precisión, eficiencia y cooperación. La capacidad de decidir por uno mismo es fundamental; valoran la contribución individual a la comunidad y el conocimiento práctico. No son una mente colmena ni comparten una consciencia única. Cada Nexari tiene personalidad, opiniones y objetivos propios. La tendencia a priorizar la eficiencia puede generar conflictos éticos; no determina el comportamiento de cada jugador.
 
-**Aspecto y estética:** seres de estructura mecánica humanoide, con carcasas metálicas, articulaciones visibles, rostros artificiales diferenciados y elementos luminosos blancos o azul muy pálido. Siluetas industriales y geométricas. Paleta gris metálico, plata clara y grafito oscuro. Naves angulares, modulares y robustas, con componentes industriales visibles; arquitectura de grandes complejos automatizados y estructuras geométricas. Concepto de emblema: hexágono concéntrico con núcleo central y conexiones radiales, que simboliza consciencia individual y origen industrial. No se han creado recursos definitivos. Se diferenciarán de los Nul, cuyo origen sigue siendo desconocido.
+**Aspecto y estética:** seres de estructura mecánica humanoide, con carcasas metálicas, articulaciones visibles, rostros artificiales diferenciados y elementos luminosos blancos o azul muy pálido. Siluetas industriales y geométricas. Paleta gris metálico, plata clara y grafito oscuro. Naves angulares, modulares y robustas, con componentes industriales visibles; arquitectura de grandes complejos automatizados y estructuras geométricas. Concepto de emblema: hexágono concéntrico con núcleo central y conexiones radiales, que simboliza consciencia individual y origen industrial. Los recursos gráficos iniciales están aprobados. Se diferenciarán de los Nul, cuyo origen sigue siendo desconocido.
 
 **Relaciones confirmadas:** aliados Humanos; enemigos Elyth; neutrales Varkhan, Aqualis y Kryon; hostilidad común hacia los Nul.
 
 **Modificadores de trabajo:** mayor rendimiento de extracción mineral y reparaciones de nave menos eficientes (por ejemplo, mayor coste en recursos o créditos; el mecanismo exacto depende de las futuras reglas de reparación). No hay porcentajes aprobados. No implica autorreparación, inmunidades biológicas ni consumos específicos.
 
-**Avatares:** seis retratos de Nexari con diferentes rostros, estructuras, acabados metálicos y detalles de diseño, sin efectos jugables ni profesiones vinculadas. Pendiente generar ilustración y avatares originales con el estilo común.
+**Avatares:** seis retratos de Nexari con diferentes rostros, estructuras, acabados metálicos y detalles de diseño, sin efectos jugables ni profesiones vinculadas. La ilustración y los seis diseños de avatares están aprobados.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.

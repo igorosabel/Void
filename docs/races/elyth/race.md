@@ -1,6 +1,6 @@
 # Elyth — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -24,4 +24,10 @@ La Gran Ruptura causó la desaparición de flotas nómadas, la incomunicación d
 
 **Modificadores de trabajo:** mayor velocidad de navegación (menor duración de viajes) y menor capacidad de carga de la nave. Los tipos de viaje afectados, porcentajes y aplicación a la capacidad de carga quedan pendientes del diseño de navegación y naves. No concede mapas completos ni acceso privilegiado a descubrimientos, ni restringe el comercio, la minería o el combate.
 
-**Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. Pendiente crear ilustración y avatares originales con el estilo común.
+**Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. La ilustración y los seis diseños de avatares están aprobados.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.

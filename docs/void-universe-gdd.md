@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.11.0 |
-| Fecha | 4 de diciembre de 2026 |
+| Versión del documento | 0.13.0 |
+| Fecha | 5 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 01 — Jugador y civilizaciones |
+| Bloque actual | 02 — Universo y generación procedural (en curso) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -95,7 +95,7 @@ No se han aprobado porcentajes, fórmulas, número definitivo de modificadores p
 
 #### 2.2.2. Fichas de civilización
 
-Las siete fichas están aprobadas a nivel conceptual y se conservan en archivos independientes (véase [§3.2](#32-catálogo-de-civilizaciones)). Las fórmulas, valores y recursos gráficos definitivos siguen pendientes.
+Las siete fichas están aprobadas a nivel conceptual y se conservan en archivos independientes (véase [§3.2](#32-catálogo-de-civilizaciones)). Los recursos gráficos iniciales están aprobados; las fórmulas y valores de equilibrio siguen pendientes.
 
 ### 2.3. Afinidad racial
 
@@ -192,7 +192,7 @@ Se propone una progresión basada en patrimonio, naves, recursos, descubrimiento
 - Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. La difusión de ese conocimiento entre jugadores queda pendiente del diseño de exploración.
 - Introducen enfrentamientos PvE automáticos, además del PvP ya contemplado.
 
-Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/nul/race.md); las ilustraciones finales, los tipos de nave y el catálogo de recompensas de combate quedan pendientes.
+Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los tipos de nave y el catálogo de recompensas de combate quedan pendientes.
 
 #### 2.10.2. Ataques y autorreparación
 
@@ -220,7 +220,7 @@ Se propone que derrotar a los Nul no otorgue automáticamente reputación positi
 
 ### 2.11. Pertenencia y seguridad de los sistemas estelares
 
-Cada sistema estelar está asociado a una raza. La pertenencia de los sistemas es fija; descubrir un nuevo sistema de una civilización no equivale a que esta haya conquistado territorio. La distribución, las probabilidades y los límites de generación quedan pendientes del bloque 02.
+Cada sistema estelar está asociado a una raza. La pertenencia de los sistemas es fija; descubrir un nuevo sistema de una civilización no equivale a que esta haya conquistado territorio. Se aprueban zonas de influencia alrededor de los sistemas natales, con probabilidades variables de pertenencia racial. La presencia Nul será baja cerca de los sistemas natales y aumentará hacia las regiones alejadas. Los parámetros y detalles se definirán en el [bloque 02](universe.md).
 
 Como propuesta de organización conceptual, distinguir la pertenencia racial de las reglas de seguridad del sistema:
 
@@ -231,7 +231,7 @@ Como propuesta de organización conceptual, distinguir la pertenencia racial de 
 | Ordinario | Una raza jugable | Combates sujetos a sus reglas |
 | Hostil | Nul | Ataques automáticos PvE; reglas PvP pendientes |
 
-La distribución de santuarios entre civilizaciones, su generación, su posible identificación por colores, las reglas de presencia de NPC de otras razas y la relación de la pertenencia con los recursos y servicios no se han definido. Se propone impedir o limitar la aparición de sistemas Nul inmediatamente junto a los sistemas natales para proteger a principiantes.
+La distribución de santuarios entre civilizaciones, su generación, su posible identificación por colores, las reglas de presencia de NPC de otras razas y la relación de la pertenencia con los recursos y servicios no se han definido. Se confirma el objetivo de proteger a los principiantes de los Nul cerca de los sistemas natales; se propone excluirlos de los destinos del primer salto. El radio de protección y las probabilidades concretas quedan pendientes.
 
 ### 2.12. Historia común: la Gran Ruptura
 
@@ -239,7 +239,7 @@ La historia común aprobada, sus cinco épocas, el origen de las relaciones dipl
 
 ## 3. Fichas y recursos gráficos
 
-Con la historia común aprobada, las siete fichas conceptuales están aprobadas. Queda por acordar el estilo artístico común y producir los recursos gráficos.
+Con la historia común aprobada, las siete fichas conceptuales y los 50 diseños gráficos iniciales están aprobados. El bloque 01 queda cerrado a nivel conceptual y artístico; el recorte de los lienzos de avatares y el equilibrio de mecánicas quedan para las tareas correspondientes.
 
 Cada ficha de raza jugable deberá recoger, como mínimo:
 
@@ -253,7 +253,7 @@ Cada ficha de raza jugable deberá recoger, como mínimo:
 
 La ficha de los Nul tendrá su propio alcance: naturaleza, historia conocida, apariencia, hostilidad y presencia territorial; no incluirá avatares seleccionables ni sistema natal.
 
-Las imágenes de referencia utilizadas en la conversación no son recursos oficiales del juego. Todavía no se han creado ilustraciones originales, emblemas definitivos ni avatares.
+Las imágenes de referencia y las propuestas descartadas no son recursos oficiales. Los emblemas PNG, las ilustraciones representativas y las colecciones finales de seis avatares por raza jugable han sido aprobados por el usuario.
 
 ### 3.1. Identidad visual racial
 
@@ -269,7 +269,7 @@ Se confirma que cada raza tendrá una paleta cromática propia, aplicable a diá
 | Kryon | Dorado `#C0A054` | Arena clara `#E5D2A0` | Mineral oscuro `#514333` |
 | Nul | Rojo `#D35A55` | Granate `#842F39` | Negro `#14151B` |
 
-Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identidad de su raza con independencia de la raza del jugador. La aplicación exacta, los diseños definitivos de emblemas y el estilo artístico común (propuesta: ciencia ficción semirrealista, detallada y adulta) se concretarán antes de producir los recursos gráficos. La aprobación general de la ficha humana no implica que se hayan creado o validado imágenes finales.
+Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identidad de su raza con independencia de la raza del jugador. La aplicación exacta en la interfaz queda pendiente. El estilo artístico común aprobado es ciencia ficción semirrealista, detallada y cinematográfica, con identidad cromática y anatómica propia para cada civilización.
 
 ### 3.2. Catálogo de civilizaciones
 
@@ -281,7 +281,7 @@ Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identid
 | Aqualis | Thalassa | Neridia | Gases | [Ver ficha](races/aqualis/race.md) |
 | Elyth | Aetheris | Elyria | Navegación | [Ver ficha](races/elyth/race.md) |
 | Kryon | Litharis | Krysal | Defensa | [Ver ficha](races/kryon/race.md) |
-| Nul | No existe | Desconocido | Amenaza PvE | [Ver ficha](races/nul/race.md) |
+| Nul | No existe | Desconocido | Amenaza PvE | [Ver ficha](races/_nul/race.md) |
 
 Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y desventajas son orientaciones de equilibrio, no cifras definitivas. Los catálogos de vestigios y recursos se mantienen en las carpetas de cada raza.
 
@@ -293,14 +293,31 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 **Pendiente:** frecuencia y probabilidades de hallazgo, reglas de disponibilidad y duplicados, inventario y ocupación de espacio, comercio o transferencia de objetos, persistencia del texto leído, interfaz de consulta, estructura de las colecciones, requisitos de acceso y relación con misiones y otras recompensas. No se presupone que los fragmentos otorguen créditos, experiencia, reputación o ventajas jugables. Los valores y contenidos de ejemplo en la conversación no son definitivos.
 
+
+### 3.4. Catálogo gráfico inicial aprobado
+
+| Recurso | Cantidad aprobada | Convención de archivo |
+|---|---:|---|
+| Emblemas raciales | 7 | `images/emblem.png` |
+| Ilustraciones representativas | 7 | `images/civilization.png` |
+| Avatares seleccionables | 36 | `avatars/avatar-01.png` a `avatars/avatar-06.png` |
+| Total | 50 | |
+
+- Emblemas: PNG cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
+- Ilustraciones representativas: PNG panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
+- Avatares: PNG cuadrados, con resolución final objetivo de 512 × 512 píxeles, retratos de cabeza y hombros y sin efectos jugables. Los nombres descriptivos de los personajes no representan clases, profesiones ni habilidades.
+- Los Humanos ya tienen seis archivos individuales. Las otras cinco razas jugables disponen de una colección aprobada en `avatars/avatar-lienzo.png`, con tres columnas y dos filas. El usuario separará los retratos en archivos individuales, numerados de izquierda a derecha por filas y sin bordes divisores. Los lienzos no cuentan como recursos jugables adicionales.
+- Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
+- La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
+
 ## 4. Índice provisional de bloques conceptuales
 
 La siguiente organización es una propuesta de trabajo, no una lista cerrada de funcionalidades aprobadas ni de hitos de implementación.
 
 | Bloque | Temática | Estado |
 |---|---|---|
-| 01 | Jugador y civilizaciones | Siete fichas aprobadas; documentación reorganizada; recursos gráficos y reglas de equilibrio pendientes |
-| 02 | Universo y generación procedural | Pendiente |
+| 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recorte de lienzos y reglas de equilibrio diferidos |
+| 02 | [Universo y generación procedural](universe.md) | En curso; estructura, exploración, cartografía y conexiones acordadas; parámetros y garantías de generación pendientes |
 | 03 | Estrellas, planetas y lunas | Pendiente |
 | 04 | Tiempo, acciones y navegación | Pendiente |
 | 05 | Naves y equipamiento | Pendiente |
@@ -316,7 +333,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 15 | Interfaz y experiencia de usuario | Pendiente |
 | 16 | Administración y equilibrio | Pendiente |
 
-Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna, existencias de NPC y combates automáticos por rondas son antecedentes para debatir, no acuerdos vigentes de Void Universe.
+Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna, existencias de NPC y combates automáticos por rondas son antecedentes para debatir, no acuerdos vigentes de Void Universe. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
 
 ## 5. Fases del proyecto
 
@@ -334,18 +351,19 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido sucesivamente las versiones v0.6.0, v0.7.0, v0.8.0 y v0.9.0 del documento. No se ha comprobado el contenido remoto en esta sesión; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`, enlazado desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
 
 ```text
 docs/
   README.md
   void-universe-gdd.md
+  universe.md
   lore/
     README.md
     history.md
@@ -360,7 +378,7 @@ docs/
     aqualis/  (misma estructura)
     elyth/    (misma estructura)
     kryon/    (misma estructura)
-    nul/
+    _nul/
       race.md
       fragments.md
       images/
@@ -370,7 +388,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 ## 7. Próximo paso
 
-Las siete fichas están aprobadas conceptualmente. Tras incorporar la reorganización al repositorio, acordar el estilo artístico común y los diseños definitivos de emblemas; crear las siete ilustraciones representativas, los siete emblemas y los 36 avatares jugables. Los valores numéricos de ventajas y desventajas, la mecánica de vestigios, el inventario de lunas del sistema solar, la derrota contra Nul y las demás cuestiones de equilibrio se resolverán en sus bloques correspondientes. A continuación abordar el bloque 02 (universo y generación procedural) conforme al plan conceptual. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 01 queda cerrado por acuerdo del usuario el 5 de diciembre de 2026. Las siete fichas, los siete emblemas, las siete ilustraciones representativas y los 36 diseños de avatares están aprobados. El recorte de los cinco lienzos restantes en imágenes individuales lo realizará el usuario. Los valores numéricos de ventajas y desventajas, la mecánica de vestigios, el inventario de lunas del sistema solar, la derrota contra Nul y las demás cuestiones de equilibrio se resolverán en sus bloques correspondientes. El bloque 02 está en curso. Véase [universo y generación procedural](universe.md) para los acuerdos y propuestas. El siguiente paso es concretar las coordenadas, la selección de destinos, la distribución de los sistemas natales, las garantías de expansión y la seguridad inicial. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -387,3 +405,5 @@ Las siete fichas están aprobadas conceptualmente. Tras incorporar la reorganiza
 | 0.9.0 | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario. |
 | 0.10.0 | 2026-12-04 | Aprobación conceptual de Kryon, Litharis y Krysal; propuesta de ficha Nul, estética, símbolo de advertencia y ejemplos de vestigios históricos. Preferencia por carpetas documentales y gráficas por raza; reorganización aplazada hasta validar Nul. Constancia de la subida del GDD v0.9.0 comunicada por el usuario. |
 | 0.11.0 | 2026-12-04 | Aprobación conceptual de los Nul y reorganización del GDD: historia común, siete fichas y siete catálogos de vestigios independientes, directorios de recursos, enlaces relativos e índice documental. Sin cambios en reglas de juego ni valores de equilibrio. |
+| 0.12.0 | 2026-12-05 | Cierre del bloque 01; aprobación de 50 diseños gráficos (7 emblemas PNG, 7 ilustraciones y 36 avatares), convenciones de archivos y estado del recorte de lienzos; actualización de fichas y enlaces a `_nul`; siguiente bloque 02. Sin cambios en reglas de juego ni valores de equilibrio. |
+| 0.13.0 | 2026-12-05 | Inicio del bloque 02: universo bidimensional sin límites visibles, seis sistemas natales, objetivo de 20–30 saltos, descubrimiento y renombrado, escáner, conexiones de 1–3 sistemas, mapas personales e intercambio completo, zonas de influencia y presencia Nul progresiva. Nuevo documento de diseño del universo, con propuestas y pendientes identificados. Incluye la actualización v0.12.0 sin necesidad de aplicarla previamente. |

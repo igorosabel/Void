@@ -23,4 +23,4 @@ Un texto aprobado para aparecer en el juego no convierte sus afirmaciones en hec
 - [Aqualis](../races/aqualis/fragments.md)
 - [Elyth](../races/elyth/fragments.md)
 - [Kryon](../races/kryon/fragments.md)
-- [Nul](../races/nul/fragments.md)
+- [Nul](../races/_nul/fragments.md)

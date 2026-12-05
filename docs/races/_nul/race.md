@@ -1,6 +1,6 @@
 # Nul — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -16,10 +16,16 @@ El descubrimiento de los territorios Nul interrumpió rutas esenciales y contrib
 
 **Aspecto e identidad visual conceptual:** siluetas mecánicas inquietantes, asimetrías controladas, superficies negras o grafito casi negro, placas segmentadas sin tornillería reconocible, elementos rojos y granates luminosos, rostros sin expresión ni rasgos humanos claros en posibles representaciones de unidades. No se confirma que exista una anatomía humanoide. Naves angulares de geometría extraña, sin cabinas o ventanas identificables y con segmentos que parecen recomponerse; se evitará la estética industrial y los rasgos individualizados de los Nexari. Posibles estructuras Nul de geometría abstracta únicamente como referencia artística, sin aprobar instalaciones explorables. Paleta de trabajo: rojo `#D35A55`, granate `#842F39`, negro `#14151B`. Emblema conceptual: anillo interrumpido alrededor de un núcleo angular, como símbolo de amenaza asignado por las otras civilizaciones para identificar su presencia; no se presupone que sea un símbolo creado por los Nul.
 
-**Relaciones confirmadas:** hostiles a Humanos, Nexari, Varkhan, Aqualis, Elyth y Kryon; ninguna alianza conocida. Se mantiene la propuesta de no ofrecer comercio, diplomacia ni reputación modificable con los Nul. No hay ventajas o desventajas raciales seleccionables ni avatares de jugador Nul. Se propone crear una ilustración representativa y, en el futuro, imágenes de las naves enemigas cuando se definan sus tipos.
+**Relaciones confirmadas:** hostiles a Humanos, Nexari, Varkhan, Aqualis, Elyth y Kryon; ninguna alianza conocida. Se mantiene la propuesta de no ofrecer comercio, diplomacia ni reputación modificable con los Nul. No hay ventajas o desventajas raciales seleccionables ni avatares de jugador Nul. La ilustración representativa está aprobada; las imágenes de las naves enemigas se crearán cuando se definan sus tipos.
 
 **Comportamiento confirmado:** territorios fijos, sin conquista ni liberación; recursos exclusivos; descubrimiento y marcado de hostilidad al entrar; ataques PvE automáticos, cuenta atrás inicial y periodo de autorreparación individual más largo tras victoria; enemigo no compartido; reinicio de la alerta inicial al reconectar o reentrar; protección de jugadores desconectados; dificultad variable por sistema y posibles recompensas de recursos distintos o escasos. Véanse [Nul](../../void-universe-gdd.md#210-séptima-civilización-los-nul) y [seguridad de sistemas](../../void-universe-gdd.md#211-pertenencia-y-seguridad-de-los-sistemas-estelares) para las reglas y cuestiones pendientes. La estética de las naves no determina estadísticas ni introduce unidades terrestres, abordajes, invasiones, jefes o nuevas mecánicas.
 
 
 
 Los ejemplos de testimonios y vestigios se conservan en [fragments.md](fragments.md).
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- Sin avatares seleccionables.

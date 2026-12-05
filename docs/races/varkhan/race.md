@@ -1,6 +1,6 @@
 # Varkhan — Ficha de civilización
 
-**Estado:** ficha conceptual aprobada. Recursos gráficos y valores de equilibrio pendientes cuando corresponda.
+**Estado:** ficha conceptual e identidad gráfica inicial aprobadas. Valores de equilibrio pendientes cuando corresponda.
 
 [Volver al GDD](../../void-universe-gdd.md) · [Historia común](../../lore/history.md) · [Vestigios](fragments.md)
 
@@ -24,4 +24,10 @@ Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para inv
 
 **Modificadores de trabajo:** ventaja de capacidad ofensiva de la nave y desventaja comercial en transacciones con NPC (precios de compra menos favorables y precios de venta menos favorables, sujeto al futuro diseño de precios y equilibrio). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto, porcentajes y compatibilidad con reputación quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
 
-**Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. Pendiente crear ilustración y avatares originales con el estilo común.
+**Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. La ilustración y los seis diseños de avatares están aprobados.
+
+## Recursos gráficos aprobados
+
+- [Emblema PNG](images/emblem.png).
+- [Ilustración representativa](images/civilization.png).
+- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
