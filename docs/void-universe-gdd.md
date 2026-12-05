@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.16.0 |
+| Versión del documento | 0.17.0 |
 | Fecha | 5 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 04 — Tiempo, acciones y navegación (en curso) |
+| Bloque actual | 04 — Tiempo, acciones y navegación (últimas cuestiones de cierre) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -35,6 +35,7 @@ Los cuatro pilares son:
 - Un universo común y persistente para todos los jugadores.
 - Sin pilotaje manual ni combates de disparos controlados directamente por el jugador.
 - Sin sistema de experiencia del personaje.
+- Sin crafteo ni refinado en la versión 1; posible ampliación en una versión posterior.
 - Igualdad de condiciones materiales al comenzar, con diferencias jugables según la raza escogida.
 - La elección de raza y las acciones del jugador tienen consecuencias diplomáticas.
 - Los jugadores desconectados no pueden ser atacados.
@@ -153,7 +154,7 @@ Pendiente: definición de cuándo se aplica la consecuencia (inicio, resolución
 
 **Regla confirmada:** un jugador desconectado no puede ser atacado.
 
-Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. Los viajes, la exploración, la extracción y las reparaciones en curso continúan aunque se cierre el navegador, según el [bloque 04](time-actions-navigation.md). El tratamiento de misiones y combates ya iniciados, la resolución de resultados offline y la llegada a sistemas hostiles estando desconectado quedan pendientes. No se ha decidido ninguna excepción a la protección offline.
+Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. Los viajes, la exploración, la extracción y las reparaciones en curso continúan aunque se cierre el navegador, según el [bloque 04](time-actions-navigation.md). El tratamiento de misiones y combates ya iniciados, la llegada a sistemas hostiles estando desconectado y la resolución de combates quedan pendientes. Los resultados ordinarios se entregan automáticamente al finalizar, con historial persistente. No se ha decidido ninguna excepción a la protección offline.
 
 ### 2.7. Sistemas natales y santuarios
 
@@ -179,7 +180,7 @@ Se propone dar a la nave inicial una apariencia distinta por raza, conservando l
 - El juego contará con recursos minerales y gaseosos.
 - No habrá experiencia del personaje.
 
-Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se ha aprobado un sistema de fabricación, combustible, niveles, logros ni clasificaciones.
+Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso y navegación con consumo por distancia; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles, logros ni clasificaciones.
 
 ### 2.10. Séptima civilización: los Nul
 
@@ -306,7 +307,7 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 - Emblemas: PNG cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
 - Ilustraciones representativas: PNG panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
 - Avatares: PNG cuadrados, con resolución final objetivo de 512 × 512 píxeles, retratos de cabeza y hombros y sin efectos jugables. Los nombres descriptivos de los personajes no representan clases, profesiones ni habilidades.
-- Los Humanos ya tienen seis archivos individuales. Las otras cinco razas jugables disponen de una colección aprobada en `avatars/avatar-lienzo.png`, con tres columnas y dos filas. El usuario separará los retratos en archivos individuales, numerados de izquierda a derecha por filas y sin bordes divisores. Los lienzos no cuentan como recursos jugables adicionales.
+- Según lo comunicado por el usuario, Humanos y Aqualis ya tienen seis archivos individuales por raza. Las otras cuatro razas jugables disponen de una colección aprobada en `avatars/avatar-lienzo.png`, con tres columnas y dos filas. El usuario separará los retratos en archivos individuales, numerados de izquierda a derecha por filas y sin bordes divisores. Los lienzos no cuentan como recursos jugables adicionales.
 - Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
 - La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
 
@@ -319,12 +320,12 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recorte de lienzos y reglas de equilibrio diferidos |
 | 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
 | 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
-| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | En curso; tiempo, acción individual, navegación orbital y pantalla Sistema aprobados; combustible, cancelación y rutas pendientes |
+| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Acuerdos principales aprobados; garantía de movilidad y nombres de combustibles pendientes de cierre |
 | 05 | Naves y equipamiento | Pendiente |
 | 06 | Recursos y extracción | Pendiente |
 | 07 | Inventarios y almacenamiento | Pendiente |
 | 08 | Economía y comercio | Pendiente |
-| 09 | Refinado y fabricación | Por evaluar |
+| 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
 | 10 | NPC y misiones | Pendiente |
 | 11 | Combate | Pendiente |
 | 12 | Instalaciones, bases y construcción | Por evaluar; sin estaciones espaciales |
@@ -351,7 +352,7 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario ha comunicado que la v0.13.0 está subida al repositorio; la v0.14.0 estaba pendiente de subir al continuar el bloque 03. Las versiones 0.14.0 y 0.15.0 estaban pendientes de subir según el último estado comunicado; la v0.16.0 se prepara acumulativamente a partir del ZIP v0.15.0. El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ha subido la documentación v0.16.0 al frontend, eliminado los `.gitkeep` y separado los seis avatares Aqualis. La v0.17.0 se prepara acumulativamente a partir del ZIP v0.16.0. No se ha verificado nuevamente el repositorio en esta actualización; el estado de archivos se registra según lo comunicado. No se presupone que el backend esté vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
@@ -390,9 +391,9 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 ## 7. Próximo paso
 
-Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cinco lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
+Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cuatro lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 está en curso: aprobados tiempo persistente, acciones individuales sin colas, barra global, motores con velocidades independientes, exploración temporal gratuita, órbitas circulares persistentes, distancias internas dinámicas y duración fijada al iniciar el viaje, y pantalla Sistema de tres niveles con zoom, migas de pan y escala relativa. Próximo paso: aclarar el alcance estético de los objetos centrales respecto a la generación planetaria y completar combustible, cancelación, rutas y finalización offline. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Próximo paso: cerrar la garantía de movilidad cuando no haya combustible suficiente ni abastecimiento accesible y elegir los nombres de combustibles; después iniciar el bloque 05 — Naves y equipamiento. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -414,3 +415,4 @@ El bloque 04 está en curso: aprobados tiempo persistente, acciones individuales
 | 0.14.0 | 2026-12-05 | Cierre conceptual del bloque 02: coordenadas enteras en años luz, distancias de 10–30 al, tiempo distancia/velocidad, disposición natal hexagonal con 20–30 saltos entre vecinos, protección inicial frente a Nul, santuarios neutrales, ausencia de estaciones espaciales jugables, escaneo gratuito e instantáneo, reserva de destinos y generación a la primera llegada, probabilidades de conexiones 15/45/40 y destinos nuevos/existentes 85/15, configuración administrativa y garantías de expansión. Próximo bloque: estrellas, planetas y lunas. |
 | 0.15.0 | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04. |
 | 0.16.0 | 2026-12-05 | Avance del bloque 04: tiempo real persistente, acciones individuales sin colas, barra global, navegación interestelar e interna con velocidades independientes, exploración por radio con límites configurables, órbitas circulares dinámicas, duración de viaje fijada al inicio, pantalla Sistema con tres niveles, panel contextual, migas de pan, indicador de nave y escala visual relativa. Nuevo time-actions-navigation.md y actualización de reglas transversales. Bloque 04 en curso. |
+| 0.17.0 | 2026-12-05 | Acuerdos finales del bloque 04 sobre depósitos y combustibles independientes, compra y comercio sin fabricación, emergencia solo de pulso, trabajos indivisibles, rutas manuales, saltos múltiples y Nul, notificaciones y recompensas automáticas; coherencia astronómica durante generación y estética posterior; fabricación/refinado fuera de v1. Pendiente garantía de movilidad y nombres de combustibles. Actualizado estado de avatares Aqualis según el usuario. |

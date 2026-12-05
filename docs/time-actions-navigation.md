@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** en curso; tiempo, acciones individuales, exploración temporal, pantalla Sistema y navegación orbital aprobados · 5 de diciembre de 2026 · GDD v0.16.0.
+**Estado:** acuerdos principales aprobados; cierre pendiente de resolver el riesgo de inmovilización sin combustible y nombres definitivos · 5 de diciembre de 2026 · GDD v0.17.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 
@@ -9,20 +9,20 @@ Este documento recoge decisiones de diseño conceptual, no una especificación t
 ## 1. Tiempo y persistencia
 
 - El juego funciona en tiempo real, sin turnos. Cerrar el navegador no detiene el universo ni las acciones ordinarias que el jugador haya iniciado.
-- Viajes interestelares e internos, exploración, extracción de minerales o gases y reparaciones continúan hasta su finalización aunque el jugador se desconecte. No se inicia automáticamente una acción siguiente ni se repite indefinidamente una acción terminada.
+- Viajes interestelares e internos, exploración, extracción de minerales o gases, recarga de emergencia y reparaciones continúan hasta su finalización aunque el jugador se desconecte. No se inicia automáticamente una acción siguiente ni se repite indefinidamente una acción terminada.
 - El tiempo de referencia es el del servidor, no el reloj manipulable del dispositivo. Conceptualmente se conservarán inicio y fin previsto de la acción; el método de resolución persistente y de entrega de resultados queda para diseño funcional/técnico.
 - Conexión y estado de actividad son conceptos independientes. Un jugador puede estar desconectado y viajando, por ejemplo.
 - Se mantiene la protección frente a nuevos ataques a jugadores desconectados y la regla de reinicio de la cuenta atrás de los Nul al reconectar o volver a entrar en su sistema. El combate ya iniciado, la llegada a un sistema hostil estando desconectado y la interrupción de acciones por combate se concretarán sin modificar unilateralmente las reglas del bloque 01.
 
 ## 2. Acciones individuales
 
-El jugador tiene una única nave activa y solo puede iniciar una acción principal a la vez. No hay colas, automatización de cadenas de acciones ni inicio anticipado de la siguiente. La acción siguiente requiere una intervención del jugador después de concluir la anterior (o de una cancelación válida, cuyas reglas están pendientes).
+El jugador tiene una única nave activa y solo puede iniciar una acción principal a la vez. No hay colas, automatización de cadenas de acciones ni inicio anticipado de la siguiente. La acción siguiente requiere una intervención del jugador después de concluir la anterior (o de una cancelación válida, según el apartado 8).
 
-Estados conceptuales: disponible, viaje interestelar, viaje interno, exploración de cuerpo celeste, extracción de minerales, extracción de gases, reparación y combate. El catálogo definitivo se ampliará cuando corresponda; no fija todavía reglas de interrupción o combate.
+Estados conceptuales: disponible, viaje interestelar, viaje interno, exploración de cuerpo celeste, extracción de minerales, extracción de gases, reparación, recarga de emergencia y combate. El catálogo definitivo se ampliará cuando corresponda; no fija todavía reglas de interrupción o combate.
 
-Durante una acción principal se podrá consultar mapas, fichas, inventarios, vestigios, estadísticas, planificar rutas y comunicarse con otros jugadores. No se podrá iniciar otro viaje, exploración, extracción ni cambiar de nave activa mientras se usa la actual. Las operaciones de comercio, instalaciones independientes, refinado o fabricación deberán definir sus propias reglas de compatibilidad; no se presuponen tareas en paralelo.
+Durante una acción principal se podrá consultar mapas, fichas, inventarios, vestigios, estadísticas, planificar rutas y comunicarse con otros jugadores. No se podrá iniciar otro viaje, exploración, extracción ni cambiar de nave activa mientras se usa la actual. El comercio accesible durante la recarga de emergencia está permitido; la compatibilidad de otras operaciones comerciales o instalaciones se concretará en sus bloques. No se incluyen refinado ni fabricación en la versión 1.
 
-La interfaz conservará una barra global de acción visible independientemente de la pantalla consultada, con acción, destino/recurso cuando proceda, progreso y tiempo restante. La posibilidad de cancelar y la forma de notificar resultados están pendientes. Los prototipos de conversación son referencias de interacción, no diseños definitivos.
+La interfaz conservará una barra global de acción visible independientemente de la pantalla consultada, con acción, destino/recurso cuando proceda, progreso y tiempo restante. Se muestra cancelación solo para acciones cancelables y avisos de finalización según los apartados 8 y 10. Los prototipos de conversación son referencias de interacción, no diseños definitivos.
 
 ## 3. Ubicación y navegación
 
@@ -30,17 +30,17 @@ La interfaz conservará una barra global de acción visible independientemente d
 
 - Se mantienen las coordenadas galácticas, conexiones y reglas de descubrimiento del [bloque 02](universe.md). Distancia en años luz (al), velocidad interestelar en al/s; duración de salto básico `t = d / v`.
 - Al llegar a un sistema la nave queda en un punto general de entrada, no en un planeta ni luna elegidos automáticamente. Desde allí puede consultar el sistema, usar el escáner gratuito e instantáneo o iniciar un viaje permitido.
-- El punto de entrada debe tener una ubicación definida para calcular desplazamientos internos; sus coordenadas y relación con el centro orbital están pendientes. También queda pendiente desde qué ubicaciones se permite escanear o salir del sistema sin desplazamiento previo.
-- No se fija todavía el comportamiento de rutas de varios saltos ni de los motores avanzados.
+- El punto de entrada debe tener una ubicación definida para calcular desplazamientos internos; sus coordenadas y relación con el centro orbital están pendientes. Se permite iniciar un salto interestelar directamente desde cualquier planeta o luna sin regresar al punto de entrada. El alcance del escáner desde otras ubicaciones queda por concretar.
+- Las rutas y saltos múltiples se rigen por el apartado 9.
 
 ### 3.2. Interna
 
 - No hay pilotaje manual, movimiento libre ni selección de coordenadas de destino por el jugador. Se selecciona un planeta o una luna y se inicia explícitamente el viaje. No es necesario explorar o visitar previamente el planeta padre para viajar directamente a una de sus lunas.
 - La ubicación puede ser el punto general del sistema, un planeta, una luna o un desplazamiento en curso. No se viaja directamente a las estrellas ni a otros objetos centrales. Los gigantes gaseosos y helados se visitan desde la nave, sin aterrizaje en superficie.
-- Las naves tienen dos características de velocidad independientes: interestelar (al/s) e interna (UA/s), conceptualmente motores distintos. No se fija su denominación comercial, valores, equipo, consumo ni fórmula de mejoras.
+- Las naves tienen dos características de velocidad independientes: interestelar (al/s) e interna (UA/s), conceptualmente motores distintos. Se diferencian sus depósitos y combustibles según el apartado 7; nombres y estadísticas definitivas quedan pendientes.
 - Las distancias internas se expresan en unidades astronómicas (UA). Se calculan a partir de las posiciones orbitales dinámicas, no de píxeles de la pantalla ni únicamente del radio orbital respecto al centro.
 - Al iniciar un desplazamiento se toma la distancia entre origen y destino en ese instante y se fija su duración `t = d / v`, con distancia en UA y velocidad interna en UA/s. El destino continúa moviéndose, pero la duración no se recalcula. Al completar la acción la nave llega al cuerpo en su posición actual. No se simulan trayectorias físicas de interceptación.
-- Si el jugador está ubicado en un planeta/luna, su ubicación de referencia acompaña al cuerpo en su órbita. El indicador de nave y la animación de viaje serán representaciones visuales de estados, no un sistema de pilotaje ni una fuente de distancias. El tratamiento de cancelación, viajes de duración mínima y redondeos queda pendiente.
+- Si el jugador está ubicado en un planeta/luna, su ubicación de referencia acompaña al cuerpo en su órbita. El indicador de nave y la animación de viaje serán representaciones visuales de estados, no un sistema de pilotaje ni una fuente de distancias. Los viajes no se pueden cancelar una vez iniciados. Duraciones mínimas y redondeos quedan pendientes.
 
 ## 4. Movimiento orbital
 
@@ -50,7 +50,7 @@ Se propone representar cada órbita mediante radio en UA, período, fase inicial
 
 Los períodos se adaptarán al ritmo del juego y serán configurables desde administración. Ejemplos orientativos: planeta interior 5 minutos, intermedio 10, exterior 20; luna interior 3 minutos, exterior 8. No son valores de equilibrio definitivos. La aplicación de cambios de configuración a órbitas existentes debe definirse sin provocar saltos de posición ni cambios inesperados en viajes en curso.
 
-En sistemas simples, binarios, triples o con otros objetos centrales, los 1–3 objetos se muestran agrupados en el centro; todos los planetas orbitan alrededor de un centro común. No se simulan órbitas independientes de los objetos estelares. Su presencia es estética e informativa, sin interacción, peligro automático, extracción o restricciones directas de navegación. El bloque 03 había aprobado además que el tipo de estrella y la posición orbital condicionaran la generación planetaria: queda por precisar si la nueva indicación de carácter puramente estético también elimina ese condicionante de generación. Hasta aclararlo no se cambia la regla anterior de generación.
+En sistemas simples, binarios, triples o con otros objetos centrales, los 1–3 objetos se muestran agrupados en el centro; todos los planetas orbitan alrededor de un centro común. No se simulan órbitas independientes de los objetos estelares. Su presencia es estética e informativa, sin interacción, peligro automático, extracción o restricciones directas de navegación. Confirmado: el tipo de objeto central y la posición orbital condicionan la generación de planetas, y cada planeta condiciona la generación de sus lunas. Una vez generado el sistema, los objetos centrales son estéticos e informativos; no producen daños, penalizaciones ni efectos especiales. El movimiento orbital sigue afectando a los desplazamientos internos.
 
 ## 5. Pantalla «Sistema» (aprobada conceptualmente)
 
@@ -97,16 +97,51 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 - Ejemplos con esos parámetros: Luna (1.737 km) 17,37 s; Tierra (6.371 km) 63,71 s; Júpiter (69.911 km) 180 s por el límite máximo. Tamaños y tiempos ilustrativos.
 - La primera exploración global completada otorga la recompensa correspondiente una sola vez; sistema > planeta > luna. El conocimiento personal adquirido por mapas no equivale a visita física ni otorga recompensa. El permiso de renombrado pertenece al descubridor del sistema, no al explorador del cuerpo; los cuerpos natales son inmutables para jugadores. Véase [bloque 03](celestial-bodies.md) para el detalle, incluida la excepción de los seis planetas natales ya explorados sin recompensa.
 
-## 7. Pendientes del bloque 04
+## 7. Combustible y recarga (acuerdos confirmados)
 
-La pantalla Sistema, los principios temporales y la navegación orbital quedan cerrados conceptualmente; el bloque 04 completo sigue abierto.
+- Cada nave tiene dos motores independientes, interno (motor de pulso, nombre provisional) e interestelar (hipermotor, nombre provisional), cada uno con velocidad, capacidad, consumo por unidad de distancia, depósito y tipo de combustible propios. Los nombres definitivos de los combustibles serán originales de Void Universe; las propuestas Veltrio y Astralio (alternativa a Astrion, ya usado como planeta natal) no están aprobadas.
+- El consumo se calcula como `distancia × consumo por unidad de distancia`; no depende del tiempo. La duración es `distancia / velocidad`. Antes de viajar se informa del tiempo, consumo y combustible restante. En viajes internos se fijan distancia, duración y consumo al iniciar la acción. No se puede iniciar un viaje sin combustible suficiente. Los modificadores raciales y estadísticas concretas se definirán en el bloque 05.
+- Se consume combustible exclusivamente al desplazarse, no al permanecer en reposo, consultar, explorar o extraer. Se compra en centros de abastecimiento y se puede comerciar entre jugadores; no se fabrica. Puede transportarse combustible adicional en el inventario de la nave y recargar los depósitos desde cualquier ubicación cuando el jugador esté disponible. La capacidad del depósito no puede superarse. Precios, existencias, cantidades y unidades de inventario se definirán en sus bloques.
 
-- Precisar el alcance de «puramente estético» de los objetos centrales frente al condicionante de generación del bloque 03.
-- Combustible, energía, consumo, abastecimiento y relación con los dos motores.
-- Cancelación de acciones, efectos sobre costes y resultados parciales, y ubicación tras cancelar viajes.
-- Planificación de rutas, saltos múltiples, tratamiento de destinos/intermedios conocidos y Nul; no introducir colas de acciones sin nuevo acuerdo.
-- Finalización estando desconectado, entrega y notificaciones de resultados, concurrencia y reconciliación al volver. El principio de persistencia sí está confirmado.
-- Coordenadas del punto de entrada, requisitos de escaneo y salida, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual. La definición de tecnología y pruebas se reserva al diseño técnico/visual.
-- Combate ya iniciado e interrupciones: bloque 11; características y mejoras de naves: bloque 05; extracción: bloque 06; interfaz definitiva: bloque 15.
+### 7.1. Recarga de emergencia
 
-Siguiente parte de trabajo: resolver los detalles que queden abiertos de la pantalla/navegación y abordar combustible, cancelación y rutas antes de cerrar formalmente todo el bloque 04.
+| Parámetro | Regla aprobada |
+|---|---|
+| Depósito | Solo motor de pulso; nunca hipermotor |
+| Requisito | Nivel del depósito de pulso estrictamente inferior al 10 % |
+| Duración inicial | 10 minutos |
+| Recuperación | 10 % de la capacidad máxima del depósito (10 puntos porcentuales) al completar |
+| Coste | Gratuito |
+| Desconexión | Continúa |
+| Cancelación | Permitida; no se obtiene combustible ni se conserva progreso |
+
+Se representa mediante despliegue de paneles solares. Disponible en cualquier ubicación válida en reposo, sin excepciones por el objeto central. Inmoviliza la nave y ocupa la acción principal: impide viajar, explorar, extraer, cambiar de nave o iniciar otros trabajos. Permite consultar información, comunicarse y comerciar si ya se está en una ubicación con servicios comerciales accesibles. Se puede repetir si vuelve a cumplirse el requisito. El hipermotor solo se repone mediante combustible obtenido por compra o comercio; la intención es que el jugador recupere movilidad local, consiga recursos/créditos y adquiera combustible interestelar. Los parámetros podrán configurarse desde administración.
+
+**Riesgo pendiente:** un sistema sin planetas o sin abastecimiento accesible puede dejar al jugador sin salida interestelar; además, una reserva de pulso igual o superior al 10 % puede no alcanzar para ningún destino y no permite activar la recarga. Debe acordarse una salida garantizada antes del cierre formal del bloque. No se aprueba automáticamente recargar el hipermotor, variar el umbral, imponer reservas de vuelta ni crear un rescate. Propuesta para debatir: mantener la recarga ordinaria y permitir una asistencia/remolque excepcional a un lugar seguro con abastecimiento cuando no exista otra salida, con coste temporal significativo y sin combustible gratuito del hipermotor. Reglas y prevención de abusos pendientes.
+
+## 8. Cancelación y resultados indivisibles
+
+- Viajes interestelares (incluidos múltiples) e internos: no cancelables tras su inicio.
+- Exploración, extracción de minerales y gases, y recarga de emergencia: cancelables. Cualquier cancelación anterior a completar la acción pierde todo el progreso y no entrega resultados parciales, incluso al 99 %. Reiniciar exige comenzar desde cero.
+- Los recursos, descubrimientos, recompensas o energía se entregan al completar la acción, no gradualmente. No se reclama manualmente. El tratamiento de insumos, reparaciones, interrupciones por combate y otras acciones futuras se concretará en sus bloques; no se presupone su cancelabilidad.
+- El servidor determina el estado y la finalización; se debe garantizar entrega única e impedir que una cancelación posterior a la finalización suprima o duplique recompensas. La implementación y concurrencia quedan para diseño técnico.
+
+## 9. Rutas y saltos múltiples
+
+- Planificador aprobado para probar: calcula rutas por conexiones conocidas personalmente o mediante mapas compartidos, sin revelar sistemas ni datos desconocidos. Criterios iniciales: menor número de saltos, menor distancia total y evitar sistemas Nul conocidos. No garantiza evitar peligros desconocidos.
+- La ruta se guarda entre sesiones, se puede modificar o eliminar y se sigue manualmente. Cada viaje requiere confirmación individual; no hay colas ni ejecución automática del siguiente tramo.
+- Capacidad de salto de los hipermotores: básico 1, avanzado 2, superior 3 conexiones (nombres y catálogo provisionales). Un salto múltiple es una única acción, no una cola. La ruta debe ser conocida y los sistemas intermedios visitados personalmente antes del salto. Se suma la longitud de las conexiones recorridas para calcular tiempo y combustible; no se permite saltar por proximidad geométrica ni fuera de la red.
+- El salto múltiple no se detiene en los sistemas intermedios, no activa ataques Nul allí y no otorga descubrimientos ni visitas intermedias. Si termina en un sistema Nul, se aplican las reglas ordinarias de llegada y combate. Los saltos múltiples no alteran las reglas de protección offline ni el temporizador individual. Los detalles de combate ya iniciado se difieren al bloque 11.
+- El salto puede iniciarse directamente desde un planeta, luna o punto general de entrada, estando disponible. Se llega al punto general del sistema de destino. La exploración de destinos desconocidos sigue siendo individual y exige llegar efectivamente al sistema.
+
+## 10. Finalización y notificaciones
+
+- Al finalizar una acción, el jugador vuelve al estado disponible y recibe automáticamente los resultados correspondientes, aunque no esté conectado. No se inicia otra acción automáticamente.
+- Si está conectado, se muestra una notificación temporal; si está desconectado, verá el resultado en el historial persistente de actividad al regresar. El historial incluye tipo de acción, resultado y fecha/hora. Ejemplos: llegada, extracción, exploración, recompensa por descubrimiento y recarga.
+- La barra global mantiene la información de la acción activa y el tiempo restante. El diseño visual, retención de historial y detalles de reconciliación se concretarán posteriormente. No se presupone envío de notificaciones push externas.
+
+## 11. Estado y cuestiones diferidas
+
+Los acuerdos principales del bloque 04 están aprobados. Queda abierta la garantía de movilidad del apartado 7.1 y la elección de nombres de combustibles. No se presenta el bloque como formalmente cerrado hasta resolverlas.
+
+Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); extracción e inventario (06/07); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.

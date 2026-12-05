@@ -34,4 +34,4 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
-- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
+- Seis avatares individuales, según confirmación del usuario: [Avatar 01](avatars/avatar-01.png), [Avatar 02](avatars/avatar-02.png), [Avatar 03](avatars/avatar-03.png), [Avatar 04](avatars/avatar-04.png), [Avatar 05](avatars/avatar-05.png), [Avatar 06](avatars/avatar-06.png).

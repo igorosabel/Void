@@ -1,6 +1,6 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.16.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.17.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -10,7 +10,7 @@ Las reglas aprobadas se distinguen de los valores pendientes y de las asignacion
 
 - Cada sistema procedural tiene de 1 a 3 objetos estelares, de 0 a 10 planetas y de 0 a 5 lunas por planeta. Se permiten sistemas sin planetas. Los sistemas natales se diseñan manualmente y pueden constituir excepciones.
 - Las estrellas son exclusivamente visuales e informativas: no se visitan, exploran ni extraen recursos de ellas. No se simula la gravedad; los planetas y lunas sí tienen movimiento orbital circular, bidimensional y persistente según el bloque 04. Los planetas pertenecen al sistema en su conjunto, incluso en sistemas múltiples, y orbitan un centro común con los objetos estelares agrupados.
-- Los objetos estelares y cuerpos celestes se generan al llegar el primer jugador al sistema. Su contenido es común a todos y persistente. En el bloque 03 se aprobó que el tipo estelar y la posición orbital condicionen las probabilidades planetarias. En el bloque 04 se confirmó que los objetos centrales son puramente estéticos en la navegación; se debe aclarar si ello elimina también el condicionante del tipo estelar en la generación. Las reglas precisas de coherencia siguen pendientes.
+- Los objetos estelares y cuerpos celestes se generan al llegar el primer jugador al sistema. Su contenido es común a todos y persistente. En el bloque 03 se aprobó que el tipo estelar y la posición orbital condicionen las probabilidades planetarias. Confirmado en el bloque 04: el objeto central condiciona la generación de planetas y cada planeta la de sus lunas. Una vez generado el sistema, los objetos centrales son exclusivamente estéticos e informativos, sin efectos directos sobre la nave. El movimiento orbital sí determina las distancias internas. Las reglas precisas de coherencia siguen pendientes.
 - Las probabilidades iniciales son configurables administrativamente y no modifican cuerpos existentes. Son distribuciones nominales antes de condicionantes, no cuotas exactas.
 
 ### 1.1. Número de objetos estelares
@@ -197,4 +197,4 @@ Confirmado: generador gráfico común basado en SVG para estrellas, planetas y l
 
 ## 8. Cierre y cuestiones diferidas
 
-Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 — Tiempo, acciones y navegación en curso.
+Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 — acuerdos principales aprobados; garantía de movilidad y nombres de combustibles pendientes.
