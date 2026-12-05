@@ -26,6 +26,10 @@ La Gran Ruptura causó la desaparición de flotas nómadas, la incomunicación d
 
 **Avatares:** seis retratos adultos Elyth: cartógrafo, exploradora nómada, archivista veterano, investigadora, navegante y joven viajera adulta. Variación de rasgos, edades, pigmentación y vestuario. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. La ilustración y los seis diseños de avatares están aprobados.
 
+## Sistema natal: Aetheris
+
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Aetheris](../../celestial-bodies.md#aetheris). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).

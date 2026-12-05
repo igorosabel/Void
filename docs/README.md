@@ -1,12 +1,14 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.13.0 · 5 de diciembre de 2026.
+**Versión del conjunto:** 0.15.0 · 5 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
 [Historia común](lore/history.md) · [Guía y catálogo de vestigios](lore/README.md)
 
-[Universo y generación procedural — bloque 02](universe.md) — diseño de estructura, conexiones, exploración y expansión.
+[Universo y generación procedural — bloque 02](universe.md) — diseño de estructura, conexiones, exploración y expansión (cerrado a nivel conceptual). 
+
+[Estrellas, planetas y lunas — bloque 03](celestial-bodies.md) — composición, exploración, instalaciones, sistemas natales y generador gráfico (cerrado a nivel conceptual). Próximo bloque: tiempo, acciones y navegación.
 
 ## Civilizaciones
 
@@ -22,7 +24,7 @@
 
 ## Convenciones de mantenimiento
 
-- Las reglas generales se modifican en el GDD. El diseño detallado del bloque 02 se conserva en `universe.md`. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
+- Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02 y 03 se conserva en `universe.md` y `celestial-bodies.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
 - En `fragments.md` se conservan los textos coleccionables y su estado editorial. No confundir un rumor con un hecho aprobado.
 - `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Los Humanos ya tienen los archivos individuales; las otras cinco razas tienen su colección aprobada en `avatar-lienzo.png`, pendiente de recorte por el usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Los `.gitkeep` solo mantienen las carpetas vacías en Git y pueden retirarse al incorporar los recursos.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.

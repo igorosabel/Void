@@ -26,6 +26,10 @@ La Gran Ruptura aisló centros de almacenamiento y dejó registros abandonados e
 
 **Avatares:** seis retratos adultos Kryon: custodio de ámbar, guardiana de basalto, explorador de cuarzo, archivista veterana, artesano mineral y joven viajero adulto. Variaciones de estructura corporal, facetas, pigmentación mineral y equipamiento. Denominaciones exclusivamente artísticas, sin clases ni efectos jugables. La ilustración y los seis diseños de avatares están aprobados.
 
+## Sistema natal: Litharis
+
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Litharis](../../celestial-bodies.md#litharis). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).

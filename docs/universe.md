@@ -1,6 +1,6 @@
 # Bloque 02 — Universo y generación procedural
 
-**Estado:** en curso · Acuerdos hasta el 5 de diciembre de 2026 · GDD v0.13.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.15.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Historia común](lore/history.md)
 
@@ -12,7 +12,7 @@ Este documento registra las decisiones de diseño conceptual del nuevo Void Univ
 - No existe un límite preestablecido visible para los jugadores. El espacio contiene zonas vacías y se amplía con la exploración, no mediante la generación previa de todos los sistemas.
 - Al inaugurar el juego solo existirán seis sistemas estelares, los natales de las razas jugables, diseñados manualmente. El resto de sistemas se descubrirán a medida que se explora. No habrá sistemas Nul ni santuarios adicionales materializados inicialmente.
 - Los sistemas generados permanecen en el universo compartido. Su ubicación es estable y no se modifica al cambiar su nombre.
-- La distancia orientativa entre sistemas natales será de unos 20–30 saltos. El objetivo debe medirse sobre la red de conexiones, con saltos básicos; está pendiente precisar si se aplica a los natales vecinos o a todos los pares y cómo se situarán exactamente. No equivale necesariamente a una distancia geométrica fija.
+- La distancia objetivo entre sistemas natales vecinos será de aproximadamente 20–30 saltos básicos; los no vecinos pueden quedar más alejados. Se distribuirán aproximadamente en hexágono, sin centro privilegiado y favoreciendo la proximidad de las parejas aliadas (Humanos–Nexari, Varkhan–Aqualis y Elyth–Kryon). Las coordenadas exactas y la validación del objetivo sobre la red quedan pendientes del diseño técnico. No equivale necesariamente a una distancia geométrica fija.
 
 | Raza | Sistema natal | Planeta de origen |
 |---|---|---|
@@ -35,9 +35,24 @@ Los seis sistemas natales son seguros y no permiten combates. Sus estrellas, pla
 - Se permiten sistemas terminales (una conexión), de tránsito (dos) y de bifurcación (tres). También rutas alternativas entre distintos sistemas. Ejemplo: A–B–C y C–A forman un circuito, sin que ningún sistema se conecte consigo mismo.
 - Debe ser posible conectar las seis regiones de origen. El número de conexiones no se puede ampliar por encima de tres para resolver problemas de generación.
 
-**Propuesta de garantía de expansión:** limitar la aleatoriedad para que ningún componente de origen quede permanentemente cerrado antes de conectarse con el resto y permanezca una frontera global capaz de crecer indefinidamente. Una posibilidad es reservar conexiones hacia sistemas futuros y recorridos de enlace entre regiones, sin materializarlos ni revelarlos al jugador hasta explorarlos. Se permiten ramas terminales y circuitos siempre que no consuman todas las posibilidades de expansión o impidan conectar las regiones natales. No se modifica una conexión existente ni se añade una cuarta. El método concreto está pendiente.
+**Garantía de expansión aprobada:** limitar la aleatoriedad para que ningún componente de origen quede permanentemente cerrado antes de conectarse con el resto y permanezca una frontera global capaz de crecer indefinidamente. El generador podrá reservar conexiones hacia sistemas futuros y recorridos de enlace entre regiones, sin materializar los sistemas ni revelar anticipadamente las rutas al jugador. Se permiten ramas terminales y circuitos siempre que no consuman todas las posibilidades de expansión o impidan conectar las regiones natales. No se modifica una conexión existente ni se añade una cuarta. El método concreto y su validación están pendientes del diseño técnico.
 
-**Pendiente:** asignar el grado objetivo y las conexiones desde el principio o reservar parte de ellas hasta la exploración; probabilidad de enlazar con un sistema existente; distancia geométrica máxima de una conexión; coordenadas iniciales y reglas para garantizar conectividad, separación y expansión. La restricción de tres se aplica también a conexiones futuras reservadas cuando estas ocupen un enlace definitivo. No se presupone que una señal detectada pueda cambiar arbitrariamente.
+### 2.1. Coordenadas, distancias y tiempos (confirmado)
+
+- Coordenadas X e Y enteras, positivas, negativas o cero; Sol en (0, 0). Una unidad equivale a un año luz (al).
+- Separación mínima de 10 al entre cualquier par de sistemas, incluidas las posiciones reservadas. Conexiones directas de entre 10 y 30 al, ambos extremos incluidos.
+- Distancia euclídea: `d = sqrt((x2 - x1)^2 + (y2 - y1)^2)`. La cercanía física no implica una conexión. No se fija todavía la precisión de presentación de distancias.
+- Duración de un salto: `t = d / v`, con distancia en al, velocidad en al/s y tiempo en segundos. Ejemplo: 10 al / 0,5 al/s = 20 s. Las velocidades concretas, el redondeo, los costes y los saltos múltiples quedan para los bloques 04 y 05.
+
+### 2.2. Probabilidades iniciales (confirmado)
+
+| Conexiones totales | Probabilidad inicial |
+|---|---:|
+| 1 (terminal) | 15 % |
+| 2 (tránsito) | 45 % |
+| 3 (bifurcación) | 40 % |
+
+Por cada conexión adicional: 85 % de destino nuevo y 15 % de destino existente. Son probabilidades nominales configurables desde administración, no proporciones garantizadas del universo resultante. Los natales tienen tres conexiones; se respetarán los enlaces ya asignados y reservados, la capacidad de ambos extremos, las distancias, la unicidad y la expansión garantizada. Si no hay destino existente válido, se buscará uno nuevo válido. El generador deberá resolver también la ausencia de posiciones nuevas válidas sin incumplir restricciones. Las garantías prevalecen sobre los porcentajes; el método de selección, las reservas y su tratamiento concurrente se detallarán y probarán en diseño técnico. Los cambios administrativos no alteran sistemas ni conexiones ya establecidos.
 
 ## 3. Exploración, escáner y navegación
 
@@ -47,7 +62,14 @@ Los seis sistemas natales son seguros y no permiten combates. Sus estrellas, pla
 - Las naves de exploración se diferenciarán por su rapidez, no por mayor alcance de escaneo. No se ha aprobado un sistema de mejoras de escáner para revelar más información.
 - Se contempla que motores más avanzados permitan recorrer varias conexiones de rutas conocidas, sin sustituir el descubrimiento individual de nuevos sistemas. El alcance, tiempos, costes, tratamiento de sistemas intermedios y Nul se resolverán en los bloques de navegación y naves.
 
-**Propuesta de funcionamiento:** el escáner revela las conexiones aún desconocidas del sistema; su resultado debe ser coherente para todos los jugadores y no cambiar por repetir la operación. Las señales revelan posición o destino potencial, sin desvelar necesariamente raza o composición. Los detalles de información y persistencia de señales quedan por concretar. Al llegar por primera vez a unas coordenadas no materializadas se genera y registra el sistema; si ya existe se reutiliza sin duplicarlo. Si dos jugadores llegan simultáneamente, solo uno puede ser el primer descubridor y recibir la recompensa; la resolución de empates queda pendiente. Si un jugador llega a un sistema ya descubierto por otro, obtiene conocimiento personal pero no una nueva recompensa de primer descubrimiento. El momento exacto de reserva y materialización se definirá en el diseño funcional.
+### 3.1. Escaneo y primera llegada (confirmado)
+
+- Escanear es gratuito e instantáneo. Al escanear se determinan las conexiones todavía no establecidas, respetando cualquier reserva o conexión previa. La conexión de llegada cuenta en el total. Los destinos quedan fijados y son comunes a todos los jugadores; repetir el escaneo no vuelve a sortearlos.
+- El escáner revela las coordenadas y distancia de los destinos desconocidos conectados. No revela su civilización, tipo (incluidos Nul y santuario), planetas, lunas ni recursos. Esta información se obtiene visitando el sistema o mediante información cartográfica compartida, en función de su contenido.
+- Si el destino es nuevo, se reserva una posición válida y su conexión, sin materializar el sistema completo. Una señal reservada no es un sistema descubierto. Se aplica la separación mínima también a las reservas y se impiden duplicidades.
+- Al completarse la primera llegada se genera el sistema completo y sus características, se registra el descubridor y se entrega la recompensa. Si otro jugador ya lo descubrió, se recupera el mismo sistema, se incorpora su conocimiento al mapa personal y no se repite la recompensa.
+- Debe haber un solo primer descubridor y un solo pago por sistema incluso con llegadas simultáneas. La generación, autoría y recompensa deben ser consistentes e idempotentes; el criterio técnico de desempate queda pendiente.
+- No se fija aún cómo se persiste internamente una reserva, cómo se determina un grado compatible con conexiones previas o cómo se coordina la generación simultánea. El diseño técnico deberá asegurar que las rutas garantizadas no queden bloqueadas por reservas ordinarias.
 
 ## 4. Descubrimientos, nombres y recompensas
 
@@ -56,15 +78,17 @@ Los seis sistemas natales son seguros y no permiten combates. Sus estrellas, pla
 - Los nuevos sistemas reciben automáticamente un nombre a partir de sus coordenadas, con el patrón `S-{X}#{Y}`. Ejemplo: `S-132#-87` para X=132, Y=-87. No se usará IA para generar nombres. Los sistemas natales conservan sus nombres propios.
 - Los nombres de los sistemas son únicos en todo el universo.
 - El primer descubridor se registra permanentemente, recibe una recompensa en créditos de cuantía variable y puede cambiar el nombre del sistema en cualquier momento, respetando la unicidad.
-- El descubrimiento no otorga propiedad territorial, derechos exclusivos sobre recursos ni cambio de pertenencia racial.
+- El descubrimiento no otorga propiedad territorial, derechos exclusivos sobre recursos ni cambio de pertenencia racial. Las mismas reglas de nombre inicial, autoría, recompensa variable y renombrado se aplican a sistemas ordinarios, santuarios y Nul descubiertos proceduralmente.
 
-**Propuestas:** usar identidad estable independiente del nombre, conservar fecha de descubrimiento y vincular el descubridor a la identidad del personaje aunque cambie su nombre público. Reservar el patrón automático para el juego para evitar colisiones con futuros sistemas. Valorar características del sistema para calcular la recompensa (planetas, rareza o peligrosidad). El renombrado sin coste, las normas de contenido y normalización, y la gestión de nombres de sistemas natales quedan pendientes de concreción. No se ha fijado ninguna cantidad de créditos.
+**Propuestas:** usar identidad estable independiente del nombre, conservar fecha de descubrimiento y vincular el descubridor a la identidad del personaje aunque cambie su nombre público. Reservar el patrón automático para el juego para evitar colisiones con futuros sistemas. Valorar características del sistema para calcular la recompensa (planetas, rareza o peligrosidad). El renombrado sin coste, las normas de contenido y normalización, quedan pendientes de concreción. Los sistemas natales y sus cuerpos carecen de descubridor y sus nombres son inmutables para jugadores (bloque 03). No se ha fijado ninguna cantidad de créditos.
 
 ## 5. Conocimiento individual e intercambio cartográfico
 
 **Confirmado:** el universo es común, pero cada jugador dispone de su propio mapa. El conocimiento de otro jugador no aparece automáticamente en el mapa personal. Los jugadores podrán compartir o intercambiar sus mapas completos mediante el comercio. No se seleccionarán sistemas individuales para ocultarlos en el intercambio.
 
-**Propuesta de detalle:** compartir copia del conocimiento en el momento del intercambio, sin perder el propio ni recibir automáticamente futuras actualizaciones. Incorporar el mapa completo a la oferta comercial, a cambio de otro mapa, créditos, recursos o como regalo; al recibirlo se fusiona con el conocimiento ya disponible. No se transfieren autoría del descubrimiento ni derechos de renombrado. Las condiciones de comercio, alcance de los datos compartidos, posibilidad de reenviar mapas adquiridos y tratamiento de información desactualizada quedan pendientes.
+**Alcance confirmado en el bloque 03:** los mapas completos incluyen toda la información planetaria descubierta, incluidos recursos e instalaciones; no transfieren derechos de renombrado ni autoría. Véase [celestial-bodies.md](celestial-bodies.md#4-exploración-cartografía-y-nombres).
+
+**Propuesta de detalle:** compartir copia del conocimiento en el momento del intercambio, sin perder el propio ni recibir automáticamente futuras actualizaciones. Incorporar el mapa completo a la oferta comercial, a cambio de otro mapa, créditos, recursos o como regalo; al recibirlo se fusiona con el conocimiento ya disponible. No se transfieren autoría del descubrimiento ni derechos de renombrado. Las condiciones de comercio, posibilidad de reenviar mapas adquiridos y tratamiento de información desactualizada quedan pendientes.
 
 Estados de conocimiento propuestos (por jugador): desconocido, detectado por escáner, cartografiado mediante información recibida y visitado personalmente. Se distinguirá el estado personal de la existencia y descubrimiento global del sistema. Estadísticas de exploración sin experiencia ni niveles: visitados, cartografiados y primeros descubrimientos, como propuesta.
 
@@ -72,20 +96,27 @@ Estados de conocimiento propuestos (por jugador): desconocido, detectado por esc
 
 **Confirmado:**
 
-- Cada sistema pertenece a una civilización y esa pertenencia es fija. No se genera en función de la raza del jugador que lo descubre.
-- Existen zonas de influencia alrededor de los sistemas natales: cerca de un sistema natal es más probable encontrar sistemas de su civilización. Se permiten otras razas en esas zonas, fronteras irregulares y mezclas. No se han definido fronteras rígidas.
-- Los Nul son poco frecuentes cerca de los sistemas natales y más frecuentes en regiones alejadas de las seis civilizaciones. Se quiere evitar que un principiante se enfrente a Nul en su primer salto.
+- Los sistemas natales y ordinarios pertenecen a una de las seis civilizaciones jugables. Los sistemas hostiles pertenecen a los Nul. Los santuarios son neutrales, sin pertenencia racial. El tipo y la pertenencia, cuando exista, son permanentes; no dependen de la raza del descubridor.
+- Existen zonas de influencia alrededor de los sistemas natales: cerca de un sistema natal es más probable encontrar sistemas de su civilización. Se permiten otras razas en esas zonas, fronteras irregulares y mezclas, sin fronteras rígidas.
+- Los Nul son poco frecuentes cerca de los sistemas natales y más frecuentes en regiones alejadas de las seis civilizaciones. Ninguno de los tres vecinos directos de cada sistema natal podrá ser Nul, incluso si se llega desde otra dirección.
+- Los santuarios se generan proceduralmente, sin raza propietaria. Los sistemas natales y santuarios no permiten combates. No se presupone que los sistemas ordinarios sean seguros frente a PvP.
 - Los sistemas Nul no se conquistan ni liberan. Sus reglas PvE y temporizadores confirmados permanecen en el [GDD](void-universe-gdd.md); no se cambian aquí.
-- Sistemas natales y santuarios no permiten combates. No se presupone que todos los sistemas ordinarios no Nul sean seguros frente a PvP.
+- Las probabilidades de generación racial, de santuarios y Nul serán configurables desde administración, sin modificar los sistemas ya generados. No se han aprobado valores numéricos concretos ni radios para estas probabilidades; las tablas de ejemplo de la conversación eran ilustrativas.
 
-**Propuestas pendientes:** excluir a los Nul de los vecinos directos de los seis natales; incrementar su probabilidad gradualmente fuera de una zona inicial de protección; usar distancia a los sistemas natales y variación espacial estable para asignar probabilidades raciales. La distancia relevante (geométrica, por saltos u otra) y los porcentajes se definirán posteriormente. El límite de presencia Nul en regiones muy alejadas, el tratamiento de la influencia de las seis razas en un universo abierto, la proporción y distribución de santuarios y su pertenencia racial se deben acordar. No se han fijado probabilidades ni radios de protección.
+## 7. Instalaciones y exploración de cuerpos celestes
 
-## 7. Próximas decisiones
+**Confirmado:** no existirán estaciones espaciales como destinos ni instalaciones jugables en el universo. Los jugadores tendrán que explorar los planetas y lunas para localizar las instalaciones y servicios. No se garantiza una instalación de comercio, reparación o abastecimiento en cada santuario. Su distribución y reglas quedan para los bloques de cuerpos celestes, NPC, comercio e instalaciones. Las imágenes conceptuales y las referencias históricas a estaciones no establecen que existan estaciones espaciales jugables.
 
-1. Coordenadas enteras o continuas; escala, separación mínima y distancia máxima de conexiones; disposición de sistemas natales y significado exacto de 20–30 saltos.
-2. Generación con conexiones definitivas o reservas, reglas para conectar con sistemas existentes, y garantías de expansión y conectividad sin alterar el límite de tres.
-3. Protección Nul de los vecinos directos y distribución progresiva de razas y santuarios.
-4. Información concreta que devuelve el escáner, estados del mapa, contenido completo del intercambio y reglas de renombrado y recompensa.
-5. Detalles de estrellas, planetas, lunas, navegación, combate, economía y equipamiento en sus bloques correspondientes.
+**Confirmado en el bloque 03:** la exploración individual gratuita revela los recursos e instalaciones; la imagen y categoría son visibles antes de explorar. El descubridor del sistema es el único que puede renombrar sus planetas y lunas; las recompensas de primer descubrimiento son independientes. Véase [celestial-bodies.md](celestial-bodies.md).
 
-El bloque 02 no se considera cerrado. Los ejemplos gráficos y cifras de la conversación, salvo los acuerdos expresos, no son parámetros definitivos.
+## 8. Cierre y cuestiones diferidas
+
+El bloque 02 queda cerrado a nivel conceptual el 5 de diciembre de 2026. Las reglas anteriores constituyen restricciones de diseño. Se difieren las siguientes cuestiones, sin considerarlas decisiones ya aprobadas:
+
+- Diseño técnico: coordenadas natales definitivas, método procedural, garantía verificable de conectividad y expansión, reservas y selección de destinos válidos, concurrencia, persistencia, precisión de distancias y límites técnicos.
+- Equilibrio y administración: porcentajes de pertenencia, santuarios y Nul por zona; configuración de distancias de influencia; cuantía y fórmula de recompensas; velocidades y costes. Los porcentajes de conexiones sí están aprobados como valores iniciales.
+- Cartografía y economía: estados personales, reenvío, actualización de nombres y permisos de intercambio; reglas de normalización y coste de renombrado. Se conservan las propuestas de los apartados 4 y 5 como tales.
+- Navegación, combate, naves y equipamiento: motores de saltos múltiples, tratamiento de sistemas intermedios, especialmente Nul, tiempos, costes y demás cuestiones ya diferidas.
+- Los acuerdos del bloque 03 están en [celestial-bodies.md](celestial-bodies.md).
+
+No se inicia la implementación ni se selecciona tecnología. El siguiente bloque conceptual es el 04.

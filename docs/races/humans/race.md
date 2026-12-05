@@ -22,20 +22,7 @@
 
 ## Sistema natal: Sol
 
-Confirmado: el sistema natal humano será el sistema solar real, con el Sol, los ocho planetas reales, la Luna de la Tierra y una selección de satélites naturales de otros planetas. No se pretende reproducir todas las lunas conocidas ni la astronomía con absoluta precisión. El siguiente inventario es una propuesta para validar cuando se diseñen los sistemas natales:
-
-| Planeta (orden desde el Sol) | Satélites propuestos |
-|---|---|
-| Mercurio | Ninguno |
-| Venus | Ninguno |
-| Tierra | Luna (confirmada) |
-| Marte | Fobos, Deimos |
-| Júpiter | Ío, Europa, Ganímedes, Calisto |
-| Saturno | Titán, Encélado |
-| Urano | Titania, Oberón |
-| Neptuno | Tritón |
-
-El inventario propuesto suma una estrella, ocho planetas y doce lunas. La inclusión de Plutón como planeta enano se podrá estudiar si se incorpora esa categoría. No se han definido recursos, instalaciones, NPC, órbitas, distancias, escala ni punto preciso de aparición del jugador. El sistema natal mantiene la prohibición de combates.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Sol](../../celestial-bodies.md#sol). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
 
 ## Recursos gráficos aprobados
 

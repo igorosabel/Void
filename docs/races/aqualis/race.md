@@ -26,6 +26,10 @@ La aparición de los Nul interrumpió rutas de suministro y aisló numerosas ins
 
 **Avatares:** seis retratos adultos Aqualis, con diferentes colores, patrones de pigmentación, rasgos y vestuario: investigador, exploradora oceánica, especialista industrial, diplomática, veterano y joven navegante. Denominaciones exclusivamente artísticas, sin clases, profesiones ni efectos jugables vinculados. La ilustración y los seis diseños de avatares están aprobados.
 
+## Sistema natal: Thalassa
+
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Thalassa](../../celestial-bodies.md#thalassa). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).

@@ -20,6 +20,10 @@
 
 **Avatares:** seis retratos de Nexari con diferentes rostros, estructuras, acabados metálicos y detalles de diseño, sin efectos jugables ni profesiones vinculadas. La ilustración y los seis diseños de avatares están aprobados.
 
+## Sistema natal: Axiom
+
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Axiom](../../celestial-bodies.md#axiom). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).

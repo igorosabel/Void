@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.13.0 |
+| Versión del documento | 0.15.0 |
 | Fecha | 5 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 02 — Universo y generación procedural (en curso) |
+| Bloque actual | 04 — Tiempo, acciones y navegación (siguiente) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -161,9 +161,9 @@ Queda pendiente precisar qué significa estar desconectado, el tratamiento de la
 - Los nuevos personajes comienzan en el sistema natal de su raza.
 - Los sistemas natales no permiten combates, incluidos PvP y PvE.
 - Los jugadores podrán visitar los sistemas natales de todas las razas, incluidas las enemigas. Deberán navegar y encontrarlos. La protección frente al combate también se mantiene para visitantes.
-- Se podrán incorporar sistemas santuario, igualmente sin combates, fuera de los sistemas natales.
+- Se generarán sistemas santuario, neutrales y sin pertenencia racial, igualmente sin combates, fuera de los sistemas natales.
 
-El sistema natal humano será una representación diseñada del sistema solar real, con los ocho planetas y una selección de lunas reales (véase [ficha de Humanos](races/humans/race.md#sistema-natal-sol)). Se propone que los otros cinco sistemas natales también se diseñen manualmente y que los demás sistemas se generen a medida que los jugadores exploran. No se ha decidido cómo se conectarán los sistemas natales, cómo se comparte el conocimiento del mapa ni cómo se garantiza que todos sean alcanzables. Las reglas de acceso a servicios de NPC de razas hostiles se definirán más adelante. Los santuarios como centros de comercio y encuentro son una posibilidad, no un requisito adicional aprobado.
+El sistema natal humano será una representación diseñada del sistema solar real, con los ocho planetas y una selección de lunas reales (véase [ficha de Humanos](races/humans/race.md#sistema-natal-sol)). Los otros cinco sistemas natales también se diseñarán manualmente y solo esos seis existirán inicialmente. Los demás se generan con la exploración. El [bloque 02](universe.md) define las conexiones, el mapa individual e intercambio completo y la garantía de conectividad y expansión. El [bloque 03](celestial-bodies.md) contiene el inventario natal aprobado (7 estrellas, 38 planetas y 54 lunas), la exploración individual, las reglas de nombres y el generador visual común. Los seis sistemas y sus cuerpos tienen nombres inmutables para jugadores; el planeta de origen comienza explorado, con cinco instalaciones básicas, y el resto del sistema sin explorar. Las reglas de acceso a servicios de NPC de razas hostiles se definirán más adelante. Los santuarios como centros de comercio y encuentro son una posibilidad, no un requisito adicional aprobado.
 
 ### 2.8. Condiciones de inicio y propiedad de naves
 
@@ -220,18 +220,18 @@ Se propone que derrotar a los Nul no otorgue automáticamente reputación positi
 
 ### 2.11. Pertenencia y seguridad de los sistemas estelares
 
-Cada sistema estelar está asociado a una raza. La pertenencia de los sistemas es fija; descubrir un nuevo sistema de una civilización no equivale a que esta haya conquistado territorio. Se aprueban zonas de influencia alrededor de los sistemas natales, con probabilidades variables de pertenencia racial. La presencia Nul será baja cerca de los sistemas natales y aumentará hacia las regiones alejadas. Los parámetros y detalles se definirán en el [bloque 02](universe.md).
+Los sistemas natales, ordinarios y Nul tienen pertenencia racial fija; los santuarios son neutrales y no pertenecen a ninguna raza. Descubrir un nuevo sistema de una civilización no equivale a que esta haya conquistado territorio. Se aprueban zonas de influencia alrededor de los sistemas natales, con probabilidades variables de pertenencia racial. La presencia Nul será baja cerca de los sistemas natales y aumentará hacia las regiones alejadas. Los parámetros y detalles se definirán en el [bloque 02](universe.md).
 
-Como propuesta de organización conceptual, distinguir la pertenencia racial de las reglas de seguridad del sistema:
+Clasificación confirmada de sistemas:
 
 | Tipo | Pertenencia | Seguridad |
 |---|---|---|
 | Natal | Raza jugable de origen | Sin combates |
-| Santuario | Una raza jugable (propuesta) | Sin combates |
+| Santuario | Ninguna (neutral) | Sin combates |
 | Ordinario | Una raza jugable | Combates sujetos a sus reglas |
 | Hostil | Nul | Ataques automáticos PvE; reglas PvP pendientes |
 
-La distribución de santuarios entre civilizaciones, su generación, su posible identificación por colores, las reglas de presencia de NPC de otras razas y la relación de la pertenencia con los recursos y servicios no se han definido. Se confirma el objetivo de proteger a los principiantes de los Nul cerca de los sistemas natales; se propone excluirlos de los destinos del primer salto. El radio de protección y las probabilidades concretas quedan pendientes.
+Los santuarios se generan proceduralmente. Se excluyen los Nul de los vecinos directos de cualquier sistema natal. Las probabilidades de generación serán configurables sin alterar sistemas existentes. Su valor concreto y radio de influencia, la identificación por colores, las reglas de NPC y los recursos y servicios quedan pendientes. No habrá estaciones espaciales jugables: las instalaciones y servicios se localizarán explorando planetas y lunas.
 
 ### 2.12. Historia común: la Gran Ruptura
 
@@ -317,9 +317,9 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | Bloque | Temática | Estado |
 |---|---|---|
 | 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recorte de lienzos y reglas de equilibrio diferidos |
-| 02 | [Universo y generación procedural](universe.md) | En curso; estructura, exploración, cartografía y conexiones acordadas; parámetros y garantías de generación pendientes |
-| 03 | Estrellas, planetas y lunas | Pendiente |
-| 04 | Tiempo, acciones y navegación | Pendiente |
+| 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
+| 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
+| 04 | Tiempo, acciones y navegación | Siguiente bloque |
 | 05 | Naves y equipamiento | Pendiente |
 | 06 | Recursos y extracción | Pendiente |
 | 07 | Inventarios y almacenamiento | Pendiente |
@@ -327,7 +327,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 09 | Refinado y fabricación | Por evaluar |
 | 10 | NPC y misiones | Pendiente |
 | 11 | Combate | Pendiente |
-| 12 | Estaciones, bases y construcción | Por evaluar |
+| 12 | Instalaciones, bases y construcción | Por evaluar; sin estaciones espaciales |
 | 13 | Interacción social | Pendiente |
 | 14 | Progresión y objetivos | Pendiente |
 | 15 | Interfaz y experiencia de usuario | Pendiente |
@@ -351,19 +351,20 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario ha comunicado que la v0.13.0 está subida al repositorio; la v0.14.0 estaba pendiente de subir al continuar el bloque 03. La v0.15.0 se prepara acumulativamente a partir de la v0.14.0. El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ya ha eliminado el contenido anterior del repositorio donde mantiene el GDD y ha subido las versiones anteriores, la reorganización v0.11.0 y las imágenes aprobadas. El 5 de diciembre de 2026 se ha comprobado la versión del GDD y los directorios de avatares en el frontend; no se presupone que el otro repositorio esté también vacío. No es necesario revisar ni recuperar el código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`, enlazado desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, ambos enlazados desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
 
 ```text
 docs/
   README.md
   void-universe-gdd.md
   universe.md
+  celestial-bodies.md
   lore/
     README.md
     history.md
@@ -388,7 +389,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 ## 7. Próximo paso
 
-El bloque 01 queda cerrado por acuerdo del usuario el 5 de diciembre de 2026. Las siete fichas, los siete emblemas, las siete ilustraciones representativas y los 36 diseños de avatares están aprobados. El recorte de los cinco lienzos restantes en imágenes individuales lo realizará el usuario. Los valores numéricos de ventajas y desventajas, la mecánica de vestigios, el inventario de lunas del sistema solar, la derrota contra Nul y las demás cuestiones de equilibrio se resolverán en sus bloques correspondientes. El bloque 02 está en curso. Véase [universo y generación procedural](universe.md) para los acuerdos y propuestas. El siguiente paso es concretar las coordenadas, la selección de destinos, la distribución de los sistemas natales, las garantías de expansión y la seguridad inicial. No se inicia desarrollo ni se elige stack tecnológico todavía.
+Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cinco lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, las fórmulas de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG. El próximo paso es el bloque 04 — Tiempo, acciones y navegación. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -407,3 +408,5 @@ El bloque 01 queda cerrado por acuerdo del usuario el 5 de diciembre de 2026. La
 | 0.11.0 | 2026-12-04 | Aprobación conceptual de los Nul y reorganización del GDD: historia común, siete fichas y siete catálogos de vestigios independientes, directorios de recursos, enlaces relativos e índice documental. Sin cambios en reglas de juego ni valores de equilibrio. |
 | 0.12.0 | 2026-12-05 | Cierre del bloque 01; aprobación de 50 diseños gráficos (7 emblemas PNG, 7 ilustraciones y 36 avatares), convenciones de archivos y estado del recorte de lienzos; actualización de fichas y enlaces a `_nul`; siguiente bloque 02. Sin cambios en reglas de juego ni valores de equilibrio. |
 | 0.13.0 | 2026-12-05 | Inicio del bloque 02: universo bidimensional sin límites visibles, seis sistemas natales, objetivo de 20–30 saltos, descubrimiento y renombrado, escáner, conexiones de 1–3 sistemas, mapas personales e intercambio completo, zonas de influencia y presencia Nul progresiva. Nuevo documento de diseño del universo, con propuestas y pendientes identificados. Incluye la actualización v0.12.0 sin necesidad de aplicarla previamente. |
+| 0.14.0 | 2026-12-05 | Cierre conceptual del bloque 02: coordenadas enteras en años luz, distancias de 10–30 al, tiempo distancia/velocidad, disposición natal hexagonal con 20–30 saltos entre vecinos, protección inicial frente a Nul, santuarios neutrales, ausencia de estaciones espaciales jugables, escaneo gratuito e instantáneo, reserva de destinos y generación a la primera llegada, probabilidades de conexiones 15/45/40 y destinos nuevos/existentes 85/15, configuración administrativa y garantías de expansión. Próximo bloque: estrellas, planetas y lunas. |
+| 0.15.0 | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04. |
