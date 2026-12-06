@@ -1,6 +1,6 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.22.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.23.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -89,9 +89,9 @@ Las lunas reutilizan las diez categorías sólidas, con igual importancia jugabl
 
 ## 3. Propiedades y recursos
 
-Cada planeta o luna tiene categoría, radio en km, gravedad en g, temperatura media en °C, presión en atm, composición atmosférica (gases y porcentajes), agua superficial cuando proceda, radiación, toxicidad, anillos cuando proceda, recursos, instalaciones, registro de primer descubrimiento y fecha. No todas las propiedades son aplicables a todos los tipos. Las condiciones físicas/ambientales son informativas, no restricciones jugables de supervivencia. No hay exploración a pie, equipamiento ambiental obligatorio ni penalizaciones por gravedad, presión, radiación, toxicidad o temperatura. No se simulan ecosistemas.
+Cada planeta o luna tiene categoría, radio en km, gravedad en g, temperatura media en °C, presión en atm, composición atmosférica (gases y porcentajes), agua superficial cuando proceda, radiación, toxicidad, anillos cuando proceda, recursos, instalaciones, registro de primer descubrimiento y fecha. No todas las propiedades son aplicables a todos los tipos. Las condiciones físicas/ambientales son informativas, no restricciones jugables de supervivencia; la categoría del cuerpo sí determina la dificultad y duración de extracción (bloque 06). No hay exploración a pie, equipamiento ambiental obligatorio ni penalizaciones por gravedad, presión, radiación, toxicidad o temperatura. No se simulan ecosistemas.
 
-La categoría, composición atmosférica y reglas de generación condicionan el catálogo fijo de recursos de cada cuerpo. Se generan individualmente los gases y sus concentraciones, en coherencia con los gases extraíbles. Ejemplo: rocoso sin gases, selvático con minerales y gases; los ejemplos de minerales y gases de la conversación no son un catálogo definitivo. Todos los jugadores encuentran el mismo catálogo, sin resorteo al explorar. Agotamiento, regeneración, cantidades, herramientas y extracción quedan para el bloque 06. El tamaño sí condiciona el tiempo de exploración, según la regla aprobada en §4.
+La categoría, composición atmosférica y reglas de generación condicionan el catálogo fijo de recursos de cada cuerpo. Se generan individualmente los gases y sus concentraciones, en coherencia con los gases extraíbles. Ejemplo: rocoso sin gases, selvático con minerales y gases; el catálogo de 15 minerales y 10 gases está aprobado en [resources.md](resources.md). Todos los jugadores encuentran el mismo catálogo, sin resorteo al explorar. Reservas compartidas limitadas, reseteo diario, extracción aleatoria y dificultad según categoría aprobados en [bloque 06](resources.md). El tamaño sí condiciona el tiempo de exploración, según la regla aprobada en §4.
 
 ## 4. Exploración, cartografía y nombres
 
@@ -197,4 +197,4 @@ Confirmado: generador gráfico común basado en SVG para estrellas, planetas y l
 
 ## 8. Cierre y cuestiones diferidas
 
-Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 cerrado conceptualmente; incluye combustibles y rescate de emergencia.
+Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); asignación concreta de recursos natales, compatibilidades y parámetros de generación (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 cerrado conceptualmente; incluye combustibles y rescate de emergencia.

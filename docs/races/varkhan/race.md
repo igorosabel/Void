@@ -28,10 +28,14 @@ Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para inv
 
 ## Sistema natal: Kharos
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Kharos](../../celestial-bodies.md#kharos). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Kharos](../../celestial-bodies.md#kharos). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
 - [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
+
+## Catálogo de naves
+
+Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#5-varkhan). Las prestaciones numéricas permanecen pendientes.

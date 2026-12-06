@@ -2,9 +2,11 @@
 
 [Volver a la ficha](race.md) · [Guía de lore](../../lore/README.md)
 
-**Estado:** catálogo pendiente de definición. Los ejemplos no son objetos definitivos ni hechos canónicos por sí mismos.
+El [catálogo único de vestigios](../../lore/fragments.md#elyth) recoge las seis entradas VH-025 a VH-030, redactadas para revisión editorial. No se mantienen copias independientes de sus textos. No son objetos de inventario.
 
-## Ejemplo: fragmento de una expedición perdida
+## Material narrativo anterior (referencia, no entradas adicionales)
+
+### Ejemplo: fragmento de una expedición perdida
 
 - Procedencia: testimonio de un archivista Elyth; formato de vestigio pendiente.
 - Estado: ejemplo narrativo, no confirma la cronología Nul.

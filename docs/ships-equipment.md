@@ -1,6 +1,6 @@
 # Bloque 05 — Naves y equipamiento
 
-**Estado:** en curso · 6 de diciembre de 2026 · GDD v0.22.0.
+**Estado:** cerrado a nivel conceptual y gráfico · 6 de diciembre de 2026 · GDD v0.23.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -20,13 +20,13 @@ Se aprueban seis clases de nave: todas pueden realizar cualquier actividad para 
 | Combate | Capacidades ofensivas y defensivas |
 
 - Cada una de las seis civilizaciones jugables tiene inicialmente un modelo de cada clase: 36 modelos. Cada modelo tendrá nombre, imagen, precio y características propias; el catálogo será ampliable. No se confunde clase funcional con modelo concreto ni con nave individual en propiedad.
-- Un jugador puede adquirir y utilizar modelos de cualquier civilización jugable. Las naves Nul son enemigas; no se contempla adquisición inicial por jugadores. Su catálogo se diseñará aparte.
+- Un jugador puede adquirir y utilizar modelos de cualquier civilización jugable. Las naves Nul son enemigas; no se contempla adquisición inicial por jugadores. Cinco modelos de dificultad 1–5, catálogo separado aprobado.
 - La nave inicial es multipropósito de la raza del jugador; las seis variantes iniciales tienen características equivalentes antes de aplicar los modificadores raciales. Cada nave nueva se entrega con exactamente los mismos diez componentes universales básicos de categoría I instalados, independientemente de su modelo y fabricante. Se entrega con ambos depósitos completamente llenos (Veltrio y Astralio). Los créditos iniciales y estadísticas concretas siguen pendientes.
 - Cada nave en propiedad conserva su nombre personalizable, modelo, componentes, combustible, daños e inventario. El nombre puede modificarse en cualquier momento; requisitos de nombre pendientes.
 
 ### 1.1. Identidad visual
 
-Los modelos tendrán identidad visual propia de su civilización, en coherencia con las fichas raciales. Direcciones artísticas propuestas para desarrollar: Humanos, funcionales y modulares, metal y azul; Nexari, geometría mecánica y cian; Varkhan, robustez y cobre; Aqualis, formas fluidas y turquesa; Elyth, formas ligeras y violeta; Kryon, geometría mineral y dorado; Nul, estructuras oscuras, angulares, sin cabina reconocible y núcleos rojos. Las referencias externas y esquemas usados en conversación no son recursos oficiales. Se aprueban diferencias moderadas de prestaciones entre modelos de distintas civilizaciones de una misma clase; las seis multipropósito iniciales mantienen prestaciones base equivalentes. Las naves usan imágenes estáticas prediseñadas por modelo; no se generan proceduralmente ni cambian de aspecto al sustituir componentes. No se incluye personalización cromática en v1. Códigos comerciales estables por modelo, imágenes PNG cuadradas de nave completa en tres cuartos sobre fondo oscuro neutro, sin textos ni interfaz. El [catálogo de modelos y arte](ship-catalog.md) es la referencia de nombres, imágenes, convenciones y estado de aprobación: Humanos completo (6/6), Nexari con nombres aprobados y Nexus aprobada (1/6); restantes pendientes. Las estadísticas y precios concretos no se fijan en las ilustraciones.
+Los modelos tendrán identidad visual propia de su civilización, en coherencia con las fichas raciales. Direcciones artísticas propuestas para desarrollar: Humanos, funcionales y modulares, metal y azul; Nexari, geometría mecánica y cian; Varkhan, robustez y cobre; Aqualis, formas fluidas y turquesa; Elyth, formas ligeras y violeta; Kryon, geometría mineral y dorado; Nul, estructuras oscuras, angulares, sin cabina reconocible y núcleos rojos. Las referencias externas y esquemas usados en conversación no son recursos oficiales. Se aprueban diferencias moderadas de prestaciones entre modelos de distintas civilizaciones de una misma clase; las seis multipropósito iniciales mantienen prestaciones base equivalentes. Las naves usan imágenes estáticas prediseñadas por modelo; no se generan proceduralmente ni cambian de aspecto al sustituir componentes. No se incluye personalización cromática en v1. Códigos comerciales estables por modelo, imágenes PNG cuadradas de nave completa en tres cuartos sobre fondo oscuro neutro, sin textos ni interfaz. El [catálogo de modelos y arte](ship-catalog.md) es la referencia de nombres, imágenes, convenciones y estado de aprobación: 36 jugables y cinco Nul, 41/41 aprobadas y rutas PNG verificadas. Las estadísticas y precios concretos no se fijan en las ilustraciones.
 
 ## 2. Características inherentes y componentes
 
@@ -62,8 +62,8 @@ Cinco categorías de calidad con posibles especializaciones dentro de cada una. 
 | Depósito de Veltrio | Capacidad | Creciente por categoría |
 | Depósito de Astralio | Capacidad | Creciente por categoría |
 | Almacenamiento | Capacidad de carga | Creciente por categoría |
-| Extractor mineral | Unidades por segundo | Rendimiento creciente |
-| Extractor gaseoso | Unidades por segundo | Rendimiento creciente |
+| Extractor mineral | Unidades por acción (bloque 06) | Rendimiento creciente |
+| Extractor gaseoso | Unidades por acción (bloque 06) | Rendimiento creciente |
 | Generador de escudo | Absorción de daño | Pendiente del bloque 11 |
 | Blindaje | Resistencia al daño del casco | Pendiente del bloque 11 |
 | Armamento | Capacidad ofensiva | Tecnologías y prestaciones, bloque 11 |
@@ -103,8 +103,8 @@ En un astillero el comprador elige entre enviar la nueva nave al hangar natal y 
 
 Desde cualquier taller, independientemente de su ubicación, se permite vender una nave almacenada en el hangar o la nave activa. El jugador debe conservar como mínimo una nave en propiedad. Vender una nave almacenada no requiere regresar al hangar. Vender la nave activa traslada al jugador a su planeta natal para que elija otra nave de su hangar. El traslado del personaje al planeta natal tras la venta de la nave activa es inmediato, no un rescate de una hora. Allí el jugador debe seleccionar otra nave de su propiedad; no se permite vender la última. La nave se vende con sus componentes instalados. Su inventario de carga se transfiere automáticamente al almacén personal del hangar, incluso si se vende lejos del planeta natal; lo que no quepa se pierde. Se debe distinguir la carga (incluidas las reservas de combustible transportadas como objetos) de los depósitos de la nave. El combustible de los depósitos se vende con la nave; las reservas como mercancía se transfieren al almacén natal. La carga se recupera siguiendo el orden del inventario de la nave, sin selección manual: se pierden las últimas mercancías que no quepan. La definición de un orden estable y el tratamiento de cantidades parciales y objetos indivisibles se concretarán en el bloque 07. Se propone previsualizar y confirmar las pérdidas. Quedan pendientes el coste si lo hubiera del traslado del personaje, el momento de abono, valoración y reglas de prevención de abusos (bloques 07/08).
 
-## 5. Cuestiones pendientes antes de cerrar el bloque
+## 5. Cuestiones diferidas a diseño funcional y equilibrio
 
 - Catálogo funcional de componentes aprobado; quedan nombres comerciales, propiedades de datos definitivas, variantes concretas por categoría y estadísticas numéricas. No hay desgaste ni daños individuales.
-- Completar [catálogo de naves](ship-catalog.md): 7/36 imágenes aprobadas, seis humanas en GitHub y NX-01 Nexus aprobada y guardada por el usuario, pendiente de verificar su subida. Siguiente imagen: NX-02 Vector (exploración). Nombres Humanos y Nexari aprobados. Modelos restantes y naves Nul pendientes; los valores de equilibrio se resolverán en los bloques 06, 08, 11 y 16.
+- Catálogo de naves completo (41/41). Estadísticas y precios pendientes, véase [catálogo](ship-catalog.md), [recursos](resources.md) y bloques 08, 11 y 16.
 - Diferidos: capacidades de hangar desde nivel 3, costes en créditos y recursos, inventario de origen de los recursos para ampliar, orden de recuperación de carga y objetos indivisibles, tarifas y reventa, parámetros de existencias y reposición nocturna de talleres, garantía de recuperación económica del jugador rescatado sin créditos. Se concretarán en sus bloques correspondientes. No se incorpora fabricación ni refinado a v1.

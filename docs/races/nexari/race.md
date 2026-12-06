@@ -22,7 +22,7 @@
 
 ## Sistema natal: Axiom
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Axiom](../../celestial-bodies.md#axiom). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Axiom](../../celestial-bodies.md#axiom). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
@@ -30,6 +30,7 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 - [Ilustración representativa](images/civilization.png).
 - [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
 
+
 ## Catálogo de naves
 
-Nombres y dirección artística de los seis modelos aprobados. NX-01 Nexus aprobada y guardada por el usuario; subida pendiente de comprobar. Véase [catálogo Nexari](../../ship-catalog.md#nexari). Siguiente modelo: NX-02 Vector.
+Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#4-nexari). Las prestaciones numéricas permanecen pendientes.

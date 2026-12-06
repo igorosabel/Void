@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.22.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.23.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 
@@ -130,7 +130,7 @@ El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesi
 - Viajes interestelares (incluidos múltiples) e internos: no cancelables tras su inicio.
 - Exploración, extracción de minerales y gases, y recarga de emergencia: cancelables. Cualquier cancelación anterior a completar la acción pierde todo el progreso y no entrega resultados parciales, incluso al 99 %. Reiniciar exige comenzar desde cero.
 - Los recursos, descubrimientos, recompensas o energía se entregan al completar la acción, no gradualmente. No se reclama manualmente. El tratamiento de insumos, reparaciones, interrupciones por combate y otras acciones futuras se concretará en sus bloques; no se presupone su cancelabilidad.
-- El servidor determina el estado y la finalización; se debe garantizar entrega única e impedir que una cancelación posterior a la finalización suprima o duplique recompensas. La implementación y concurrencia quedan para diseño técnico.
+- El servidor determina el estado y la finalización; se debe garantizar entrega única e impedir que una cancelación posterior a la finalización suprima o duplique recompensas. La implementación y concurrencia quedan para diseño técnico. Para extracción, el [bloque 06](resources.md) confirma sorteo oculto al inicio, reserva de recurso y carga, entrega al final y liberación al cancelar.
 
 ## 9. Rutas y saltos múltiples
 
@@ -150,4 +150,4 @@ El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesi
 
 El bloque 04 queda cerrado a nivel conceptual. Veltrio y Astralio están aprobados, así como el rescate de emergencia de una hora al planeta natal sin suministro de combustible. Las condiciones detalladas de rescate y la validación del abastecimiento natal se difieren a los bloques correspondientes; véase §7.2.
 
-Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); extracción e inventario (06/07); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.
+Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); parámetros funcionales de extracción e inventario (06/07; reglas de extracción ya aprobadas en resources.md); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.

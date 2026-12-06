@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.22.0 |
+| Versión del documento | 0.23.0 |
 | Fecha | 6 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 05 — Naves y equipamiento (catálogo gráfico: siguiente NX-02 Vector) |
+| Bloque actual | 06 — Recursos y extracción (reglas aprobadas; siguiente imagen: Hierro) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -189,11 +189,11 @@ Se propone una progresión basada en patrimonio, naves, recursos, descubrimiento
 - Los **Nul** son una séptima civilización, no seleccionable por los jugadores y enemiga de las seis razas jugables.
 - No tienen sistema natal. No se conoce su origen.
 - Poseen sistemas hostiles propios, cuya pertenencia es permanente. No conquistan otros sistemas ni pueden ser expulsados definitivamente de los suyos por los jugadores.
-- Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. El catálogo y las condiciones de extracción quedan pendientes.
+- Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. Se aprueban Umbracita y Nihilium, exclusivos de extracción en territorio Nul pero comerciables fuera; véase [recursos](resources.md).
 - Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. El carácter hostil conocido se incluye en el intercambio cartográfico completo, según los bloques 02 y 03.
 - Introducen enfrentamientos PvE automáticos, además del PvP ya contemplado.
 
-Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los tipos de nave y el catálogo de recompensas de combate quedan pendientes.
+Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los cinco modelos de nave enemigos están aprobados (Specter, Stalker, Ravager, Oblivion, Extinction, niveles 1–5); estadísticas y recompensas de combate quedan pendientes.
 
 #### 2.10.2. Ataques y autorreparación
 
@@ -284,16 +284,11 @@ Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identid
 | Kryon | Litharis | Krysal | Defensa | [Ver ficha](races/kryon/race.md) |
 | Nul | No existe | Desconocido | Amenaza PvE | [Ver ficha](races/_nul/race.md) |
 
-Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y desventajas son orientaciones de equilibrio, no cifras definitivas. Los catálogos de vestigios y recursos se mantienen en las carpetas de cada raza.
+Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y desventajas son orientaciones de equilibrio, no cifras definitivas. Las fichas raciales enlazan al [catálogo único de vestigios](lore/fragments.md); los recursos naturales se documentan en [resources.md](resources.md).
 
 ### 3.3. Vestigios históricos y descubrimiento de lore
 
-**Concepto confirmado:** las actividades de búsqueda y extracción de recursos en planetas podrán proporcionar, además de minerales u otros recursos, objetos que contienen fragmentos de historia. Se contempla extender el hallazgo a las lunas. El jugador podrá encontrar información sobre cualquier civilización, independientemente de su propia raza; no se vinculará obligatoriamente el origen del fragmento a la raza propietaria del sistema. Los textos se prepararán como contenido narrativo de las distintas civilizaciones y épocas. Los relativos a los Nul podrán transmitir rumores e hipótesis contradictorias, sin confirmar su origen ni resolver definitivamente su misterio.
-
-**Propuestas de trabajo:** denominar esta categoría «vestigios históricos»; incluir tablillas, registros digitales, diarios de expedición, documentos diplomáticos, registros científicos, transmisiones recuperadas y fragmentos de origen desconocido. Crear un archivo histórico personal consultable por civilización, época y colección, con posibles historias divididas en piezas que puedan descubrirse en distinto orden. Sería una forma de descubrimiento y colección independiente de la experiencia. Los registros de memoria cristalina Kryon y los documentos del Gran Archivo Elyth son posibles fuentes narrativas; no se ha creado todavía un catálogo definitivo.
-
-**Pendiente:** frecuencia y probabilidades de hallazgo, reglas de disponibilidad y duplicados, inventario y ocupación de espacio, comercio o transferencia de objetos, persistencia del texto leído, interfaz de consulta, estructura de las colecciones, requisitos de acceso y relación con misiones y otras recompensas. No se presupone que los fragmentos otorguen créditos, experiencia, reputación o ventajas jugables. Los valores y contenidos de ejemplo en la conversación no son definitivos.
-
+**Confirmado:** los vestigios históricos son conocimiento personal desbloqueado, no objetos físicos. Archivo «Vestigios encontrados» accesible desde el comienzo y durante otras acciones, con 50 huecos desconocidos iniciales: seis por cada una de las siete civilizaciones y ocho de historia común. Cada extracción mineral o gaseosa completada tiene un 1 % configurable de descubrir un vestigio aleatorio aún desconocido; nunca repetidos, sin restricciones raciales o territoriales ni modificadores por rareza o equipo. Desbloqueo automático, notificación e historial. No consume inventario, no se compra, vende, intercambia ni pierde, y no concede créditos ni ventajas adicionales. Ampliar el catálogo preserva todos los descubrimientos previos. Los textos se conservan en [lore/fragments.md](lore/fragments.md) (50 redactados para revisión editorial); no se revela el verdadero origen de los Nul. Véase [bloque 06](resources.md).
 
 ### 3.4. Catálogo gráfico inicial aprobado
 
@@ -311,9 +306,13 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 - Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
 - La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
 
-### 3.5. Catálogo gráfico de naves (en curso)
+### 3.5. Catálogo gráfico de naves (cerrado)
 
-36 modelos jugables previstos, seis por civilización. Siete diseños aprobados: los seis Humanos y NX-01 Nexus. Seis archivos humanos verificados en GitHub; Nexus guardada por el usuario y pendiente de confirmar subida. Los nombres de los seis modelos Nexari están aprobados. El catálogo y la guía de generación se conservan en [ship-catalog.md](ship-catalog.md). Nul no jugable; cantidad de modelos enemigos pendiente. Las imágenes no representan componentes instalados ni cambian por equipamiento; sin personalización visual en v1. Convención: `docs/races/<raza>/ships/<codigo-en-minusculas>.png`, formato cuadrado y resolución objetivo 1024 × 1024, originales conservados; optimización de producción diferida.
+36 modelos jugables, seis por civilización, y cinco modelos enemigos Nul de dificultad 1–5. Los 41 diseños están aprobados y las 41 rutas PNG presentes en GitHub. [Catálogo de naves](ship-catalog.md) contiene nombres, códigos, clases, identidad visual y enlaces. Sin personalización visual en v1 ni cambios de apariencia al equipar; la ilustración no determina estadísticas. PNG cuadrado por código en `docs/races/<raza>/ships/`. Optimización para producción diferida.
+
+### 3.6. Recursos naturales y extracción
+
+[Resources.md](resources.md) recoge todos los acuerdos del bloque 06: 15 minerales y 10 gases en cinco rarezas, abundancia independiente, reservas limitadas compartidas y reposición diaria simultánea configurable, sin excepciones natales ni regeneración progresiva. Umbracita y Nihilium exclusivos de territorios Nul. Catálogo planetario persistente, tipos y cantidades condicionados por categoría, atmósfera y tamaño; pesos de rareza 45/30/15/8/2 %. Extracción de un recurso elegido, sin indicar ni estimar cantidad; sorteo oculto al inicio, reserva de recurso y carga, entrega indivisible al finalizar, sin combustible. Tiempo base 1–5 minutos según rareza, multiplicadores ambientales 0,75/0,90/1, mejoras de equipo/modelo/raza aumentan rendimiento, no reducen duración. Cancelación libera reservas y pierde progreso; continúa offline. Vestigios adicionales sin inventario. Valores iniciales aprobados, ajustables. Imágenes individuales 0/25; pendiente continuar por Hierro.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -325,8 +324,8 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
 | 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
 | 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Cerrado a nivel conceptual |
-| 05 | [Naves y equipamiento](ships-equipment.md) | En curso; mecánicas generales, hangar y catálogo funcional aprobados; [catálogo gráfico](ship-catalog.md) 7/36, siguiente NX-02 Vector |
-| 06 | Recursos y extracción | Pendiente |
+| 05 | [Naves y equipamiento](ships-equipment.md) | Cerrado conceptual y gráficamente; [catálogo](ship-catalog.md) 41/41; equilibrio pendiente |
+| 06 | [Recursos y extracción](resources.md) | Reglas y valores iniciales aprobados; imágenes 0/25 y revisión editorial de vestigios pendientes |
 | 07 | Inventarios y almacenamiento | Pendiente |
 | 08 | Economía y comercio | Pendiente |
 | 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
@@ -338,7 +337,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 15 | Interfaz y experiencia de usuario | Pendiente |
 | 16 | Administración y equilibrio | Pendiente |
 
-Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05); el alcance y parámetros de otros comerciantes quedan para el bloque 08. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
+Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05) y se aprueba el reseteo diario de reservas de recursos (bloque 06); el alcance y parámetros de otros comerciantes quedan para el bloque 08. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
 
 ## 5. Fases del proyecto
 
@@ -356,13 +355,13 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Última revisión del frontend: rama `main`, commit `37529b918357bb673da8484c373892a6e4a75a0a` («Documentación actualizada - 0.21», 6 de diciembre de 2026), precedido por `b174bbc53b1a9743c864d55584a4f2c17d461926` («Naves de los humanos»). Árbol comprobado: 58 archivos (22 Markdown y 36 PNG), sin `.gitkeep`. Los 14 documentos del ZIP v0.21.0 coinciden byte a byte con los blobs de esa revisión; los ocho Markdown narrativos restantes se recuperan de la v0.11.0 y se verifica su coincidencia con esos mismos blobs. Las seis imágenes humanas `hu-01.png`–`hu-06.png` constan en GitHub; se verificaron nombres, tamaños y hashes distintos, no dimensiones ni contenido visual. El usuario ha aprobado y guardado la NX-01 Nexus posteriormente; su subida no está confirmada. La v0.22.0 es una copia completa de la documentación Markdown, sin PNG; no modifica GitHub ni presupone una nueva revisión del backend. Los archivos históricos se preservan; no se recupera código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. Revisión de `main` del 6 de diciembre de 2026: árbol `08ee9c7a0810af8e264295a748fdfca109fd1b33`, 24 Markdown v0.22.0, todos idénticos por SHA de blob a la base ZIP local, y 41 rutas PNG de naves presentes. No se verificaron dimensiones ni contenido visual remoto. Se prepara v0.23.0 con 26 Markdown, sin PNG; no modifica GitHub ni presupone nueva revisión del backend. Los archivos históricos se preservan; no se recupera código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. Desde v0.22.0, `docs/ship-catalog.md` registra los modelos y sus imágenes, y `docs/continuity.md` el punto de reanudación. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. Desde v0.22.0, `docs/ship-catalog.md` registra los modelos y sus imágenes, y `docs/continuity.md` el punto de reanudación. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Desde v0.23.0, `docs/resources.md` es la referencia de extracción y `docs/lore/fragments.md` el catálogo único de vestigios; las fichas y archivos raciales conservan enlaces y ejemplos históricos como referencia.
 
 ```text
 docs/
@@ -374,9 +373,14 @@ docs/
   ships-equipment.md
   ship-catalog.md
   continuity.md
+  resources.md
+  resources/ (PNG pendientes)
+    minerals/
+    gases/
   lore/
     README.md
     history.md
+    fragments.md
   races/
     humans/
       race.md
@@ -393,7 +397,7 @@ docs/
       race.md
       fragments.md
       images/
-      ships/ (cuando se diseñen sus naves)
+      ships/
 ```
 
 La copia maestra se mantiene en el frontend. Se incrementará su versión y su historial al aprobar cambios relevantes, incluso si afectan a un archivo separado. Se utilizarán enlaces relativos. Las carpetas de imágenes y avatares ya contienen recursos y no necesitan `.gitkeep`; se ha comprobado su eliminación. Son recursos de diseño, no todavía rutas de producción. No se crea una carpeta de avatares Nul.
@@ -402,7 +406,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cuatro lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está en curso: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo humano completo y Nexus aprobada; siguiente prompt: NX-02 Vector. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Próximo paso: revisión editorial de los 50 textos y generación individual de 25 PNG, empezando por Hierro. Después, bloque 07. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -430,3 +434,4 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.20.0 | 2026-12-06 | Avance del bloque 05: instalación instantánea y gratuita; depósitos llenos en naves nuevas; transporte instantáneo con coste incluido en compra; traslado inmediato al vender nave activa; inventarios individuales y almacén natal limitado con recuperación de carga y pérdida del exceso al vender; venta con componentes instalados y prohibición de reducir capacidad bajo el contenido actual. Catálogos y precisiones pendientes. |
 | 0.21.0 | 2026-12-06 | Avance del bloque 05: hangar ampliable en diez niveles, nave activa incluida en capacidad, ampliación presencial instantánea por créditos y recursos; estética racial y bloqueo de compras sin plaza. Consulta remota de almacén, transferencias presenciales, recuperación ordenada de carga y venta con combustible en depósitos, sustitución sin espacio y exención de transporte natal. Confirmación de diez huecos, armamento único, escudo antes del blindaje/casco, variantes y disponibilidad variable; catálogo funcional propuesto, valores pendientes. |
 | 0.22.0 | 2026-12-06 | Validación del catálogo funcional: componentes sencillos sin variantes, motores especializados, equipamiento básico universal idéntico, cinco categorías de talleres, existencias finitas y reposición nocturna, sin desgaste. Catálogo de naves con diferencias moderadas por fabricante, códigos, imágenes estáticas y sin personalización v1. Humanos 6/6 en GitHub; Nexari nombres 6/6 aprobados e imagen Nexus aprobada (7/36 total). Nuevo catálogo gráfico y guía de continuidad; próxima imagen NX-02 Vector. Copia completa de los Markdown, sin imágenes ni cambios en GitHub. |
+| 0.23.0 | 2026-12-06 | Cierre del bloque 05: 36 naves jugables y 5 Nul, 41 PNG aprobados y presentes en GitHub. Bloque 06: catálogo de 25 recursos, rareza, dificultad, reservas compartidas, reset diario, extracción aleatoria oculta con reserva y máximo cinco minutos; parámetros iniciales aprobados. Archivo personal de 50 vestigios, 1 % sin repetidos, sin carga ni recompensas adicionales; textos redactados para revisión. Nuevo resources.md y lore/fragments.md, actualización de continuidad; imágenes de recursos pendientes. ZIP acumulativo con 26 Markdown. |

@@ -22,7 +22,7 @@
 
 ## Sistema natal: Sol
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Sol](../../celestial-bodies.md#sol). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Sol](../../celestial-bodies.md#sol). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
@@ -30,6 +30,7 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 - [Ilustración representativa](images/civilization.png).
 - Avatares individuales: [avatar-01.png](avatars/avatar-01.png), [avatar-02.png](avatars/avatar-02.png), [avatar-03.png](avatars/avatar-03.png), [avatar-04.png](avatars/avatar-04.png), [avatar-05.png](avatars/avatar-05.png), [avatar-06.png](avatars/avatar-06.png).
 
+
 ## Catálogo de naves
 
-Los seis modelos y sus imágenes están aprobados y sus archivos se han comprobado en GitHub. Véase [catálogo humano](../../ship-catalog.md#humanos). Las prestaciones numéricas permanecen pendientes.
+Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#3-humanos). Las prestaciones numéricas permanecen pendientes.

@@ -28,10 +28,14 @@ La aparición de los Nul interrumpió rutas de suministro y aisló numerosas ins
 
 ## Sistema natal: Thalassa
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Thalassa](../../celestial-bodies.md#thalassa). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; los recursos concretos se definirán en el bloque 06.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Thalassa](../../celestial-bodies.md#thalassa). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
 - Seis avatares individuales, comprobados en el árbol de GitHub: [Avatar 01](avatars/avatar-01.png), [Avatar 02](avatars/avatar-02.png), [Avatar 03](avatars/avatar-03.png), [Avatar 04](avatars/avatar-04.png), [Avatar 05](avatars/avatar-05.png), [Avatar 06](avatars/avatar-06.png).
+
+## Catálogo de naves
+
+Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#6-aqualis). Las prestaciones numéricas permanecen pendientes.

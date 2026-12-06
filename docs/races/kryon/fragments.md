@@ -2,9 +2,11 @@
 
 [Volver a la ficha](race.md) · [Guía de lore](../../lore/README.md)
 
-**Estado:** catálogo pendiente de definición. Los ejemplos no son objetos definitivos ni hechos canónicos por sí mismos.
+El [catálogo único de vestigios](../../lore/fragments.md#kryon) recoge las seis entradas VH-031 a VH-036, redactadas para revisión editorial. No se mantienen copias independientes de sus textos. No son objetos de inventario.
 
-## Ejemplo: El último mensaje de un custodio
+## Material narrativo anterior (referencia, no entradas adicionales)
+
+### Ejemplo: El último mensaje de un custodio
 
 - Tipo propuesto: cristal de memoria.
 - Época: Gran Ruptura.

@@ -1,32 +1,33 @@
 # Catálogo de naves e identidad gráfica
 
-**Estado:** en curso · 6 de diciembre de 2026 · GDD v0.22.0.
+**Estado:** cerrado a nivel conceptual y gráfico · 6 de diciembre de 2026 · GDD v0.23.0.
 
 [Índice](README.md) · [Naves y equipamiento](ships-equipment.md) · [Continuidad](continuity.md)
 
 ## 1. Reglas y convenciones
 
-- 36 modelos iniciales jugables: seis clases por cada una de las seis civilizaciones jugables. Los Nul tienen un catálogo enemigo separado, de tamaño aún no acordado.
+- 36 modelos iniciales jugables: seis clases por cada una de las seis civilizaciones jugables. Cinco modelos enemigos Nul separados, no jugables, niveles de dificultad 1–5. Total: 41 modelos.
 - Cada modelo tendrá código estable, nombre comercial, clase, fabricante racial, descripción narrativa, imagen, integridad máxima del casco, multiplicadores y precio base. Los parámetros numéricos y nombres de componentes quedan pendientes; las ilustraciones no los determinan.
 - Se permiten pequeñas diferencias de prestaciones entre modelos de distintas civilizaciones de la misma clase. Las seis multipropósito iniciales son equivalentes antes de aplicar los modificadores raciales del personaje. Todas las razas pueden adquirir y utilizar modelos de las seis civilizaciones jugables y equiparlos con tecnología universal.
 - Imagen estática común a todas las naves del mismo modelo; los componentes no modifican su apariencia. Sin cambio de color ni personalización visual en v1. Los elementos visibles (p. ej., cañones dobles, módulos y extractores) son parte del arte y no añaden huecos ni restricciones de equipamiento.
 - Archivo: `docs/races/<raza>/ships/<codigo-en-minusculas>.png`. PNG cuadrado, resolución objetivo 1024 × 1024; no se exige redimensionar los originales ahora ni se asegura que los archivos existentes tengan esa resolución. Mantener originales; preparar versiones optimizadas para producción más adelante.
-- Código independiente del nombre comercial y del nombre personalizado de cada nave. Prefijos confirmados: HU, NX; VK, AQ, EL y KR son propuestas para las otras razas. Prefijo Nul pendiente.
+- Código independiente del nombre comercial y del nombre personalizado de cada nave. Prefijos confirmados: HU, NX, VK, AQ, EL, KY, NL.
 - Flujo gráfico acordado: el asistente redacta un prompt de texto para un modelo; el usuario lo introduce en un turno de generación de imagen, valida o solicita cambios, guarda el PNG y lo sube personalmente al repositorio. No generar imagen cuando solo solicita el prompt. No rehacer diseños aprobados sin petición.
 
 ## 2. Estado gráfico
 
-| Civilización | Nombres aprobados | Imágenes aprobadas | PNG verificados en GitHub |
-|---|---:|---:|---:|
-| Humanos | 6/6 | 6/6 | 6/6 |
-| Nexari | 6/6 | 1/6 | 0/6 (Nexus pendiente de confirmar subida) |
-| Varkhan | 0/6 | 0/6 | 0/6 |
-| Aqualis | 0/6 | 0/6 | 0/6 |
-| Elyth | 0/6 | 0/6 | 0/6 |
-| Kryon | 0/6 | 0/6 | 0/6 |
-| Total jugable | 12/36 | 7/36 | 6/36 |
+| Civilización | Nombres e imágenes aprobados | PNG presentes en GitHub |
+|---|---:|---:|
+| Humanos | 6/6 | 6/6 |
+| Nexari | 6/6 | 6/6 |
+| Varkhan | 6/6 | 6/6 |
+| Aqualis | 6/6 | 6/6 |
+| Elyth | 6/6 | 6/6 |
+| Kryon | 6/6 | 6/6 |
+| Nul | 5/5 | 5/5 |
+| Total | 41/41 | 41/41 |
 
-La última comprobación del repositorio corresponde al commit `37529b918357bb673da8484c373892a6e4a75a0a`. La imagen NX-01 fue aprobada y guardada después de dicha revisión. Faltan 29 imágenes jugables por aprobar, más las naves enemigas Nul. No confundir aprobación con subida ni con equilibrio jugable completado.
+Comprobado en el árbol de `main` (`08ee9c7a0810af8e264295a748fdfca109fd1b33`, 6 de diciembre de 2026): las 41 rutas PNG existen. No se han inspeccionado las dimensiones ni el contenido visual remoto de cada archivo. El usuario aprobó todas las imágenes individualmente y confirmó su subida. Las descripciones siguientes son resúmenes artísticos, no estadísticas ni especificaciones de combate.
 
 ## 3. Humanos
 
@@ -47,33 +48,95 @@ La Centinela tiene un único hueco de armamento como todas las naves, aunque en 
 
 ## 4. Nexari
 
-[Ficha racial](races/nexari/race.md)
+[Ficha racial](races/nexari/race.md) · [Imágenes](races/nexari/ships/)
 
-**Dirección artística aprobada:** seres sintéticos conscientes; diseño mecánico más limpio y geométrico que el humano, simetría precisa, formas angulares y hexagonales, paneles de metal frío, núcleos energéticos visibles, sensores y luces cian o azul pálido, menos piezas industriales expuestas. Sin cabinas acristaladas convencionales: módulos de control y visores sensoriales integrados, sin restringir el uso de la nave a los Nexari. No parecer biológica, orgánica, cristalina ni Nul. Paleta de los prompts: gris `#8C9EAE`, plata `#DCE5EC`, grafito `#232A32`, cian `#7EE7F2`, azul pálido `#B8ECFF`.
+**Identidad visual:** Geometría hexagonal precisa, metal frío, cian, sin cabina convencional. Paleta empleada: `#8C9EAE #DCE5EC #232A32 #7EE7F2 #B8ECFF`.
 
-| Código | Nombre aprobado | Clase | Estado de imagen | Archivo previsto |
+| Código | Nombre | Clase | Identidad visual | PNG |
 |---|---|---|---|---|
-| NX-01 | Nexus | Multipropósito | Aprobada y guardada por el usuario | `races/nexari/ships/nx-01.png` |
-| NX-02 | Vector | Exploración | Siguiente prompt, aún no redactado | `races/nexari/ships/nx-02.png` |
-| NX-03 | Ferrum | Minería | Pendiente | `races/nexari/ships/nx-03.png` |
-| NX-04 | Helix | Recolección de gases | Pendiente | `races/nexari/ships/nx-04.png` |
-| NX-05 | Matrix | Transporte | Pendiente | `races/nexari/ships/nx-05.png` |
-| NX-06 | Praetor | Combate | Pendiente | `races/nexari/ships/nx-06.png` |
+| NX-01 | Nexus | Multipropósito | Compacta, núcleo cian, visor sensorial frontal y propulsores cilíndricos. | [nx-01.png](races/nexari/ships/nx-01.png) |
+| NX-02 | Vector | Exploración | Fuselaje angular alargado y sensores de exploración. | [nx-02.png](races/nexari/ships/nx-02.png) |
+| NX-03 | Ferrum | Minería | Emisores hexagonales de extracción mineral. | [nx-03.png](races/nexari/ships/nx-03.png) |
+| NX-04 | Helix | Recolección de gases | Colectores hexagonales y depósitos de presión encapsulados. | [nx-04.png](races/nexari/ships/nx-04.png) |
+| NX-05 | Matrix | Transporte | Contenedores poligonales en estructura de panal. | [nx-05.png](races/nexari/ships/nx-05.png) |
+| NX-06 | Praetor | Combate | Blindaje oscuro, escudo hexagonal y energía cian. | [nx-06.png](races/nexari/ships/nx-06.png) |
 
-**Nexus, referencia visual aprobada:** nave generalista compacta con geometría simétrica, placas plata/grafito, dos grandes propulsores cilíndricos cian, núcleo energético visible en el centro del fuselaje, extensiones laterales funcionales y visor sensorial frontal luminoso en lugar de cabina acristalada. Acabado metálico limpio y tecnológico. Guardada por el usuario tras la última revisión de GitHub. Próxima acción: redactar el prompt de Vector, utilizando Nexus como referencia de familia, con silueta más alargada, estilizada y especializada en exploración de largo alcance; esta descripción de Vector es una dirección de diseño para desarrollar, no una imagen ya aprobada.
+## 5. Varkhan
 
-## 5. Familias restantes
+[Ficha racial](races/varkhan/race.md) · [Imágenes](races/varkhan/ships/)
 
-Las direcciones visuales generales se mantienen como base de trabajo; sus nombres y modelos concretos no están aprobados todavía.
+**Identidad visual:** Blindaje robusto de placas superpuestas, cobre y bronce, motores ámbar; mecánica no biológica. Paleta empleada: `#CE8753 #854B35 #302820 #A49B8F #FFAD42 #FFD58A`.
 
-| Civilización | Dirección visual |
-|---|---|
-| Varkhan | Robusta, acorazada, agresiva, formas angulares, cobre y bronce. |
-| Aqualis | Fluida, aerodinámica, formas inspiradas en vida marina, tecnología anfibia, turquesa. |
-| Elyth | Ligera, elegante, estilizada, tonos violetas, tecnología de exploración. |
-| Kryon | Geometrías minerales y cristalinas, dorados, estructuras sólidas; identidad distinta a metal Nexari. |
-| Nul | Mecánica oscura, formas angulares amenazantes, núcleos rojos, sin cabina reconocible. No jugables. |
+| Código | Nombre | Clase | Identidad visual | PNG |
+|---|---|---|---|---|
+| VK-01 | Kargan | Multipropósito | Multipropósito robusta y acorazada. | [vk-01.png](races/varkhan/ships/vk-01.png) |
+| VK-02 | Rakhon | Exploración | Exploradora angular y estilizada. | [vk-02.png](races/varkhan/ships/vk-02.png) |
+| VK-03 | Durgath | Minería | Perforadoras cónicas y robustos brazos extractores. | [vk-03.png](races/varkhan/ships/vk-03.png) |
+| VK-04 | Sarthak | Recolección de gases | Colectores trapezoidales y depósitos gaseosos. | [vk-04.png](races/varkhan/ships/vk-04.png) |
+| VK-05 | Ghorvan | Transporte | Carguero pesado y acorazado. | [vk-05.png](races/varkhan/ships/vk-05.png) |
+| VK-06 | Drakhar | Combate | Silueta de lanza, blindaje y grandes cañones. | [vk-06.png](races/varkhan/ships/vk-06.png) |
 
-## 6. Plantilla reutilizable para prompts
+## 6. Aqualis
+
+[Ficha racial](races/aqualis/race.md) · [Imágenes](races/aqualis/ships/)
+
+**Identidad visual:** Geometrías hidrodinámicas, nacarado turquesa e iluminación verde; tecnología no orgánica. Paleta empleada: `#4DAAA0 #A6D9D3 #173C49 #E0EAE5 #62F5BC #B9FFE2`.
+
+| Código | Nombre | Clase | Identidad visual | PNG |
+|---|---|---|---|---|
+| AQ-01 | Nereon | Multipropósito | Forma inspirada en manta, multipropósito. | [aq-01.png](races/aqualis/ships/aq-01.png) |
+| AQ-02 | Ondaris | Exploración | Silueta alargada inspirada en delfín. | [aq-02.png](races/aqualis/ships/aq-02.png) |
+| AQ-03 | Abyssal | Minería | Pinzas articuladas de extracción inspiradas en crustáceos. | [aq-03.png](races/aqualis/ships/aq-03.png) |
+| AQ-04 | Thalor | Recolección de gases | Tomas de captación semejantes a branquias, depósitos verdes translúcidos. | [aq-04.png](races/aqualis/ships/aq-04.png) |
+| AQ-05 | Pelagos | Transporte | Carguero ovalado inspirado en cetáceos, carga opaca. | [aq-05.png](races/aqualis/ships/aq-05.png) |
+| AQ-06 | Leviathan | Combate | Silueta de tiburón/orca, blindaje oceánico oscuro. | [aq-06.png](races/aqualis/ships/aq-06.png) |
+
+## 7. Elyth
+
+[Ficha racial](races/elyth/race.md) · [Imágenes](races/elyth/ships/)
+
+**Identidad visual:** Arcos y geometría astronómica, plata y violeta, sensores y grabados celestes. Paleta empleada: `#A283CB #DED2EF #352A49 #D9DDE4 #BFC7D6 #C7A6FF`.
+
+| Código | Nombre | Clase | Identidad visual | PNG |
+|---|---|---|---|---|
+| EL-01 | Astra | Multipropósito | Multipropósito de geometría celeste. | [el-01.png](races/elyth/ships/el-01.png) |
+| EL-02 | Altheon | Exploración | Exploradora esbelta de aspecto astronómico. | [el-02.png](races/elyth/ships/el-02.png) |
+| EL-03 | Sideris | Minería | Brazos circulares de extracción óptica. | [el-03.png](races/elyth/ships/el-03.png) |
+| EL-04 | Nebularis | Recolección de gases | Colectores tipo telescopio y depósitos de gas violeta. | [el-04.png](races/elyth/ships/el-04.png) |
+| EL-05 | Celestium | Transporte | Carga opaca suspendida en estructuras de anillos orbitales. | [el-05.png](races/elyth/ships/el-05.png) |
+| EL-06 | Eclipse | Combate | Arcos acorazados en media luna y cañones gemelos. | [el-06.png](races/elyth/ships/el-06.png) |
+
+## 8. Kryon
+
+[Ficha racial](races/kryon/race.md) · [Imágenes](races/kryon/ships/)
+
+**Identidad visual:** Piedra facetada, materiales minerales, cristal dorado y vetas luminosas, sin magia. Paleta empleada: `#C0A054 #E5D2A0 #514333 #343538 #FFD76A #FFF0B5`.
+
+| Código | Nombre | Clase | Identidad visual | PNG |
+|---|---|---|---|---|
+| KY-01 | Lithon | Multipropósito | Multipropósito compacta de aspecto mineral. | [ky-01.png](races/kryon/ships/ky-01.png) |
+| KY-02 | Prismaris | Exploración | Proa prismática y alargada. | [ky-02.png](races/kryon/ships/ky-02.png) |
+| KY-03 | Terrak | Minería | Grandes cabezales de perforación de agregados cristalinos. | [ky-03.png](races/kryon/ships/ky-03.png) |
+| KY-04 | Auroris | Recolección de gases | Colectores facetados, láminas cristalinas, depósitos dorados translúcidos. | [ky-04.png](races/kryon/ships/ky-04.png) |
+| KY-05 | Monolith | Transporte | Grandes módulos monolíticos de carga opaca. | [ky-05.png](races/kryon/ships/ky-05.png) |
+| KY-06 | Bastion | Combate | Silueta defensiva de escudo, blindaje macizo y cañones gemelos. | [ky-06.png](races/kryon/ships/ky-06.png) |
+
+## 9. Nul
+
+[Ficha racial](races/_nul/race.md) · [Imágenes](races/_nul/ships/)
+
+**Identidad visual:** mecánica oscura, placas angulares negras mate y grafito, núcleos carmesí, sin ventanas, piloto identificable, emblemas ni elementos orgánicos. Paleta `#D35A55 #842F39 #14151B #30323A #FF303F #FF8A8A`. Las denominaciones son identificaciones externas; no se presupone que los Nul las utilicen. Cinco modelos enemigos, con dificultad creciente por sistema. No se compran ni se pilotan en v1.
+
+| Código | Nombre | Tipo | Nivel | Identidad visual | PNG |
+|---|---|---|---:|---|---|
+| NL-01 | Specter | Interceptor | 1 | Estrecha, dos cuchillas, núcleo pequeño, emisores y propulsores. | [nl-01.png](races/_nul/ships/nl-01.png) |
+| NL-02 | Stalker | Cazador | 2 | Cuatro estructuras afiladas, cañones mayores, núcleo rojo. | [nl-02.png](races/_nul/ships/nl-02.png) |
+| NL-03 | Ravager | Destructor | 3 | Punta de flecha fragmentada ancha, blindaje pesado, dos núcleos y cuatro cañones en el concepto artístico. | [nl-03.png](races/_nul/ships/nl-03.png) |
+| NL-04 | Oblivion | Acorazado | 4 | Fortaleza móvil, capas de blindaje superpuestas, tres núcleos y seis cañones en el concepto artístico. | [nl-04.png](races/_nul/ships/nl-04.png) |
+| NL-05 | Extinction | Aniquilador | 5 | Arquitectura envolvente colosal, núcleo central gigante, núcleos secundarios y emisor frontal. | [nl-05.png](races/_nul/ships/nl-05.png) |
+
+La progresión de tamaño visual no fija medidas físicas, estadísticas, ataques especiales ni número real de armas. Se mantienen los temporizadores individuales y comportamiento aprobados. Asignación de niveles a sistemas, tiempos, daños, derrota y recompensas detalladas se definen en bloque 11.
+
+## 10. Plantilla reutilizable para prompts
 
 Redactar en español, un modelo por turno. Incluir: videojuego Void Universe, código, nombre comercial, civilización y clase; diseño general y silueta; identidad racial y diferencias respecto a modelos anteriores; paleta y materiales; detalles funcionales visibles; estilo semirrealista cinematográfico detallado, iluminación profesional de estudio; requisitos y exclusiones específicos de clase y raza. Mantener composición cuadrada 1:1, una sola nave completa, vista elevada de tres cuartos con parte delantera orientada hacia la esquina inferior derecha, aproximadamente 85 % del espacio, margen alrededor de silueta, fondo oscuro neutro grafito con degradado sutil, sin escenarios, planetas, estrellas, plataformas, otras naves, texto, marcos ni interfaz. No introducir características jugables nuevas en los prompts. Guardar según código y validar cada imagen antes de continuar.

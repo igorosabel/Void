@@ -2,9 +2,11 @@
 
 [Volver a la ficha](race.md) · [Guía de lore](../../lore/README.md)
 
-**Estado:** catálogo pendiente de definición. Los ejemplos no son objetos definitivos ni hechos canónicos por sí mismos.
+El [catálogo único de vestigios](../../lore/fragments.md#nul) recoge las seis entradas VH-037 a VH-042, redactadas para revisión editorial. No se mantienen copias independientes de sus textos. No son objetos de inventario.
 
-## Ejemplos de testimonios recuperados
+## Material narrativo anterior (referencia, no entradas adicionales)
+
+### Ejemplos de testimonios recuperados
 
 
 - Registro técnico Nexari: «La estructura dañada comenzó a recomponerse sin asistencia externa. No encontramos indicios de un piloto. Eso no significa que no hubiera alguien a bordo».

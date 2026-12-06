@@ -2,6 +2,4 @@
 
 [Volver a la ficha](race.md) · [Guía de lore](../../lore/README.md)
 
-**Estado:** catálogo pendiente de definición. Los ejemplos no son objetos definitivos ni hechos canónicos por sí mismos.
-
-Aún no se han redactado fragmentos específicos para este catálogo.
+El [catálogo único de vestigios](../../lore/fragments.md#varkhan) recoge las seis entradas VH-013 a VH-018, redactadas para revisión editorial. No se mantienen copias independientes de sus textos. No son objetos de inventario.
