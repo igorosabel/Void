@@ -4,14 +4,14 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.21.0 |
+| Versión del documento | 0.22.0 |
 | Fecha | 6 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 05 — Naves y equipamiento (en curso) |
+| Bloque actual | 05 — Naves y equipamiento (catálogo gráfico: siguiente NX-02 Vector) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
-Este documento es la fuente de continuidad del diseño de Void Universe. Se actualizará a medida que se acuerden nuevas decisiones. No constituye todavía una especificación completa ni un plan de implementación.
+Este documento es la fuente de continuidad del diseño de Void Universe. Se actualizará a medida que se acuerden nuevas decisiones. No constituye todavía una especificación completa ni un plan de implementación. Para retomar el trabajo en otra conversación, véase [Continuidad del proyecto](continuity.md).
 
 **Convenciones:** una decisión confirmada es un acuerdo de diseño vigente; una propuesta es una idea todavía no aprobada; una cuestión pendiente requiere definición posterior. Los ejemplos y valores ilustrativos no constituyen reglas del juego. Las decisiones del proyecto anterior no se incorporan automáticamente.
 
@@ -180,7 +180,7 @@ Las naves inactivas se guardan en un hangar personal seguro situado en el planet
 - El juego contará con recursos minerales y gaseosos.
 - No habrá experiencia del personaje.
 
-Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso, rescate de emergencia de una hora al planeta natal sin combustible, y navegación con consumo por distancia; los combustibles se denominan Veltrio y Astralio; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles, logros ni clasificaciones.
+Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso, rescate de emergencia de una hora al planeta natal sin combustible, y navegación con consumo por distancia; los combustibles se denominan Veltrio y Astralio; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles de experiencia del personaje, logros ni clasificaciones; sí los diez niveles del hangar como progresión patrimonial.
 
 ### 2.10. Séptima civilización: los Nul
 
@@ -311,6 +311,10 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 - Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
 - La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
 
+### 3.5. Catálogo gráfico de naves (en curso)
+
+36 modelos jugables previstos, seis por civilización. Siete diseños aprobados: los seis Humanos y NX-01 Nexus. Seis archivos humanos verificados en GitHub; Nexus guardada por el usuario y pendiente de confirmar subida. Los nombres de los seis modelos Nexari están aprobados. El catálogo y la guía de generación se conservan en [ship-catalog.md](ship-catalog.md). Nul no jugable; cantidad de modelos enemigos pendiente. Las imágenes no representan componentes instalados ni cambian por equipamiento; sin personalización visual en v1. Convención: `docs/races/<raza>/ships/<codigo-en-minusculas>.png`, formato cuadrado y resolución objetivo 1024 × 1024, originales conservados; optimización de producción diferida.
+
 ## 4. Índice provisional de bloques conceptuales
 
 La siguiente organización es una propuesta de trabajo, no una lista cerrada de funcionalidades aprobadas ni de hitos de implementación.
@@ -321,7 +325,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
 | 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
 | 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Cerrado a nivel conceptual |
-| 05 | [Naves y equipamiento](ships-equipment.md) | En curso; mecánicas generales y niveles de hangar aprobados; catálogo funcional en definición y modelos pendientes |
+| 05 | [Naves y equipamiento](ships-equipment.md) | En curso; mecánicas generales, hangar y catálogo funcional aprobados; [catálogo gráfico](ship-catalog.md) 7/36, siguiente NX-02 Vector |
 | 06 | Recursos y extracción | Pendiente |
 | 07 | Inventarios y almacenamiento | Pendiente |
 | 08 | Economía y comercio | Pendiente |
@@ -334,7 +338,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 15 | Interfaz y experiencia de usuario | Pendiente |
 | 16 | Administración y equilibrio | Pendiente |
 
-Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna, existencias de NPC y combates automáticos por rondas son antecedentes para debatir, no acuerdos vigentes de Void Universe. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
+Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05); el alcance y parámetros de otros comerciantes quedan para el bloque 08. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
 
 ## 5. Fases del proyecto
 
@@ -352,13 +356,13 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. En la revisión del frontend (rama `main`, commit `a5b09b7ac0f303f1419363966c49a491b616a28a`) se comprobó la documentación v0.17.0: 21 Markdown y 30 PNG, ningún `.gitkeep`, seis avatares individuales de Humanos y seis de Aqualis, cuatro lienzos pendientes de recorte, siete emblemas y siete ilustraciones. Los trece documentos del ZIP v0.17.0 coinciden con los blobs del repositorio. La v0.18.0 actualiza esa base sin modificar GitHub; el usuario la incorporará. No se ha revisado el backend ni las dimensiones o contenido visual de los PNG en esta revisión. No es necesario recuperar el código anterior. La v0.19.0 parte del ZIP v0.18.0, cuya subida aún no ha confirmado el usuario; la v0.20.0 parte del ZIP v0.19.0. La v0.21.0 parte del ZIP v0.20.0; las versiones son acumulativas y no implican cambios en GitHub ni una nueva revisión del repositorio.
+El usuario decidió vaciar los repositorios para empezar de cero. Última revisión del frontend: rama `main`, commit `37529b918357bb673da8484c373892a6e4a75a0a` («Documentación actualizada - 0.21», 6 de diciembre de 2026), precedido por `b174bbc53b1a9743c864d55584a4f2c17d461926` («Naves de los humanos»). Árbol comprobado: 58 archivos (22 Markdown y 36 PNG), sin `.gitkeep`. Los 14 documentos del ZIP v0.21.0 coinciden byte a byte con los blobs de esa revisión; los ocho Markdown narrativos restantes se recuperan de la v0.11.0 y se verifica su coincidencia con esos mismos blobs. Las seis imágenes humanas `hu-01.png`–`hu-06.png` constan en GitHub; se verificaron nombres, tamaños y hashes distintos, no dimensiones ni contenido visual. El usuario ha aprobado y guardado la NX-01 Nexus posteriormente; su subida no está confirmada. La v0.22.0 es una copia completa de la documentación Markdown, sin PNG; no modifica GitHub ni presupone una nueva revisión del backend. Los archivos históricos se preservan; no se recupera código anterior.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. Desde v0.22.0, `docs/ship-catalog.md` registra los modelos y sus imágenes, y `docs/continuity.md` el punto de reanudación. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
 
 ```text
 docs/
@@ -368,6 +372,8 @@ docs/
   celestial-bodies.md
   time-actions-navigation.md
   ships-equipment.md
+  ship-catalog.md
+  continuity.md
   lore/
     README.md
     history.md
@@ -377,6 +383,7 @@ docs/
       fragments.md
       images/
       avatars/
+      ships/
     nexari/   (misma estructura)
     varkhan/  (misma estructura)
     aqualis/  (misma estructura)
@@ -386,6 +393,7 @@ docs/
       race.md
       fragments.md
       images/
+      ships/ (cuando se diseñen sus naves)
 ```
 
 La copia maestra se mantiene en el frontend. Se incrementará su versión y su historial al aprobar cambios relevantes, incluso si afectan a un archivo separado. Se utilizarán enlaces relativos. Las carpetas de imágenes y avatares ya contienen recursos y no necesitan `.gitkeep`; se ha comprobado su eliminación. Son recursos de diseño, no todavía rutas de producción. No se crea una carpeta de avatares Nul.
@@ -394,7 +402,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cuatro lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está en curso: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Próximo paso: validar el catálogo funcional de componentes y diseñar los modelos; véase [ships-equipment.md](ships-equipment.md). El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está en curso: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo humano completo y Nexus aprobada; siguiente prompt: NX-02 Vector. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -421,3 +429,4 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.19.0 | 2026-12-06 | Avance del bloque 05: seis clases y 36 modelos raciales; tecnología universal sin fabricantes raciales de componentes; diez huecos comunes, multiplicadores de modelo, cinco categorías, hangar natal ilimitado y taller personal, compraventa y excepciones al cambio de nave, sin daño individual de componentes. Nuevo ships-equipment.md; transacciones y catálogo pendientes. |
 | 0.20.0 | 2026-12-06 | Avance del bloque 05: instalación instantánea y gratuita; depósitos llenos en naves nuevas; transporte instantáneo con coste incluido en compra; traslado inmediato al vender nave activa; inventarios individuales y almacén natal limitado con recuperación de carga y pérdida del exceso al vender; venta con componentes instalados y prohibición de reducir capacidad bajo el contenido actual. Catálogos y precisiones pendientes. |
 | 0.21.0 | 2026-12-06 | Avance del bloque 05: hangar ampliable en diez niveles, nave activa incluida en capacidad, ampliación presencial instantánea por créditos y recursos; estética racial y bloqueo de compras sin plaza. Consulta remota de almacén, transferencias presenciales, recuperación ordenada de carga y venta con combustible en depósitos, sustitución sin espacio y exención de transporte natal. Confirmación de diez huecos, armamento único, escudo antes del blindaje/casco, variantes y disponibilidad variable; catálogo funcional propuesto, valores pendientes. |
+| 0.22.0 | 2026-12-06 | Validación del catálogo funcional: componentes sencillos sin variantes, motores especializados, equipamiento básico universal idéntico, cinco categorías de talleres, existencias finitas y reposición nocturna, sin desgaste. Catálogo de naves con diferencias moderadas por fabricante, códigos, imágenes estáticas y sin personalización v1. Humanos 6/6 en GitHub; Nexari nombres 6/6 aprobados e imagen Nexus aprobada (7/36 total). Nuevo catálogo gráfico y guía de continuidad; próxima imagen NX-02 Vector. Copia completa de los Markdown, sin imágenes ni cambios en GitHub. |

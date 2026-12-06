@@ -1,8 +1,10 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.21.0 · 6 de diciembre de 2026.
+**Versión del conjunto:** 0.22.0 · 6 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
+
+[Continuidad del proyecto](continuity.md) — punto exacto de reanudación, decisiones y pendientes.
 
 [Historia común](lore/history.md) · [Guía y catálogo de vestigios](lore/README.md)
 
@@ -12,14 +14,16 @@
 
 [Tiempo, acciones y navegación — bloque 04](time-actions-navigation.md) — tiempo persistente, acción individual, exploración temporal, pantalla Sistema, navegación orbital, combustible, cancelación, rutas y notificaciones (cerrado a nivel conceptual; incluye Veltrio, Astralio y rescate de emergencia).
 
-[Naves y equipamiento — bloque 05](ships-equipment.md) — clases, modelos, tecnología universal, componentes, hangar natal ampliable en diez niveles, almacén de mercancías y compraventa (en curso).
+[Naves y equipamiento — bloque 05](ships-equipment.md) — clases, modelos, tecnología universal, componentes, hangar natal ampliable en diez niveles, almacén de mercancías, compraventa, componentes y talleres con reposición nocturna (en curso).
+
+[Catálogo de naves e identidad gráfica](ship-catalog.md) — 7/36 imágenes aprobadas; Humanos completo, Nexari en curso. Siguiente: NX-02 Vector.
 
 ## Civilizaciones
 
 | Raza | Ficha | Vestigios | Recursos |
 |---|---|---|---|
-| Humanos | [Ficha](races/humans/race.md) | [Fragmentos](races/humans/fragments.md) | [Imágenes](races/humans/images/) · [Avatares](races/humans/avatars/) |
-| Nexari | [Ficha](races/nexari/race.md) | [Fragmentos](races/nexari/fragments.md) | [Imágenes](races/nexari/images/) · [Avatares](races/nexari/avatars/) |
+| Humanos | [Ficha](races/humans/race.md) | [Fragmentos](races/humans/fragments.md) | [Imágenes](races/humans/images/) · [Avatares](races/humans/avatars/) · [Naves](races/humans/ships/) |
+| Nexari | [Ficha](races/nexari/race.md) | [Fragmentos](races/nexari/fragments.md) | [Imágenes](races/nexari/images/) · [Avatares](races/nexari/avatars/) · [Catálogo Nexari](ship-catalog.md#nexari) |
 | Varkhan | [Ficha](races/varkhan/race.md) | [Fragmentos](races/varkhan/fragments.md) | [Imágenes](races/varkhan/images/) · [Avatares](races/varkhan/avatars/) |
 | Aqualis | [Ficha](races/aqualis/race.md) | [Fragmentos](races/aqualis/fragments.md) | [Imágenes](races/aqualis/images/) · [Avatares](races/aqualis/avatars/) |
 | Elyth | [Ficha](races/elyth/race.md) | [Fragmentos](races/elyth/fragments.md) | [Imágenes](races/elyth/images/) · [Avatares](races/elyth/avatars/) |
@@ -31,5 +35,6 @@
 - Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02, 03, 04 y 05 se conserva en `universe.md`, `celestial-bodies.md`, `time-actions-navigation.md` y `ships-equipment.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
 - En `fragments.md` se conservan los textos coleccionables y su estado editorial. No confundir un rumor con un hecho aprobado.
 - `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Comprobado en GitHub: Humanos y Aqualis ya tienen sus seis archivos individuales; las otras cuatro razas tienen su colección aprobada en `avatar-lienzo.png`, pendiente de recorte por el usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Se ha comprobado que no quedan `.gitkeep` en el repositorio. La resolución efectiva de los PNG no se ha verificado en esta revisión.
+- `ships/` almacena PNG cuadrados por código de modelo en minúsculas (resolución objetivo 1024 × 1024). Los seis PNG Humanos están comprobados en GitHub; NX-01 aprobada y guardada por el usuario, subida pendiente de comprobar. Véase [catálogo](ship-catalog.md).
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
 - El usuario es quien incorpora y publica los archivos en los repositorios. Los 50 diseños gráficos iniciales están aprobados; todavía no hay código de juego en esta fase.

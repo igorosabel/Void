@@ -1,6 +1,6 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.18.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.22.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 

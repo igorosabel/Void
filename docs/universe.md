@@ -1,6 +1,6 @@
 # Bloque 02 — Universo y generación procedural
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.18.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.22.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Historia común](lore/history.md)
 

@@ -29,3 +29,7 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
 - [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
+
+## Catálogo de naves
+
+Nombres y dirección artística de los seis modelos aprobados. NX-01 Nexus aprobada y guardada por el usuario; subida pendiente de comprobar. Véase [catálogo Nexari](../../ship-catalog.md#nexari). Siguiente modelo: NX-02 Vector.

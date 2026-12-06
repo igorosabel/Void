@@ -1,6 +1,6 @@
 # Bloque 05 — Naves y equipamiento
 
-**Estado:** en curso · 6 de diciembre de 2026 · GDD v0.21.0.
+**Estado:** en curso · 6 de diciembre de 2026 · GDD v0.22.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -21,12 +21,12 @@ Se aprueban seis clases de nave: todas pueden realizar cualquier actividad para 
 
 - Cada una de las seis civilizaciones jugables tiene inicialmente un modelo de cada clase: 36 modelos. Cada modelo tendrá nombre, imagen, precio y características propias; el catálogo será ampliable. No se confunde clase funcional con modelo concreto ni con nave individual en propiedad.
 - Un jugador puede adquirir y utilizar modelos de cualquier civilización jugable. Las naves Nul son enemigas; no se contempla adquisición inicial por jugadores. Su catálogo se diseñará aparte.
-- La nave inicial es multipropósito de la raza del jugador; las seis variantes iniciales tienen características equivalentes antes de aplicar los modificadores raciales. Cada nave nueva se entrega con componentes básicos instalados en los diez huecos. Se entrega con ambos depósitos completamente llenos (Veltrio y Astralio). Los créditos iniciales y estadísticas concretas siguen pendientes.
+- La nave inicial es multipropósito de la raza del jugador; las seis variantes iniciales tienen características equivalentes antes de aplicar los modificadores raciales. Cada nave nueva se entrega con exactamente los mismos diez componentes universales básicos de categoría I instalados, independientemente de su modelo y fabricante. Se entrega con ambos depósitos completamente llenos (Veltrio y Astralio). Los créditos iniciales y estadísticas concretas siguen pendientes.
 - Cada nave en propiedad conserva su nombre personalizable, modelo, componentes, combustible, daños e inventario. El nombre puede modificarse en cualquier momento; requisitos de nombre pendientes.
 
 ### 1.1. Identidad visual
 
-Los modelos tendrán identidad visual propia de su civilización, en coherencia con las fichas raciales. Direcciones artísticas propuestas para desarrollar: Humanos, funcionales y modulares, metal y azul; Nexari, geometría mecánica y cian; Varkhan, robustez y cobre; Aqualis, formas fluidas y turquesa; Elyth, formas ligeras y violeta; Kryon, geometría mineral y dorado; Nul, estructuras oscuras, angulares, sin cabina reconocible y núcleos rojos. Las referencias externas y esquemas usados en conversación no son recursos oficiales. Nombres, siluetas e imágenes definitivos por modelo pendientes.
+Los modelos tendrán identidad visual propia de su civilización, en coherencia con las fichas raciales. Direcciones artísticas propuestas para desarrollar: Humanos, funcionales y modulares, metal y azul; Nexari, geometría mecánica y cian; Varkhan, robustez y cobre; Aqualis, formas fluidas y turquesa; Elyth, formas ligeras y violeta; Kryon, geometría mineral y dorado; Nul, estructuras oscuras, angulares, sin cabina reconocible y núcleos rojos. Las referencias externas y esquemas usados en conversación no son recursos oficiales. Se aprueban diferencias moderadas de prestaciones entre modelos de distintas civilizaciones de una misma clase; las seis multipropósito iniciales mantienen prestaciones base equivalentes. Las naves usan imágenes estáticas prediseñadas por modelo; no se generan proceduralmente ni cambian de aspecto al sustituir componentes. No se incluye personalización cromática en v1. Códigos comerciales estables por modelo, imágenes PNG cuadradas de nave completa en tres cuartos sobre fondo oscuro neutro, sin textos ni interfaz. El [catálogo de modelos y arte](ship-catalog.md) es la referencia de nombres, imágenes, convenciones y estado de aprobación: Humanos completo (6/6), Nexari con nombres aprobados y Nexus aprobada (1/6); restantes pendientes. Las estadísticas y precios concretos no se fijan en las ilustraciones.
 
 ## 2. Características inherentes y componentes
 
@@ -53,9 +53,9 @@ Todas las naves tienen los mismos diez huecos: dos depósitos independientes, am
 
 Cinco categorías de calidad con posibles especializaciones dentro de cada una. Se propone la nomenclatura I (básica), II (mejorada), III (avanzada), IV (superior), V (excepcional). Un componente de categoría superior no tiene por qué superar a otro en todos los parámetros; por ejemplo, hipermotores orientados a velocidad, eficiencia o capacidad de salto. No son niveles ni requisitos de experiencia del personaje. La capacidad de salto sigue expresándose en conexiones enteras, con máximo inicial de tres según bloque 04. Se aprueba una disponibilidad comercial variable según el taller, con componentes más difíciles de encontrar para incentivar la exploración. La calidad no impone un único mejor componente en todas las prestaciones. Primero se definirán tipos y funciones, más adelante los nombres comerciales. Catálogo, precios, disponibilidad concreta y estadísticas definitivos pendientes. No hay fabricación ni refinado en v1.
 
-### 2.3. Propuesta de catálogo funcional (para validar)
+### 2.3. Catálogo funcional aprobado
 
-| Tipo | Estadísticas propuestas | Variantes orientativas |
+| Tipo | Estadísticas funcionales | Variantes |
 |---|---|---|
 | Motor de pulso | UA/s y unidades de Veltrio por UA | Equilibrado, rápido, eficiente |
 | Hipermotor | al/s, unidades de Astralio por al, conexiones por salto | Equilibrado, rápido, eficiente, salto múltiple |
@@ -68,11 +68,15 @@ Cinco categorías de calidad con posibles especializaciones dentro de cada una. 
 | Blindaje | Resistencia al daño del casco | Pendiente del bloque 11 |
 | Armamento | Capacidad ofensiva | Tecnologías y prestaciones, bloque 11 |
 
-Propuesta de propiedades comunes: identificador, nombre, descripción, imagen, tipo, categoría, precio base, espacio ocupado como carga y disponibilidad comercial. Se propone no introducir desgaste por uso, además de la ausencia ya aprobada de daños individuales de componentes. No se fijan valores, nombres comerciales, ni número de variantes por categoría. Los componentes de una única estadística podrían tener una progresión vertical; los de varias estadísticas, alternativas con compromisos entre prestaciones.
+Se confirman cinco categorías de capacidad o rendimiento creciente, sin variantes dentro de cada categoría, para los dos depósitos, almacenamiento y los dos extractores. Motor de pulso: variantes equilibrada, rápida y eficiente. Hipermotor: variantes equilibrada, rápida, eficiente y de salto múltiple. Se mantiene la capacidad máxima inicial de tres conexiones; distribución exacta de variantes por categoría, prestaciones y compromisos pendientes. No se establece un componente universalmente óptimo para todos los usos. Los diez componentes iniciales de categoría I son idénticos en todas las naves nuevas; sus estadísticas efectivas dependen del modelo y del personaje. No hay desgaste por uso, mantenimiento ni daños individuales de componentes. Solo se reparan los daños de la nave según las futuras reglas de combate. Propiedades comunes propuestas: identificador, nombre, descripción, imagen, tipo, categoría, precio base, espacio ocupado como carga y disponibilidad comercial. Los nombres comerciales, estadísticas numéricas y reglas específicas de escudo, blindaje y armamento quedan pendientes de sus respectivos bloques.
 
 ### 2.4. Compra, transporte e instalación
 
 Se pueden comprar componentes sin instalarlos, llevarlos como carga y utilizarlos posteriormente. Se permite conservar las piezas sustituidas, venderlas o montarlas en otra nave. Solo se instala o sustituye equipamiento en talleres, incluido el hangar personal. No se puede equipar desde cualquier ubicación solo por tener la pieza en el inventario. El hangar permite equipar otras naves propias allí almacenadas. La instalación o sustitución es instantánea y gratuita, tanto en talleres como en el hangar. No se permite sustituir un módulo de almacenamiento o un depósito si la capacidad efectiva resultante es inferior al contenido actual. Si el componente retirado no cabe, se permite venderlo al taller o cancelar la operación; en el hangar también se podrá utilizar el almacén si tiene capacidad. No se pierde automáticamente. No se ha aprobado un inventario ilimitado de piezas ni su volumen, peso o capacidad.
+
+### 2.5. Talleres y existencias (confirmado)
+
+Cinco categorías de talleres determinan la calidad máxima de los componentes que pueden comercializar: I hasta categoría I; II hasta II; III hasta III; IV hasta IV; V hasta V. No implica que todos ofrezcan todos los componentes de las categorías permitidas. Las existencias son finitas, compartidas entre jugadores y se reponen mediante una tarea recurrente nocturna. Se recupera expresamente la idea de reposición nocturna del proyecto anterior para limitar el aprovechamiento ilimitado de ofertas. No se fija hora, zona horaria, algoritmo de reposición, precios, cantidad por artículo ni tratamiento de compras/ventas concurrentes; se concretarán en comercio y diseño técnico. Los talleres natales de categoría I y mostrar la categoría de un taller en la cartografía son propuestas, no decisiones ratificadas. La aplicación de este principio a otros comerciantes NPC se desarrollará en el bloque 08 sin dar por aprobadas reglas específicas para todos sus inventarios.
 
 ## 3. Hangar personal y propiedad
 
@@ -101,6 +105,6 @@ Desde cualquier taller, independientemente de su ubicación, se permite vender u
 
 ## 5. Cuestiones pendientes antes de cerrar el bloque
 
-- Catálogo funcional de componentes: validar estadísticas, variantes por categoría, disponibilidad y propiedades generales; posteriormente nombres comerciales y valores concretos. Los daños individuales están descartados; el desgaste por uso no se ha acordado expresamente.
-- Definir catálogo de 36 modelos y naves Nul, nombres, imágenes, estadísticas y especializaciones; los valores de equilibrio se resolverán en los bloques 06, 08, 11 y 16.
-- Diferidos: capacidades de hangar desde nivel 3, costes en créditos y recursos, inventario de origen de los recursos para ampliar, orden de recuperación de carga y objetos indivisibles, tarifas y reventa, disponibilidad y reposición de talleres, garantía de recuperación económica del jugador rescatado sin créditos. Se concretarán en sus bloques correspondientes. No se incorpora fabricación ni refinado a v1.
+- Catálogo funcional de componentes aprobado; quedan nombres comerciales, propiedades de datos definitivas, variantes concretas por categoría y estadísticas numéricas. No hay desgaste ni daños individuales.
+- Completar [catálogo de naves](ship-catalog.md): 7/36 imágenes aprobadas, seis humanas en GitHub y NX-01 Nexus aprobada y guardada por el usuario, pendiente de verificar su subida. Siguiente imagen: NX-02 Vector (exploración). Nombres Humanos y Nexari aprobados. Modelos restantes y naves Nul pendientes; los valores de equilibrio se resolverán en los bloques 06, 08, 11 y 16.
+- Diferidos: capacidades de hangar desde nivel 3, costes en créditos y recursos, inventario de origen de los recursos para ampliar, orden de recuperación de carga y objetos indivisibles, tarifas y reventa, parámetros de existencias y reposición nocturna de talleres, garantía de recuperación económica del jugador rescatado sin créditos. Se concretarán en sus bloques correspondientes. No se incorpora fabricación ni refinado a v1.

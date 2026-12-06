@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.21.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.22.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 

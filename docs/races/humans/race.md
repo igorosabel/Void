@@ -16,7 +16,7 @@
 
 **Relaciones confirmadas:** aliados Nexari; enemigos Aqualis; neutrales Varkhan, Elyth y Kryon; hostilidad común hacia los Nul.
 
-**Modificadores de trabajo:** ventaja comercial (compra y venta a NPC) y menor eficiencia energética. Si se incorporan consumo de energía o combustible, la penalización podría expresarse mediante mayor consumo; en caso contrario deberá reconsiderarse. No hay porcentajes aprobados ni un sistema de combustible aprobado.
+**Modificadores de trabajo:** ventaja comercial (compra y venta a NPC) y menor eficiencia energética. El consumo de combustible ya está aprobado en el [bloque 04](../../time-actions-navigation.md); se propone expresar la desventaja mediante mayor consumo, sin fijar fórmula ni porcentajes.
 
 **Avatares:** seis por raza. Para Humanos, una selección de seis personajes adultos diversos con distintas apariencias y vestuario, sin ventajas ni profesiones vinculadas al retrato. La ilustración y los seis diseños de avatares están aprobados.
 
@@ -29,3 +29,7 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
 - Avatares individuales: [avatar-01.png](avatars/avatar-01.png), [avatar-02.png](avatars/avatar-02.png), [avatar-03.png](avatars/avatar-03.png), [avatar-04.png](avatars/avatar-04.png), [avatar-05.png](avatars/avatar-05.png), [avatar-06.png](avatars/avatar-06.png).
+
+## Catálogo de naves
+
+Los seis modelos y sus imágenes están aprobados y sus archivos se han comprobado en GitHub. Véase [catálogo humano](../../ship-catalog.md#humanos). Las prestaciones numéricas permanecen pendientes.
