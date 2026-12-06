@@ -1,6 +1,6 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.17.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.18.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -197,4 +197,4 @@ Confirmado: generador gráfico común basado en SVG para estrellas, planetas y l
 
 ## 8. Cierre y cuestiones diferidas
 
-Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 — acuerdos principales aprobados; garantía de movilidad y nombres de combustibles pendientes.
+Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas asignadas, distribución de tipos de lunas y condicionantes orbitales, valores físicos y coordenadas definitivas natales; parámetros de exploración y navegación ([04](time-actions-navigation.md)); equipamiento (05); catálogos fijos, extracción y recursos natales (06); recompensas y comercio (08); servicios y NPC (10/12); diseño visual y técnico del generador. Bloque 04 cerrado conceptualmente; incluye combustibles y rescate de emergencia.

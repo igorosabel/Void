@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.17.0 |
-| Fecha | 5 de diciembre de 2026 |
+| Versión del documento | 0.21.0 |
+| Fecha | 6 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 04 — Tiempo, acciones y navegación (últimas cuestiones de cierre) |
+| Bloque actual | 05 — Naves y equipamiento (en curso) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -170,9 +170,9 @@ El sistema natal humano será una representación diseñada del sistema solar re
 
 Todos los jugadores empiezan con una cantidad idéntica de créditos y una nave básica equivalente. Las ventajas y desventajas raciales introducen las diferencias de partida. La cantidad de créditos y las características de la nave inicial están pendientes.
 
-Un personaje puede poseer múltiples naves, adquirir nuevas y seleccionar cuál utilizar. El lugar, las condiciones y las restricciones para cambiar de nave, el almacenamiento, el transporte de carga y el límite de propiedad (si existe) se definirán en el bloque correspondiente.
+Un personaje puede poseer tantas naves como permita el nivel de su hangar natal, con una única activa que también cuenta para ese límite. Comienza con el modelo multipropósito de su propia civilización, equivalente a los demás modelos iniciales antes de aplicar los modificadores raciales. Puede adquirir modelos de cualquiera de las seis civilizaciones jugables. Cada modelo conserva su identidad visual, casco y multiplicadores de especialización; los diez huecos de equipamiento son universales, con componentes sin fabricante racial. Las reglas detalladas se recogen en el [bloque 05](ships-equipment.md).
 
-Se propone dar a la nave inicial una apariencia distinta por raza, conservando las mismas características básicas antes de aplicar los modificadores raciales.
+Las naves inactivas se guardan en un hangar personal seguro situado en el planeta natal, que también sirve de taller. El hangar inicial es gratuito, con diez niveles previstos y estética racial. Nivel 1: una nave y 200 unidades de almacén; nivel 2: dos naves y 500 unidades. La ampliación es presencial, instantánea y cuesta créditos y recursos, tras adquirir el nivel anterior. No se permite comprar con todas las plazas ocupadas. Las capacidades posteriores y costes quedan pendientes. El cambio ordinario de nave es instantáneo allí; al comprar una nueva se puede enviarla al hangar o estrenarla en el lugar de compra, enviando la anterior al hangar. Desde cualquier taller se pueden vender naves almacenadas o la activa, siempre conservando al menos una; vender la activa implica traslado al planeta natal para elegir otra. El traslado del jugador por venta es inmediato. Las naves nuevas se entregan con ambos depósitos llenos y equipamiento básico; los transportes de naves al hangar son instantáneos y tienen un coste incorporado a la compra. Cada nave conserva inventario propio. El hangar dispone de un almacén de mercancías limitado para transferencias; al vender una nave se transfiere allí su carga y se pierde lo que no cabe. Los componentes instalados y el combustible en depósitos se venden con la nave; las reservas de combustible como carga se transfieren al almacén. Se recupera carga por orden de inventario, perdiéndose las últimas mercancías que no quepan. El almacén se consulta a distancia; las transferencias ordinarias requieren presencia en el hangar. Instalar o sustituir equipamiento es instantáneo y gratuito en talleres o hangar, sin reducir capacidades por debajo del contenido actual. Si un componente sustituido no cabe, se vende al taller o se cancela la operación (también se puede usar el almacén en el hangar). No se cobra transporte al comprar en el planeta natal. Se difieren las capacidades posteriores, unidades de almacenamiento, orden estable de carga, precios y tarifas.
 
 ### 2.9. Moneda, recursos y progresión
 
@@ -180,7 +180,7 @@ Se propone dar a la nave inicial una apariencia distinta por raza, conservando l
 - El juego contará con recursos minerales y gaseosos.
 - No habrá experiencia del personaje.
 
-Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso y navegación con consumo por distancia; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles, logros ni clasificaciones.
+Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso, rescate de emergencia de una hora al planeta natal sin combustible, y navegación con consumo por distancia; los combustibles se denominan Veltrio y Astralio; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles, logros ni clasificaciones.
 
 ### 2.10. Séptima civilización: los Nul
 
@@ -190,7 +190,7 @@ Se propone una progresión basada en patrimonio, naves, recursos, descubrimiento
 - No tienen sistema natal. No se conoce su origen.
 - Poseen sistemas hostiles propios, cuya pertenencia es permanente. No conquistan otros sistemas ni pueden ser expulsados definitivamente de los suyos por los jugadores.
 - Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. El catálogo y las condiciones de extracción quedan pendientes.
-- Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. La difusión de ese conocimiento entre jugadores queda pendiente del diseño de exploración.
+- Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. El carácter hostil conocido se incluye en el intercambio cartográfico completo, según los bloques 02 y 03.
 - Introducen enfrentamientos PvE automáticos, además del PvP ya contemplado.
 
 Se propone que no exista comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los tipos de nave y el catálogo de recompensas de combate quedan pendientes.
@@ -307,7 +307,7 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 - Emblemas: PNG cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
 - Ilustraciones representativas: PNG panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
 - Avatares: PNG cuadrados, con resolución final objetivo de 512 × 512 píxeles, retratos de cabeza y hombros y sin efectos jugables. Los nombres descriptivos de los personajes no representan clases, profesiones ni habilidades.
-- Según lo comunicado por el usuario, Humanos y Aqualis ya tienen seis archivos individuales por raza. Las otras cuatro razas jugables disponen de una colección aprobada en `avatars/avatar-lienzo.png`, con tres columnas y dos filas. El usuario separará los retratos en archivos individuales, numerados de izquierda a derecha por filas y sin bordes divisores. Los lienzos no cuentan como recursos jugables adicionales.
+- Comprobado en el árbol de GitHub, Humanos y Aqualis ya tienen seis archivos individuales por raza. Las otras cuatro razas jugables disponen de una colección aprobada en `avatars/avatar-lienzo.png`, con tres columnas y dos filas. El usuario separará los retratos en archivos individuales, numerados de izquierda a derecha por filas y sin bordes divisores. Los lienzos no cuentan como recursos jugables adicionales.
 - Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
 - La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
 
@@ -320,8 +320,8 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recorte de lienzos y reglas de equilibrio diferidos |
 | 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
 | 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
-| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Acuerdos principales aprobados; garantía de movilidad y nombres de combustibles pendientes de cierre |
-| 05 | Naves y equipamiento | Pendiente |
+| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Cerrado a nivel conceptual |
+| 05 | [Naves y equipamiento](ships-equipment.md) | En curso; mecánicas generales y niveles de hangar aprobados; catálogo funcional en definición y modelos pendientes |
 | 06 | Recursos y extracción | Pendiente |
 | 07 | Inventarios y almacenamiento | Pendiente |
 | 08 | Economía y comercio | Pendiente |
@@ -352,13 +352,13 @@ El orden es una propuesta de organización. La restricción confirmada es que no
 - Frontend: `https://github.com/igorosabel/Void`.
 - Backend: `https://github.com/igorosabel/ApiVoid`.
 
-El usuario decidió vaciar los repositorios para empezar de cero. Ha comunicado que ha subido la documentación v0.16.0 al frontend, eliminado los `.gitkeep` y separado los seis avatares Aqualis. La v0.17.0 se prepara acumulativamente a partir del ZIP v0.16.0. No se ha verificado nuevamente el repositorio en esta actualización; el estado de archivos se registra según lo comunicado. No se presupone que el backend esté vacío. No es necesario revisar ni recuperar el código anterior.
+El usuario decidió vaciar los repositorios para empezar de cero. En la revisión del frontend (rama `main`, commit `a5b09b7ac0f303f1419363966c49a491b616a28a`) se comprobó la documentación v0.17.0: 21 Markdown y 30 PNG, ningún `.gitkeep`, seis avatares individuales de Humanos y seis de Aqualis, cuatro lienzos pendientes de recorte, siete emblemas y siete ilustraciones. Los trece documentos del ZIP v0.17.0 coinciden con los blobs del repositorio. La v0.18.0 actualiza esa base sin modificar GitHub; el usuario la incorporará. No se ha revisado el backend ni las dimensiones o contenido visual de los PNG en esta revisión. No es necesario recuperar el código anterior. La v0.19.0 parte del ZIP v0.18.0, cuya subida aún no ha confirmado el usuario; la v0.20.0 parte del ZIP v0.19.0. La v0.21.0 parte del ZIP v0.20.0; las versiones son acumulativas y no implican cambios en GitHub ni una nueva revisión del repositorio.
 
 El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube y realiza los commits. El asistente podrá comprobar el contenido de los repositorios cuando el usuario lo solicite, sin realizar escrituras, commits ni publicaciones.
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Los catálogos de fragmentos se separan de las fichas para permitir su ampliación independiente.
 
 ```text
 docs/
@@ -367,6 +367,7 @@ docs/
   universe.md
   celestial-bodies.md
   time-actions-navigation.md
+  ships-equipment.md
   lore/
     README.md
     history.md
@@ -387,13 +388,13 @@ docs/
       images/
 ```
 
-La copia maestra se mantiene en el frontend. Se incrementará su versión y su historial al aprobar cambios relevantes, incluso si afectan a un archivo separado. Se utilizarán enlaces relativos. Las carpetas de imágenes y avatares contienen inicialmente `.gitkeep` para que Git pueda conservarlas. Son recursos de diseño, no todavía rutas de producción. No se crea una carpeta de avatares Nul.
+La copia maestra se mantiene en el frontend. Se incrementará su versión y su historial al aprobar cambios relevantes, incluso si afectan a un archivo separado. Se utilizarán enlaces relativos. Las carpetas de imágenes y avatares ya contienen recursos y no necesitan `.gitkeep`; se ha comprobado su eliminación. Son recursos de diseño, no todavía rutas de producción. No se crea una carpeta de avatares Nul.
 
 ## 7. Próximo paso
 
-Los bloques 01, 02 y 03 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cuatro lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
+Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; quedan pendientes los recortes de los cuatro lienzos restantes a cargo del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Próximo paso: cerrar la garantía de movilidad cuando no haya combustible suficiente ni abastecimiento accesible y elegir los nombres de combustibles; después iniciar el bloque 05 — Naves y equipamiento. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está en curso: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Próximo paso: validar el catálogo funcional de componentes y diseñar los modelos; véase [ships-equipment.md](ships-equipment.md). El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -416,3 +417,7 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.15.0 | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04. |
 | 0.16.0 | 2026-12-05 | Avance del bloque 04: tiempo real persistente, acciones individuales sin colas, barra global, navegación interestelar e interna con velocidades independientes, exploración por radio con límites configurables, órbitas circulares dinámicas, duración de viaje fijada al inicio, pantalla Sistema con tres niveles, panel contextual, migas de pan, indicador de nave y escala visual relativa. Nuevo time-actions-navigation.md y actualización de reglas transversales. Bloque 04 en curso. |
 | 0.17.0 | 2026-12-05 | Acuerdos finales del bloque 04 sobre depósitos y combustibles independientes, compra y comercio sin fabricación, emergencia solo de pulso, trabajos indivisibles, rutas manuales, saltos múltiples y Nul, notificaciones y recompensas automáticas; coherencia astronómica durante generación y estética posterior; fabricación/refinado fuera de v1. Pendiente garantía de movilidad y nombres de combustibles. Actualizado estado de avatares Aqualis según el usuario. |
+| 0.18.0 | 2026-12-05 | Cierre conceptual del bloque 04: nombres Veltrio y Astralio; rescate de emergencia de una hora al planeta natal sin combustible. Revisión del repositorio y corrección de referencias desactualizadas; quedan diferidas las condiciones detalladas de rescate y la validación del abastecimiento natal. Siguiente bloque 05. |
+| 0.19.0 | 2026-12-06 | Avance del bloque 05: seis clases y 36 modelos raciales; tecnología universal sin fabricantes raciales de componentes; diez huecos comunes, multiplicadores de modelo, cinco categorías, hangar natal ilimitado y taller personal, compraventa y excepciones al cambio de nave, sin daño individual de componentes. Nuevo ships-equipment.md; transacciones y catálogo pendientes. |
+| 0.20.0 | 2026-12-06 | Avance del bloque 05: instalación instantánea y gratuita; depósitos llenos en naves nuevas; transporte instantáneo con coste incluido en compra; traslado inmediato al vender nave activa; inventarios individuales y almacén natal limitado con recuperación de carga y pérdida del exceso al vender; venta con componentes instalados y prohibición de reducir capacidad bajo el contenido actual. Catálogos y precisiones pendientes. |
+| 0.21.0 | 2026-12-06 | Avance del bloque 05: hangar ampliable en diez niveles, nave activa incluida en capacidad, ampliación presencial instantánea por créditos y recursos; estética racial y bloqueo de compras sin plaza. Consulta remota de almacén, transferencias presenciales, recuperación ordenada de carga y venta con combustible en depósitos, sustitución sin espacio y exención de transporte natal. Confirmación de diez huecos, armamento único, escudo antes del blindaje/casco, variantes y disponibilidad variable; catálogo funcional propuesto, valores pendientes. |

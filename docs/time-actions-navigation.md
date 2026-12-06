@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** acuerdos principales aprobados; cierre pendiente de resolver el riesgo de inmovilización sin combustible y nombres definitivos · 5 de diciembre de 2026 · GDD v0.17.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.21.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 
@@ -9,7 +9,7 @@ Este documento recoge decisiones de diseño conceptual, no una especificación t
 ## 1. Tiempo y persistencia
 
 - El juego funciona en tiempo real, sin turnos. Cerrar el navegador no detiene el universo ni las acciones ordinarias que el jugador haya iniciado.
-- Viajes interestelares e internos, exploración, extracción de minerales o gases, recarga de emergencia y reparaciones continúan hasta su finalización aunque el jugador se desconecte. No se inicia automáticamente una acción siguiente ni se repite indefinidamente una acción terminada.
+- Viajes interestelares e internos, exploración, extracción de minerales o gases, recarga de emergencia, rescate de emergencia y reparaciones continúan hasta su finalización aunque el jugador se desconecte. No se inicia automáticamente una acción siguiente ni se repite indefinidamente una acción terminada.
 - El tiempo de referencia es el del servidor, no el reloj manipulable del dispositivo. Conceptualmente se conservarán inicio y fin previsto de la acción; el método de resolución persistente y de entrega de resultados queda para diseño funcional/técnico.
 - Conexión y estado de actividad son conceptos independientes. Un jugador puede estar desconectado y viajando, por ejemplo.
 - Se mantiene la protección frente a nuevos ataques a jugadores desconectados y la regla de reinicio de la cuenta atrás de los Nul al reconectar o volver a entrar en su sistema. El combate ya iniciado, la llegada a un sistema hostil estando desconectado y la interrupción de acciones por combate se concretarán sin modificar unilateralmente las reglas del bloque 01.
@@ -18,9 +18,9 @@ Este documento recoge decisiones de diseño conceptual, no una especificación t
 
 El jugador tiene una única nave activa y solo puede iniciar una acción principal a la vez. No hay colas, automatización de cadenas de acciones ni inicio anticipado de la siguiente. La acción siguiente requiere una intervención del jugador después de concluir la anterior (o de una cancelación válida, según el apartado 8).
 
-Estados conceptuales: disponible, viaje interestelar, viaje interno, exploración de cuerpo celeste, extracción de minerales, extracción de gases, reparación, recarga de emergencia y combate. El catálogo definitivo se ampliará cuando corresponda; no fija todavía reglas de interrupción o combate.
+Estados conceptuales: disponible, viaje interestelar, viaje interno, exploración de cuerpo celeste, extracción de minerales, extracción de gases, reparación, recarga de emergencia, rescate de emergencia y combate. El catálogo definitivo se ampliará cuando corresponda; no fija todavía reglas de interrupción o combate.
 
-Durante una acción principal se podrá consultar mapas, fichas, inventarios, vestigios, estadísticas, planificar rutas y comunicarse con otros jugadores. No se podrá iniciar otro viaje, exploración, extracción ni cambiar de nave activa mientras se usa la actual. El comercio accesible durante la recarga de emergencia está permitido; la compatibilidad de otras operaciones comerciales o instalaciones se concretará en sus bloques. No se incluyen refinado ni fabricación en la versión 1.
+Durante una acción principal se podrá consultar mapas, fichas, inventarios, vestigios, estadísticas, planificar rutas y comunicarse con otros jugadores. No se podrá iniciar otro viaje, exploración, extracción ni cambiar de nave activa mientras se usa la actual. Las reglas de cambio en hangar, compra con estreno inmediato y venta de la nave activa se recogen en el [bloque 05](ships-equipment.md); no se consideran excepciones a la exclusividad de una acción principal en curso. El traslado al hangar de una nave por compra y el traslado del personaje al planeta natal por venta de la nave activa son instantáneos; no equivalen al rescate de emergencia. La instalación de componentes en taller o hangar es instantánea y gratuita. El comercio accesible durante la recarga de emergencia está permitido; la compatibilidad de otras operaciones comerciales o instalaciones se concretará en sus bloques. No se incluyen refinado ni fabricación en la versión 1.
 
 La interfaz conservará una barra global de acción visible independientemente de la pantalla consultada, con acción, destino/recurso cuando proceda, progreso y tiempo restante. Se muestra cancelación solo para acciones cancelables y avisos de finalización según los apartados 8 y 10. Los prototipos de conversación son referencias de interacción, no diseños definitivos.
 
@@ -37,7 +37,7 @@ La interfaz conservará una barra global de acción visible independientemente d
 
 - No hay pilotaje manual, movimiento libre ni selección de coordenadas de destino por el jugador. Se selecciona un planeta o una luna y se inicia explícitamente el viaje. No es necesario explorar o visitar previamente el planeta padre para viajar directamente a una de sus lunas.
 - La ubicación puede ser el punto general del sistema, un planeta, una luna o un desplazamiento en curso. No se viaja directamente a las estrellas ni a otros objetos centrales. Los gigantes gaseosos y helados se visitan desde la nave, sin aterrizaje en superficie.
-- Las naves tienen dos características de velocidad independientes: interestelar (al/s) e interna (UA/s), conceptualmente motores distintos. Se diferencian sus depósitos y combustibles según el apartado 7; nombres y estadísticas definitivas quedan pendientes.
+- Las naves tienen dos características de velocidad independientes: interestelar (al/s) e interna (UA/s), conceptualmente motores distintos. Se diferencian sus depósitos y combustibles según el apartado 7; los combustibles son Veltrio (motor de pulso) y Astralio (hipermotor); las estadísticas definitivas quedan pendientes.
 - Las distancias internas se expresan en unidades astronómicas (UA). Se calculan a partir de las posiciones orbitales dinámicas, no de píxeles de la pantalla ni únicamente del radio orbital respecto al centro.
 - Al iniciar un desplazamiento se toma la distancia entre origen y destino en ese instante y se fija su duración `t = d / v`, con distancia en UA y velocidad interna en UA/s. El destino continúa moviéndose, pero la duración no se recalcula. Al completar la acción la nave llega al cuerpo en su posición actual. No se simulan trayectorias físicas de interceptación.
 - Si el jugador está ubicado en un planeta/luna, su ubicación de referencia acompaña al cuerpo en su órbita. El indicador de nave y la animación de viaje serán representaciones visuales de estados, no un sistema de pilotaje ni una fuente de distancias. Los viajes no se pueden cancelar una vez iniciados. Duraciones mínimas y redondeos quedan pendientes.
@@ -99,7 +99,7 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 
 ## 7. Combustible y recarga (acuerdos confirmados)
 
-- Cada nave tiene dos motores independientes, interno (motor de pulso, nombre provisional) e interestelar (hipermotor, nombre provisional), cada uno con velocidad, capacidad, consumo por unidad de distancia, depósito y tipo de combustible propios. Los nombres definitivos de los combustibles serán originales de Void Universe; las propuestas Veltrio y Astralio (alternativa a Astrion, ya usado como planeta natal) no están aprobadas.
+- Cada nave tiene dos motores independientes, interno (motor de pulso, nombre provisional) e interestelar (hipermotor, nombre provisional), cada uno con velocidad, capacidad, consumo por unidad de distancia, depósito y tipo de combustible propios. Nombres aprobados: **Veltrio** para el motor de pulso y **Astralio** para el hipermotor. No se fabrican en la versión 1.
 - El consumo se calcula como `distancia × consumo por unidad de distancia`; no depende del tiempo. La duración es `distancia / velocidad`. Antes de viajar se informa del tiempo, consumo y combustible restante. En viajes internos se fijan distancia, duración y consumo al iniciar la acción. No se puede iniciar un viaje sin combustible suficiente. Los modificadores raciales y estadísticas concretas se definirán en el bloque 05.
 - Se consume combustible exclusivamente al desplazarse, no al permanecer en reposo, consultar, explorar o extraer. Se compra en centros de abastecimiento y se puede comerciar entre jugadores; no se fabrica. Puede transportarse combustible adicional en el inventario de la nave y recargar los depósitos desde cualquier ubicación cuando el jugador esté disponible. La capacidad del depósito no puede superarse. Precios, existencias, cantidades y unidades de inventario se definirán en sus bloques.
 
@@ -117,7 +117,13 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 
 Se representa mediante despliegue de paneles solares. Disponible en cualquier ubicación válida en reposo, sin excepciones por el objeto central. Inmoviliza la nave y ocupa la acción principal: impide viajar, explorar, extraer, cambiar de nave o iniciar otros trabajos. Permite consultar información, comunicarse y comerciar si ya se está en una ubicación con servicios comerciales accesibles. Se puede repetir si vuelve a cumplirse el requisito. El hipermotor solo se repone mediante combustible obtenido por compra o comercio; la intención es que el jugador recupere movilidad local, consiga recursos/créditos y adquiera combustible interestelar. Los parámetros podrán configurarse desde administración.
 
-**Riesgo pendiente:** un sistema sin planetas o sin abastecimiento accesible puede dejar al jugador sin salida interestelar; además, una reserva de pulso igual o superior al 10 % puede no alcanzar para ningún destino y no permite activar la recarga. Debe acordarse una salida garantizada antes del cierre formal del bloque. No se aprueba automáticamente recargar el hipermotor, variar el umbral, imponer reservas de vuelta ni crear un rescate. Propuesta para debatir: mantener la recarga ordinaria y permitir una asistencia/remolque excepcional a un lugar seguro con abastecimiento cuando no exista otra salida, con coste temporal significativo y sin combustible gratuito del hipermotor. Reglas y prevención de abusos pendientes.
+### 7.2. Rescate de emergencia (confirmado)
+
+Para evitar una inmovilización permanente, se aprueba un servicio de rescate que traslada al jugador y su nave activa a su propio planeta natal tras una hora (3.600 segundos) de inmovilización. No proporciona Veltrio ni Astralio: los niveles de combustible no se rellenan por el rescate. El jugador deberá recuperar la movilidad y obtener combustible mediante las mecánicas ordinarias, incluida la recarga de emergencia de pulso cuando corresponda.
+
+El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesible y la falta de autonomía local que impide alcanzar un destino aunque el depósito de pulso esté al 10 % o más. Es una acción principal sujeta a la regla general de persistencia durante desconexiones; no se encadena con otras acciones. El destino es el planeta natal, no el punto general de entrada del sistema.
+
+**Pendiente de concreción:** condiciones exactas de disponibilidad (cómo determinar que no hay salida viable), posible coste en créditos, cancelabilidad, interrupciones por combate y medidas contra el uso del rescate como transporte ordinario. No se aprueban automáticamente restricciones ni penalizaciones adicionales. En los bloques 05, 06 y 08 deberá validarse que un jugador rescatado, incluso sin combustible ni créditos, dispone de una vía accesible para volver a obtenerlos en su planeta natal. No se cambia el umbral ni la cantidad de la recarga de emergencia.
 
 ## 8. Cancelación y resultados indivisibles
 
@@ -142,6 +148,6 @@ Se representa mediante despliegue de paneles solares. Disponible en cualquier ub
 
 ## 11. Estado y cuestiones diferidas
 
-Los acuerdos principales del bloque 04 están aprobados. Queda abierta la garantía de movilidad del apartado 7.1 y la elección de nombres de combustibles. No se presenta el bloque como formalmente cerrado hasta resolverlas.
+El bloque 04 queda cerrado a nivel conceptual. Veltrio y Astralio están aprobados, así como el rescate de emergencia de una hora al planeta natal sin suministro de combustible. Las condiciones detalladas de rescate y la validación del abastecimiento natal se difieren a los bloques correspondientes; véase §7.2.
 
 Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); extracción e inventario (06/07); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.

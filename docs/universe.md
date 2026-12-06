@@ -1,6 +1,6 @@
 # Bloque 02 — Universo y generación procedural
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.17.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.18.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Historia común](lore/history.md)
 
@@ -60,7 +60,7 @@ Por cada conexión adicional: 85 % de destino nuevo y 15 % de destino existente.
 
 - El escáner estelar permite descubrir destinos conectados al sistema actual. La exploración avanza paso a paso, sistema a sistema. El escáner no concede saltos de exploración hacia sistemas no adyacentes.
 - Las naves de exploración se diferenciarán por su rapidez, no por mayor alcance de escaneo. No se ha aprobado un sistema de mejoras de escáner para revelar más información.
-- Se contempla que motores más avanzados permitan recorrer varias conexiones de rutas conocidas, sin sustituir el descubrimiento individual de nuevos sistemas. El alcance, tiempos, costes, tratamiento de sistemas intermedios y Nul se resolverán en los bloques de navegación y naves.
+- Los hipermotores avanzados pueden recorrer dos o tres conexiones conocidas en una acción, con sistemas intermedios visitados personalmente, sin parada ni activación de ataques Nul intermedios. Se suman distancias para calcular duración y consumo. Véase [bloque 04](time-actions-navigation.md#9-rutas-y-saltos-múltiples). Las estadísticas de los motores se concretarán en el bloque 05.
 
 ### 3.1. Escaneo y primera llegada (confirmado)
 
