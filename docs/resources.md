@@ -1,6 +1,6 @@
 # Bloque 06 — Recursos y extracción
 
-**Estado:** reglas conceptuales y valores iniciales aprobados · catálogo gráfico pendiente (0/25) · 6 de diciembre de 2026 · GDD v0.23.0.
+**Estado:** reglas conceptuales y valores iniciales aprobados · catálogo gráfico completo (25/25) · 6 de diciembre de 2026 · GDD v0.24.0.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Cuerpos celestes](celestial-bodies.md) · [Naves](ships-equipment.md) · [Vestigios](lore/fragments.md)
 
@@ -15,9 +15,9 @@ Los valores numéricos de este documento han sido aprobados como punto de partid
 
 ## 2. Catálogo inicial aprobado
 
-15 minerales y 10 gases. Nombres, rarezas y exclusividades aprobados. Nombres de archivo ingleses y en minúsculas propuestos como convención editorial; aún no existen los PNG. No fijan identificadores de base de datos. El catálogo debe poder ampliarse.
+15 minerales y 10 gases. Nombres, rarezas y exclusividades aprobados. Nombres de archivo ingleses y en minúsculas como convención editorial. El usuario confirma que todos los PNG están aprobados y subidos; las rutas siguientes se conservan según catálogo, sin verificación individual remota en esta revisión. No fijan identificadores de base de datos. El catálogo debe poder ampliarse.
 
-| Rareza | Mineral | PNG previsto (relativo a `docs/resources/minerals/`) |
+| Rareza | Mineral | PNG (relativo a `docs/resources/minerals/`) |
 |---|---|---|
 | Común | Hierro | `iron.png` |
 | Común | Cobre | `copper.png` |
@@ -35,7 +35,7 @@ Los valores numéricos de este documento han sido aprobados como punto de partid
 | Excepcional | Asterita | `asterite.png` |
 | Excepcional | Umbracita (Nul) | `umbracite.png` |
 
-| Rareza | Gas | PNG previsto (relativo a `docs/resources/gases/`) |
+| Rareza | Gas | PNG (relativo a `docs/resources/gases/`) |
 |---|---|---|
 | Común | Hidrógeno | `hydrogen.png` |
 | Común | Nitrógeno | `nitrogen.png` |
@@ -150,11 +150,44 @@ Probabilidad inicial configurable del 1 % por extracción mineral o gaseosa comp
 
 ## 9. Identidad gráfica y producción de imágenes
 
-25 ilustraciones individuales, todas pendientes. Formato cuadrado 1:1, fondo grafito neutro, iluminación de estudio, ciencia ficción semirrealista, objeto aislado completo, sin texto ni interfaz. Minerales en bruto reconocibles, no lingotes refinados; gases en recipientes tecnológicos de almacenamiento universales, diferenciados por sus colores (convención artística, no color físico real). No implica fabricación, recipientes consumibles ni equipamiento extra. Directorios `docs/resources/minerals/` y `docs/resources/gases/` se crearán al guardar sus primeros PNG. Seguir flujo de prompts: entregar texto, usuario lo vuelve a introducir para generar una sola imagen, valida y sube. Empezar por Hierro (`iron.png`), después orden de catálogo. Los PNG no se incluyen en esta versión documental.
+25 ilustraciones individuales aprobadas (15 minerales y 10 gases); el usuario confirma su subida a GitHub. Formato cuadrado 1:1, fondo grafito neutro, iluminación de estudio, ciencia ficción semirrealista, objeto aislado completo, sin texto ni interfaz. Minerales en bruto reconocibles, no lingotes refinados; los diez gases comparten el mismo recipiente tecnológico universal aprobado a partir del hidrógeno, con idéntica geometría, materiales, escala y presentación. Solo cambia el contenido gaseoso. Los colores son una convención artística, no el color físico real. No implica fabricación, recipientes consumibles ni equipamiento extra. Las imágenes se organizan en `docs/resources/minerals/` y `docs/resources/gases/`, con nombres del catálogo de §2. No se han comprobado individualmente las rutas ni dimensiones de los PNG remotos en esta revisión.
+
+| Mineral | Identidad visual |
+|---|---|
+| Hierro | Gris metálico oscuro y pequeñas zonas de óxido rojizo. |
+| Cobre | Cobrizo con oxidación verde turquesa. |
+| Silicio | Gris azulado y superficies facetadas. |
+| Aluminio | Beige, crema y plata mate, textura granular. |
+| Titanio | Grafito metálico y reflejos irisados discretos. |
+| Níquel | Gris cálido con inclusiones verde oliva y manzana. |
+| Cobalto | Matriz oscura e inclusiones azul intenso. |
+| Litio | Láminas cristalinas lavanda, rosa y blanco. |
+| Plata | Ramificaciones y filamentos metálicos brillantes. |
+| Oro | Oro nativo en matriz de cuarzo blanco. |
+| Platino | Nódulos metálicos satinados sobre matriz negra. |
+| Iridio | Antracita, inclusiones facetadas y matices violáceos. |
+| Krysalita | Cristales dorados y ámbar con vetas internas luminosas. |
+| Asterita | Matriz oscura, cavidades cristalinas y vetas azul eléctrico. |
+| Umbracita | Cristales negros y fracturas carmesí luminosas. |
+
+| Gas | Identidad visual | Color base de referencia |
+|---|---|---|
+| Hidrógeno | Blanco perlado | `#E5EDF2` |
+| Nitrógeno | Azul suave | `#659BD3` |
+| Oxígeno | Turquesa | `#49D9CF` |
+| Metano | Verde manzana | `#83B957` |
+| Helio | Amarillo dorado | `#E7CD68` |
+| Argón | Violeta y amatista | `#A283CB` |
+| Neón | Naranja intenso | `#FF914D` |
+| Xenón | Azul eléctrico profundo | `#4763ED` |
+| Eterión | Lavanda, blanco perlado y corrientes entrelazadas | `#DCADFF` |
+| Nihilium | Gas negro con corrientes carmesí | `#FF303F` / `#14151B` |
+
+La luminosidad de los recursos ficticios y sus similitudes cromáticas con las civilizaciones son exclusivamente estéticas; no establecen prestaciones, peligros, mecanismos energéticos ni el origen de los Nul. Conservar el procedimiento de producción de futuras imágenes: texto del prompt, solicitud explícita de generación, validación y subida por el usuario. La actualización documental no incluye PNG.
 
 ## 10. Pendientes y dependencias
 
-- Gráficos 0/25; textos de los 50 vestigios preparados para revisión editorial; no confundir reglas aprobadas con aprobación individual de textos.
+- Gráficos 25/25 aprobados; textos de los 50 vestigios preparados para revisión editorial; no confundir reglas aprobadas con aprobación individual de textos.
 - Parámetros de distribución (compatibilidad mineral por planeta y composición de atmósferas, probabilidad estéril, abundancia y umbrales de tamaño), selección de rarezas disponibles, redondeos y reglas concretas de sorteo/modificadores. Datos iniciales configurables; validar tiempos, reservas y rendimiento en pruebas.
 - Definir ocupación de carga y unidades en bloque 07; economía, valores de compra/venta, costes y materiales de ampliación en 08/12; encargos en 10. No garantizar que viajar siempre sea posible si se agota el planeta natal: puede esperarse al reset; validar recuperación de jugador sin créditos ni combustible en 08/10, sin recursos inagotables ni excepciones natales.
 - Hora y zona de referencia del reset, comportamiento ante cambios de configuración, concurrencia, entrega única, interfaz y combate se concretarán en fases correspondientes. No implementar todavía.

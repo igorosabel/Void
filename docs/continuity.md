@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 6 de diciembre de 2026 · GDD v0.23.0.
+**Punto de recuperación:** 6 de diciembre de 2026 · GDD v0.24.0.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
 
@@ -8,11 +8,11 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas). Estamos en el **bloque 06 — Recursos y extracción**: reglas y valores iniciales aprobados; catálogo de 25 recursos, imágenes 0/25. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados.
+Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. Estamos en el **bloque 07 — Inventarios y almacenamiento**.
 
-- Consultar primero [resources.md](resources.md), [catálogo de vestigios](lore/fragments.md) y [catálogo de naves](ship-catalog.md). No redefinir reglas aprobadas.
-- Siguiente: revisar los textos de vestigios si procede y entregar el prompt de Hierro (`docs/resources/minerals/iron.png`). Primero texto; usuario vuelve a introducir el prompt para generar la imagen, aprueba y sube. Continuar con los otros 14 minerales y 10 gases en orden de catálogo, un modelo por turno. No generar imágenes al pedir solo el prompt. Mantener el estilo de catálogo aprobado.
-- Después de imágenes y revisión editorial, cerrar bloque 06 y pasar al 07. No iniciar código hasta acordar diseño y planificación.
+- Consultar primero [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
+- Siguiente: definir unidades de carga y categorías de mercancía, capacidad de las naves y módulos, almacenamiento de componentes y combustible de reserva, transferencias, descarte, orden estable de inventario y recuperación al vender una nave, niveles de hangar desde el tercero y origen de recursos para ampliaciones. Proponer y validar por etapas; no tratar propuestas como acuerdos.
+- Revisar los 50 textos de vestigios como pendiente editorial independiente, sin bloquear el diseño conceptual del bloque 07. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
 
@@ -23,8 +23,8 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas). Estamos
 | 03 Estrellas, planetas y lunas | Cerrado conceptualmente. [Cuerpos celestes](celestial-bodies.md). |
 | 04 Tiempo, acciones y navegación | Cerrado conceptualmente. [Navegación](time-actions-navigation.md). |
 | 05 Naves y equipamiento | Cerrado conceptual y gráficamente. [Reglas](ships-equipment.md) y [catálogo](ship-catalog.md). |
-| 06 Recursos y extracción | Reglas aprobadas; arte 0/25 y textos de vestigios en revisión. [Recursos](resources.md). |
-| 07 Inventarios y almacenamiento | Pendiente. |
+| 06 Recursos y extracción | Cerrado conceptual y gráficamente (25/25); textos de vestigios en revisión. [Recursos](resources.md). |
+| 07 Inventarios y almacenamiento | Actual; diseño conceptual por iniciar. |
 | 08 Economía y comercio | Pendiente. |
 | 09 Refinado y fabricación | Fuera de v1; posible ampliación posterior, sin renumerar. |
 | 10 NPC y misiones | Pendiente. |
@@ -35,7 +35,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas). Estamos
 | 15 Interfaz y experiencia de usuario | Pendiente. |
 | 16 Administración y equilibrio | Pendiente. |
 
-5 de los 15 bloques del alcance de v1 cerrados conceptualmente; 33,3 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
+6 de los 15 bloques del alcance de v1 cerrados conceptualmente; 40 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
 
 ## 3. Recordatorio de reglas fundamentales
 
@@ -51,7 +51,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas). Estamos
 
 - Bloques 02/03/04: coordenadas natales definitivas, algoritmo de generación y garantías de expansión, condicionantes y parámetros astronómicos, categorías lunares asignadas revisables, reglas detalladas de cartografía, velocidades y redondeos, punto de entrada, condiciones de rescate y recuperación incluso sin créditos, combate durante acciones. Mantener los acuerdos actuales.
 - Bloque 05: estadísticas y multiplicadores exactos, componentes comerciales, niveles Nul por sistema y detalles de escudo/armamento/blindaje (bloque 11). No deducir prestaciones a partir del arte. Las cinco categorías de talleres y la reposición nocturna están confirmadas, pero categoría inicial de talleres natales, visibilidad en mapa, horario exacto, precios, cantidades y algoritmos de stock son propuestas o pendientes. Alcance de existencias finitas en otros comerciantes se definirá en 08.
-- Bloques 06/07/08: gráficos de recursos, compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, capacidad de inventario y orden estable de carga, objetos indivisibles, capacidades del hangar desde nivel 3, costes y materiales, origen de recursos para ampliaciones, valoración de naves/componentes, costes de transporte, abastecimiento y prevención de abusos. Los precios de prototipos son ilustrativos.
+- Bloques 06/07/08: compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, capacidad de inventario y orden estable de carga, objetos indivisibles, capacidades del hangar desde nivel 3, costes y materiales, origen de recursos para ampliaciones, valoración de naves/componentes, costes de transporte, abastecimiento y prevención de abusos. Los precios de prototipos son ilustrativos.
 - Bloques 10–16: completar misiones, combate y derrota, instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
 - Vestigios históricos: reglas aprobadas; 50 textos preparados para revisión editorial. No duplicados, comercio ni almacenamiento físico. La historia de los Nul permanece deliberadamente misteriosa.
 
@@ -59,4 +59,4 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas). Estamos
 
 Frontend: https://github.com/igorosabel/Void. Backend: https://github.com/igorosabel/ApiVoid. Se empieza de cero. El usuario realiza todas las subidas y commits; el asistente solo revisa en lectura cuando se solicita y prepara ZIPs o archivos. No consultar ni recuperar el código antiguo como fuente de reglas vigentes. Última revisión del frontend: árbol `08ee9c7a0810af8e264295a748fdfca109fd1b33`, rama main, documentación v0.22.0 (24 Markdown coinciden con ZIP anterior), 41 rutas PNG de naves verificadas. 7 emblemas y 7 ilustraciones aprobados; 12 avatares individuales (Humanos y Aqualis), cuatro lienzos pendientes de separar (Nexari, Varkhan, Elyth, Kryon), 36 diseños aprobados. Nul no tiene avatares. El backend no se ha revisado en esta fase.
 
-La v0.23.0 preparada incluye 26 Markdown (24 de la base verificada, actualizados según corresponda, y dos nuevos archivos). No incluye imágenes. Conservar los PNG que ya están en el repositorio. Aún no se ha subido esta versión: el usuario realiza los commits. En otra conversación, leer primero este archivo, el GDD y el bloque actual.
+La v0.23.0 está publicada en el repositorio. Para preparar v0.24.0 se verificaron los SHA de blob de los cuatro Markdown modificados frente al ZIP v0.23.0. El usuario confirma que ha subido los 25 PNG de recursos; no se han verificado individualmente las rutas ni dimensiones remotas en esta revisión. La actualización v0.24.0 contiene solo cuatro Markdown modificados; conservar los restantes 22 Markdown y todos los PNG. No se han realizado escrituras en GitHub. En otra conversación, leer primero este archivo, el GDD y el bloque actual.

@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.23.0 · 6 de diciembre de 2026.
+**Versión del conjunto:** 0.24.0 · 6 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -18,7 +18,9 @@
 
 [Catálogo de naves e identidad gráfica](ship-catalog.md) — 41/41 imágenes aprobadas y rutas presentes en GitHub (36 jugables y 5 Nul).
 
-[Recursos y extracción — bloque 06](resources.md) — reglas y parámetros iniciales aprobados; 25 ilustraciones pendientes, primera: Hierro.
+[Recursos y extracción — bloque 06](resources.md) — cerrado conceptualmente y gráficamente; 25/25 ilustraciones aprobadas y subidas según confirmación del usuario. Revisión editorial de vestigios pendiente.
+
+**Bloque actual: 07 — Inventarios y almacenamiento.** Diseño conceptual por iniciar; véase [continuidad](continuity.md).
 
 ## Civilizaciones
 
@@ -38,6 +40,6 @@
 - En `lore/fragments.md` se conservan los 50 textos coleccionables y su estado editorial; los archivos raciales enlazan al catálogo central. No confundir un rumor con un hecho aprobado.
 - `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Comprobado en GitHub: Humanos y Aqualis ya tienen sus seis archivos individuales; las otras cuatro razas tienen su colección aprobada en `avatar-lienzo.png`, pendiente de recorte por el usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Se ha comprobado que no quedan `.gitkeep` en el repositorio. La resolución efectiva de los PNG no se ha verificado en esta revisión.
 - `ships/` almacena PNG cuadrados por código de modelo en minúsculas (resolución objetivo 1024 × 1024). Los 41 PNG de naves están presentes en GitHub. Véase [catálogo](ship-catalog.md).
-- `resources/minerals/` y `resources/gases/` alojarán las 25 imágenes de recursos, pendientes.
+- `resources/minerals/` y `resources/gases/` alojan las 25 ilustraciones aprobadas (15 minerales y 10 gases), según confirmación del usuario. Las rutas de catálogo se documentan en `resources.md`; no se han vuelto a verificar individualmente los PNG remotos ni sus dimensiones.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
 - El usuario es quien incorpora y publica los archivos en los repositorios. Los 50 diseños gráficos iniciales están aprobados; todavía no hay código de juego en esta fase.
