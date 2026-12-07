@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.27.0.
+**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.27.1.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
 
@@ -8,10 +8,10 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado conceptualmente**, pendiente de 18 láminas (108 retratos). El bloque 09 queda fuera de v1.
+Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub hay 17 lienzos y los seis NPC natales humanos individuales; restan 102 recortes. El bloque 09 queda fuera de v1.
 
 - Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
-- Siguiente: el usuario sube v0.27.0; no generar imágenes antes de su confirmación. Leer [npcs-missions.md](npcs-missions.md), [npc-catalog.md](npc-catalog.md) y fichas raciales de NPC. Generar primero la lámina natal humana (seis retratos), luego las dos procedurales humanas y continuar en orden racial. El usuario recorta con GIMP y sube individuales; registrar aprobación, recorte y subida por separado. Tras completar fase gráfica, actualizar documentación y pasar al bloque 11 Combate.
+- Siguiente: publicar v0.27.1 y comenzar bloque 11 Combate. Leer GDD, ships-equipment.md, time-actions-navigation.md, economy-trade.md y npcs-missions.md antes de proponer reglas. El usuario recortará los 102 NPC restantes con GIMP y avisará cuando los suba; no bloquea el combate. Registrar recorte y subida por separado. Seis hangares previstos en bloque 12, una imagen por raza independiente del nivel.
 - Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
@@ -27,9 +27,9 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 07 Inventarios y almacenamiento | Cerrado conceptualmente. [Inventarios](inventory-storage.md). |
 | 08 Economía y comercio | Cerrado conceptualmente. [Economía](economy-trade.md). |
 | 09 Refinado y fabricación | Fuera de v1; posible ampliación posterior, sin renumerar. |
-| 10 NPC y misiones | Cerrado conceptualmente; gráficos 0/108, 0/18 láminas. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md). |
+| 10 NPC y misiones | Cerrado conceptualmente y en generación; 108/108 retratos, 18/18 láminas; 6/108 individuales publicados. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md). |
 | 11 Combate | Pendiente. |
-| 12 Instalaciones, bases y construcción | Por evaluar, sin estaciones espaciales jugables. |
+| 12 Instalaciones, bases y construcción | Por evaluar, sin estaciones espaciales jugables; seis ilustraciones de hangar previstas (una por raza, todos los niveles). |
 | 13 Interacción social | Pendiente. |
 | 14 Progresión y objetivos | Pendiente. |
 | 15 Interfaz y experiencia de usuario | Pendiente. |
@@ -58,11 +58,11 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 - Bloques 02/03/04: coordenadas natales definitivas, algoritmo de generación y garantías de expansión, condicionantes y parámetros astronómicos, categorías lunares asignadas revisables, reglas detalladas de cartografía, velocidades y redondeos, punto de entrada, condiciones de rescate y recuperación incluso sin créditos, combate durante acciones. Mantener los acuerdos actuales.
 - Bloque 05: estadísticas y multiplicadores exactos, componentes comerciales, niveles Nul por sistema y detalles de escudo/armamento/blindaje (bloque 11). No deducir prestaciones a partir del arte. Las cinco categorías de talleres y la reposición nocturna están confirmadas, pero categoría inicial de talleres natales, visibilidad en mapa, horario exacto, precios, cantidades y algoritmos de stock son propuestas o pendientes. El bloque 08 ya define existencias y reset de otros comerciantes.
 - Bloques 06/07/08: compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, estadísticas por modelo y ajustes de balance, equilibrio de ampliaciones, valoración y tarifas iniciales aprobadas en bloque 08; fórmulas finales, cantidad de emergencia y prevención de abusos pendientes. Seis ilustraciones de hangar diferidas al bloque 12. Detalles técnicos de inventario y concurrencia pendientes.
-- Bloque 10: catálogo de textos y nombres, parámetros detallados y equilibrio, excepciones de asistencia/reconciliación, tratamiento de carga de misión en derrota y rescate; generar 18 láminas, recortar 108 retratos, subir y registrar estado. Bloques 11–16: combate y derrota, instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
+- Bloque 10: catálogo de textos y nombres, parámetros detallados y equilibrio, excepciones de asistencia/reconciliación, tratamiento de carga de misión en derrota y rescate; recortar y subir 102 retratos restantes, verificar y registrar estado; tarea independiente del avance conceptual. Bloques 11–16: combate y derrota, instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
 - Vestigios históricos: reglas aprobadas; 50 textos preparados para revisión editorial. No duplicados, comercio ni almacenamiento físico. La historia de los Nul permanece deliberadamente misteriosa.
 
 ## 5. Repositorios, recursos y procedimiento
 
 Frontend: https://github.com/igorosabel/Void. Backend: https://github.com/igorosabel/ApiVoid. Se empieza de cero. El usuario realiza todas las subidas y commits; el asistente solo revisa en lectura cuando se solicita y prepara ZIPs o archivos. No consultar ni recuperar el código antiguo como fuente de reglas vigentes. Última revisión del frontend: árbol `08ee9c7a0810af8e264295a748fdfca109fd1b33`, rama main, documentación v0.22.0 (24 Markdown coinciden con ZIP anterior), 41 rutas PNG de naves verificadas. 7 emblemas y 7 ilustraciones aprobados; 36 avatares individuales aprobados, recortados y subidos según confirmación del usuario. Nul no tiene avatares. El backend no se ha revisado en esta fase.
 
-La v0.26.0 está publicada según confirmación del usuario. En revisión del 7 de diciembre de 2026 se compararon 14 Markdown de la copia ZIP v0.26.0 con los SHA del repositorio y todos coincidieron. Esta v0.27.0 añade ocho Markdown de NPC y actualiza documentos relacionados. No se han generado imágenes nuevas ni escrito en GitHub. Conservar los demás Markdown y todos los PNG. 116 ilustraciones anteriores aprobadas y subidas según confirmación previa; 108 retratos NPC pendientes. En otra conversación, leer primero este archivo, el GDD y el catálogo de NPC para reanudar la fase gráfica.
+La v0.27.0 está publicada; los 17 Markdown que modifica esta v0.27.1 coinciden en SHA con la copia ZIP v0.27.0 antes de editar. Revisión del árbol main el 7 de diciembre de 2026: 17 lienzos NPC y 6 PNG individuales natales humanos presentes. Los dos lienzos procedurales humanos no llevan sufijo -lienzo; conservar sus rutas reales. No se ha comprobado contenido binario ni dimensiones remotas. Las 18 láminas están aprobadas según el usuario, y los 116 diseños anteriores permanecen aprobados: total 224 diseños. No se ha escrito en GitHub. Conservar todos los PNG y otros Markdown. En otra conversación, leer este archivo y el GDD para iniciar combate; consultar el catálogo NPC al completar los recortes.
