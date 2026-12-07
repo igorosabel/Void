@@ -1,6 +1,6 @@
 # Bloque 02 — Universo y generación procedural
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.23.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.26.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Historia común](lore/history.md)
 
@@ -80,15 +80,15 @@ Por cada conexión adicional: 85 % de destino nuevo y 15 % de destino existente.
 - El primer descubridor se registra permanentemente, recibe una recompensa en créditos de cuantía variable y puede cambiar el nombre del sistema en cualquier momento, respetando la unicidad.
 - El descubrimiento no otorga propiedad territorial, derechos exclusivos sobre recursos ni cambio de pertenencia racial. Las mismas reglas de nombre inicial, autoría, recompensa variable y renombrado se aplican a sistemas ordinarios, santuarios y Nul descubiertos proceduralmente.
 
-**Propuestas:** usar identidad estable independiente del nombre, conservar fecha de descubrimiento y vincular el descubridor a la identidad del personaje aunque cambie su nombre público. Reservar el patrón automático para el juego para evitar colisiones con futuros sistemas. Valorar características del sistema para calcular la recompensa (planetas, rareza o peligrosidad). El renombrado sin coste, las normas de contenido y normalización, quedan pendientes de concreción. Los sistemas natales y sus cuerpos carecen de descubridor y sus nombres son inmutables para jugadores (bloque 03). No se ha fijado ninguna cantidad de créditos.
+**Propuestas:** usar identidad estable independiente del nombre, conservar fecha de descubrimiento y vincular el descubridor a la identidad del personaje aunque cambie su nombre público. Reservar el patrón automático para el juego para evitar colisiones con futuros sistemas.  El renombrado sin coste, las normas de contenido y normalización, quedan pendientes de concreción. Los sistemas natales y sus cuerpos carecen de descubridor y sus nombres son inmutables para jugadores (bloque 03). La recompensa inicial aprobada en el [bloque 08](economy-trade.md) es de 2.000–4.000 créditos, independiente de rareza de recursos.
 
 ## 5. Conocimiento individual e intercambio cartográfico
 
 **Confirmado:** el universo es común, pero cada jugador dispone de su propio mapa. El conocimiento de otro jugador no aparece automáticamente en el mapa personal. Los jugadores podrán compartir o intercambiar sus mapas completos mediante el comercio. No se seleccionarán sistemas individuales para ocultarlos en el intercambio.
 
-**Alcance confirmado en el bloque 03:** los mapas completos incluyen toda la información planetaria descubierta, incluidos recursos e instalaciones; no transfieren derechos de renombrado ni autoría. Véase [celestial-bodies.md](celestial-bodies.md#4-exploración-cartografía-y-nombres).
+**Alcance actualizado y aprobado en el bloque 08 (sustituye el alcance del bloque 03):** se comparten solo sistemas, conexiones, nombres, coordenadas, distancias, afiliación racial y clasificación de santuario/Nul si conocidas. No se comparten estrellas, planetas, lunas, recursos, instalaciones, comerciantes, precios ni estado de exploración individual. Es necesario visitar el sistema y explorar personalmente cada cuerpo. Véase [economía y comercio](economy-trade.md#8-cartografía-transferible-sustituye-reglas-anteriores-de-bloques-0203).
 
-**Propuesta de detalle:** compartir copia del conocimiento en el momento del intercambio, sin perder el propio ni recibir automáticamente futuras actualizaciones. Incorporar el mapa completo a la oferta comercial, a cambio de otro mapa, créditos, recursos o como regalo; al recibirlo se fusiona con el conocimiento ya disponible. No se transfieren autoría del descubrimiento ni derechos de renombrado. Las condiciones de comercio, posibilidad de reenviar mapas adquiridos y tratamiento de información desactualizada quedan pendientes.
+**Confirmado en bloque 08:** compartir copia del conocimiento en el momento del intercambio, sin perder el propio ni recibir automáticamente futuras actualizaciones. Incorporar el mapa completo a la oferta comercial, a cambio de otro mapa, créditos, recursos o como regalo; al recibirlo se fusiona con el conocimiento ya disponible. No se transfieren autoría del descubrimiento ni derechos de renombrado. Se muestra antes de aceptar el número de sistemas y conexiones nuevos sin revelar su contenido. Comercio directo solamente, no bazar. Tratamiento de información desactualizada y estados precisos pendientes.
 
 Estados de conocimiento propuestos (por jugador): desconocido, detectado por escáner, cartografiado mediante información recibida y visitado personalmente. Se distinguirá el estado personal de la existencia y descubrimiento global del sistema. Estadísticas de exploración sin experiencia ni niveles: visitados, cartografiados y primeros descubrimientos, como propuesta.
 
@@ -114,8 +114,8 @@ Estados de conocimiento propuestos (por jugador): desconocido, detectado por esc
 El bloque 02 queda cerrado a nivel conceptual el 5 de diciembre de 2026. Las reglas anteriores constituyen restricciones de diseño. Se difieren las siguientes cuestiones, sin considerarlas decisiones ya aprobadas:
 
 - Diseño técnico: coordenadas natales definitivas, método procedural, garantía verificable de conectividad y expansión, reservas y selección de destinos válidos, concurrencia, persistencia, precisión de distancias y límites técnicos.
-- Equilibrio y administración: porcentajes de pertenencia, santuarios y Nul por zona; configuración de distancias de influencia; cuantía y fórmula de recompensas; velocidades y costes. Los porcentajes de conexiones sí están aprobados como valores iniciales.
-- Cartografía y economía: estados personales, reenvío, actualización de nombres y permisos de intercambio; reglas de normalización y coste de renombrado. Se conservan las propuestas de los apartados 4 y 5 como tales.
+- Equilibrio y administración: porcentajes de pertenencia, santuarios y Nul por zona; configuración de distancias de influencia; distribución exacta de recompensas dentro de los intervalos aprobados; velocidades y costes. Los porcentajes de conexiones sí están aprobados como valores iniciales.
+- Cartografía y economía: estados personales, actualización de nombres y precisiones de intercambio según bloque 08; reglas de normalización y coste de renombrado. Se conservan las propuestas de los apartados 4 y 5 como tales.
 - Navegación, combate, naves y equipamiento: las reglas de saltos múltiples y tránsito Nul sin parada están aprobadas en el bloque 04; estadísticas, tiempos y costes concretos y combate quedan diferidos.
 - Los acuerdos del bloque 03 están en [celestial-bodies.md](celestial-bodies.md).
 

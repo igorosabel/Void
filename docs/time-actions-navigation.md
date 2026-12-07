@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.23.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.26.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 
@@ -78,7 +78,7 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 ### 5.4. Navegación y estado de la nave
 
 - Migas de pan en la parte superior (ejemplo: `Sol > Tierra > Luna`). Cada nivel anterior permite volver directamente sin desplazamiento físico. La transición de zoom no es una acción jugable ni consume tiempo, combustible o créditos de viaje.
-- El jugador puede consultar planetas y lunas aunque esté realizando otra acción o aunque no haya visitado/explorado los cuerpos. Para explorar, extraer y usar instalaciones se necesita estar en la ubicación correspondiente y cumplir sus requisitos; la selección de una ficha no inicia ningún viaje. Se conservan las reglas de cartografía compartida del bloque 03.
+- El jugador puede consultar planetas y lunas de sistemas visitados aunque esté realizando otra acción o aunque no haya explorado esos cuerpos. Para explorar, extraer y usar instalaciones se necesita estar en la ubicación correspondiente y cumplir sus requisitos; la selección de una ficha no inicia ningún viaje. Se aplican las reglas actualizadas de cartografía compartida del [bloque 08](economy-trade.md): no se reciben datos de cuerpos mediante mapas.
 - Un indicador identifica la ubicación actual de la nave. Durante un viaje puede mostrarse una animación de desplazamiento, manteniendo el temporizador fijado al partir. No debe confundirse la ubicación real con el cuerpo seleccionado visualmente.
 - Escritorio: representación orbital a la izquierda, ficha contextual a la derecha. Móvil: representación arriba, ficha debajo. Migas de pan arriba y barra de acción global disponible.
 
@@ -101,7 +101,7 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 
 - Cada nave tiene dos motores independientes, interno (motor de pulso, nombre provisional) e interestelar (hipermotor, nombre provisional), cada uno con velocidad, capacidad, consumo por unidad de distancia, depósito y tipo de combustible propios. Nombres aprobados: **Veltrio** para el motor de pulso y **Astralio** para el hipermotor. No se fabrican en la versión 1.
 - El consumo se calcula como `distancia × consumo por unidad de distancia`; no depende del tiempo. La duración es `distancia / velocidad`. Antes de viajar se informa del tiempo, consumo y combustible restante. En viajes internos se fijan distancia, duración y consumo al iniciar la acción. No se puede iniciar un viaje sin combustible suficiente. Los modificadores raciales y estadísticas concretas se definirán en el bloque 05.
-- Se consume combustible exclusivamente al desplazarse, no al permanecer en reposo, consultar, explorar o extraer. Se compra en centros de abastecimiento y se puede comerciar entre jugadores; no se fabrica. Puede transportarse combustible adicional en el inventario de la nave y recargar los depósitos desde cualquier ubicación cuando el jugador esté disponible. La capacidad del depósito no puede superarse. Precios, existencias, cantidades y unidades de inventario se definirán en sus bloques.
+- Se consume combustible exclusivamente al desplazarse, no al permanecer en reposo, consultar, explorar o extraer. Se compra en centros de abastecimiento y se puede comerciar entre jugadores; no se fabrica. Puede transportarse combustible adicional en el inventario de la nave y recargar los depósitos desde cualquier ubicación cuando el jugador esté disponible. La capacidad del depósito no puede superarse. El [bloque 07](inventory-storage.md) confirma repostaje gratuito e instantáneo desde reservas sin acción principal en curso, equivalencia de una unidad de carga por unidad de combustible, y prohibición de vaciar depósitos como mercancía. Precios base y existencias de referencia aprobados en [bloque 08](economy-trade.md); capacidades concretas de depósitos y consumo pendientes.
 
 ### 7.1. Recarga de emergencia
 
@@ -123,7 +123,7 @@ Para evitar una inmovilización permanente, se aprueba un servicio de rescate qu
 
 El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesible y la falta de autonomía local que impide alcanzar un destino aunque el depósito de pulso esté al 10 % o más. Es una acción principal sujeta a la regla general de persistencia durante desconexiones; no se encadena con otras acciones. El destino es el planeta natal, no el punto general de entrada del sistema.
 
-**Pendiente de concreción:** condiciones exactas de disponibilidad (cómo determinar que no hay salida viable), posible coste en créditos, cancelabilidad, interrupciones por combate y medidas contra el uso del rescate como transporte ordinario. No se aprueban automáticamente restricciones ni penalizaciones adicionales. En los bloques 05, 06 y 08 deberá validarse que un jugador rescatado, incluso sin combustible ni créditos, dispone de una vía accesible para volver a obtenerlos en su planeta natal. No se cambia el umbral ni la cantidad de la recarga de emergencia.
+**Pendiente de concreción:** condiciones exactas de disponibilidad (cómo determinar que no hay salida viable), posible coste en créditos, cancelabilidad, interrupciones por combate y medidas contra el uso del rescate como transporte ordinario. No se aprueban automáticamente restricciones ni penalizaciones adicionales. El [bloque 08](economy-trade.md) aprueba el encargo de asistencia económica natal (500 créditos, 10 minutos, saldo inferior a 500) y abastecimiento de emergencia directo a depósitos aun con stock normal agotado, sin restricciones diplomáticas; detalles de cantidad, coste y garantía efectiva de recuperación pendientes. No se cambia el umbral ni la cantidad de la recarga de emergencia.
 
 ## 8. Cancelación y resultados indivisibles
 
@@ -148,6 +148,6 @@ El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesi
 
 ## 11. Estado y cuestiones diferidas
 
-El bloque 04 queda cerrado a nivel conceptual. Veltrio y Astralio están aprobados, así como el rescate de emergencia de una hora al planeta natal sin suministro de combustible. Las condiciones detalladas de rescate y la validación del abastecimiento natal se difieren a los bloques correspondientes; véase §7.2.
+El bloque 04 queda cerrado a nivel conceptual. Veltrio y Astralio están aprobados, así como el rescate de emergencia de una hora al planeta natal sin suministro de combustible. Las condiciones detalladas de rescate y la validación cuantitativa del abastecimiento de emergencia aprobado en bloque 08 se difieren a los bloques correspondientes; véase §7.2.
 
-Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); parámetros funcionales de extracción e inventario (06/07; reglas de extracción ya aprobadas en resources.md); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.
+Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); parámetros funcionales de extracción e inventario (06/07; reglas aprobadas en resources.md e inventory-storage.md); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.

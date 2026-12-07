@@ -22,19 +22,19 @@ Durante la Gran Ruptura, los Varkhan organizaron expediciones militares para inv
 
 **Relaciones confirmadas:** aliados Aqualis; enemigos Kryon; neutrales Humanos, Nexari y Elyth; hostilidad común hacia los Nul.
 
-**Modificadores de trabajo:** ventaja de capacidad ofensiva de la nave y desventaja comercial en transacciones con NPC (precios de compra menos favorables y precios de venta menos favorables, sujeto al futuro diseño de precios y equilibrio). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto, porcentajes y compatibilidad con reputación quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
+**Modificadores de trabajo:** ventaja de capacidad ofensiva de la nave y desventaja comercial del 5 % en transacciones con NPC (compra y venta menos favorables, aditiva con reputación; [bloque 08](../../economy-trade.md)). No modifica directamente el comercio entre jugadores. El atributo ofensivo exacto y su porcentaje quedan pendientes; no implica bonificaciones defensivas adicionales ni restricciones profesionales.
 
 **Avatares:** seis retratos de adultos Varkhan, con distintas escamas, rasgos, constituciones, crestas y vestimenta: guardián de clan, veterana, explorador, estratega, industrial y joven adulto de una nueva generación. Las denominaciones son referencias artísticas y no clases de personaje ni capacidades. La ilustración y los seis diseños de avatares están aprobados.
 
 ## Sistema natal: Kharos
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Kharos](../../celestial-bodies.md#kharos). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Kharos](../../celestial-bodies.md#kharos). El planeta de origen dispone de los cinco servicios básicos y acceso al bazar universal natal (bloque 08), y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
-- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
+- Avatares individuales aprobados y subidos según confirmación del usuario: [Avatar 01](avatars/avatar-01.png), [Avatar 02](avatars/avatar-02.png), [Avatar 03](avatars/avatar-03.png), [Avatar 04](avatars/avatar-04.png), [Avatar 05](avatars/avatar-05.png), [Avatar 06](avatars/avatar-06.png).
 
 ## Catálogo de naves
 

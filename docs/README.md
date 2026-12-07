@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.24.0 · 6 de diciembre de 2026.
+**Versión del conjunto:** 0.26.0 · 7 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -20,7 +20,11 @@
 
 [Recursos y extracción — bloque 06](resources.md) — cerrado conceptualmente y gráficamente; 25/25 ilustraciones aprobadas y subidas según confirmación del usuario. Revisión editorial de vestigios pendiente.
 
-**Bloque actual: 07 — Inventarios y almacenamiento.** Diseño conceptual por iniciar; véase [continuidad](continuity.md).
+[Inventarios y almacenamiento — bloque 07](inventory-storage.md) — cerrado conceptualmente: capacidades, niveles de hangar, transferencias, descarte, repostaje y recuperación de carga.
+
+[Economía y comercio — bloque 08](economy-trade.md) — cerrado conceptualmente: mercados NPC, precios, reputación, comercio directo, cartografía, bazar universal, naves, componentes y recuperación económica.
+
+**Bloque actual: 10 — NPC y misiones.** El bloque 09 queda fuera de v1; véase [continuidad](continuity.md).
 
 ## Civilizaciones
 
@@ -36,10 +40,10 @@
 
 ## Convenciones de mantenimiento
 
-- Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02, 03, 04, 05 y 06 se conserva en `universe.md`, `celestial-bodies.md`, `time-actions-navigation.md`, `ships-equipment.md` y `resources.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
+- Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02, 03, 04, 05, 06, 07 y 08 se conserva en `universe.md`, `celestial-bodies.md`, `time-actions-navigation.md`, `ships-equipment.md`, `resources.md` `inventory-storage.md` y `economy-trade.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
 - En `lore/fragments.md` se conservan los 50 textos coleccionables y su estado editorial; los archivos raciales enlazan al catálogo central. No confundir un rumor con un hecho aprobado.
-- `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Comprobado en GitHub: Humanos y Aqualis ya tienen sus seis archivos individuales; las otras cuatro razas tienen su colección aprobada en `avatar-lienzo.png`, pendiente de recorte por el usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Se ha comprobado que no quedan `.gitkeep` en el repositorio. La resolución efectiva de los PNG no se ha verificado en esta revisión.
+- `images/` contiene `emblem.png` y `civilization.png`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.png` a `avatar-06.png`, 512 × 512 píxeles). Los 36 retratos individuales están recortados y subidos según confirmación del usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Se ha comprobado que no quedan `.gitkeep` en el repositorio. La resolución efectiva de los PNG no se ha verificado en esta revisión.
 - `ships/` almacena PNG cuadrados por código de modelo en minúsculas (resolución objetivo 1024 × 1024). Los 41 PNG de naves están presentes en GitHub. Véase [catálogo](ship-catalog.md).
 - `resources/minerals/` y `resources/gases/` alojan las 25 ilustraciones aprobadas (15 minerales y 10 gases), según confirmación del usuario. Las rutas de catálogo se documentan en `resources.md`; no se han vuelto a verificar individualmente los PNG remotos ni sus dimensiones.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
-- El usuario es quien incorpora y publica los archivos en los repositorios. Los 50 diseños gráficos iniciales están aprobados; todavía no hay código de juego en esta fase.
+- El usuario es quien incorpora y publica los archivos en los repositorios. Los 116 diseños gráficos realizados (50 de civilizaciones, 41 naves, 25 recursos) están aprobados y subidos según confirmación del usuario; todavía no hay código de juego en esta fase.

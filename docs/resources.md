@@ -1,6 +1,6 @@
 # Bloque 06 — Recursos y extracción
 
-**Estado:** reglas conceptuales y valores iniciales aprobados · catálogo gráfico completo (25/25) · 6 de diciembre de 2026 · GDD v0.24.0.
+**Estado:** reglas conceptuales y valores iniciales aprobados · catálogo gráfico completo (25/25) · 6 de diciembre de 2026 · GDD v0.26.0.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Cuerpos celestes](celestial-bodies.md) · [Naves](ships-equipment.md) · [Vestigios](lore/fragments.md)
 
@@ -50,9 +50,11 @@ Los valores numéricos de este documento han sido aprobados como punto de partid
 
 Cinco recursos ficticios: Krysalita (cristal dorado resistente), Asterita (mineral metálico oscuro con inclusiones azuladas), Umbracita (mineral negro con vetas rojizas y propiedades difíciles de analizar), Eterión (gas de representación violeta/plateada), Nihilium (gas carmesí de propiedades desconocidas). **Umbracita y Nihilium son exclusivos de territorios Nul**: solo pueden extraerse en sistemas Nul, no están garantizados allí y pueden transportarse y comerciarse fuera. No revelan el origen de los Nul. No se fijan usos químicos ni prestaciones de equipo a partir de sus descripciones artísticas.
 
+Los valores económicos base y la exclusión de Umbracita/Nihilium de inventarios base NPC se detallan en [economía y comercio](economy-trade.md).
+
 ## 3. Generación y compatibilidad
 
-El catálogo de cada cuerpo se genera al descubrir el sistema, es persistente, idéntico para todos los jugadores y se revela al explorar o mediante cartografía que contenga esos datos, conforme al bloque 03. No se resortea al visitarlo ni al reponer sus reservas. Los tipos compatibles dependen de la categoría, composición atmosférica y territorio. Los gases extraíbles deben estar presentes en la atmósfera; no se generan en cuerpos sin ella. Los porcentajes atmosféricos siguen siendo datos físicos/informativos, no multiplicadores de extracción acordados.
+El catálogo de cada cuerpo se genera al descubrir el sistema, es persistente, idéntico para todos los jugadores y se revela únicamente al explorar personalmente el cuerpo; desde el bloque 08 la cartografía compartida no contiene esos datos. No se resortea al visitarlo ni al reponer sus reservas. Los tipos compatibles dependen de la categoría, composición atmosférica y territorio. Los gases extraíbles deben estar presentes en la atmósfera; no se generan en cuerpos sin ella. Los porcentajes atmosféricos siguen siendo datos físicos/informativos, no multiplicadores de extracción acordados.
 
 | Rareza | Peso de aparición | Reserva base | Tiempo base | Unidades mín.–máx. por acción | Media nominal |
 |---|---:|---:|---:|---:|---:|
@@ -189,5 +191,5 @@ La luminosidad de los recursos ficticios y sus similitudes cromáticas con las c
 
 - Gráficos 25/25 aprobados; textos de los 50 vestigios preparados para revisión editorial; no confundir reglas aprobadas con aprobación individual de textos.
 - Parámetros de distribución (compatibilidad mineral por planeta y composición de atmósferas, probabilidad estéril, abundancia y umbrales de tamaño), selección de rarezas disponibles, redondeos y reglas concretas de sorteo/modificadores. Datos iniciales configurables; validar tiempos, reservas y rendimiento en pruebas.
-- Definir ocupación de carga y unidades en bloque 07; economía, valores de compra/venta, costes y materiales de ampliación en 08/12; encargos en 10. No garantizar que viajar siempre sea posible si se agota el planeta natal: puede esperarse al reset; validar recuperación de jugador sin créditos ni combustible en 08/10, sin recursos inagotables ni excepciones natales.
+- Ocupación de carga, unidades, costes iniciales y materiales de ampliación aprobados en [bloque 07](inventory-storage.md); economía y valores de compra/venta en 08, revisión de costes en equilibrio; encargos en 10. No garantizar que viajar siempre sea posible si se agota el planeta natal: puede esperarse al reset; validar recuperación de jugador sin créditos ni combustible en 08/10, sin recursos inagotables ni excepciones natales.
 - Hora y zona de referencia del reset, comportamiento ante cambios de configuración, concurrencia, entrega única, interfaz y combate se concretarán en fases correspondientes. No implementar todavía.

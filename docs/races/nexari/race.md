@@ -22,13 +22,13 @@
 
 ## Sistema natal: Axiom
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Axiom](../../celestial-bodies.md#axiom). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Axiom](../../celestial-bodies.md#axiom). El planeta de origen dispone de los cinco servicios básicos y acceso al bazar universal natal (bloque 08), y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 
 - [Emblema PNG](images/emblem.png).
 - [Ilustración representativa](images/civilization.png).
-- [Lienzo de seis avatares](avatars/avatar-lienzo.png), aprobado; pendiente de recorte en `avatar-01.png` a `avatar-06.png` por el usuario.
+- Avatares individuales aprobados y subidos según confirmación del usuario: [Avatar 01](avatars/avatar-01.png), [Avatar 02](avatars/avatar-02.png), [Avatar 03](avatars/avatar-03.png), [Avatar 04](avatars/avatar-04.png), [Avatar 05](avatars/avatar-05.png), [Avatar 06](avatars/avatar-06.png).
 
 
 ## Catálogo de naves

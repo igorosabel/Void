@@ -16,13 +16,13 @@
 
 **Relaciones confirmadas:** aliados Nexari; enemigos Aqualis; neutrales Varkhan, Elyth y Kryon; hostilidad común hacia los Nul.
 
-**Modificadores de trabajo:** ventaja comercial (compra y venta a NPC) y menor eficiencia energética. El consumo de combustible ya está aprobado en el [bloque 04](../../time-actions-navigation.md); se propone expresar la desventaja mediante mayor consumo, sin fijar fórmula ni porcentajes.
+**Modificadores de trabajo:** ventaja comercial del 5 % favorable (compra y venta a NPC, aditiva con reputación; [bloque 08](../../economy-trade.md)) y menor eficiencia energética. El consumo de combustible ya está aprobado en el [bloque 04](../../time-actions-navigation.md); se propone expresar la desventaja mediante mayor consumo, sin fijar fórmula ni porcentajes.
 
 **Avatares:** seis por raza. Para Humanos, una selección de seis personajes adultos diversos con distintas apariencias y vestuario, sin ventajas ni profesiones vinculadas al retrato. La ilustración y los seis diseños de avatares están aprobados.
 
 ## Sistema natal: Sol
 
-El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Sol](../../celestial-bodies.md#sol). El planeta de origen dispone de los cinco servicios básicos y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
+El inventario natal aprobado, categorías planetarias y categorías de lunas asignadas para revisión se mantienen en [Estrellas, planetas y lunas — Sol](../../celestial-bodies.md#sol). El planeta de origen dispone de los cinco servicios básicos y acceso al bazar universal natal (bloque 08), y empieza explorado para los nuevos personajes de esta raza. El resto de cuerpos comienza sin explorar. Los nombres natales son inmutables para jugadores; las reglas de recursos se conservan en [bloque 06](../../resources.md); asignación natal concreta pendiente.
 
 ## Recursos gráficos aprobados
 

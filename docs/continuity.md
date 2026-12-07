@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 6 de diciembre de 2026 · GDD v0.24.0.
+**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.26.0.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
 
@@ -8,11 +8,11 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. Estamos en el **bloque 07 — Inventarios y almacenamiento**.
+Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. Estamos en el **bloque 10 — NPC y misiones**; el bloque 09 queda fuera de v1.
 
-- Consultar primero [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
-- Siguiente: definir unidades de carga y categorías de mercancía, capacidad de las naves y módulos, almacenamiento de componentes y combustible de reserva, transferencias, descarte, orden estable de inventario y recuperación al vender una nave, niveles de hangar desde el tercero y origen de recursos para ampliaciones. Proponer y validar por etapas; no tratar propuestas como acuerdos.
-- Revisar los 50 textos de vestigios como pendiente editorial independiente, sin bloquear el diseño conceptual del bloque 07. No iniciar código hasta acordar diseño y planificación.
+- Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
+- Siguiente: definir estructura de NPC y centros de misiones, generación de encargos, ciclo de misión, recompensas y efectos diplomáticos; asistencia económica natal ya aprobada. Proponer y validar por etapas.
+- Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
 
@@ -24,10 +24,10 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 04 Tiempo, acciones y navegación | Cerrado conceptualmente. [Navegación](time-actions-navigation.md). |
 | 05 Naves y equipamiento | Cerrado conceptual y gráficamente. [Reglas](ships-equipment.md) y [catálogo](ship-catalog.md). |
 | 06 Recursos y extracción | Cerrado conceptual y gráficamente (25/25); textos de vestigios en revisión. [Recursos](resources.md). |
-| 07 Inventarios y almacenamiento | Actual; diseño conceptual por iniciar. |
-| 08 Economía y comercio | Pendiente. |
+| 07 Inventarios y almacenamiento | Cerrado conceptualmente. [Inventarios](inventory-storage.md). |
+| 08 Economía y comercio | Cerrado conceptualmente. [Economía](economy-trade.md). |
 | 09 Refinado y fabricación | Fuera de v1; posible ampliación posterior, sin renumerar. |
-| 10 NPC y misiones | Pendiente. |
+| 10 NPC y misiones | Actual; diseño conceptual por iniciar. |
 | 11 Combate | Pendiente. |
 | 12 Instalaciones, bases y construcción | Por evaluar, sin estaciones espaciales jugables. |
 | 13 Interacción social | Pendiente. |
@@ -35,7 +35,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 15 Interfaz y experiencia de usuario | Pendiente. |
 | 16 Administración y equilibrio | Pendiente. |
 
-6 de los 15 bloques del alcance de v1 cerrados conceptualmente; 40 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
+8 de los 15 bloques del alcance de v1 cerrados conceptualmente; 53,3 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
 
 ## 3. Recordatorio de reglas fundamentales
 
@@ -47,16 +47,20 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 
 - Recursos: 15 minerales, 10 gases, rareza fija y abundancia independiente; dos exclusivos Nul. Reservas compartidas limitadas, reseteo diario configurable, incluso natales sin excepción. Seleccionar recurso sin cantidad; sorteo oculto al iniciar, reserva de recurso y carga, entrega al completar, cancelación pierde progreso. Tiempo por rareza y dificultad de cuerpo, máximo 5 minutos; equipo, modelo y raza afectan cantidad. Vestigios: 50 huecos personales, 1 % por acción completada, sin repetidos, sin objeto ni recompensa adicional, ampliables. Tablas y valores en resources.md.
 
+- Inventarios: sin inventario físico del personaje; unidades abstractas, recursos y combustible de reserva 1 unidad, diez ocupaciones de componentes por tipo. Módulos I–V: 100/200/350/550/800; multiplicadores por clase y niveles 1–10 de hangar aprobados, 200 a 20.000 de almacén. Ampliaciones solo consumen recursos del almacén; sin exclusivos Nul. Transferencias directas entre naves en hangar, descarte irreversible con confirmación, repostaje de reservas sin vaciar depósitos, recuperación ordenada parcial con salto de piezas indivisibles y confirmación de pérdidas, historial y validación servidor. Véase [inventarios](inventory-storage.md).
+
+- Economía: créditos enteros, inicio 5.000; mercados NPC con base/actual y reset íntegro nocturno, stock y coeficientes según entorno, precios fijos y márgenes 1,20/0,80. Reputación −100/+100, afinidad ±20, denominación visible, bloqueo desde −60, modificador ±10 % más racial ±5 %. Comercio directo presencial sin impuestos; mapas solo sistemas/conexiones, clasificación conocida, sin información de cuerpos. Bazar universal en natal propio, custodia, pujas, compra directa, recogidas, diez lotes conjuntos, 72 h, 2 %. Precios de naves/componentes, transporte 3 %, reventa 50 %, reparación 10 % de estructura proporcional, recompensas 2.000–4.000 / 500–1.000 / 200–500, asistencia 500 cr./10 min si saldo inferior a 500 y abastecimiento de emergencia. Véase [economía](economy-trade.md).
+
 ## 4. Pendientes que no deben resolverse por suposición
 
 - Bloques 02/03/04: coordenadas natales definitivas, algoritmo de generación y garantías de expansión, condicionantes y parámetros astronómicos, categorías lunares asignadas revisables, reglas detalladas de cartografía, velocidades y redondeos, punto de entrada, condiciones de rescate y recuperación incluso sin créditos, combate durante acciones. Mantener los acuerdos actuales.
-- Bloque 05: estadísticas y multiplicadores exactos, componentes comerciales, niveles Nul por sistema y detalles de escudo/armamento/blindaje (bloque 11). No deducir prestaciones a partir del arte. Las cinco categorías de talleres y la reposición nocturna están confirmadas, pero categoría inicial de talleres natales, visibilidad en mapa, horario exacto, precios, cantidades y algoritmos de stock son propuestas o pendientes. Alcance de existencias finitas en otros comerciantes se definirá en 08.
-- Bloques 06/07/08: compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, capacidad de inventario y orden estable de carga, objetos indivisibles, capacidades del hangar desde nivel 3, costes y materiales, origen de recursos para ampliaciones, valoración de naves/componentes, costes de transporte, abastecimiento y prevención de abusos. Los precios de prototipos son ilustrativos.
+- Bloque 05: estadísticas y multiplicadores exactos, componentes comerciales, niveles Nul por sistema y detalles de escudo/armamento/blindaje (bloque 11). No deducir prestaciones a partir del arte. Las cinco categorías de talleres y la reposición nocturna están confirmadas, pero categoría inicial de talleres natales, visibilidad en mapa, horario exacto, precios, cantidades y algoritmos de stock son propuestas o pendientes. El bloque 08 ya define existencias y reset de otros comerciantes.
+- Bloques 06/07/08: compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, estadísticas por modelo y ajustes de balance, equilibrio de ampliaciones, valoración y tarifas iniciales aprobadas en bloque 08; fórmulas finales, cantidad de emergencia y prevención de abusos pendientes. Seis ilustraciones de hangar diferidas al bloque 12. Detalles técnicos de inventario y concurrencia pendientes.
 - Bloques 10–16: completar misiones, combate y derrota, instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
 - Vestigios históricos: reglas aprobadas; 50 textos preparados para revisión editorial. No duplicados, comercio ni almacenamiento físico. La historia de los Nul permanece deliberadamente misteriosa.
 
 ## 5. Repositorios, recursos y procedimiento
 
-Frontend: https://github.com/igorosabel/Void. Backend: https://github.com/igorosabel/ApiVoid. Se empieza de cero. El usuario realiza todas las subidas y commits; el asistente solo revisa en lectura cuando se solicita y prepara ZIPs o archivos. No consultar ni recuperar el código antiguo como fuente de reglas vigentes. Última revisión del frontend: árbol `08ee9c7a0810af8e264295a748fdfca109fd1b33`, rama main, documentación v0.22.0 (24 Markdown coinciden con ZIP anterior), 41 rutas PNG de naves verificadas. 7 emblemas y 7 ilustraciones aprobados; 12 avatares individuales (Humanos y Aqualis), cuatro lienzos pendientes de separar (Nexari, Varkhan, Elyth, Kryon), 36 diseños aprobados. Nul no tiene avatares. El backend no se ha revisado en esta fase.
+Frontend: https://github.com/igorosabel/Void. Backend: https://github.com/igorosabel/ApiVoid. Se empieza de cero. El usuario realiza todas las subidas y commits; el asistente solo revisa en lectura cuando se solicita y prepara ZIPs o archivos. No consultar ni recuperar el código antiguo como fuente de reglas vigentes. Última revisión del frontend: árbol `08ee9c7a0810af8e264295a748fdfca109fd1b33`, rama main, documentación v0.22.0 (24 Markdown coinciden con ZIP anterior), 41 rutas PNG de naves verificadas. 7 emblemas y 7 ilustraciones aprobados; 36 avatares individuales aprobados, recortados y subidos según confirmación del usuario. Nul no tiene avatares. El backend no se ha revisado en esta fase.
 
-La v0.23.0 está publicada en el repositorio. Para preparar v0.24.0 se verificaron los SHA de blob de los cuatro Markdown modificados frente al ZIP v0.23.0. El usuario confirma que ha subido los 25 PNG de recursos; no se han verificado individualmente las rutas ni dimensiones remotas en esta revisión. La actualización v0.24.0 contiene solo cuatro Markdown modificados; conservar los restantes 22 Markdown y todos los PNG. No se han realizado escrituras en GitHub. En otra conversación, leer primero este archivo, el GDD y el bloque actual.
+La base v0.24.0 está publicada; en revisión del 7 de diciembre los ocho Markdown principales consultados coinciden por SHA con esa base y `inventory-storage.md` no está aún disponible en GitHub. La v0.26.0 incluye los cambios locales de v0.25.0 más los del bloque 08; se añaden inventory-storage.md y economy-trade.md. El usuario confirma los 25 PNG de recursos y los 36 avatares individuales; no se han verificado individualmente las rutas ni dimensiones remotas. Conservar los demás Markdown y todos los PNG. No se han realizado escrituras en GitHub. En otra conversación, leer primero este archivo, el GDD y el bloque actual.
