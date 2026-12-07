@@ -15,7 +15,7 @@ Las misiones son opcionales, una alternativa a la extracción, comercio y explor
 | Ingeniero | Taller: reparación, equipamiento, componentes y servicios de venta de nave acordados |
 | Proveedor | Centro de abastecimiento: combustibles |
 | Agente de misiones | Centro de misiones: encargos y contratos |
-| Informador | Diversas instalaciones: historia, rumores y consejos |
+| Informador | Centro de misiones: historia, rumores y consejos |
 
 Cada NPC tiene nombre, civilización, retrato, profesión, ubicación, personalidad y saludo. Los seis NPC de cada planeta natal se diseñan manualmente, con breve biografía y diálogos propios; son los mismos para todos los jugadores. El bazar tiene interfaz propia y no NPC específico. Fuera de natales, identidad procedural a partir de catálogos predefinidos, asignada permanentemente al generar el NPC; no se regenera al visitar, reconectar ni durante el reset nocturno. Nombres no necesariamente únicos; identidad interna independiente. Véase [catálogo](npc-catalog.md) y fichas de cada raza.
 
@@ -206,3 +206,7 @@ Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-
 ## Integración de combate (v0.28.0)
 
 [Bloque 11](combat.md) confirma objetivos de combate I 1–2 Specter, II–V 1–3 del modelo correspondiente. Solo victorias efectivas tras aceptar, no huida/empate. Recompensas y reputación de misión al entregar, independientes de botín y créditos de victoria Nul. Derrota destruye toda carga especial de transporte portada, marca misión fracasada sin penalización adicional; no es botín, libera espacio. Otras misiones conservan progreso y plazo. Cancelar acciones por combate sin progreso parcial; rescate ordinario y cambio de nave con carga especial pendientes.
+
+## Integración del bloque 12 (v0.29.0)
+
+Informador en centro de misiones, garantizado natal y 50 % en centros procedurales; consultas permitidas incluso con hostilidad. Ciclo diario de ofertas a 03:00 UTC, generación diferida. Carga de transporte puede quedar en nave almacenada al cambiar activa; entregar con nave portadora, no transferir ni descartar; caducidad/abandono elimina carga incluso inactiva, rescate ordinario conserva. Derrota destruye carga de nave derrotada y fracasa misión. [Reglas](installations.md).

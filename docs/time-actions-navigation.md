@@ -159,3 +159,7 @@ Aceptar y mantener encargos no constituye acción principal. La asistencia (incl
 ## Integración de combate (v0.28.0)
 
 [Bloque 11](combat.md) confirma combate automático por turnos alternos de 3 s (máximo 120 s), excepción interna al tiempo continuo del universo. Una acción principal, persiste offline; cancela exploración/extracción/recarga/reparación cancelables, viaje no cancelable protege. Nul ataque pendiente al concluir viaje interno; llegada offline alerta al reconectar. Huida prepara motor de pulso, 20 s/velocidad relativa limitado 10–40 s, coste de Veltrio 5 % de depósito I ajustado por eficiencia (unidades pendientes). Rescate por derrota automático no cancelable, gratuito, 60 min, inmune a ataques, retorno natal con casco 10 %, no rellena depósitos ni créditos. Rescate ordinario conserva reglas previas y no repara casco; condiciones pendientes. Reparación parcial/completa acción cancelable, reserva créditos y entrega al finalizar. Detalles en combate.
+
+## Integración del bloque 12 (v0.29.0)
+
+Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offline, reservas de créditos y materiales, consumo al completar, interrupción por ataque sin progreso. Reparación de inactiva presente en hangar usa acción principal del personaje. Modificaciones de inventario privado presenciales estando disponible; no operaciones comerciales en viajes, rescate o combate. Abastecimiento natal de emergencia instantáneo, mínimo viable hasta 500 cr, cantidades pendientes; rescate siempre natal, nunca base. [Instalaciones](installations.md).

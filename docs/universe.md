@@ -105,7 +105,7 @@ Estados de conocimiento propuestos (por jugador): desconocido, detectado por esc
 
 ## 7. Instalaciones y exploración de cuerpos celestes
 
-**Confirmado:** no existirán estaciones espaciales como destinos ni instalaciones jugables en el universo. Los jugadores tendrán que explorar los planetas y lunas para localizar las instalaciones y servicios. No se garantiza una instalación de comercio, reparación o abastecimiento en cada santuario. Su distribución y reglas quedan para los bloques de cuerpos celestes, NPC, comercio e instalaciones. Las imágenes conceptuales y las referencias históricas a estaciones no establecen que existan estaciones espaciales jugables.
+**Confirmado:** no existirán estaciones espaciales como destinos ni instalaciones jugables en el universo. Los jugadores tendrán que explorar los planetas y lunas para localizar las instalaciones y servicios. No se garantiza una instalación de comercio, reparación o abastecimiento en cada santuario. Su distribución definitiva y reglas están en [instalaciones](installations.md). Las imágenes conceptuales y las referencias históricas a estaciones no establecen que existan estaciones espaciales jugables.
 
 **Confirmado en el bloque 03:** la exploración individual gratuita revela los recursos e instalaciones; la imagen y categoría son visibles antes de explorar. El descubridor del sistema es el único que puede renombrar sus planetas y lunas; las recompensas de primer descubrimiento son independientes. Véase [celestial-bodies.md](celestial-bodies.md).
 
@@ -124,3 +124,7 @@ No se inicia la implementación ni se selecciona tecnología. Los acuerdos de na
 ## Integración de combate (v0.28.0)
 
 [Bloque 11](combat.md): peligrosidad Nul I–V permanente por sistema, 40/30/15/10/5 % entre Nul, independiente de distancia dentro de su distribución y de recursos. Nivel/modelo enemigo conocido forma parte de cartografía transferible, no cuerpos ni recursos. Alerta 5 min, autorreparación 30 min tras victoria, reinicio por reconexión/reentrada; tránsito sin parada no activa. PvP en ordinarios y Nul, misma ubicación y condiciones de conexión/protección; natales/santuarios seguros.
+
+## Integración del bloque 12 (v0.29.0)
+
+La distribución pública definitiva se define en [instalaciones §1](installations.md#1-instalaciones-públicas-y-distribución): 10 % por cuerpo sólido convencional u otro natal, 15 % santuario, máximo cinco públicas distintas por sistema procedural; natales hasta tres adicionales sin otro comercio de recursos; Nul cero. Se barajan candidatos, instalaciones permanentes, sin propiedad territorial. Bases privadas solo en cuerpos sólidos explorados de convencional/santuario, no afectan límite público, afiliación, recursos ni cartografía compartida.

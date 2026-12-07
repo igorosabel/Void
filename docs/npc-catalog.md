@@ -40,3 +40,7 @@ Retratos de cabeza y torso superior, ciencia ficción semirrealista coherente co
 ## 4. Seguimiento durante el trabajo gráfico
 
 Actualizar cada ficha racial al aprobar lámina y después al subir sus seis archivos individuales, anotando por separado generado/aprobado, recortado y subido; no considerar completado un PNG sin confirmación. Si cambia la conversación, leer esta guía y [continuidad](continuity.md). El usuario avisará tras recortar y subir las imágenes restantes; comprobar rutas y actualizar estado. La generación ha finalizado; el recorte no bloquea el bloque 11. No iniciar código.
+
+## Integración del bloque 12 (v0.29.0)
+
+Los seis NPC natales por civilización mantienen identidad y retrato. El informador comparte centro de misiones con agente, garantizado natal y 50 % procedural; en santuario arquitectura y raza del NPC son independientes, afiliación neutral. No altera catálogo ni estado de imágenes. Véase [instalaciones](installations.md).
