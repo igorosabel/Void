@@ -135,8 +135,12 @@ La Centinela tiene un único hueco de armamento como todas las naves, aunque en 
 | NL-04 | Oblivion | Acorazado | 4 | Fortaleza móvil, capas de blindaje superpuestas, tres núcleos y seis cañones en el concepto artístico. | [nl-04.png](races/_nul/ships/nl-04.png) |
 | NL-05 | Extinction | Aniquilador | 5 | Arquitectura envolvente colosal, núcleo central gigante, núcleos secundarios y emisor frontal. | [nl-05.png](races/_nul/ships/nl-05.png) |
 
-La progresión de tamaño visual no fija medidas físicas, estadísticas, ataques especiales ni número real de armas. Se mantienen los temporizadores individuales y comportamiento aprobados. Asignación de niveles a sistemas, tiempos, daños, derrota y recompensas detalladas se definen en bloque 11.
+La progresión de tamaño visual no fija medidas físicas, estadísticas, ataques especiales ni número real de armas. Se mantienen los temporizadores individuales y comportamiento aprobados. Asignación de niveles, tiempos, daños, derrota y recompensas detalladas definidos en [bloque 11](combat.md).
 
 ## 10. Plantilla reutilizable para prompts
 
 Redactar en español, un modelo por turno. Incluir: videojuego Void Universe, código, nombre comercial, civilización y clase; diseño general y silueta; identidad racial y diferencias respecto a modelos anteriores; paleta y materiales; detalles funcionales visibles; estilo semirrealista cinematográfico detallado, iluminación profesional de estudio; requisitos y exclusiones específicos de clase y raza. Mantener composición cuadrada 1:1, una sola nave completa, vista elevada de tres cuartos con parte delantera orientada hacia la esquina inferior derecha, aproximadamente 85 % del espacio, margen alrededor de silueta, fondo oscuro neutro grafito con degradado sutil, sin escenarios, planetas, estrellas, plataformas, otras naves, texto, marcos ni interfaz. No introducir características jugables nuevas en los prompts. Guardar según código y validar cada imagen antes de continuar.
+
+## 10. Integración de combate (v0.28.0)
+
+[Combat.md](combat.md#4-pve-nul) fija estadísticas iniciales de los cinco modelos Nul, velocidad, arma, dificultad por sistema y valores económicos de referencia. Los 36 modelos jugables conservan catálogo, arte y equivalencia de multipropósitos iniciales; casco y multiplicadores exactos pendientes de balance. No se modifican imágenes ni nombres.

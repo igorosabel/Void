@@ -100,7 +100,7 @@ Estados de conocimiento propuestos (por jugador): desconocido, detectado por esc
 - Existen zonas de influencia alrededor de los sistemas natales: cerca de un sistema natal es más probable encontrar sistemas de su civilización. Se permiten otras razas en esas zonas, fronteras irregulares y mezclas, sin fronteras rígidas.
 - Los Nul son poco frecuentes cerca de los sistemas natales y más frecuentes en regiones alejadas de las seis civilizaciones. Ninguno de los tres vecinos directos de cada sistema natal podrá ser Nul, incluso si se llega desde otra dirección.
 - Los santuarios se generan proceduralmente, sin raza propietaria. Los sistemas natales y santuarios no permiten combates. No se presupone que los sistemas ordinarios sean seguros frente a PvP.
-- Los sistemas Nul no se conquistan ni liberan. Sus reglas PvE y temporizadores confirmados permanecen en el [GDD](void-universe-gdd.md); no se cambian aquí.
+- Los sistemas Nul no se conquistan ni liberan. Sus reglas PvE y temporizadores se concretan en [combate](combat.md).
 - Las probabilidades de generación racial, de santuarios y Nul serán configurables desde administración, sin modificar los sistemas ya generados. No se han aprobado valores numéricos concretos ni radios para estas probabilidades; las tablas de ejemplo de la conversación eran ilustrativas.
 
 ## 7. Instalaciones y exploración de cuerpos celestes
@@ -120,3 +120,7 @@ El bloque 02 queda cerrado a nivel conceptual el 5 de diciembre de 2026. Las reg
 - Los acuerdos del bloque 03 están en [celestial-bodies.md](celestial-bodies.md).
 
 No se inicia la implementación ni se selecciona tecnología. Los acuerdos de navegación se mantienen en el bloque 04.
+
+## Integración de combate (v0.28.0)
+
+[Bloque 11](combat.md): peligrosidad Nul I–V permanente por sistema, 40/30/15/10/5 % entre Nul, independiente de distancia dentro de su distribución y de recursos. Nivel/modelo enemigo conocido forma parte de cartografía transferible, no cuerpos ni recursos. Alerta 5 min, autorreparación 30 min tras victoria, reinicio por reconexión/reentrada; tránsito sin parada no activa. PvP en ordinarios y Nul, misma ubicación y condiciones de conexión/protección; natales/santuarios seguros.

@@ -47,7 +47,7 @@ El modelo determina su aspecto, integridad máxima del casco y multiplicadores d
 | Armamento | Capacidad ofensiva |
 | Blindaje | Protección estructural, independiente del escudo |
 
-Todas las naves tienen los mismos diez huecos: dos depósitos independientes, ambos extractores simultáneamente y una única posición de armamento. Un arma de mayor potencia (por ejemplo un cañón láser doble) sigue ocupando un solo hueco. El escudo absorbe daño primero; después intervienen el blindaje y el casco. La resolución concreta queda para el bloque 11. La tecnología de un tipo de componente es compatible con todos los modelos y razas, sin restricciones por fabricante ni componentes diferenciados por raza. El escáner estelar es un sistema integrado, no se introduce un hueco adicional ni mejoras de alcance. No se incorporan cuadrículas complejas de montaje. El funcionamiento de casco, escudo, blindaje y armamento se concretará en combate. Los componentes no sufren daños individuales; se mantiene la distinción entre estado del casco y escudo.
+Todas las naves tienen los mismos diez huecos: dos depósitos independientes, ambos extractores simultáneamente y una única posición de armamento. Un arma de mayor potencia (por ejemplo un cañón láser doble) sigue ocupando un solo hueco. El escudo absorbe daño primero; después intervienen el blindaje y el casco. La resolución concreta está en [bloque 11](combat.md). La tecnología de un tipo de componente es compatible con todos los modelos y razas, sin restricciones por fabricante ni componentes diferenciados por raza. El escáner estelar es un sistema integrado, no se introduce un hueco adicional ni mejoras de alcance. No se incorporan cuadrículas complejas de montaje. El funcionamiento de casco, escudo, blindaje y armamento está definido en [combate](combat.md). Los componentes no sufren daños individuales; se mantiene la distinción entre estado del casco y escudo.
 
 ### 2.2. Categorías de equipamiento
 
@@ -64,9 +64,9 @@ Cinco categorías de calidad con posibles especializaciones dentro de cada una. 
 | Almacenamiento | Capacidad de carga | Creciente por categoría |
 | Extractor mineral | Unidades por acción (bloque 06) | Rendimiento creciente |
 | Extractor gaseoso | Unidades por acción (bloque 06) | Rendimiento creciente |
-| Generador de escudo | Absorción de daño | Pendiente del bloque 11 |
-| Blindaje | Resistencia al daño del casco | Pendiente del bloque 11 |
-| Armamento | Capacidad ofensiva | Tecnologías y prestaciones, bloque 11 |
+| Generador de escudo | Absorción de daño | Equilibrado, reforzado, regeneración rápida |
+| Blindaje | Resistencia al daño del casco | Una variante por categoría |
+| Armamento | Capacidad ofensiva | Equilibrado, rápido (escudo), pesado (casco) |
 
 Se confirman cinco categorías de capacidad o rendimiento creciente, sin variantes dentro de cada categoría, para los dos depósitos, almacenamiento y los dos extractores. Motor de pulso: variantes equilibrada, rápida y eficiente. Hipermotor: variantes equilibrada, rápida, eficiente y de salto múltiple. Se mantiene la capacidad máxima inicial de tres conexiones; distribución exacta de variantes por categoría, prestaciones y compromisos pendientes. No se establece un componente universalmente óptimo para todos los usos. Los diez componentes iniciales de categoría I son idénticos en todas las naves nuevas; sus estadísticas efectivas dependen del modelo y del personaje. No hay desgaste por uso, mantenimiento ni daños individuales de componentes. Solo se reparan los daños de la nave según las futuras reglas de combate. Propiedades comunes propuestas: identificador, nombre, descripción, imagen, tipo, categoría, precio base, espacio ocupado como carga y disponibilidad comercial. Los nombres comerciales, estadísticas numéricas y reglas específicas de escudo, blindaje y armamento quedan pendientes de sus respectivos bloques.
 
@@ -108,3 +108,7 @@ Desde cualquier taller, independientemente de su ubicación, se permite vender u
 - Catálogo funcional de componentes aprobado; quedan nombres comerciales, propiedades de datos definitivas, variantes concretas por categoría y estadísticas numéricas. No hay desgaste ni daños individuales.
 - Catálogo de naves completo (41/41). Estadísticas y precios pendientes, véase [catálogo](ship-catalog.md), [recursos](resources.md) y bloques 08, 11 y 16.
 - Diferidos: ajuste económico de costes iniciales de ampliación, estadísticas individuales, tarifas y reventa, parámetros de existencias y reposición nocturna de talleres, garantía de recuperación económica del jugador rescatado sin créditos. Se concretarán en sus bloques correspondientes. No se incorpora fabricación ni refinado a v1.
+
+## 6. Integración de combate (v0.28.0)
+
+El bloque 11 define 15 armas (equilibrada/rápida/pesada por I–V), 15 generadores (equilibrado/reforzado/regeneración rápida), cinco blindajes, precios y estadísticas en [combat.md](combat.md). Armas atacan una vez por turno, factores escudo/casco, no intervalos independientes. Casco inherente, modificaciones raciales, recuperación pasiva de escudo, equipo inicial I equilibrado y blindaje I; taller natal oferta base de siete componentes I. Derrota conserva nave y equipo instalado; rescate y reparación según combate. [35 imágenes](combat-components.md) pendientes. Estadísticas individuales de naves jugables y resto de componentes pendientes.

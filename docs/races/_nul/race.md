@@ -33,3 +33,7 @@ Los ejemplos de testimonios y vestigios se conservan en [fragments.md](fragments
 ## Catálogo de naves
 
 Los cinco modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#9-nul). Las prestaciones numéricas permanecen pendientes.
+
+## Reglas de combate aprobadas (v0.28.0)
+
+[Bloque 11](../../combat.md) concreta niveles fijos I–V, modelos y estadísticas, temporizadores 5/30 min individuales, motor común por rondas, enemigos nunca huyen, botín de recursos y créditos, derrota y rescate. No comercio ni reputación Nul; no cambia misterio de origen.

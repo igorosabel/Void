@@ -37,7 +37,7 @@ Cada instalación comercial posee un inventario base persistente y otro actual c
 | Excepcional | Asterita | 2.500 | Nihilium | 4.000 |
 | Excepcional | Umbracita | 4.000 | — | — |
 
-Umbracita y Nihilium solo se extraen en Nul y nunca se generan en inventarios base NPC. Sí pueden venderse a NPC, recomprarse durante el ciclo y comerciarse entre jugadores. El reset elimina existencias remanentes de ambos. Su valor más alto compensa el riesgo.
+Umbracita y Nihilium solo se extraen en Nul (también posible botín de combate Nul) y nunca se generan en inventarios base NPC. Sí pueden venderse a NPC, recomprarse durante el ciclo y comerciarse entre jugadores. El reset elimina existencias remanentes de ambos. Su valor más alto compensa el riesgo.
 
 ## 4. Generación de centros comerciales
 
@@ -77,7 +77,7 @@ Reputación personal independiente por cada una de las seis civilizaciones: −1
 
 Modificador diplomático E/100 × 0,10. Modificador racial independiente: Humanos +0,05, Varkhan −0,05, resto 0. M entre −0,15 y +0,15. En santuarios los mercados neutrales no aplican afinidad, reputación ni bloqueo diplomático; el modificador racial propio se mantiene. Incluso con máximo beneficio combinado compra al 102 % y vende al 92 % del valor comercial antes del redondeo, evitando arbitraje inmediato en un mismo mercader, incluso entre jugadores con distinto trato.
 
-- Pantalla Diplomacia: seis emblemas oficiales, afinidad histórica, denominación de relación efectiva y acceso comercial; no mostrar puntos exactos ni barras que los revelen. Nul: hostilidad permanente, sin reputación negociable. Notificar cambios de denominación y consecuencias relevantes. La compra/venta ordinaria no modifica reputación. Misiones y encargos aplican las cuantías y reglas cruzadas del [bloque 10](npcs-missions.md); combate pendiente del bloque 11. Comercio entre jugadores sin restricciones diplomáticas.
+- Pantalla Diplomacia: seis emblemas oficiales, afinidad histórica, denominación de relación efectiva y acceso comercial; no mostrar puntos exactos ni barras que los revelen. Nul: hostilidad permanente, sin reputación negociable. Notificar cambios de denominación y consecuencias relevantes. La compra/venta ordinaria no modifica reputación. Misiones y encargos aplican las cuantías y reglas cruzadas del [bloque 10](npcs-missions.md); combate definido en [bloque 11](combat.md). Comercio entre jugadores sin restricciones diplomáticas.
 
 ## 6. Combustible y abastecimiento
 
@@ -164,3 +164,7 @@ Bloque 08 cerrado conceptualmente con parámetros iniciales aprobados. Quedan aj
 ## 15. Integración con misiones (v0.27.0)
 
 El bloque 10 define recompensas de encargos y compensación de suministro del 120 % del valor base, asistencia ordinaria con intervalos propios, ocho encargos de iniciación por 5.000 cr. en conjunto y reconciliación sin créditos. La carga especial de transporte no puede venderse ni intercambiarse ni ponerse en el bazar. La regeneración nocturna de ofertas personales de misiones no es reposición de inventario base y no afecta a encargos aceptados. Reputación por misiones al entregar; restricciones al aceptar, no al entregar. Véase [NPC y misiones](npcs-missions.md).
+
+## 16. Integración de combate (v0.28.0)
+
+[Bloque 11](combat.md) aprueba pérdida de créditos por toda derrota: min(saldo disponible excluyendo reservas, floor(precio base de nave nueva×porcentaje entero uniforme 10–50 %)). PvP transfiere íntegro al vencedor, no crea dinero; PvE derrota destruye créditos y victoria genera 10–50 % de valor de referencia Nul I–V (10.000/25.000/50.000/100.000/200.000). Adicional a botín y pérdidas del 50 % de mercancías. Huida/empate no transfieren. Sin deuda. Reputación agresor −10 raza víctima, −5 aliada, +5 enemiga al inicio; positivo limitado por pareja/24 h y civilización 10/24 h; defensa sin cambio. Precios de componentes de combate mantienen tablas; 7 básicos I en taller natal. Reparación 10 % de valor estructural proporcional, Nexari +10 % coste, 10 min/100 % mínimo 1 min; reserva y consumo al completar, hangar sin bloqueo diplomático, tarifa externa pendiente. Rescate tras derrota gratis 60 min con casco 10 % sin combustible/créditos; abastecimiento de emergencia cuantitativo pendiente. Umbracita/Nihilium también posibles como botín dentro de Nul, no stock base NPC. Revisión de inflación, balance y colusión pendiente.

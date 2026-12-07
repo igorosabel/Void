@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.27.1 |
+| Versión del documento | 0.28.0 |
 | Fecha | 7 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 11 — Combate (siguiente bloque conceptual) |
+| Bloque actual | 11 — Combate (cerrado conceptualmente, arte pendiente); siguiente 12 |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -92,7 +92,7 @@ Los arquetipos y nombres están confirmados; las especializaciones y penalizacio
 | Elyth | Nómadas exploradores | Velocidad de navegación | Capacidad de carga |
 | Kryon | Seres cristalinos | Capacidad defensiva | Velocidad de navegación |
 
-No se han aprobado porcentajes, fórmulas, número definitivo de modificadores por raza ni sus efectos exactos.
+Los modificadores comerciales se concretan en bloque 08 y los de combate en [bloque 11](combat.md): Varkhan ataque ×1,10, Aqualis ×0,90, Kryon escudo y blindaje ×1,10 relativo, Nexari coste de reparación ×1,10. Otros valores pendientes según bloque correspondiente.
 
 #### 2.2.2. Fichas de civilización
 
@@ -131,7 +131,7 @@ El objetivo de diseño confirmado es que el jugador no pueda alcanzar simultáne
 
 El comercio NPC aplica bloqueo desde −60 y modificadores de hasta ±10 %, más los raciales (Humanos +5 %, Varkhan −5 %). Comercio ordinario no cambia reputación. Acceso a misiones y diálogos definidos en [bloque 10](npcs-missions.md); otros servicios y comportamiento hostil pendientes.
 
-Reputación personal inicial 0 ante cada civilización jugable, escala −100/+100. Cinco niveles efectivos visibles por denominación, no por valor numérico: Hostil, Desfavorable, Neutral, Favorable, Aliado. Notificar cambios. Umbrales y fórmulas en [economía](economy-trade.md). Ganancias/pérdidas por misiones definidas en [bloque 10](npcs-missions.md); combate y prevención detallada de abusos pendientes.
+Reputación personal inicial 0 ante cada civilización jugable, escala −100/+100. Cinco niveles efectivos visibles por denominación, no por valor numérico: Hostil, Desfavorable, Neutral, Favorable, Aliado. Notificar cambios. Umbrales y fórmulas en [economía](economy-trade.md). Ganancias/pérdidas por misiones definidas en [bloque 10](npcs-missions.md); combate y límites de abuso definidos en [bloque 11](combat.md).
 
 ### 2.5. Relaciones entre jugadores y combate
 
@@ -144,17 +144,17 @@ Regla confirmada para una agresión PvP:
 - El atacante gana reputación con las razas enemigas de la raza atacada.
 - La defensa frente a una agresión no ocasiona estas penalizaciones al jugador atacado: la responsabilidad diplomática corresponde al atacante.
 
-Ejemplo ilustrativo (cantidades NO aprobadas): un jugador humano ataca a un jugador Aqualis. El atacante pierde 10 puntos con Aqualis, pierde 5 con Varkhan (aliado de Aqualis), gana 5 con Humanos (enemigo de Aqualis) y no altera su reputación con Nexari, Elyth ni Kryon.
+Ejemplo con cantidades aprobadas en bloque 11: un jugador humano ataca a un jugador Aqualis. El atacante pierde 10 puntos con Aqualis, pierde 5 con Varkhan (aliado de Aqualis), gana 5 con Humanos (enemigo de Aqualis) y no altera su reputación con Nexari, Elyth ni Kryon.
 
 Las consecuencias se calculan respecto de la raza atacada, no de la raza del atacante. La propia raza del atacante puede verse afectada. La regla de defensa no especifica todavía otros efectos del resultado del combate.
 
-Pendiente: definición de cuándo se aplica la consecuencia (inicio, resolución u otro momento), ataques contra NPC, agresiones de varias partes, ataques a la propia raza, límites y prevención de colusión o repetición de combates para obtener reputación.
+Aplicar al inicio efectivo de la agresión, incluso si pierde o huye; −10 raza víctima, −5 aliada, +5 enemiga, 0 neutrales. Defensor sin cambio; ataques propia raza permitidos. Ganancia positiva una vez por pareja dirigida/24 h y máximo 10 puntos positivos PvP por civilización/24 h; pérdidas siempre. Véase [combate](combat.md#52-diplomacia).
 
 ### 2.6. Jugadores desconectados
 
 **Regla confirmada:** un jugador desconectado no puede ser atacado.
 
-Queda pendiente precisar qué significa estar desconectado, el tratamiento de la pérdida de conexión o cierre de la aplicación durante un combate ya iniciado, y cómo evitar que la desconexión sirva para eludir un enfrentamiento legítimamente iniciado. Los viajes, la exploración, la extracción y las reparaciones en curso continúan aunque se cierre el navegador, según el [bloque 04](time-actions-navigation.md). El tratamiento de misiones y combates ya iniciados, la llegada a sistemas hostiles estando desconectado y la resolución de combates quedan pendientes. Los resultados ordinarios se entregan automáticamente al finalizar, con historial persistente. No se ha decidido ninguna excepción a la protección offline.
+Los combates ya iniciados continúan automáticamente aunque se cierre el navegador; reconectar recupera estado o informe. La llegada offline a Nul inicia alerta al reconectar. No se admiten nuevos ataques offline; detección técnica de conexión pendiente. Viajes, exploración, extracción, reparación y rescate persisten según sus reglas. Véase [combate](combat.md).
 
 ### 2.7. Sistemas natales y santuarios
 
@@ -189,11 +189,11 @@ Se propone una progresión basada en patrimonio, naves, recursos, descubrimiento
 - Los **Nul** son una séptima civilización, no seleccionable por los jugadores y enemiga de las seis razas jugables.
 - No tienen sistema natal. No se conoce su origen.
 - Poseen sistemas hostiles propios, cuya pertenencia es permanente. No conquistan otros sistemas ni pueden ser expulsados definitivamente de los suyos por los jugadores.
-- Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. Se aprueban Umbracita y Nihilium, exclusivos de extracción en territorio Nul pero comerciables fuera; véase [recursos](resources.md).
+- Sus sistemas contienen recursos exclusivos, que proporcionan un incentivo para asumir el riesgo de visitarlos. Se aprueban Umbracita y Nihilium, exclusivos de obtención original en territorio Nul (extracción y posible botín de combate), comerciables fuera; véase [recursos](resources.md).
 - Al entrar por primera vez en un sistema Nul, el jugador descubre su carácter hostil, que queda identificado en el mapa para visitas posteriores. El carácter hostil conocido se incluye en el intercambio cartográfico completo, según los bloques 02 y 03.
 - Introducen enfrentamientos PvE automáticos, además del PvP ya contemplado.
 
-No existe comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los cinco modelos de nave enemigos están aprobados (Specter, Stalker, Ravager, Oblivion, Extinction, niveles 1–5); estadísticas y recompensas de combate quedan pendientes.
+No existe comercio, diplomacia ni reputación modificable con los Nul; son una amenaza común, no una séptima facción diplomática jugable. La naturaleza y las motivaciones siguen deliberadamente sin resolver. Su apariencia mecánica diferenciada de los Nexari y su identidad visual conceptual están aprobadas en la [ficha Nul](races/_nul/race.md); la ilustración representativa y el emblema están aprobados; los cinco modelos de nave enemigos están aprobados (Specter, Stalker, Ravager, Oblivion, Extinction, niveles 1–5); estadísticas y recompensas de combate aprobadas en [bloque 11](combat.md).
 
 #### 2.10.2. Ataques y autorreparación
 
@@ -213,11 +213,11 @@ Reglas adicionales confirmadas:
 - Abandonar el sistema y volver a entrar también reinicia la cuenta atrás inicial completa.
 - Los jugadores desconectados no pueden ser atacados.
 - Los sistemas Nul pueden tener distinta dificultad, representada mediante naves enemigas de diferentes capacidades.
-- Los combates pueden proporcionar recursos diferentes, escasos o difíciles de conseguir; el catálogo, las cantidades y las condiciones de entrega quedan pendientes.
+- Los combates pueden proporcionar recursos diferentes, escasos o difíciles de conseguir; cantidades, probabilidades, entrega y créditos definidos en [combate](combat.md).
 
-No se han acordado duraciones concretas (3 y 30 minutos son únicamente ejemplos), características de las naves enemigas, reglas de selección y escalado de dificultad, consecuencias de una derrota ni si los ataques PvE y PvP compartirán el mismo motor de combate (propuesta). Se evaluará el efecto sobre el equilibrio de reiniciar temporizadores mediante desconexiones o reentradas repetidas, sin alterar la regla confirmada. La resolución de un combate ya iniciado cuando se pierde la conexión continúa pendiente (§2.6).
+Alerta inicial 5 min, autorreparación tras victoria 30 min, huida o sin vencedor 5 min. Nivel fijo I–V por sistema (40/30/15/10/5 %), estadísticas inherentes al modelo y sin escalado. Reentrada/reconexión mantienen reinicio original; no modificar sin acuerdo. Ataque pendiente durante viaje interno o combate, prioridad al ser elegible; derrota activa rescate. Motor común por rondas y máximo 120 s. [Reglas completas](combat.md#4-pve-nul).
 
-Se propone que derrotar a los Nul no otorgue automáticamente reputación positiva con todas las razas; podrán estudiarse contratos de una civilización concreta que recompensen dicha actividad. No se han aprobado aún esas recompensas diplomáticas.
+Derrotar a Nul no modifica reputación directamente; las misiones entregadas sí aplican sus recompensas diplomáticas aprobadas.
 
 ### 2.11. Pertenencia y seguridad de los sistemas estelares
 
@@ -229,8 +229,8 @@ Clasificación confirmada de sistemas:
 |---|---|---|
 | Natal | Raza jugable de origen | Sin combates |
 | Santuario | Ninguna (neutral) | Sin combates |
-| Ordinario | Una raza jugable | Combates sujetos a sus reglas |
-| Hostil | Nul | Ataques automáticos PvE; reglas PvP pendientes |
+| Ordinario | Una raza jugable | PvP según reglas |
+| Hostil | Nul | Ataques automáticos PvE y PvP según reglas |
 
 Los santuarios se generan proceduralmente. Se excluyen los Nul de los vecinos directos de cualquier sistema natal. Las probabilidades de generación serán configurables sin alterar sistemas existentes. Su valor concreto y radio de influencia, la identificación por colores, los recursos y otros servicios quedan pendientes; la neutralidad de NPC y misiones se concreta en [bloque 10](npcs-missions.md). No habrá estaciones espaciales jugables: las instalaciones y servicios se localizarán explorando planetas y lunas.
 
@@ -320,7 +320,11 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 ### 3.8. NPC y misiones
 
-[Bloque 10](npcs-missions.md) cerrado conceptualmente: seis profesiones de NPC con identidad permanente, 36 natales manuales, diálogos predefinidos y neutralidad de instalaciones en santuarios. Cinco encargos ordinarios personales por centro y ciclo diario (generación diferida al consultar), cinco activos, ocho categorías, cinco dificultades, objetivos, plazos y recompensas aprobados. Entrega presencial salvo excepciones; el reset no afecta aceptados. Reputación al entregar +2 a +10, aliados +50 % y enemigos −50 %; acceso según relación al aceptar, reconciliación diaria en hostilidad. Ocho encargos de iniciación opcionales por 5.000 cr. sin reputación. Carga de transporte especial no comerciable. Los mapas no completan objetivos de exploración. [Catálogo NPC](npc-catalog.md): 108 retratos generados en 18 láminas aprobadas; 17 lienzos y 6 individuales natales humanos presentes en GitHub, 102 recortes pendientes a cargo del usuario. Siguiente bloque 11, sin esperar al recorte.
+[Bloque 10](npcs-missions.md) cerrado conceptualmente: seis profesiones de NPC con identidad permanente, 36 natales manuales, diálogos predefinidos y neutralidad de instalaciones en santuarios. Cinco encargos ordinarios personales por centro y ciclo diario (generación diferida al consultar), cinco activos, ocho categorías, cinco dificultades, objetivos, plazos y recompensas aprobados. Entrega presencial salvo excepciones; el reset no afecta aceptados. Reputación al entregar +2 a +10, aliados +50 % y enemigos −50 %; acceso según relación al aceptar, reconciliación diaria en hostilidad. Ocho encargos de iniciación opcionales por 5.000 cr. sin reputación. Carga de transporte especial no comerciable. Los mapas no completan objetivos de exploración. [Catálogo NPC](npc-catalog.md): 108 retratos generados en 18 láminas aprobadas; 17 lienzos y 6 individuales natales humanos presentes en GitHub, 102 recortes pendientes a cargo del usuario. Bloque 11 cerrado conceptualmente, sin esperar al recorte.
+
+### 3.9. Combate
+
+[Combate](combat.md): motor común PvE/PvP 1 contra 1, iniciativa por velocidad efectiva de pulso y sorteo en empate; turnos de 3 s, 20 rondas máximo (120 s), escudo antes de blindaje/casco, huida manual y automática por nave. 35 componentes de combate (15 armas, 15 escudos, 5 blindajes), armamento especializado en escudo/casco en lugar de intervalos independientes. Nul alerta 5 min y autorreparación 30 min, cinco niveles fijos; PvP presencial conectado en sistemas ordinarios/Nul, reputación y bloqueos. Derrota conserva nave/equipo instalado, pierde 50 % de mercancías y 10–50 % del precio base de nave limitado a saldo disponible; PvP transfiere créditos y botín al vencedor; PvE genera botín y créditos por valor de referencia Nul, destruye pérdidas. Rescate automático gratuito 60 min a planeta natal con casco al 10 %, sin combustible ni créditos; reparación parcial o completa. [Catálogo gráfico](combat-components.md): siete láminas, 35 diseños pendientes. Estadísticas finales de modelos jugables, navegación, redondeos y balance pendientes.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -338,14 +342,14 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 08 | [Economía y comercio](economy-trade.md) | Cerrado conceptualmente; equilibrio inicial aprobado |
 | 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
 | 10 | [NPC y misiones](npcs-missions.md) | Cerrado conceptualmente y en generación; [catálogo gráfico](npc-catalog.md) 108/108, 6/108 individuales |
-| 11 | Combate | Pendiente |
+| 11 | [Combate](combat.md) | Cerrado conceptualmente; [35 imágenes](combat-components.md) pendientes |
 | 12 | Instalaciones, bases y construcción | Por evaluar; sin estaciones espaciales |
 | 13 | Interacción social | Pendiente |
 | 14 | Progresión y objetivos | Pendiente |
 | 15 | Interfaz y experiencia de usuario | Pendiente |
 | 16 | Administración y equilibrio | Pendiente |
 
-Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05) y se aprueba el reseteo diario de reservas de recursos (bloque 06); el bloque 08 confirma reset completo de inventarios comerciales NPC. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
+Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05) y se aprueba el reseteo diario de reservas de recursos (bloque 06); el bloque 08 confirma reset completo de inventarios comerciales NPC. El bloque 11 aprueba expresamente combates automáticos por rondas alternas, sin importar otros elementos antiguos. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
 
 ## 5. Fases del proyecto
 
@@ -422,7 +426,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; los recortes de los cuatro lienzos restantes están terminados según confirmación posterior del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Bloque 10 cerrado conceptualmente y en generación gráfica (18/18 láminas, 108/108 retratos; 6/108 individuales publicados, 102 recortes pendientes). Total de diseños gráficos aprobados hasta ahora: 224. Siguiente bloque 11 Combate. Seis ilustraciones de hangar diferidas al bloque 12. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Bloque 10 cerrado conceptualmente y en generación gráfica (18/18 láminas, 108/108 retratos; 6/108 individuales publicados, 102 recortes pendientes). Total de diseños gráficos aprobados hasta ahora: 224. Bloque 11 cerrado conceptualmente; 35 imágenes pendientes antes de iniciar bloque 12. Seis ilustraciones de hangar diferidas al bloque 12. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -457,3 +461,5 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.27.0 | 2026-12-07 | Cierre conceptual del bloque 10: NPC, misiones personales con renovación nocturna diferida, ocho categorías, cinco dificultades, recompensas, diplomacia, iniciación, carga especial, historial y catálogo de 36 NPC natales y 72 retratos procedurales. Documentación antes de imágenes; 18 láminas pendientes. |
 
 | 0.27.1 | 2026-12-07 | Cierre de generación gráfica del bloque 10: 18 láminas, 108 retratos aprobados; árbol GitHub con 17 lienzos y 6 individuales humanos. 102 recortes pendientes no bloqueantes; 224 diseños totales aprobados. Hangares diferidos al bloque 12. Siguiente bloque 11. Sin cambios de mecánicas. |
+
+| 0.28.0 | 2026-12-07 | Cierre conceptual del bloque 11: combate automático por rondas, 35 componentes, Nul, PvP, huida manual/automática, reputación, botín y pérdidas de mercancías y créditos, rescate y reparación. Nuevos combat.md y combat-components.md; arte pendiente, siguiente bloque 12. |

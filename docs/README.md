@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.27.1 · 7 de diciembre de 2026.
+**Versión del conjunto:** 0.28.0 · 7 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -28,7 +28,11 @@
 
 [Catálogo de NPC](npc-catalog.md) — 36 personajes natales y 72 retratos procedurales; 18/18 láminas aprobadas; 6/108 retratos individuales publicados, 102 pendientes de recorte.
 
-**Siguiente bloque conceptual: 11 — Combate.** Diseño conceptual: 9/15 bloques (60 %). Bloque 10 cerrado en diseño y generación gráfica; los recortes pendientes no bloquean el avance. El 09 queda fuera de v1; véase [continuidad](continuity.md).
+[Combate — bloque 11](combat.md) — cerrado conceptualmente: rondas, equipamiento, Nul, PvP, huida, pérdidas, botín, rescate y reparación.
+
+[Catálogo gráfico de componentes de combate](combat-components.md) — 0/35 diseños, siete láminas pendientes.
+
+**Siguiente bloque conceptual: 12 — Instalaciones, bases y construcción**, tras generar arte de combate. Diseño conceptual: 10/15 bloques (66,7 %). Recortes NPC pendientes no bloqueantes. El 09 queda fuera de v1; véase [continuidad](continuity.md).
 
 ## Civilizaciones
 

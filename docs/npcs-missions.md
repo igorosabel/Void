@@ -123,7 +123,7 @@ El NPC proporciona carga especial al aceptar; el jugador necesita espacio sufici
 | IV | 250–500 u. | 4–6 saltos |
 | V | 500–1.500 u. | 6–10 saltos |
 
-La generación no garantiza capacidad en la nave actual para cualquier misión de alta dificultad; para aceptar transporte sí se exige espacio. Tratamiento de carga de misión en derrota, rescate, cambio de nave, descarte y operaciones que afecten a capacidad: completar en diseño funcional/bloque 11 sin habilitar apropiación de mercancías de misión.
+La generación no garantiza capacidad en la nave actual para cualquier misión de alta dificultad; para aceptar transporte sí se exige espacio. Tratamiento de carga de misión en derrota definido en [combate](combat.md); rescate ordinario, cambio de nave, descarte y operaciones que afecten a capacidad pendientes de diseño funcional sin habilitar apropiación de mercancías de misión.
 
 ### 4.6. Combate
 
@@ -202,3 +202,7 @@ Validar objetivos posibles: ubicación/recurso existente, instalación de destin
 ## 9. Estado y continuación
 
 Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están 17 lienzos y 6 retratos natales humanos individuales. El usuario recortará y subirá los 102 restantes con GIMP; no bloquea el siguiente bloque 11 Combate. Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
+
+## Integración de combate (v0.28.0)
+
+[Bloque 11](combat.md) confirma objetivos de combate I 1–2 Specter, II–V 1–3 del modelo correspondiente. Solo victorias efectivas tras aceptar, no huida/empate. Recompensas y reputación de misión al entregar, independientes de botín y créditos de victoria Nul. Derrota destruye toda carga especial de transporte portada, marca misión fracasada sin penalización adicional; no es botín, libera espacio. Otras misiones conservan progreso y plazo. Cancelar acciones por combate sin progreso parcial; rescate ordinario y cambio de nave con carga especial pendientes.

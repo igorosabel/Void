@@ -193,3 +193,7 @@ La luminosidad de los recursos ficticios y sus similitudes cromáticas con las c
 - Parámetros de distribución (compatibilidad mineral por planeta y composición de atmósferas, probabilidad estéril, abundancia y umbrales de tamaño), selección de rarezas disponibles, redondeos y reglas concretas de sorteo/modificadores. Datos iniciales configurables; validar tiempos, reservas y rendimiento en pruebas.
 - Ocupación de carga, unidades, costes iniciales y materiales de ampliación aprobados en [bloque 07](inventory-storage.md); economía y valores de compra/venta en 08, revisión de costes en equilibrio; encargos en 10. No garantizar que viajar siempre sea posible si se agota el planeta natal: puede esperarse al reset; validar recuperación de jugador sin créditos ni combustible en 08/10, sin recursos inagotables ni excepciones natales.
 - Hora y zona de referencia del reset, comportamiento ante cambios de configuración, concurrencia, entrega única, interfaz y combate se concretarán en fases correspondientes. No implementar todavía.
+
+## Integración de combate (v0.28.0)
+
+[Bloque 11](combat.md) amplía obtención original de Umbracita/Nihilium a botín excepcional de Nul III–V, además de extracción exclusiva en territorio Nul. No cambia rareza, catálogo, pesos de generación, reservas ni distribución planetaria; dificultad Nul independiente de recursos de cuerpos. Botín principal y adicional según tablas de combate, sin extracción de reservas planetarias. Posibilidad de comerciar fuera se mantiene.

@@ -12,7 +12,7 @@ Este documento recoge decisiones de diseño conceptual, no una especificación t
 - Viajes interestelares e internos, exploración, extracción de minerales o gases, recarga de emergencia, rescate de emergencia y reparaciones continúan hasta su finalización aunque el jugador se desconecte. No se inicia automáticamente una acción siguiente ni se repite indefinidamente una acción terminada.
 - El tiempo de referencia es el del servidor, no el reloj manipulable del dispositivo. Conceptualmente se conservarán inicio y fin previsto de la acción; el método de resolución persistente y de entrega de resultados queda para diseño funcional/técnico.
 - Conexión y estado de actividad son conceptos independientes. Un jugador puede estar desconectado y viajando, por ejemplo.
-- Se mantiene la protección frente a nuevos ataques a jugadores desconectados y la regla de reinicio de la cuenta atrás de los Nul al reconectar o volver a entrar en su sistema. El combate ya iniciado, la llegada a un sistema hostil estando desconectado y la interrupción de acciones por combate se concretarán sin modificar unilateralmente las reglas del bloque 01.
+- Se mantiene la protección frente a nuevos ataques a jugadores desconectados y la regla de reinicio de la cuenta atrás de los Nul al reconectar o volver a entrar en su sistema. El combate ya iniciado, la llegada offline a Nul y la interrupción de acciones están definidos en [combate](combat.md), conservando reglas del bloque 01.
 
 ## 2. Acciones individuales
 
@@ -155,3 +155,7 @@ Se difieren al diseño técnico o a los bloques correspondientes: coordenadas de
 ## Integración con misiones (bloque 10)
 
 Aceptar y mantener encargos no constituye acción principal. La asistencia (incluida emergencia y reconciliación) sí requiere una acción temporal presencial; rigen las reglas generales de persistencia y cancelación de trabajos. Los plazos de misiones corren en tiempo real incluso desconectado; los encargos aceptados no se alteran en la renovación nocturna. Véase [NPC y misiones](npcs-missions.md).
+
+## Integración de combate (v0.28.0)
+
+[Bloque 11](combat.md) confirma combate automático por turnos alternos de 3 s (máximo 120 s), excepción interna al tiempo continuo del universo. Una acción principal, persiste offline; cancela exploración/extracción/recarga/reparación cancelables, viaje no cancelable protege. Nul ataque pendiente al concluir viaje interno; llegada offline alerta al reconectar. Huida prepara motor de pulso, 20 s/velocidad relativa limitado 10–40 s, coste de Veltrio 5 % de depósito I ajustado por eficiencia (unidades pendientes). Rescate por derrota automático no cancelable, gratuito, 60 min, inmune a ataques, retorno natal con casco 10 %, no rellena depósitos ni créditos. Rescate ordinario conserva reglas previas y no repara casco; condiciones pendientes. Reparación parcial/completa acción cancelable, reserva créditos y entrega al finalizar. Detalles en combate.
