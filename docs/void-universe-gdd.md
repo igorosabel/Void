@@ -4,7 +4,7 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.26.0 |
+| Versión del documento | 0.27.0 |
 | Fecha | 7 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
 | Bloque actual | 06 — Recursos y extracción (reglas aprobadas; siguiente imagen: Hierro) |
@@ -129,9 +129,9 @@ Distinguimos:
 
 El objetivo de diseño confirmado es que el jugador no pueda alcanzar simultáneamente el máximo de relación con todas las razas. La regla matemática que lo garantice aún debe diseñarse: una simple suma de bonificaciones cruzadas con topes podría no bastar.
 
-El comercio NPC aplica bloqueo desde −60 y modificadores de hasta ±10 %, más los raciales (Humanos +5 %, Varkhan −5 %). Comercio ordinario no cambia reputación. Acceso a misiones, diálogos, otros servicios y comportamiento hostil pendientes.
+El comercio NPC aplica bloqueo desde −60 y modificadores de hasta ±10 %, más los raciales (Humanos +5 %, Varkhan −5 %). Comercio ordinario no cambia reputación. Acceso a misiones y diálogos definidos en [bloque 10](npcs-missions.md); otros servicios y comportamiento hostil pendientes.
 
-Reputación personal inicial 0 ante cada civilización jugable, escala −100/+100. Cinco niveles efectivos visibles por denominación, no por valor numérico: Hostil, Desfavorable, Neutral, Favorable, Aliado. Notificar cambios. Umbrales y fórmulas en [economía](economy-trade.md). Ganancias/pérdidas y prevención de abusos pendientes.
+Reputación personal inicial 0 ante cada civilización jugable, escala −100/+100. Cinco niveles efectivos visibles por denominación, no por valor numérico: Hostil, Desfavorable, Neutral, Favorable, Aliado. Notificar cambios. Umbrales y fórmulas en [economía](economy-trade.md). Ganancias/pérdidas por misiones definidas en [bloque 10](npcs-missions.md); combate y prevención detallada de abusos pendientes.
 
 ### 2.5. Relaciones entre jugadores y combate
 
@@ -180,7 +180,7 @@ Las naves inactivas se guardan en un hangar personal seguro situado en el planet
 - El juego contará con recursos minerales y gaseosos.
 - No habrá experiencia del personaje.
 
-Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El usuario está interesado en incorporar misiones, pero todavía no se ha acordado su funcionamiento. Los contratos de suministro, transporte, exploración, investigación, comercio, combate y asistencia son ideas para estudiar, con posibles recompensas en créditos, bienes y reputación. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso, rescate de emergencia de una hora al planeta natal sin combustible, y navegación con consumo por distancia; los combustibles se denominan Veltrio y Astralio; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles de experiencia del personaje, logros ni clasificaciones; sí los diez niveles del hangar como progresión patrimonial.
+Se propone una progresión basada en patrimonio, naves, recursos, descubrimientos y reputación. El [bloque 10](npcs-missions.md) aprueba misiones opcionales de suministro, extracción, exploración, cartografía, transporte, combate, investigación y asistencia, con recompensas económicas y diplomáticas, iniciación y encargos narrativos especiales sin campaña obligatoria. No se incluyen fabricación ni refinado en la versión 1. Se han aprobado dos combustibles, abastecimiento mediante compra y comercio, recarga de emergencia exclusiva del motor de pulso, rescate de emergencia de una hora al planeta natal sin combustible, y navegación con consumo por distancia; los combustibles se denominan Veltrio y Astralio; véase el [bloque 04](time-actions-navigation.md). No se han aprobado niveles de experiencia del personaje, logros ni clasificaciones; sí los diez niveles del hangar como progresión patrimonial.
 
 ### 2.10. Séptima civilización: los Nul
 
@@ -232,7 +232,7 @@ Clasificación confirmada de sistemas:
 | Ordinario | Una raza jugable | Combates sujetos a sus reglas |
 | Hostil | Nul | Ataques automáticos PvE; reglas PvP pendientes |
 
-Los santuarios se generan proceduralmente. Se excluyen los Nul de los vecinos directos de cualquier sistema natal. Las probabilidades de generación serán configurables sin alterar sistemas existentes. Su valor concreto y radio de influencia, la identificación por colores, las reglas de NPC y los recursos y servicios quedan pendientes. No habrá estaciones espaciales jugables: las instalaciones y servicios se localizarán explorando planetas y lunas.
+Los santuarios se generan proceduralmente. Se excluyen los Nul de los vecinos directos de cualquier sistema natal. Las probabilidades de generación serán configurables sin alterar sistemas existentes. Su valor concreto y radio de influencia, la identificación por colores, los recursos y otros servicios quedan pendientes; la neutralidad de NPC y misiones se concreta en [bloque 10](npcs-missions.md). No habrá estaciones espaciales jugables: las instalaciones y servicios se localizarán explorando planetas y lunas.
 
 ### 2.12. Historia común: la Gran Ruptura
 
@@ -318,6 +318,10 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 [Economía y comercio](economy-trade.md) recoge los acuerdos del bloque 08: moneda única entera, 5.000 créditos iniciales, mercados independientes con stock base/actual y reset completo nocturno, precios fijos por recurso e instalación, márgenes y reputación, inventarios procedurales ligados al entorno, combustibles, precios de naves/componentes, servicios y recompensas. Comercio directo presencial bilateral con trueques y donaciones; cartografía transferible limitada a sistemas y conexiones, sin detalles de exploración. Bazar universal en v1 accesible desde el propio planeta natal, lotes en custodia, pujas retenidas, compra directa, recogida presencial, límite diez lotes, 72 h y comisión 2 %. Asistencia económica natal de 500 créditos en 10 min si saldo inferior a 500 y abastecimiento de emergencia directo a depósitos, detalles de movilidad pendientes. Los valores son iniciales y configurables.
 
+### 3.8. NPC y misiones
+
+[Bloque 10](npcs-missions.md) cerrado conceptualmente: seis profesiones de NPC con identidad permanente, 36 natales manuales, diálogos predefinidos y neutralidad de instalaciones en santuarios. Cinco encargos ordinarios personales por centro y ciclo diario (generación diferida al consultar), cinco activos, ocho categorías, cinco dificultades, objetivos, plazos y recompensas aprobados. Entrega presencial salvo excepciones; el reset no afecta aceptados. Reputación al entregar +2 a +10, aliados +50 % y enemigos −50 %; acceso según relación al aceptar, reconciliación diaria en hostilidad. Ocho encargos de iniciación opcionales por 5.000 cr. sin reputación. Carga de transporte especial no comerciable. Los mapas no completan objetivos de exploración. [Catálogo NPC](npc-catalog.md): 108 retratos pendientes agrupados en 18 láminas; publicar documentación antes de generar, recorte manual por el usuario. Siguiente bloque 11 tras fase gráfica.
+
 ## 4. Índice provisional de bloques conceptuales
 
 La siguiente organización es una propuesta de trabajo, no una lista cerrada de funcionalidades aprobadas ni de hitos de implementación.
@@ -333,7 +337,7 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 07 | [Inventarios y almacenamiento](inventory-storage.md) | Cerrado conceptualmente |
 | 08 | [Economía y comercio](economy-trade.md) | Cerrado conceptualmente; equilibrio inicial aprobado |
 | 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
-| 10 | NPC y misiones | Actual; diseño conceptual por iniciar |
+| 10 | [NPC y misiones](npcs-missions.md) | Cerrado conceptualmente; [catálogo gráfico](npc-catalog.md) 0/108 |
 | 11 | Combate | Pendiente |
 | 12 | Instalaciones, bases y construcción | Por evaluar; sin estaciones espaciales |
 | 13 | Interacción social | Pendiente |
@@ -365,7 +369,7 @@ El asistente prepara propuestas, documentos y recursos; el usuario revisa, sube 
 
 ### 6.1. Organización documental
 
-La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. Desde v0.22.0, `docs/ship-catalog.md` registra los modelos y sus imágenes, y `docs/continuity.md` el punto de reanudación. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Desde v0.23.0, `docs/resources.md` es la referencia de extracción y `docs/lore/fragments.md` el catálogo único de vestigios; las fichas y archivos raciales conservan enlaces y ejemplos históricos como referencia. Desde v0.25.0, `docs/inventory-storage.md` documenta el bloque 07. Desde v0.26.0, `docs/economy-trade.md` documenta el bloque 08 y sustituye el alcance anterior de cartografía compartida.
+La versión 0.11.0 reorganiza la documentación por civilizaciones. El GDD maestro mantiene la visión, reglas transversales, matriz diplomática, índice, fases y decisiones pendientes. Desde la versión 0.13.0 el diseño detallado del bloque 02 se conserva en `docs/universe.md`; desde la 0.15.0 el bloque 03 se conserva en `docs/celestial-bodies.md`, y desde la 0.16.0 el bloque 04 en `docs/time-actions-navigation.md`, todos enlazados desde este documento. Desde la 0.19.0, el bloque 05 se desarrolla en `docs/ships-equipment.md`. Desde v0.22.0, `docs/ship-catalog.md` registra los modelos y sus imágenes, y `docs/continuity.md` el punto de reanudación. La historia común tiene su propio archivo; cada ficha racial es la referencia de su historia particular, identidad visual y avatares. Desde v0.23.0, `docs/resources.md` es la referencia de extracción y `docs/lore/fragments.md` el catálogo único de vestigios; las fichas y archivos raciales conservan enlaces y ejemplos históricos como referencia. Desde v0.25.0, `docs/inventory-storage.md` documenta el bloque 07. Desde v0.26.0, `docs/economy-trade.md` documenta el bloque 08 y sustituye el alcance anterior de cartografía compartida. Desde v0.27.0, `docs/npcs-missions.md` documenta el bloque 10, `docs/npc-catalog.md` registra su plan gráfico y cada raza jugable tiene `npcs.md`.
 
 ```text
 docs/
@@ -378,7 +382,11 @@ docs/
   ship-catalog.md
   continuity.md
   resources.md
-  resources/ (PNG pendientes)
+  inventory-storage.md
+  economy-trade.md
+  npcs-missions.md
+  npc-catalog.md
+  resources/ (PNG aprobados)
     minerals/
     gases/
   lore/
@@ -389,9 +397,13 @@ docs/
     humans/
       race.md
       fragments.md
+      npcs.md
       images/
       avatars/
       ships/
+      npcs/ (PNG pendientes)
+        homeworld/
+        procedural/
     nexari/   (misma estructura)
     varkhan/  (misma estructura)
     aqualis/  (misma estructura)
@@ -410,7 +422,7 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; los recortes de los cuatro lienzos restantes están terminados según confirmación posterior del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Próximo paso: bloque 10, NPC y misiones. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Bloque 10 cerrado conceptualmente; fase gráfica pendiente (18 láminas / 108 retratos), luego bloque 11 Combate. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
 
@@ -442,3 +454,4 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.24.0 | 2026-12-06 | Cierre conceptual y gráfico del bloque 06: 25/25 ilustraciones aprobadas, 15 minerales y 10 gases con recipiente universal. Subida confirmada por el usuario; sin comprobación individual remota de PNG. Identidad gráfica documentada, sin cambios de mecánicas. Revisión editorial de vestigios pendiente; siguiente bloque 07. Actualización de cuatro Markdown. |
 | 0.25.0 | 2026-12-07 | Cierre del bloque 07: unidades abstractas, ocupación diferenciada por tipo, módulos y multiplicadores de carga, diez niveles y costes/materiales del hangar, consumo solo del almacén, transferencias, descarte, repostaje, recuperación de carga, historial e interfaz. 36 avatares individuales confirmados (116 diseños aprobados). Nuevo inventory-storage.md; siguiente bloque 08. |
 | 0.26.0 | 2026-12-07 | Cierre del bloque 08: créditos, valores base, mercados NPC y reset íntegro, generación local, combustibles, reputación visible por denominación, comercio directo, cartografía limitada a sistemas/conexiones, bazar universal natal, precios de naves y componentes, transporte, reparación, recompensas y emergencia. Nuevo economy-trade.md; siguiente bloque 10. ZIP acumulativo sobre v0.24.0 que incorpora v0.25.0. |
+| 0.27.0 | 2026-12-07 | Cierre conceptual del bloque 10: NPC, misiones personales con renovación nocturna diferida, ocho categorías, cinco dificultades, recompensas, diplomacia, iniciación, carga especial, historial y catálogo de 36 NPC natales y 72 retratos procedurales. Documentación antes de imágenes; 18 láminas pendientes. |

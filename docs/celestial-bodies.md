@@ -1,6 +1,6 @@
 # Bloque 03 — Estrellas, planetas y lunas
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.26.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.27.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Tiempo, acciones y navegación](time-actions-navigation.md)
 
@@ -103,7 +103,7 @@ La categoría, composición atmosférica y reglas de generación condicionan el 
 
 ## 5. Instalaciones
 
-Catálogo inicial aprobado: centro comercial (compra/venta de recursos), astillero (compra/venta de naves), taller (reparación y equipamiento), centro de abastecimiento (combustible y suministros), centro de misiones (NPC y encargos). Son accesibles mediante interfaz y acciones, sin desplazamiento a pie. Un cuerpo sólido puede carecer de instalaciones o tener varias. No hay estaciones espaciales jugables. Los santuarios no garantizan instalaciones. Cada planeta natal tendrá los cinco servicios básicos y un acceso al bazar universal, sexta instalación exclusiva de planetas natales (bloque 08) y comenzará completamente explorado para sus jugadores de origen; los demás cuerpos del sistema no. No se deduce que los planetas natales de otras razas sean conocidos desde el registro. Los mercados, precios, catálogos comerciales y acceso por reputación se detallan en [economía y comercio](economy-trade.md). Distribución exacta de instalaciones y servicios no comerciales pendiente.
+Catálogo inicial aprobado: centro comercial (compra/venta de recursos), astillero (compra/venta de naves), taller (reparación y equipamiento), centro de abastecimiento (combustible y suministros), centro de misiones (NPC y encargos). Son accesibles mediante interfaz y acciones, sin desplazamiento a pie. Un cuerpo sólido puede carecer de instalaciones o tener varias. No hay estaciones espaciales jugables. Los santuarios no garantizan instalaciones. Cada planeta natal tendrá los cinco servicios básicos y un acceso al bazar universal, sexta instalación exclusiva de planetas natales (bloque 08) y comenzará completamente explorado para sus jugadores de origen; los demás cuerpos del sistema no. No se deduce que los planetas natales de otras razas sean conocidos desde el registro. Los mercados, precios, catálogos comerciales y acceso por reputación se detallan en [economía y comercio](economy-trade.md). NPC y misiones definidos en [bloque 10](npcs-missions.md), seis NPC natales por raza (cinco servicios e informador; emplazamiento exacto del informador pendiente). Bazar sin NPC específico. Distribución exacta de instalaciones y otros servicios no comerciales pendiente.
 
 ## 6. Sistemas natales
 

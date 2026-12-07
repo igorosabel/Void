@@ -1,6 +1,6 @@
 # Bloque 07 — Inventarios y almacenamiento
 
-**Estado:** cerrado conceptualmente · GDD v0.26.0 · 7 de diciembre de 2026.
+**Estado:** cerrado conceptualmente · GDD v0.27.0 · 7 de diciembre de 2026.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Naves y equipamiento](ships-equipment.md) · [Recursos y extracción](resources.md) · [Navegación](time-actions-navigation.md)
 
@@ -106,3 +106,7 @@ Historial personal de movimientos: extracciones, compras, ventas, transferencias
 ## 9. Siguiente bloque y pendientes
 
 Bloque 07 cerrado. El [bloque 08](economy-trade.md) define comercio directo con carga de naves activas y bazar universal con custodia temporal de lotes retirados de la nave, recogidas presenciales y límite conjunto de diez lotes. La custodia es una excepción al almacenamiento ordinario, no un inventario del personaje. Precios, servicios y recuperación económica también se detallan allí. Las estadísticas concretas de los modelos, la interfaz final, las seis ilustraciones de hangar y los aspectos técnicos siguen en sus respectivos bloques. No se introduce fabricación ni refinado en v1.
+
+## 10. Carga de misión (bloque 10)
+
+Las misiones de transporte proporcionan carga especial identificada que ocupa espacio normal de la nave activa al aceptar. No puede venderse, comerciarse, publicarse en bazar, emplearse en ampliaciones, ni transferirse a otros inventarios. Se consume al entregar en destino y desaparece al abandonar o caducar. No vender la nave portadora sin completar o abandonar antes el encargo. El descarte, cambio de nave, rescate y derrota con carga especial requieren concreción funcional sin permitir apropiación de esa carga. Véase [NPC y misiones](npcs-missions.md).

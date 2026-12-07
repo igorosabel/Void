@@ -34,3 +34,7 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 ## Catálogo de naves
 
 Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#3-humanos). Las prestaciones numéricas permanecen pendientes.
+
+## NPC y misiones
+
+Los seis NPC natales y la identidad de NPC procedurales de esta civilización están definidos en [npcs.md](npcs.md). Bloque 10 cerrado conceptualmente; los 18 retratos individuales de esta raza (6 natales y 12 procedurales) están pendientes de generación y recorte.

@@ -1,6 +1,6 @@
 # Bloque 04 — Tiempo, acciones y navegación
 
-**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.26.0.
+**Estado:** cerrado a nivel conceptual · 5 de diciembre de 2026 · GDD v0.27.0.
 
 [Volver al GDD](void-universe-gdd.md) · [Índice documental](README.md) · [Universo](universe.md) · [Cuerpos celestes](celestial-bodies.md)
 
@@ -151,3 +151,7 @@ El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesi
 El bloque 04 queda cerrado a nivel conceptual. Veltrio y Astralio están aprobados, así como el rescate de emergencia de una hora al planeta natal sin suministro de combustible. Las condiciones detalladas de rescate y la validación cuantitativa del abastecimiento de emergencia aprobado en bloque 08 se difieren a los bloques correspondientes; véase §7.2.
 
 Se difieren al diseño técnico o a los bloques correspondientes: coordenadas del punto de entrada, escaneo desde ubicaciones internas, redondeo y mínimos de viajes, parámetros y coherencia de órbitas, rendimiento y escala visual; entrega atómica de resultados; estadísticas, depósitos y mejoras (05); parámetros funcionales de extracción e inventario (06/07; reglas aprobadas en resources.md e inventory-storage.md); precios y abastecimiento (08); combate iniciado y sus interrupciones (11); interfaz (15) y equilibrio (16). Refinado y fabricación quedan fuera de la versión 1, reservados como posible ampliación de una versión posterior, sin compromiso de implementación. Se conserva la numeración histórica de bloques para evitar romper referencias.
+
+## Integración con misiones (bloque 10)
+
+Aceptar y mantener encargos no constituye acción principal. La asistencia (incluida emergencia y reconciliación) sí requiere una acción temporal presencial; rigen las reglas generales de persistencia y cancelación de trabajos. Los plazos de misiones corren en tiempo real incluso desconectado; los encargos aceptados no se alteran en la renovación nocturna. Véase [NPC y misiones](npcs-missions.md).

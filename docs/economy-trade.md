@@ -1,6 +1,6 @@
 # Bloque 08 — Economía y comercio
 
-**Estado:** cerrado conceptualmente · GDD v0.26.0 · 7 de diciembre de 2026.
+**Estado:** cerrado conceptualmente · GDD v0.27.0 · 7 de diciembre de 2026.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Recursos](resources.md) · [Inventarios](inventory-storage.md) · [Naves](ships-equipment.md) · [Universo](universe.md)
 
@@ -77,7 +77,7 @@ Reputación personal independiente por cada una de las seis civilizaciones: −1
 
 Modificador diplomático E/100 × 0,10. Modificador racial independiente: Humanos +0,05, Varkhan −0,05, resto 0. M entre −0,15 y +0,15. En santuarios los mercados neutrales no aplican afinidad, reputación ni bloqueo diplomático; el modificador racial propio se mantiene. Incluso con máximo beneficio combinado compra al 102 % y vende al 92 % del valor comercial antes del redondeo, evitando arbitraje inmediato en un mismo mercader, incluso entre jugadores con distinto trato.
 
-- Pantalla Diplomacia: seis emblemas oficiales, afinidad histórica, denominación de relación efectiva y acceso comercial; no mostrar puntos exactos ni barras que los revelen. Nul: hostilidad permanente, sin reputación negociable. Notificar cambios de denominación y consecuencias relevantes. La compra/venta ordinaria no modifica reputación. Misiones, encargos y combate sí podrán hacerlo; cuantías y reglas cruzadas pendientes de bloques 10/11. Comercio entre jugadores sin restricciones diplomáticas.
+- Pantalla Diplomacia: seis emblemas oficiales, afinidad histórica, denominación de relación efectiva y acceso comercial; no mostrar puntos exactos ni barras que los revelen. Nul: hostilidad permanente, sin reputación negociable. Notificar cambios de denominación y consecuencias relevantes. La compra/venta ordinaria no modifica reputación. Misiones y encargos aplican las cuantías y reglas cruzadas del [bloque 10](npcs-missions.md); combate pendiente del bloque 11. Comercio entre jugadores sin restricciones diplomáticas.
 
 ## 6. Combustible y abastecimiento
 
@@ -159,4 +159,8 @@ Rescate de emergencia de una hora al planeta natal sin combustible ni créditos 
 
 ## 14. Pendientes y siguiente bloque
 
-Bloque 08 cerrado conceptualmente con parámetros iniciales aprobados. Quedan ajustes de balance, generación detallada de stocks y coeficientes, importes por modelo, definición de consumo, reparación, acceso a servicios no comerciales, condiciones de emergencia, reglas de concurrencia, seguridad y administración. No hay precios dinámicos por stock, mercado de naves usadas, refinado ni fabricación en v1. El bloque 09 queda fuera de alcance; siguiente bloque 10, NPC y misiones, donde se decidirán estructura y generación de NPC, encargos, recompensas, reputación, límites y relación con historia. No iniciar código hasta completar diseño y planificación.
+Bloque 08 cerrado conceptualmente con parámetros iniciales aprobados. Quedan ajustes de balance, generación detallada de stocks y coeficientes, importes por modelo, definición de consumo, reparación, acceso a servicios no comerciales, condiciones de emergencia, reglas de concurrencia, seguridad y administración. No hay precios dinámicos por stock, mercado de naves usadas, refinado ni fabricación en v1. El bloque 09 queda fuera de alcance; el [bloque 10](npcs-missions.md) ya está cerrado conceptualmente y concreta estructura de NPC, encargos, recompensas y reputación. No iniciar código hasta completar diseño y planificación.
+
+## 15. Integración con misiones (v0.27.0)
+
+El bloque 10 define recompensas de encargos y compensación de suministro del 120 % del valor base, asistencia ordinaria con intervalos propios, ocho encargos de iniciación por 5.000 cr. en conjunto y reconciliación sin créditos. La carga especial de transporte no puede venderse ni intercambiarse ni ponerse en el bazar. La regeneración nocturna de ofertas personales de misiones no es reposición de inventario base y no afecta a encargos aceptados. Reputación por misiones al entregar; restricciones al aceptar, no al entregar. Véase [NPC y misiones](npcs-missions.md).
