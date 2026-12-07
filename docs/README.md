@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.28.0 · 7 de diciembre de 2026.
+**Versión del conjunto:** 0.28.1 · 7 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -30,9 +30,9 @@
 
 [Combate — bloque 11](combat.md) — cerrado conceptualmente: rondas, equipamiento, Nul, PvP, huida, pérdidas, botín, rescate y reparación.
 
-[Catálogo gráfico de componentes de combate](combat-components.md) — 0/35 diseños, siete láminas pendientes.
+[Catálogo gráfico de componentes de combate](combat-components.md) — 35/35 diseños aprobados, siete lienzos publicados; 0/35 individuales publicados, pendientes de recorte.
 
-**Siguiente bloque conceptual: 12 — Instalaciones, bases y construcción**, tras generar arte de combate. Diseño conceptual: 10/15 bloques (66,7 %). Recortes NPC pendientes no bloqueantes. El 09 queda fuera de v1; véase [continuidad](continuity.md).
+**Siguiente bloque conceptual: 12 — Instalaciones, bases y construcción**. Diseño conceptual: 10/15 bloques (66,7 %). Recortes NPC y de combate pendientes no bloqueantes. El 09 queda fuera de v1; véase [continuidad](continuity.md).
 
 ## Civilizaciones
 
@@ -55,4 +55,4 @@
 - `resources/minerals/` y `resources/gases/` alojan las 25 ilustraciones aprobadas (15 minerales y 10 gases), según confirmación del usuario. Las rutas de catálogo se documentan en `resources.md`; no se han vuelto a verificar individualmente los PNG remotos ni sus dimensiones.
 - `npc-catalog.md` y las fichas `races/<raza>/npcs.md` registran los 108 retratos generados, sus rutas y los 102 recortes pendientes.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
-- El usuario es quien incorpora y publica los archivos en los repositorios. Los 224 diseños gráficos realizados (50 de civilizaciones, 41 naves, 25 recursos y 108 NPC) están aprobados; los 116 anteriores están subidos según confirmación del usuario. Los NPC están representados en GitHub por 17 lienzos y 6 recortes individuales. Las seis ilustraciones de hangar siguen diferidas al bloque 12; todavía no hay código de juego en esta fase.
+- El usuario es quien incorpora y publica los archivos en los repositorios. Los 259 diseños gráficos realizados (50 de civilizaciones, 41 naves, 25 recursos, 108 NPC y 35 componentes de combate) están aprobados; los 116 anteriores están subidos según confirmación del usuario. Los NPC están representados en GitHub por 17 lienzos y 6 recortes individuales; los componentes de combate por siete lienzos. En total, 122 individuales publicados según las comprobaciones y confirmaciones disponibles, 137 recortes pendientes. Las seis ilustraciones de hangar siguen diferidas al bloque 12; todavía no hay código de juego en esta fase.

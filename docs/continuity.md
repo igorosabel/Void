@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.28.0.
+**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.28.1.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
 
@@ -11,7 +11,7 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub hay 17 lienzos y los seis NPC natales humanos individuales; restan 102 recortes. El bloque 09 queda fuera de v1.
 
 - Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
-- Siguiente: publicar v0.28.0, generar las siete láminas de [componentes](combat-components.md) (35 imágenes; primero arma equilibrada I–V). Bloque 11 cerrado conceptualmente. Tras arte comenzar bloque 12. El usuario recortará los 102 NPC restantes con GIMP y avisará al subirlos; no bloquea el avance. Seis hangares previstos en bloque 12, una imagen por raza independiente del nivel.
+- Siguiente: comenzar bloque 12 — Instalaciones, bases y construcción. Bloque 11 cerrado conceptualmente y en generación gráfica: siete lienzos de [componentes](combat-components.md), 35 diseños aprobados, publicados los siete lienzos; 35 individuales pendientes. El usuario tiene pendientes 102 recortes NPC y 35 de combate; no bloquean el avance. Seis hangares previstos en bloque 12, una imagen por raza independiente del nivel.
 - Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
@@ -28,7 +28,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 08 Economía y comercio | Cerrado conceptualmente. [Economía](economy-trade.md). |
 | 09 Refinado y fabricación | Fuera de v1; posible ampliación posterior, sin renumerar. |
 | 10 NPC y misiones | Cerrado conceptualmente y en generación; 108/108 retratos, 18/18 láminas; 6/108 individuales publicados. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md). |
-| 11 Combate | Cerrado conceptualmente. [Reglas](combat.md) · [Catálogo](combat-components.md), 0/35 imágenes. |
+| 11 Combate | Cerrado conceptualmente y en generación gráfica. [Reglas](combat.md) · [Catálogo](combat-components.md), 35/35 diseños, 7/7 lienzos publicados, 0/35 individuales. |
 | 12 Instalaciones, bases y construcción | Por evaluar, sin estaciones espaciales jugables; seis ilustraciones de hangar previstas (una por raza, todos los niveles). |
 | 13 Interacción social | Pendiente. |
 | 14 Progresión y objetivos | Pendiente. |
@@ -58,7 +58,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 - Bloques 02/03/04: coordenadas natales definitivas, algoritmo de generación y garantías de expansión, condicionantes y parámetros astronómicos, categorías lunares asignadas revisables, reglas detalladas de cartografía, velocidades y redondeos, punto de entrada, condiciones de rescate y recuperación incluso sin créditos, combate durante acciones definido en bloque 11. Mantener los acuerdos actuales.
 - Bloque 05: estadísticas y multiplicadores exactos, componentes comerciales, niveles Nul y estadísticas de combate aprobados en bloque 11; multiplicadores definitivos de modelos jugables pendientes. No deducir prestaciones a partir del arte. Las cinco categorías de talleres y la reposición nocturna están confirmadas, pero categoría inicial de talleres natales, visibilidad en mapa, horario exacto, precios, cantidades y algoritmos de stock son propuestas o pendientes. El bloque 08 ya define existencias y reset de otros comerciantes.
 - Bloques 06/07/08: compatibilidades, umbrales de tamaño, probabilidades de abundancia y esterilidad, redondeos y sorteo, asignación natal, estadísticas por modelo y ajustes de balance, equilibrio de ampliaciones, valoración y tarifas iniciales aprobadas en bloque 08; fórmulas finales, cantidad de emergencia y prevención de abusos pendientes. Seis ilustraciones de hangar diferidas al bloque 12. Detalles técnicos de inventario y concurrencia pendientes.
-- Bloque 10: catálogo de textos y nombres, parámetros detallados y equilibrio, excepciones de asistencia/reconciliación, carga de misión destruida y misión fracasada en derrota; rescate ordinario y cambio de nave pendientes; recortar y subir 102 retratos restantes, verificar y registrar estado; tarea independiente del avance conceptual. Bloque 11: balance, precisión, navegación, reparación externa, 35 imágenes pendientes. Bloques 12–16: instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
+- Bloque 10: catálogo de textos y nombres, parámetros detallados y equilibrio, excepciones de asistencia/reconciliación, carga de misión destruida y misión fracasada en derrota; rescate ordinario y cambio de nave pendientes; recortar y subir 102 retratos restantes, verificar y registrar estado; tarea independiente del avance conceptual. Bloque 11: balance, precisión, navegación, reparación externa, 35 recortes individuales pendientes. Bloques 12–16: instalaciones, interacción social, progresión, interfaz y administración. No añadir fabricación ni refinado a v1.
 - Vestigios históricos: reglas aprobadas; 50 textos preparados para revisión editorial. No duplicados, comercio ni almacenamiento físico. La historia de los Nul permanece deliberadamente misteriosa.
 
 ## 5. Repositorios, recursos y procedimiento
@@ -70,3 +70,7 @@ La v0.27.0 está publicada; los 17 Markdown que modifica esta v0.27.1 coinciden 
 ## 6. Acuerdos definitivos de combate y verificación v0.28.0
 
 La v0.27.1 está publicada, confirmada por usuario y GDD en main. Archivos base de esta actualización cotejados con hashes GitHub; GDD reconciliado añadiendo la línea en blanco del historial remoto. No se han realizado commits ni cambios remotos. El bloque 11 tiene seis partes aprobadas y sustituye los intervalos independientes por turnos alternos de 3 s, 20 rondas/120 s; iniciativa por velocidad, huida automática o manual, Nul alerta 5/30 min, PvP con reputación y bloqueos, botín y pérdidas del 50 % de carga y 10–50 % de precio base de nave limitado a saldo. PvP transfiere créditos, PvE genera recompensa según enemigo y destruye pérdidas. Rescate gratuito de 60 min con casco al 10 %; reparación parcial o completa. Ver combat.md para tablas y reglas completas; no recuperar versiones provisionales. Arte: 224 diseños anteriores aprobados, 35 nuevos pendientes (objetivo 259), siete láminas. Pendientes los 102 recortes NPC según última verificación, no bloqueantes. No iniciar desarrollo hasta cierre de diseño y planificación.
+
+## 7. Cierre gráfico de combate y verificación v0.28.1
+
+La v0.28.0 y los siete lienzos de combate están publicados en main según confirmación del usuario y comprobación del árbol GitHub del 7 de diciembre de 2026. Los seis Markdown modificados coinciden en SHA con la copia ZIP v0.28.0 antes de editar. Los siete PNG tienen las rutas acordadas, tamaños no nulos, y se han aprobado en conversación; no se han inspeccionado los binarios remotos ni sus dimensiones. No hay PNG individuales de combate todavía; siguen presentes los 17 lienzos y seis individuales NPC. Total 259 diseños aprobados, 122 individuales publicados según comprobaciones y confirmaciones disponibles, 137 recortes pendientes (102 NPC y 35 combate). No se han modificado reglas ni escrito en GitHub. Próximo bloque 12: instalaciones, bases y construcción, revisar instalaciones públicas ya aprobadas, alcance de bases y seis hangares raciales; no dar por aprobadas nuevas instalaciones ni construcción de bases antes de discutirlas.
