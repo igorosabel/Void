@@ -32,17 +32,17 @@ El inventario natal aprobado, categorías planetarias y categorías de lunas asi
 
 ## Recursos gráficos aprobados
 
-- [Emblema PNG](images/emblem.png).
-- [Ilustración representativa](images/civilization.png).
-- Avatares individuales aprobados y subidos según confirmación del usuario: [Avatar 01](avatars/avatar-01.png), [Avatar 02](avatars/avatar-02.png), [Avatar 03](avatars/avatar-03.png), [Avatar 04](avatars/avatar-04.png), [Avatar 05](avatars/avatar-05.png), [Avatar 06](avatars/avatar-06.png).
+- [Emblema WebP](images/emblem.webp).
+- [Ilustración representativa](images/civilization.webp).
+- Avatares individuales aprobados y subidos según confirmación del usuario: [Avatar 01](avatars/avatar-01.webp), [Avatar 02](avatars/avatar-02.webp), [Avatar 03](avatars/avatar-03.webp), [Avatar 04](avatars/avatar-04.webp), [Avatar 05](avatars/avatar-05.webp), [Avatar 06](avatars/avatar-06.webp).
 
 ## Catálogo de naves
 
-Los seis modelos y sus imágenes están aprobados; las rutas PNG constan en GitHub. Véase [catálogo](../../ship-catalog.md#5-varkhan). Las prestaciones numéricas permanecen pendientes.
+Los seis modelos y sus imágenes están aprobados; las rutas WebP constan en GitHub. Véase [catálogo](../../ship-catalog.md#5-varkhan). Las prestaciones numéricas permanecen pendientes.
 
 ## NPC y misiones
 
-Los seis NPC natales y la identidad de NPC procedurales de esta civilización están definidos en [npcs.md](npcs.md). Bloque 10 cerrado conceptualmente; los 18 retratos individuales de esta raza (6 natales y 12 procedurales) están generados y aprobados; 18 pendientes de recorte y publicación individual.
+Los seis NPC natales y la identidad de NPC procedurales de esta civilización están definidos en [npcs.md](npcs.md). Bloque 10 cerrado conceptualmente; los 18 retratos individuales de esta raza (6 natales y 12 procedurales) están generados y aprobados; 18/18 publicados en WebP y verificados por ruta.
 
 ## Modificadores de combate aprobados (v0.28.0)
 

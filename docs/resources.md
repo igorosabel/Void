@@ -15,38 +15,38 @@ Los valores numéricos de este documento han sido aprobados como punto de partid
 
 ## 2. Catálogo inicial aprobado
 
-15 minerales y 10 gases. Nombres, rarezas y exclusividades aprobados. Nombres de archivo ingleses y en minúsculas como convención editorial. El usuario confirma que todos los PNG están aprobados y subidos; las rutas siguientes se conservan según catálogo, sin verificación individual remota en esta revisión. No fijan identificadores de base de datos. El catálogo debe poder ampliarse.
+15 minerales y 10 gases. Nombres, rarezas y exclusividades aprobados. Nombres de archivo ingleses y en minúsculas como convención editorial. El usuario confirma que todos los WebP están aprobados y subidos; las 25 rutas individuales WebP y sus tamaños no nulos se verificaron en main el 7 de diciembre de 2026; no se comprobaron dimensiones ni contenido binario. No fijan identificadores de base de datos. El catálogo debe poder ampliarse.
 
-| Rareza | Mineral | PNG (relativo a `docs/resources/minerals/`) |
+| Rareza | Mineral | WebP (relativo a `docs/resources/minerals/`) |
 |---|---|---|
-| Común | Hierro | `iron.png` |
-| Común | Cobre | `copper.png` |
-| Común | Silicio | `silicon.png` |
-| Poco común | Aluminio | `aluminium.png` |
-| Poco común | Titanio | `titanium.png` |
-| Poco común | Níquel | `nickel.png` |
-| Raro | Cobalto | `cobalt.png` |
-| Raro | Litio | `lithium.png` |
-| Raro | Plata | `silver.png` |
-| Muy raro | Oro | `gold.png` |
-| Muy raro | Platino | `platinum.png` |
-| Muy raro | Iridio | `iridium.png` |
-| Excepcional | Krysalita | `krysalite.png` |
-| Excepcional | Asterita | `asterite.png` |
-| Excepcional | Umbracita (Nul) | `umbracite.png` |
+| Común | Hierro | `iron.webp` |
+| Común | Cobre | `copper.webp` |
+| Común | Silicio | `silicon.webp` |
+| Poco común | Aluminio | `aluminium.webp` |
+| Poco común | Titanio | `titanium.webp` |
+| Poco común | Níquel | `nickel.webp` |
+| Raro | Cobalto | `cobalt.webp` |
+| Raro | Litio | `lithium.webp` |
+| Raro | Plata | `silver.webp` |
+| Muy raro | Oro | `gold.webp` |
+| Muy raro | Platino | `platinum.webp` |
+| Muy raro | Iridio | `iridium.webp` |
+| Excepcional | Krysalita | `krysalite.webp` |
+| Excepcional | Asterita | `asterite.webp` |
+| Excepcional | Umbracita (Nul) | `umbracite.webp` |
 
-| Rareza | Gas | PNG (relativo a `docs/resources/gases/`) |
+| Rareza | Gas | WebP (relativo a `docs/resources/gases/`) |
 |---|---|---|
-| Común | Hidrógeno | `hydrogen.png` |
-| Común | Nitrógeno | `nitrogen.png` |
-| Poco común | Oxígeno | `oxygen.png` |
-| Poco común | Metano | `methane.png` |
-| Raro | Helio | `helium.png` |
-| Raro | Argón | `argon.png` |
-| Muy raro | Neón | `neon.png` |
-| Muy raro | Xenón | `xenon.png` |
-| Excepcional | Eterión | `etherion.png` |
-| Excepcional | Nihilium (Nul) | `nihilium.png` |
+| Común | Hidrógeno | `hydrogen.webp` |
+| Común | Nitrógeno | `nitrogen.webp` |
+| Poco común | Oxígeno | `oxygen.webp` |
+| Poco común | Metano | `methane.webp` |
+| Raro | Helio | `helium.webp` |
+| Raro | Argón | `argon.webp` |
+| Muy raro | Neón | `neon.webp` |
+| Muy raro | Xenón | `xenon.webp` |
+| Excepcional | Eterión | `etherion.webp` |
+| Excepcional | Nihilium (Nul) | `nihilium.webp` |
 
 Cinco recursos ficticios: Krysalita (cristal dorado resistente), Asterita (mineral metálico oscuro con inclusiones azuladas), Umbracita (mineral negro con vetas rojizas y propiedades difíciles de analizar), Eterión (gas de representación violeta/plateada), Nihilium (gas carmesí de propiedades desconocidas). **Umbracita y Nihilium son exclusivos de territorios Nul**: solo pueden extraerse en sistemas Nul, no están garantizados allí y pueden transportarse y comerciarse fuera. No revelan el origen de los Nul. No se fijan usos químicos ni prestaciones de equipo a partir de sus descripciones artísticas.
 
@@ -152,7 +152,7 @@ Probabilidad inicial configurable del 1 % por extracción mineral o gaseosa comp
 
 ## 9. Identidad gráfica y producción de imágenes
 
-25 ilustraciones individuales aprobadas (15 minerales y 10 gases); el usuario confirma su subida a GitHub. Formato cuadrado 1:1, fondo grafito neutro, iluminación de estudio, ciencia ficción semirrealista, objeto aislado completo, sin texto ni interfaz. Minerales en bruto reconocibles, no lingotes refinados; los diez gases comparten el mismo recipiente tecnológico universal aprobado a partir del hidrógeno, con idéntica geometría, materiales, escala y presentación. Solo cambia el contenido gaseoso. Los colores son una convención artística, no el color físico real. No implica fabricación, recipientes consumibles ni equipamiento extra. Las imágenes se organizan en `docs/resources/minerals/` y `docs/resources/gases/`, con nombres del catálogo de §2. No se han comprobado individualmente las rutas ni dimensiones de los PNG remotos en esta revisión.
+25 ilustraciones individuales aprobadas (15 minerales y 10 gases); el usuario confirma su subida a GitHub. Formato cuadrado 1:1, fondo grafito neutro, iluminación de estudio, ciencia ficción semirrealista, objeto aislado completo, sin texto ni interfaz. Minerales en bruto reconocibles, no lingotes refinados; los diez gases comparten el mismo recipiente tecnológico universal aprobado a partir del hidrógeno, con idéntica geometría, materiales, escala y presentación. Solo cambia el contenido gaseoso. Los colores son una convención artística, no el color físico real. No implica fabricación, recipientes consumibles ni equipamiento extra. Las imágenes se organizan en `docs/resources/minerals/` y `docs/resources/gases/`, con nombres del catálogo de §2. No se han comprobado individualmente las rutas ni dimensiones de los WebP remotos en esta revisión.
 
 | Mineral | Identidad visual |
 |---|---|
@@ -185,7 +185,7 @@ Probabilidad inicial configurable del 1 % por extracción mineral o gaseosa comp
 | Eterión | Lavanda, blanco perlado y corrientes entrelazadas | `#DCADFF` |
 | Nihilium | Gas negro con corrientes carmesí | `#FF303F` / `#14151B` |
 
-La luminosidad de los recursos ficticios y sus similitudes cromáticas con las civilizaciones son exclusivamente estéticas; no establecen prestaciones, peligros, mecanismos energéticos ni el origen de los Nul. Conservar el procedimiento de producción de futuras imágenes: texto del prompt, solicitud explícita de generación, validación y subida por el usuario. La actualización documental no incluye PNG.
+La luminosidad de los recursos ficticios y sus similitudes cromáticas con las civilizaciones son exclusivamente estéticas; no establecen prestaciones, peligros, mecanismos energéticos ni el origen de los Nul. Conservar el procedimiento de producción de futuras imágenes: texto del prompt, solicitud explícita de generación, validación y subida por el usuario. La actualización documental no incluye WebP.
 
 ## 10. Pendientes y dependencias
 

@@ -73,7 +73,7 @@ Cada conjunto de materiales cabe en el almacén del nivel anterior. Los crédito
 
 Ampliación secuencial, presencial en el hangar natal, instantánea: comprobar nivel anterior, disponibilidad y créditos, y descontar recursos **exclusivamente del almacén personal del hangar**. Ningún inventario de nave, activa o inactiva, se consume automáticamente. Si es necesario, el jugador debe transferir los materiales antes de confirmar. Mostrar requisitos y carencias; no descontar parcialmente ni ampliar si no se cumplen todos. No hay tiempos de obra, trabajadores ni fabricación.
 
-Una única ilustración del hangar por civilización jugable, independiente del nivel (seis ilustraciones futuras, bloque 12). El nivel y las capacidades se expresan mediante la interfaz, no mediante 60 imágenes. Estética racial ya definida; no se generan aún.
+Una única ilustración del hangar por civilización jugable, independiente del nivel (seis ilustraciones WebP aprobadas y publicadas en el bloque 12; véase [catálogo](installation-catalog.md)). El nivel y las capacidades se expresan mediante la interfaz, no mediante 60 imágenes.
 
 ## 4. Transferencias
 

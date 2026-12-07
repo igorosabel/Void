@@ -1,6 +1,6 @@
 # Bloque 10 — NPC y misiones
 
-**Estado:** cerrado conceptualmente · GDD v0.27.1 · 7 de diciembre de 2026. Generación de ilustraciones completada; 102 recortes individuales pendientes. Parámetros numéricos iniciales aprobados, configurables y sujetos a pruebas de equilibrio. No constituye todavía diseño técnico ni código.
+**Estado:** cerrado conceptualmente · GDD v0.29.1 · 7 de diciembre de 2026. Generación, recorte y publicación de 108/108 retratos WebP completados. Parámetros numéricos iniciales aprobados, configurables y sujetos a pruebas de equilibrio. No constituye todavía diseño técnico ni código.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Economía](economy-trade.md) · [Catálogo de NPC y seguimiento gráfico](npc-catalog.md)
 
@@ -201,7 +201,7 @@ Validar objetivos posibles: ubicación/recurso existente, instalación de destin
 
 ## 9. Estado y continuación
 
-Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están 17 lienzos y 6 retratos natales humanos individuales. El usuario recortará y subirá los 102 restantes con GIMP; no bloquea el siguiente bloque 11 Combate. Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
+Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están los 108 retratos individuales WebP; los lienzos de trabajo ya no están publicados. Bloques 11 y 12 cerrados; siguiente bloque 13. Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
 
 ## Integración de combate (v0.28.0)
 

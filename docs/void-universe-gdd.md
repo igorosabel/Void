@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.29.0 |
+| Versión del documento | 0.29.1 |
 | Fecha | 7 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 12 — Instalaciones, bases y construcción (concepto cerrado; fase gráfica pendiente) |
+| Bloque actual | 13 — Interacción social (pendiente de iniciar; bloque 12 cerrado) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -254,7 +254,7 @@ Cada ficha de raza jugable deberá recoger, como mínimo:
 
 La ficha de los Nul tendrá su propio alcance: naturaleza, historia conocida, apariencia, hostilidad y presencia territorial; no incluirá avatares seleccionables ni sistema natal.
 
-Las imágenes de referencia y las propuestas descartadas no son recursos oficiales. Los emblemas PNG, las ilustraciones representativas y las colecciones finales de seis avatares por raza jugable han sido aprobados por el usuario.
+Las imágenes de referencia y las propuestas descartadas no son recursos oficiales. Los emblemas WebP, las ilustraciones representativas y las colecciones finales de seis avatares por raza jugable han sido aprobados por el usuario.
 
 ### 3.1. Identidad visual racial
 
@@ -294,21 +294,21 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 | Recurso | Cantidad aprobada | Convención de archivo |
 |---|---:|---|
-| Emblemas raciales | 7 | `images/emblem.png` |
-| Ilustraciones representativas | 7 | `images/civilization.png` |
-| Avatares seleccionables | 36 | `avatars/avatar-01.png` a `avatars/avatar-06.png` |
+| Emblemas raciales | 7 | `images/emblem.webp` |
+| Ilustraciones representativas | 7 | `images/civilization.webp` |
+| Avatares seleccionables | 36 | `avatars/avatar-01.webp` a `avatars/avatar-06.webp` |
 | Total | 50 | |
 
-- Emblemas: PNG cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
-- Ilustraciones representativas: PNG panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
-- Avatares: PNG cuadrados, con resolución final objetivo de 512 × 512 píxeles, retratos de cabeza y hombros y sin efectos jugables. Los nombres descriptivos de los personajes no representan clases, profesiones ni habilidades.
-- Los 36 retratos individuales de las seis razas jugables están recortados y subidos según confirmación del usuario, con numeración `avatar-01.png` a `avatar-06.png` por raza. Los lienzos no cuentan como recursos jugables adicionales. No se han verificado individualmente las nuevas rutas ni dimensiones remotas.
+- Emblemas: WebP cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
+- Ilustraciones representativas: WebP panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
+- Avatares: WebP cuadrados, con resolución final objetivo de 512 × 512 píxeles, retratos de cabeza y hombros y sin efectos jugables. Los nombres descriptivos de los personajes no representan clases, profesiones ni habilidades.
+- Los 36 retratos individuales de las seis razas jugables están recortados y subidos según confirmación del usuario, con numeración `avatar-01.webp` a `avatar-06.webp` por raza. Los lienzos no cuentan como recursos jugables adicionales. Se han verificado las 36 rutas WebP y sus tamaños; no las dimensiones remotas.
 - Los Nul no tienen avatares seleccionables. Su directorio real en el repositorio es `docs/races/_nul/`.
 - La preparación de recursos de producción, optimización de peso y adaptación a la interfaz se realizará más adelante. Las imágenes no fijan reglas, estadísticas ni instalaciones del universo.
 
 ### 3.5. Catálogo gráfico de naves (cerrado)
 
-36 modelos jugables, seis por civilización, y cinco modelos enemigos Nul de dificultad 1–5. Los 41 diseños están aprobados y las 41 rutas PNG presentes en GitHub. [Catálogo de naves](ship-catalog.md) contiene nombres, códigos, clases, identidad visual y enlaces. Sin personalización visual en v1 ni cambios de apariencia al equipar; la ilustración no determina estadísticas. PNG cuadrado por código en `docs/races/<raza>/ships/`. Optimización para producción diferida.
+36 modelos jugables, seis por civilización, y cinco modelos enemigos Nul de dificultad 1–5. Los 41 diseños están aprobados y las 41 rutas WebP presentes en GitHub. [Catálogo de naves](ship-catalog.md) contiene nombres, códigos, clases, identidad visual y enlaces. Sin personalización visual en v1 ni cambios de apariencia al equipar; la ilustración no determina estadísticas. WebP cuadrado por código en `docs/races/<raza>/ships/`. Optimización específica para producción diferida.
 
 ### 3.6. Recursos naturales y extracción
 
@@ -320,11 +320,15 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 ### 3.8. NPC y misiones
 
-[Bloque 10](npcs-missions.md) cerrado conceptualmente: seis profesiones de NPC con identidad permanente, 36 natales manuales, diálogos predefinidos y neutralidad de instalaciones en santuarios. Cinco encargos ordinarios personales por centro y ciclo diario (generación diferida al consultar), cinco activos, ocho categorías, cinco dificultades, objetivos, plazos y recompensas aprobados. Entrega presencial salvo excepciones; el reset no afecta aceptados. Reputación al entregar +2 a +10, aliados +50 % y enemigos −50 %; acceso según relación al aceptar, reconciliación diaria en hostilidad. Ocho encargos de iniciación opcionales por 5.000 cr. sin reputación. Carga de transporte especial no comerciable. Los mapas no completan objetivos de exploración. [Catálogo NPC](npc-catalog.md): 108 retratos generados en 18 láminas aprobadas; 17 lienzos y 6 individuales natales humanos presentes en GitHub, 102 recortes pendientes a cargo del usuario. Bloque 11 cerrado conceptualmente, sin esperar al recorte.
+[Bloque 10](npcs-missions.md) cerrado conceptualmente: seis profesiones de NPC con identidad permanente, 36 natales manuales, diálogos predefinidos y neutralidad de instalaciones en santuarios. Cinco encargos ordinarios personales por centro y ciclo diario (generación diferida al consultar), cinco activos, ocho categorías, cinco dificultades, objetivos, plazos y recompensas aprobados. Entrega presencial salvo excepciones; el reset no afecta aceptados. Reputación al entregar +2 a +10, aliados +50 % y enemigos −50 %; acceso según relación al aceptar, reconciliación diaria en hostilidad. Ocho encargos de iniciación opcionales por 5.000 cr. sin reputación. Carga de transporte especial no comerciable. Los mapas no completan objetivos de exploración. [Catálogo NPC](npc-catalog.md): 108 retratos generados en 18 láminas aprobadas; 108/108 individuales WebP presentes en GitHub; lienzos de trabajo retirados tras recorte.
 
 ### 3.9. Combate
 
-[Combate](combat.md): motor común PvE/PvP 1 contra 1, iniciativa por velocidad efectiva de pulso y sorteo en empate; turnos de 3 s, 20 rondas máximo (120 s), escudo antes de blindaje/casco, huida manual y automática por nave. 35 componentes de combate (15 armas, 15 escudos, 5 blindajes), armamento especializado en escudo/casco en lugar de intervalos independientes. Nul alerta 5 min y autorreparación 30 min, cinco niveles fijos; PvP presencial conectado en sistemas ordinarios/Nul, reputación y bloqueos. Derrota conserva nave/equipo instalado, pierde 50 % de mercancías y 10–50 % del precio base de nave limitado a saldo disponible; PvP transfiere créditos y botín al vencedor; PvE genera botín y créditos por valor de referencia Nul, destruye pérdidas. Rescate automático gratuito 60 min a planeta natal con casco al 10 %, sin combustible ni créditos; reparación parcial o completa. [Catálogo gráfico](combat-components.md): siete láminas publicadas, 35/35 diseños aprobados, 0/35 individuales publicados. Estadísticas finales de modelos jugables, navegación, redondeos y balance pendientes.
+[Combate](combat.md): motor común PvE/PvP 1 contra 1, iniciativa por velocidad efectiva de pulso y sorteo en empate; turnos de 3 s, 20 rondas máximo (120 s), escudo antes de blindaje/casco, huida manual y automática por nave. 35 componentes de combate (15 armas, 15 escudos, 5 blindajes), armamento especializado en escudo/casco en lugar de intervalos independientes. Nul alerta 5 min y autorreparación 30 min, cinco niveles fijos; PvP presencial conectado en sistemas ordinarios/Nul, reputación y bloqueos. Derrota conserva nave/equipo instalado, pierde 50 % de mercancías y 10–50 % del precio base de nave limitado a saldo disponible; PvP transfiere créditos y botín al vencedor; PvE genera botín y créditos por valor de referencia Nul, destruye pérdidas. Rescate automático gratuito 60 min a planeta natal con casco al 10 %, sin combustible ni créditos; reparación parcial o completa. [Catálogo gráfico](combat-components.md): siete láminas aprobadas, 35/35 diseños individuales WebP publicados. Estadísticas finales de modelos jugables, navegación, redondeos y balance pendientes.
+
+### 3.10. Instalaciones, bases y catálogo gráfico
+
+[Instalaciones](installations.md) y [catálogo](installation-catalog.md) cierran el bloque 12. 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Las rutas de combate usan 01–05 (I–V) y las de instalaciones el slug racial. Los lienzos son material de trabajo, no recursos jugables.
 
 ## 4. Índice provisional de bloques conceptuales
 
@@ -341,9 +345,9 @@ La siguiente organización es una propuesta de trabajo, no una lista cerrada de 
 | 07 | [Inventarios y almacenamiento](inventory-storage.md) | Cerrado conceptualmente |
 | 08 | [Economía y comercio](economy-trade.md) | Cerrado conceptualmente; equilibrio inicial aprobado |
 | 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
-| 10 | [NPC y misiones](npcs-missions.md) | Cerrado conceptualmente y en generación; [catálogo gráfico](npc-catalog.md) 108/108, 6/108 individuales |
-| 11 | [Combate](combat.md) | Cerrado conceptualmente y en generación gráfica; [35/35 diseños](combat-components.md), 7/7 lienzos, recortes pendientes |
-| 12 | [Instalaciones, bases y construcción](installations.md) | Cerrado conceptualmente; [48 diseños previstos](installation-catalog.md), generación pendiente |
+| 10 | [NPC y misiones](npcs-missions.md) | Cerrado conceptual y gráficamente; [catálogo gráfico](npc-catalog.md) 108/108 individuales WebP |
+| 11 | [Combate](combat.md) | Cerrado conceptual y gráficamente; [35/35 individuales WebP](combat-components.md), 7/7 láminas aprobadas |
+| 12 | [Instalaciones, bases y construcción](installations.md) | Cerrado conceptual y gráficamente; [48/48 individuales WebP](installation-catalog.md), 8/8 láminas aprobadas |
 | 13 | Interacción social | Pendiente |
 | 14 | Progresión y objetivos | Pendiente |
 | 15 | Interfaz y experiencia de usuario | Pendiente |
@@ -392,7 +396,13 @@ docs/
   economy-trade.md
   npcs-missions.md
   npc-catalog.md
-  resources/ (PNG aprobados)
+  combat.md
+  combat-components.md
+  installations.md
+  installation-catalog.md
+  equipment/combat/
+  installations/
+  resources/ (WebP aprobados)
     minerals/
     gases/
   lore/
@@ -407,7 +417,7 @@ docs/
       images/
       avatars/
       ships/
-      npcs/ (PNG pendientes)
+      npcs/ (WebP publicados)
         homeworld/
         procedural/
     nexari/   (misma estructura)
@@ -428,9 +438,11 @@ La copia maestra se mantiene en el frontend. Se incrementará su versión y su h
 
 Los bloques 01, 02, 03 y 04 quedan cerrados conceptualmente el 5 de diciembre de 2026. El bloque 01 incluye los 50 diseños gráficos aprobados; los recortes de los cuatro lienzos restantes están terminados según confirmación posterior del usuario. El bloque 02 se documenta en [universe.md](universe.md), el 03 en [celestial-bodies.md](celestial-bodies.md) y el 04 en [time-actions-navigation.md](time-actions-navigation.md). Quedan diferidos la implementación y equilibrio, las categorías de lunas asignadas para revisión, los recursos concretos de los cuerpos, los parámetros numéricos de exploración, las coordenadas natales definitivas y el diseño técnico del generador SVG.
 
-El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Bloque 10 cerrado conceptualmente y en generación gráfica (18/18 láminas, 108/108 retratos; 6/108 individuales publicados, 102 recortes pendientes). Total de diseños gráficos aprobados hasta ahora: 259. Bloque 11 cerrado conceptualmente y en generación gráfica: 35/35 diseños, siete lienzos publicados, 35 recortes pendientes. En conjunto 137 recortes pendientes (102 NPC y 35 combate), no bloqueantes. Bloque 12 cerrado conceptualmente: seis servicios públicos, dos privados, generación escasa de instalaciones (10/15 %, máximo cinco sin repetición por sistema procedural), talleres I–V, catálogos y servicios, reposición a las 03:00 UTC, hangares y una base logística privada de tres niveles, sin automatización ni propiedad territorial. Véase [installations.md](installations.md). 11/15 bloques (73,3 %); 48 imágenes previstas en ocho lienzos, siguiente fase gráfica y luego bloque 13. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
+El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas, barra global, motores y combustibles independientes, consumo por distancia, exploración gratuita, órbitas circulares y pantalla Sistema, recarga de emergencia solo de pulso (10 minutos, +10 puntos porcentuales, disponible por debajo del 10 %), cancelación indivisible de trabajos, viajes no cancelables, rutas manuales, saltos múltiples por conexiones conocidas con intermedios visitados y tránsito Nul sin parada, salida desde cualquier cuerpo y entrega automática con historial. Se aprueban los nombres Veltrio (pulso) y Astralio (hipermotor) y el rescate de emergencia: una hora de inmovilización, traslado al planeta natal sin proporcionar combustible. Las condiciones detalladas y la garantía de acceso a recursos/créditos tras el rescate se concretarán posteriormente. El bloque 05 está cerrado conceptualmente: seis clases y 36 modelos iniciales, tecnología y diez posiciones universales, cinco categorías de equipamiento, hangar natal y taller personal, compraventa con excepciones al cambio ordinario de nave, daños sin deterioro individual de componentes. Se confirman instalación gratuita e instantánea, combustible inicial lleno, transporte de naves instantáneo con coste en la compra, traslado inmediato al vender la activa, inventarios individuales y almacén natal limitado con transferencia de carga al vender y pérdida del exceso. No se permite reducir una capacidad por debajo del contenido existente. Se aprueban las precisiones de venta y transferencia, el hangar de diez niveles con ampliaciones por créditos y recursos, la compatibilidad universal, una posición de armamento, dos depósitos y extractores independientes, escudo antes de blindaje/casco, variantes de componentes y disponibilidad variable según taller. Se aprueban el catálogo funcional, cinco categorías de talleres, existencias finitas compartidas y reposición nocturna, ausencia de desgaste y los diez componentes básicos idénticos. Se aprueban pequeñas diferencias entre modelos raciales de igual clase, salvo las multipropósito iniciales equivalentes, y las imágenes estáticas sin personalización en v1. Catálogo completo 41/41, incluidas las cinco naves Nul; rutas verificadas en GitHub. Véanse [ships-equipment.md](ships-equipment.md), [ship-catalog.md](ship-catalog.md) y [continuity.md](continuity.md). El bloque 06 tiene reglas y valores iniciales aprobados: [recursos](resources.md), [vestigios](lore/fragments.md). Bloque 06 cerrado conceptual y gráficamente: 25/25 imágenes aprobadas y subidas según confirmación del usuario. Revisión editorial de los 50 textos aún pendiente como tarea independiente. Bloque 07 cerrado conceptualmente: sin inventario personal, capacidad abstracta compartida, ocupación por tipo de componente, cinco módulos, seis multiplicadores de clase, diez niveles de hangar con créditos y recursos exclusivamente del almacén, transferencias, descarte, repostaje desde reserva sin operación inversa, recuperación de carga por orden interno con parciales y salto de piezas indivisibles, previsualización, interfaz e historial. Véase [inventory-storage.md](inventory-storage.md). Bloque 08 cerrado conceptualmente: [economía y comercio](economy-trade.md). Bloque 10 cerrado conceptualmente y en generación gráfica (18/18 láminas, 108/108 retratos; 108/108 individuales WebP publicados). Total de diseños gráficos aprobados y publicados hasta ahora: 307. Bloque 11 cerrado conceptualmente y en generación gráfica: 35/35 diseños, siete láminas aprobadas, 35/35 individuales WebP publicados. No quedan recortes pendientes. Bloque 12 cerrado conceptualmente: seis servicios públicos, dos privados, generación escasa de instalaciones (10/15 %, máximo cinco sin repetición por sistema procedural), talleres I–V, catálogos y servicios, reposición a las 03:00 UTC, hangares y una base logística privada de tres niveles, sin automatización ni propiedad territorial. Véase [installations.md](installations.md). 11/15 bloques (73,3 %); 48 imágenes individuales WebP publicadas, ocho láminas aprobadas; siguiente bloque 13. El bloque 09 queda fuera de v1; se conserva su número para mantener referencias. No se inicia desarrollo ni se elige stack tecnológico todavía.
 
 ## 8. Historial de versiones
+
+Las entradas siguientes documentan el estado de cada versión en su fecha, no las tareas vigentes.
 
 | Versión | Fecha | Cambios |
 |---|---|---|
@@ -467,3 +479,4 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 | 0.28.0 | 2026-12-07 | Cierre conceptual del bloque 11: combate automático por rondas, 35 componentes, Nul, PvP, huida manual/automática, reputación, botín y pérdidas de mercancías y créditos, rescate y reparación. Nuevos combat.md y combat-components.md; arte pendiente, siguiente bloque 12. |
 | 0.28.1 | 2026-12-07 | Cierre gráfico del bloque 11: siete lienzos aprobados y publicados, 35 diseños, 0 individuales de combate publicados. Total 259 diseños aprobados; 137 recortes pendientes no bloqueantes. Siguiente bloque 12. Sin cambios de mecánicas. |
 | 0.29.0 | 2026-12-07 | Cierre conceptual del bloque 12: instalaciones escasas, límites por sistema, talleres y abastecimiento, servicios y diplomacia, hangares y bases logísticas privadas, construcción, administración e historial. Nuevos installations.md e installation-catalog.md. 48 imágenes previstas; generación gráfica pendiente. |
+| 0.29.1 | 2026-12-07 | Cierre gráfico del bloque 12 y unificación global WebP: 307/307 individuales publicados, cero recortes pendientes, cero lienzos; rutas de combate 01–05, instalaciones por raza, fichas NPC sincronizadas. Verificación de rutas y tamaños; sin cambios de mecánicas. Siguiente bloque 13. |

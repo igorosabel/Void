@@ -1,6 +1,6 @@
 # Bloque 12 — Instalaciones, bases y construcción
 
-**Estado:** cerrado conceptualmente · GDD v0.29.0 · 7 de diciembre de 2026. Generación gráfica pendiente.
+**Estado:** cerrado conceptualmente · GDD v0.29.1 · 7 de diciembre de 2026. Generación, recorte y publicación gráfica completados.
 
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Catálogo gráfico](installation-catalog.md) · [Economía](economy-trade.md) · [Inventarios](inventory-storage.md) · [Combate](combat.md)
 
@@ -118,4 +118,4 @@ Registrar construcción, ampliación, desmantelamiento, ampliación hangar, tran
 
 ## 9. Cierre y siguientes pasos
 
-Cinco partes aprobadas, 48 imágenes previstas en [catálogo](installation-catalog.md) (ocho lienzos de seis). 259 diseños previos aprobados, 122 individuales publicados según confirmaciones y verificaciones disponibles; 137 recortes anteriores pendientes. Objetivo 307 tras fase gráfica. Pendientes: estadísticas de navegación y autonomía, rescate ordinario, equilibrio de precios/abundancia y reparación, algoritmo exacto de selección y concurrencia, detalles de interfaz, revisión de vestigios, recortes y resto de equipamiento no ilustrado. Las decisiones no aprobadas no se convierten en reglas. Siguiente: generar y validar ocho lienzos, actualizar a v0.29.1 y pasar al bloque 13 Interacción social.
+Cinco partes aprobadas; 48/48 imágenes WebP publicadas en [catálogo](installation-catalog.md) (ocho lienzos de seis aprobados y retirados tras el recorte). 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). Pendientes: estadísticas de navegación y autonomía, rescate ordinario, equilibrio de precios/abundancia y reparación, algoritmo exacto de selección y concurrencia, detalles de interfaz, revisión de vestigios y resto de equipamiento no ilustrado. Las decisiones no aprobadas no se convierten en reglas. Siguiente: bloque 13 Interacción social.

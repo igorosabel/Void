@@ -1,6 +1,6 @@
 # Humanos — Catálogo de NPC
 
-**Planeta natal:** Tierra · Sistema Sol. **Estado:** diseño conceptual aprobado, 18/18 retratos generados; 6/18 individuales publicados, 12 pendientes de recorte.
+**Planeta natal:** Tierra · Sistema Sol. **Estado:** diseño conceptual aprobado, 18/18 retratos generados; 18/18 individuales publicados en WebP.
 
 [Ficha racial](race.md) · [Catálogo general](../../npc-catalog.md) · [Reglas de NPC y misiones](../../npcs-missions.md)
 
@@ -8,12 +8,12 @@
 
 | Posición en lámina natal | Nombre | Profesión | Personalidad | Instalación | Archivo |
 |---|---|---|---|---|---|
-| Superior izquierda | Elena Torres | Mercader | Amable | Centro comercial | `npcs/homeworld/merchant.png` |
-| Superior centro | Marcus Chen | Vendedor/a de naves | Orgulloso | Astillero | `npcs/homeworld/ship-dealer.png` |
-| Superior derecha | Nadia Okafor | Ingeniero/a | Profesional | Taller | `npcs/homeworld/engineer.png` |
-| Inferior izquierda | Daniel Reed | Proveedor/a | Amable | Centro de abastecimiento | `npcs/homeworld/supplier.png` |
-| Inferior centro | Sofia Rahman | Agente de misiones | Profesional | Centro de misiones | `npcs/homeworld/mission-agent.png` |
-| Inferior derecha | Gabriel Moreau | Informador/a | Curioso | Ubicación concreta por definir | `npcs/homeworld/informant.png` |
+| Superior izquierda | Elena Torres | Mercader | Amable | Centro comercial | `npcs/homeworld/merchant.webp` |
+| Superior centro | Marcus Chen | Vendedor/a de naves | Orgulloso | Astillero | `npcs/homeworld/ship-dealer.webp` |
+| Superior derecha | Nadia Okafor | Ingeniero/a | Profesional | Taller | `npcs/homeworld/engineer.webp` |
+| Inferior izquierda | Daniel Reed | Proveedor/a | Amable | Centro de abastecimiento | `npcs/homeworld/supplier.webp` |
+| Inferior centro | Sofia Rahman | Agente de misiones | Profesional | Centro de misiones | `npcs/homeworld/mission-agent.webp` |
+| Inferior derecha | Gabriel Moreau | Informador/a | Curioso | Ubicación concreta por definir | `npcs/homeworld/informant.webp` |
 
 ## 2. Biografías aprobadas
 
@@ -61,32 +61,27 @@ Convención de nombres: Nombre y apellido; catálogos culturalmente diversos. Ej
 
 Diversidad humana de edades adultas, rasgos, géneros y orígenes; tecnología de ciencia ficción funcional, azul grisáceo, blanco y grafito.
 
-Referencia principal: [ficha racial](race.md) y sus imágenes y avatares ya aprobados. No reutilizar literalmente los avatares; crear individuos distintos. Véase [guía gráfica común](../../npc-catalog.md#3-guía-gráfica-común). El usuario recorta las láminas con GIMP.
+Referencia principal: [ficha racial](race.md) y sus imágenes y avatares ya aprobados. No reutilizar literalmente los avatares; crear individuos distintos. Véase [guía gráfica común](../../npc-catalog.md#3-guía-gráfica-común). El usuario ha recortado y convertido las láminas a WebP con su herramienta de recorte.
 
 | Lámina | Posición | Archivo individual | Estado |
 |---|---|---|---|
-| Natal | Superior izquierda | `npcs/homeworld/merchant.png` | Publicado (ruta verificada) |
-| Natal | Superior centro | `npcs/homeworld/ship-dealer.png` | Publicado (ruta verificada) |
-| Natal | Superior derecha | `npcs/homeworld/engineer.png` | Publicado (ruta verificada) |
-| Natal | Inferior izquierda | `npcs/homeworld/supplier.png` | Publicado (ruta verificada) |
-| Natal | Inferior centro | `npcs/homeworld/mission-agent.png` | Publicado (ruta verificada) |
-| Natal | Inferior derecha | `npcs/homeworld/informant.png` | Publicado (ruta verificada) |
-| Procedural 1 | Superior izquierda | `npcs/procedural/npc-01.png` | Generado; recorte pendiente |
-| Procedural 1 | Superior centro | `npcs/procedural/npc-02.png` | Generado; recorte pendiente |
-| Procedural 1 | Superior derecha | `npcs/procedural/npc-03.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior izquierda | `npcs/procedural/npc-04.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior centro | `npcs/procedural/npc-05.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior derecha | `npcs/procedural/npc-06.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior izquierda | `npcs/procedural/npc-07.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior centro | `npcs/procedural/npc-08.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior derecha | `npcs/procedural/npc-09.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior izquierda | `npcs/procedural/npc-10.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior centro | `npcs/procedural/npc-11.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior derecha | `npcs/procedural/npc-12.png` | Generado; recorte pendiente |
+| Natal | Superior izquierda | `npcs/homeworld/merchant.webp` | Publicado (ruta verificada) |
+| Natal | Superior centro | `npcs/homeworld/ship-dealer.webp` | Publicado (ruta verificada) |
+| Natal | Superior derecha | `npcs/homeworld/engineer.webp` | Publicado (ruta verificada) |
+| Natal | Inferior izquierda | `npcs/homeworld/supplier.webp` | Publicado (ruta verificada) |
+| Natal | Inferior centro | `npcs/homeworld/mission-agent.webp` | Publicado (ruta verificada) |
+| Natal | Inferior derecha | `npcs/homeworld/informant.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior izquierda | `npcs/procedural/npc-01.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior centro | `npcs/procedural/npc-02.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior derecha | `npcs/procedural/npc-03.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior izquierda | `npcs/procedural/npc-04.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior centro | `npcs/procedural/npc-05.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior derecha | `npcs/procedural/npc-06.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior izquierda | `npcs/procedural/npc-07.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior centro | `npcs/procedural/npc-08.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior derecha | `npcs/procedural/npc-09.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior izquierda | `npcs/procedural/npc-10.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior centro | `npcs/procedural/npc-11.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior derecha | `npcs/procedural/npc-12.webp` | Publicado (ruta verificada) |
 
-**Láminas:** 3/3 generadas y aprobadas. Rutas comprobadas en main el 7 de diciembre de 2026 (sin verificar contenido binario ni dimensiones).
-
-Natal: seis PNG individuales de la tabla publicados; el lienzo original no está en el árbol actual.
-
-Procedural 1: [`humans-npcs-procedural-01.png`](npcs/procedural/humans-npcs-procedural-01.png).
-Procedural 2: [`humans-npcs-procedural-02.png`](npcs/procedural/humans-npcs-procedural-02.png).
+**Láminas:** 3/3 generadas y aprobadas; originales de trabajo retirados del repositorio tras el recorte. 18/18 imágenes individuales presentes, con rutas y tamaños verificados en main el 7 de diciembre de 2026. No se han comprobado dimensiones ni contenido binario.

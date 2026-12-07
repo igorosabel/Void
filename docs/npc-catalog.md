@@ -1,6 +1,6 @@
 # Catálogo de NPC e identidad gráfica — bloque 10
 
-**Versión:** 0.27.1 · 7 de diciembre de 2026. **Estado:** 36 NPC natales definidos; 18/18 láminas aprobadas, 108/108 retratos generados y 6/108 individuales publicados. 102 recortes pendientes.
+**Versión:** 0.29.1 · 7 de diciembre de 2026. **Estado:** 36 NPC natales definidos; 18/18 láminas aprobadas, 108/108 retratos individuales publicados en WebP. Sin recortes pendientes.
 
 [Índice](README.md) · [Reglas NPC y misiones](npcs-missions.md) · [Continuidad](continuity.md)
 
@@ -16,7 +16,7 @@
 | Kryon | Krysal | [NPC](races/kryon/npcs.md) | 0/6 | 0/12 | 3/3 |
 | **Total** | | | **6/36** | **0/72** | **18/18** |
 
-Nul no tienen NPC de estos perfiles ni retratos de NPC comerciales/diplomáticos. El bazar no tiene NPC específico. Los 116 recursos gráficos anteriores se mantienen; total de diseños aprobados: 224 (122 individuales publicados según confirmaciones anteriores y verificación de rutas NPC; 102 recortes pendientes) (sin contar láminas de trabajo).
+Nul no tienen NPC de estos perfiles ni retratos de NPC comerciales/diplomáticos. El bazar no tiene NPC específico. El catálogo global alcanza 307 diseños individuales publicados, incluidos los 108 de este bloque.
 
 ## 2. Orden de generación y recorte
 
@@ -24,14 +24,14 @@ Se publicó v0.27.0 antes de generar las tres láminas por raza, en el orden del
 
 | Posición | Natal | Procedural A | Procedural B |
 |---|---|---|---|
-| Superior izquierda | merchant.png | npc-01.png | npc-07.png |
-| Superior centro | ship-dealer.png | npc-02.png | npc-08.png |
-| Superior derecha | engineer.png | npc-03.png | npc-09.png |
-| Inferior izquierda | supplier.png | npc-04.png | npc-10.png |
-| Inferior centro | mission-agent.png | npc-05.png | npc-11.png |
-| Inferior derecha | informant.png | npc-06.png | npc-12.png |
+| Superior izquierda | merchant.webp | npc-01.webp | npc-07.webp |
+| Superior centro | ship-dealer.webp | npc-02.webp | npc-08.webp |
+| Superior derecha | engineer.webp | npc-03.webp | npc-09.webp |
+| Inferior izquierda | supplier.webp | npc-04.webp | npc-10.webp |
+| Inferior centro | mission-agent.webp | npc-05.webp | npc-11.webp |
+| Inferior derecha | informant.webp | npc-06.webp | npc-12.webp |
 
-El usuario recorta con GIMP y sube los PNG individuales. Rutas: `docs/races/<slug>/npcs/homeworld/` y `docs/races/<slug>/npcs/procedural/`. Láminas de trabajo no forman parte del catálogo de imágenes individuales; su conservación es opcional. Se registran las rutas reales en las fichas raciales. Resolución cuadrada por retrato; tamaño exacto a fijar según resolución efectiva de las láminas, evitando deformaciones y ampliaciones artificiales innecesarias. Propuesta operativa: 512 × 512 si la fuente lo permite, como los avatares anteriores. Las 18 láminas fueron aprobadas por el usuario. En main se verificaron las rutas y tamaños de 17 lienzos y 6 individuales natales humanos, no sus dimensiones ni contenido binario. El lienzo natal humano ya no está en el árbol, y está representado por sus seis recortes. Los dos lienzos procedurales humanos no llevan el sufijo -lienzo.
+Rutas individuales: `docs/races/<slug>/npcs/homeworld/` y `docs/races/<slug>/npcs/procedural/`. Láminas de trabajo aprobadas y retiradas del árbol tras el recorte; conservación local opcional. Se registran las rutas reales en las fichas raciales. Resolución cuadrada por retrato, objetivo 512 × 512 si la fuente lo permite, sin deformaciones ni ampliaciones artificiales innecesarias. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. 108 archivos WebP de tamaño no nulo; no se han inspeccionado dimensiones ni binarios.
 
 ## 3. Guía gráfica común
 
@@ -39,7 +39,7 @@ Retratos de cabeza y torso superior, ciencia ficción semirrealista coherente co
 
 ## 4. Seguimiento durante el trabajo gráfico
 
-Actualizar cada ficha racial al aprobar lámina y después al subir sus seis archivos individuales, anotando por separado generado/aprobado, recortado y subido; no considerar completado un PNG sin confirmación. Si cambia la conversación, leer esta guía y [continuidad](continuity.md). El usuario avisará tras recortar y subir las imágenes restantes; comprobar rutas y actualizar estado. La generación ha finalizado; el recorte no bloquea el bloque 11. No iniciar código.
+Las fichas raciales registran los 18 retratos individuales de cada raza jugable. Para futuras ampliaciones: actualizar al aprobar y publicar, distinguir generación, recorte y presencia en GitHub. El usuario realiza las subidas; verificar rutas y actualizar estado. No iniciar código.
 
 ## Integración del bloque 12 (v0.29.0)
 

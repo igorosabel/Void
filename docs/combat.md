@@ -149,7 +149,7 @@ Informes privados de combate PvE/PvP: fecha/ubicación, participantes, modelos, 
 
 ## 9. Estado y continuación
 
-Seis partes aprobadas, incluida revisión completa de rondas y ampliación final de créditos. 35/35 diseños de combate aprobados, siete familias de cinco, siete lienzos publicados; 35 recortes individuales pendientes no bloqueantes, véase [catálogo](combat-components.md) (estado v0.28.1). Siguiente bloque 12 Instalaciones, bases y construcción; seis hangares previamente acordados. No iniciar código. Pendientes: valores definitivos de los 36 modelos, motores/depósitos y resto de componentes, pruebas de balance y economía, precisión y concurrencia, detalles de huida/cancelación simultánea, equilibrio de talleres y recuperación de movilidad, interfaz y administración. No confundir cierre conceptual con especificación técnica ni validar equilibrio mediante ejemplos ilustrativos.
+Seis partes aprobadas, incluida revisión completa de rondas y ampliación final de créditos. 35/35 diseños de combate aprobados, siete familias de cinco, siete láminas aprobadas; 35/35 individuales WebP publicados, véase [catálogo](combat-components.md) (estado v0.29.1). Bloque 12 cerrado; siguiente bloque 13 Interacción social. No iniciar código. Pendientes: valores definitivos de los 36 modelos, motores/depósitos y resto de componentes, pruebas de balance y economía, precisión y concurrencia, detalles de huida/cancelación simultánea, equilibrio de talleres y recuperación de movilidad, interfaz y administración. No confundir cierre conceptual con especificación técnica ni validar equilibrio mediante ejemplos ilustrativos.
 
 ## Integración del bloque 12 (v0.29.0)
 

@@ -1,6 +1,6 @@
 # Varkhan — Catálogo de NPC
 
-**Planeta natal:** Varkara · Sistema Kharos. **Estado:** diseño conceptual aprobado, 18/18 retratos generados; 0/18 individuales publicados, 18 pendientes de recorte.
+**Planeta natal:** Varkara · Sistema Kharos. **Estado:** diseño conceptual aprobado, 18/18 retratos generados; 18/18 individuales publicados en WebP.
 
 [Ficha racial](race.md) · [Catálogo general](../../npc-catalog.md) · [Reglas de NPC y misiones](../../npcs-missions.md)
 
@@ -8,12 +8,12 @@
 
 | Posición en lámina natal | Nombre | Profesión | Personalidad | Instalación | Archivo |
 |---|---|---|---|---|---|
-| Superior izquierda | Krazhak | Mercader | Desconfiado | Centro comercial | `npcs/homeworld/merchant.png` |
-| Superior centro | Vorghan | Vendedor/a de naves | Orgulloso | Astillero | `npcs/homeworld/ship-dealer.png` |
-| Superior derecha | Tharvek | Ingeniero/a | Profesional | Taller | `npcs/homeworld/engineer.png` |
-| Inferior izquierda | Zarkesh | Proveedor/a | Reservado | Centro de abastecimiento | `npcs/homeworld/supplier.png` |
-| Inferior centro | Rhakara | Agente de misiones | Orgullosa | Centro de misiones | `npcs/homeworld/mission-agent.png` |
-| Inferior derecha | Morthak | Informador/a | Reservado | Ubicación concreta por definir | `npcs/homeworld/informant.png` |
+| Superior izquierda | Krazhak | Mercader | Desconfiado | Centro comercial | `npcs/homeworld/merchant.webp` |
+| Superior centro | Vorghan | Vendedor/a de naves | Orgulloso | Astillero | `npcs/homeworld/ship-dealer.webp` |
+| Superior derecha | Tharvek | Ingeniero/a | Profesional | Taller | `npcs/homeworld/engineer.webp` |
+| Inferior izquierda | Zarkesh | Proveedor/a | Reservado | Centro de abastecimiento | `npcs/homeworld/supplier.webp` |
+| Inferior centro | Rhakara | Agente de misiones | Orgullosa | Centro de misiones | `npcs/homeworld/mission-agent.webp` |
+| Inferior derecha | Morthak | Informador/a | Reservado | Ubicación concreta por definir | `npcs/homeworld/informant.webp` |
 
 ## 2. Biografías aprobadas
 
@@ -61,32 +61,27 @@ Convención de nombres: Nombres contundentes y consonantes fuertes. Ej.: Drakhar
 
 Humanoides reptilianos orgánicos robustos, escamas, pupilas verticales ámbar y crestas; variedad anatómica de escamas y crestas; indumentaria de clanes, cobre y bronce.
 
-Referencia principal: [ficha racial](race.md) y sus imágenes y avatares ya aprobados. No reutilizar literalmente los avatares; crear individuos distintos. Véase [guía gráfica común](../../npc-catalog.md#3-guía-gráfica-común). El usuario recorta las láminas con GIMP.
+Referencia principal: [ficha racial](race.md) y sus imágenes y avatares ya aprobados. No reutilizar literalmente los avatares; crear individuos distintos. Véase [guía gráfica común](../../npc-catalog.md#3-guía-gráfica-común). El usuario ha recortado y convertido las láminas a WebP con su herramienta de recorte.
 
 | Lámina | Posición | Archivo individual | Estado |
 |---|---|---|---|
-| Natal | Superior izquierda | `npcs/homeworld/merchant.png` | Generado; recorte pendiente |
-| Natal | Superior centro | `npcs/homeworld/ship-dealer.png` | Generado; recorte pendiente |
-| Natal | Superior derecha | `npcs/homeworld/engineer.png` | Generado; recorte pendiente |
-| Natal | Inferior izquierda | `npcs/homeworld/supplier.png` | Generado; recorte pendiente |
-| Natal | Inferior centro | `npcs/homeworld/mission-agent.png` | Generado; recorte pendiente |
-| Natal | Inferior derecha | `npcs/homeworld/informant.png` | Generado; recorte pendiente |
-| Procedural 1 | Superior izquierda | `npcs/procedural/npc-01.png` | Generado; recorte pendiente |
-| Procedural 1 | Superior centro | `npcs/procedural/npc-02.png` | Generado; recorte pendiente |
-| Procedural 1 | Superior derecha | `npcs/procedural/npc-03.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior izquierda | `npcs/procedural/npc-04.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior centro | `npcs/procedural/npc-05.png` | Generado; recorte pendiente |
-| Procedural 1 | Inferior derecha | `npcs/procedural/npc-06.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior izquierda | `npcs/procedural/npc-07.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior centro | `npcs/procedural/npc-08.png` | Generado; recorte pendiente |
-| Procedural 2 | Superior derecha | `npcs/procedural/npc-09.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior izquierda | `npcs/procedural/npc-10.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior centro | `npcs/procedural/npc-11.png` | Generado; recorte pendiente |
-| Procedural 2 | Inferior derecha | `npcs/procedural/npc-12.png` | Generado; recorte pendiente |
+| Natal | Superior izquierda | `npcs/homeworld/merchant.webp` | Publicado (ruta verificada) |
+| Natal | Superior centro | `npcs/homeworld/ship-dealer.webp` | Publicado (ruta verificada) |
+| Natal | Superior derecha | `npcs/homeworld/engineer.webp` | Publicado (ruta verificada) |
+| Natal | Inferior izquierda | `npcs/homeworld/supplier.webp` | Publicado (ruta verificada) |
+| Natal | Inferior centro | `npcs/homeworld/mission-agent.webp` | Publicado (ruta verificada) |
+| Natal | Inferior derecha | `npcs/homeworld/informant.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior izquierda | `npcs/procedural/npc-01.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior centro | `npcs/procedural/npc-02.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Superior derecha | `npcs/procedural/npc-03.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior izquierda | `npcs/procedural/npc-04.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior centro | `npcs/procedural/npc-05.webp` | Publicado (ruta verificada) |
+| Procedural 1 | Inferior derecha | `npcs/procedural/npc-06.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior izquierda | `npcs/procedural/npc-07.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior centro | `npcs/procedural/npc-08.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Superior derecha | `npcs/procedural/npc-09.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior izquierda | `npcs/procedural/npc-10.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior centro | `npcs/procedural/npc-11.webp` | Publicado (ruta verificada) |
+| Procedural 2 | Inferior derecha | `npcs/procedural/npc-12.webp` | Publicado (ruta verificada) |
 
-**Láminas:** 3/3 generadas y aprobadas. Rutas comprobadas en main el 7 de diciembre de 2026 (sin verificar contenido binario ni dimensiones).
-
-Natal: [`varkhan-npcs-homeworld-lienzo.png`](npcs/homeworld/varkhan-npcs-homeworld-lienzo.png).
-
-Procedural 1: [`varkhan-npcs-procedural-01-lienzo.png`](npcs/procedural/varkhan-npcs-procedural-01-lienzo.png).
-Procedural 2: [`varkhan-npcs-procedural-02-lienzo.png`](npcs/procedural/varkhan-npcs-procedural-02-lienzo.png).
+**Láminas:** 3/3 generadas y aprobadas; originales de trabajo retirados del repositorio tras el recorte. 18/18 imágenes individuales presentes, con rutas y tamaños verificados en main el 7 de diciembre de 2026. No se han comprobado dimensiones ni contenido binario.
