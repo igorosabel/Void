@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Recorta lienzos X-lienzo.png en seis imágenes X-01 a X-06."""
+"""Recorta lienzos X-lienzo.png en una cuadrícula configurable de imágenes numeradas."""
 
 import argparse
 import sys
@@ -12,30 +12,33 @@ except ImportError:
     sys.exit('Falta Pillow. Debian: sudo apt install python3-pil | Windows: py -m pip install Pillow')
 
 
-def cortar(ruta: Path, formato: str, sobrescribir: bool) -> tuple[int, int]:
-    """Guarda una cuadrícula 3 x 2 en la misma carpeta que el lienzo."""
+def cortar(ruta: Path, formato: str, sobrescribir: bool, columnas: int = 3, filas: int = 2) -> tuple[int, int]:
+    """Guarda una cuadrícula en la misma carpeta que el lienzo."""
     prefijo = ruta.name[:-len('-lienzo.png')]
     creados = omitidos = 0
     with Image.open(ruta) as original:
         ancho, alto = original.size
-        if ancho < 3 or alto < 2:
-            raise ValueError('El lienzo es demasiado pequeño.')
-        if ancho % 3 or alto % 2:
-            raise ValueError(f'Tamaño {ancho} x {alto}: no es divisible exactamente en 3 columnas y 2 filas.')
-        w, h = ancho // 3, alto // 2
+        if columnas < 1 or filas < 1:
+            raise ValueError('Las columnas y filas deben ser positivas.')
+        if ancho < columnas or alto < filas:
+            raise ValueError('El lienzo es demasiado pequeño para la cuadrícula indicada.')
+        # Redondear los límites reparte los píxeles sobrantes sin perder ninguno.
+        xs = [round(i * ancho / columnas) for i in range(columnas + 1)]
+        ys = [round(i * alto / filas) for i in range(filas + 1)]
         # RGBA conserva transparencias y RGB cubre las imágenes opacas.
         modo = 'RGBA' if 'A' in original.getbands() or 'transparency' in original.info else 'RGB'
         with original.convert(modo) as imagen:
             print(f'{ruta.name} ({ancho} x {alto})')
-            for fila in range(2):
-                for columna in range(3):
-                    numero = fila * 3 + columna + 1
+            for fila in range(filas):
+                for columna in range(columnas):
+                    numero = fila * columnas + columna + 1
                     destino = ruta.with_name(f'{prefijo}-{numero:02d}.{formato}')
                     if destino.exists() and not sobrescribir:
                         print(f'  Omitido: {destino.name} (ya existe)')
                         omitidos += 1
                         continue
-                    caja = (columna * w, fila * h, (columna + 1) * w, (fila + 1) * h)
+                    caja = (xs[columna], ys[fila], xs[columna + 1], ys[fila + 1])
+                    w, h = caja[2] - caja[0], caja[3] - caja[1]
                     with imagen.crop(caja) as recorte:
                         # Escribir primero en un temporal evita dejar un archivo incompleto.
                         with NamedTemporaryFile(dir=ruta.parent, prefix='.recorte-', suffix='.tmp', delete=False) as tmp:
@@ -58,7 +61,11 @@ def main() -> int:
     parser.add_argument('ruta', type=Path, help='Carpeta donde buscar los lienzos')
     parser.add_argument('formato', nargs='?', choices=('webp', 'png'), default='webp', help='Formato de salida (por defecto: webp)')
     parser.add_argument('--sobrescribir', action='store_true', help='Reemplazar recortes que ya existen')
+    parser.add_argument('--columnas', type=int, default=3, help='Número de columnas (por defecto: 3)')
+    parser.add_argument('--filas', type=int, default=2, help='Número de filas (por defecto: 2)')
     args = parser.parse_args()
+    if args.columnas < 1 or args.filas < 1:
+        parser.error('Las columnas y filas deben ser mayores que cero.')
     carpeta = args.ruta.expanduser().resolve()
     if not carpeta.is_dir():
         parser.error(f'La carpeta no existe: {carpeta}')
@@ -69,7 +76,7 @@ def main() -> int:
     creados = omitidos = errores = 0
     for ruta in lienzos:
         try:
-            c, o = cortar(ruta, args.formato, args.sobrescribir)
+            c, o = cortar(ruta, args.formato, args.sobrescribir, args.columnas, args.filas)
             creados += c
             omitidos += o
         except (OSError, ValueError) as error:
