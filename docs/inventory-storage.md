@@ -118,3 +118,7 @@ Las misiones de transporte proporcionan carga especial identificada que ocupa es
 ## Integración del bloque 12 (v0.29.0)
 
 [Instalaciones §6–8](installations.md) conserva tabla de hangar. Transferencias y modificaciones físicas presenciales estando disponible; equipamiento, reparación y repostaje de naves inactivas presentes sin activarlas. Nueva base privada de 500/1.500/3.000 unidades, inventario independiente, consulta remota, transferencias con activa presencial, reservas propias; no almacén compartido ni comercio directo desde almacenes. Construcción I desde bodega, ampliaciones desde almacén de base, reservas hasta completar. Carga de misión no transferible/descartable, puede permanecer en nave inactiva; rescate ordinario conserva, derrota destruye carga de nave derrotada. Cambios administrativos de capacidad no destruyen contenido existente; bloquear nuevas entradas que excedan límite, permitir retirar. No modifica prohibición de reducir módulos voluntariamente por debajo de contenido.
+
+## Integración social (v0.30.0)
+
+Amistades no conceden acceso a almacenes, naves ni combustible de terceros. Sin bienes colectivos en v1; regalos e intercambios únicamente mediante [comercio directo](economy-trade.md) bajo reglas de presencia, capacidad y bloqueo social. Los mensajes no transfieren bienes. Véase [social.md](social.md).

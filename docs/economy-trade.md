@@ -172,3 +172,7 @@ El bloque 10 define recompensas de encargos y compensación de suministro del 12
 ## Integración del bloque 12 (v0.29.0)
 
 [Instalaciones §2–5](installations.md) concreta categorías de talleres, catálogos, reventa de cualquier categoría (límite solo base), preferencia de astilleros 70 %, clases equiprobables, fórmula de venta de nave usada sin factor 0,80 adicional, reparación pública con coeficiente 0,80–1,20 y factor (1−M), sin margen 1,20; hangar precio base + Nexari. Abastecimiento ambos combustibles, cantidades natales y procedurales, emergencia natal mínimo viable hasta 500 cr sin modificadores ni stock ordinario (cuantificación pendiente). Reset comercial y ciclo de misiones a 03:00 UTC. Hostilidad bloquea servicios públicos de taller y comercio; informador y entregas de misión permitidos. Bases y ampliaciones consumen créditos/materiales sin generación pasiva; comercio siempre desde bodega activa. Ver reglas completas; mantener valores previos no sustituidos.
+
+## Integración social (v0.30.0)
+
+[Interacción social](social.md): negociación informal por mensajes sin contratos ni transferencia de bienes/mapas/créditos; comercio directo mantiene presencia y confirmación. Si cualquiera bloquea socialmente al otro, no pueden iniciar comercio directo y se cancela la negociación pendiente liberando reservas; no se revierte una transacción ejecutada. Amistad/bloqueo no modifican diplomacia, precios o comisiones. Bazar universal independiente del bloqueo social; suspensiones no alteran transacciones ya iniciadas. Sin tesorerías ni almacenes colectivos.

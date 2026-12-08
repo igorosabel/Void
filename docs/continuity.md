@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 7 de diciembre de 2026 · GDD v0.29.1.
+**Punto de recuperación:** 8 de diciembre de 2026 · GDD v0.30.0.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
 
@@ -8,10 +8,10 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub están los 108 retratos WebP individuales. Bloques 11 y 12 también cerrados conceptual y gráficamente. 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). El bloque 09 queda fuera de v1.
+Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub están los 108 retratos WebP individuales. Bloques 11 y 12 también cerrados conceptual y gráficamente. Bloque 13 cerrado conceptualmente en cinco partes, sin nuevo arte. 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). El bloque 09 queda fuera de v1.
 
 - Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
-- Siguiente: bloque 13 — Interacción social, tras publicar v0.29.1. Leer [instalaciones](installations.md), [combate](combat.md) y [economía](economy-trade.md) para conservar las reglas ya aprobadas. No dar por aprobadas amistades, chat, grupos, moderación ni otras funciones sociales antes de discutirlas.
+- Siguiente: bloque 14 — Progresión y objetivos, tras publicar v0.30.0. Leer [GDD](void-universe-gdd.md), [social](social.md), [misiones](npcs-missions.md) y [recursos](resources.md). Definir sensación de progreso sin niveles ni XP, objetivos, logros/reconocimientos y posible visibilidad o clasificaciones sin dar por aprobados sus detalles. Mantener el alcance básico y la evolución incremental; consultar [ideas futuras](future-versions.md).
 - Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
@@ -30,12 +30,12 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 10 NPC y misiones | Cerrado conceptual y gráficamente; 108/108 retratos, 18/18 láminas; 108/108 individuales WebP publicados. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md). |
 | 11 Combate | Cerrado conceptual y gráficamente. [Reglas](combat.md) · [Catálogo](combat-components.md), 35/35 diseños, 7/7 láminas aprobadas, 35/35 individuales WebP publicados. |
 | 12 Instalaciones, bases y construcción | Cerrado conceptual y gráficamente. [Reglas](installations.md) · [Catálogo](installation-catalog.md), 48/48 diseños individuales WebP, 8/8 láminas aprobadas. |
-| 13 Interacción social | Pendiente. |
+| 13 Interacción social | Cerrado conceptualmente. [Reglas](social.md) · [Ideas futuras](future-versions.md). |
 | 14 Progresión y objetivos | Pendiente. |
 | 15 Interfaz y experiencia de usuario | Pendiente. |
 | 16 Administración y equilibrio | Pendiente. |
 
-11 de los 15 bloques del alcance de v1 cerrados conceptualmente; 73,3 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
+12 de los 15 bloques del alcance de v1 cerrados conceptualmente; 80 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
 
 ## 3. Recordatorio de reglas fundamentales
 
@@ -53,12 +53,14 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 
 - NPC y misiones: seis profesiones, NPC persistentes, 36 natales, neutralidad de santuarios; cinco ofertas personales por centro y ciclo diario con regeneración diferida, cinco activas, ocho categorías, cinco dificultades, plazos reales y recompensas fijas. Progreso personal, entregas presenciales, carga de misión protegida, reputación cruzada +100/+50/−50 % (proporciones), requisitos al aceptar, reconciliación diaria y ocho misiones de iniciación por 5.000 créditos. Ver [reglas](npcs-missions.md) y [catálogo](npc-catalog.md).
 
+- Social: perfil básico, presencia solo local y conexión real, amistad bilateral (100, solicitudes 20/100, 7 días, rechazo 24 h), mensajes privados incluso desconocidos (1.000 caracteres, 10/min, 500/día, retención 90 días), ubicación voluntaria en texto sin mapa. Bloqueo impide mensajes/amistad/comercio directo, cancela negociaciones pendientes, no protege de PvP ni afecta al bazar. Denuncias de perfiles/mensajes (5/día), evidencias y sanciones manuales; notificaciones generales y contador no leídos separado. Sin organizaciones ni mecánicas colectivas. [Reglas](social.md).
+
 ## 4. Pendientes que no deben resolverse por suposición
 
 - Bloques 02/03/04: coordenadas natales definitivas, algoritmo de generación y garantías de expansión, condicionantes y parámetros astronómicos, categorías lunares asignadas revisables, reglas detalladas de cartografía, velocidades y redondeos, punto de entrada, condiciones de rescate y recuperación incluso sin créditos, combate durante acciones definido en bloque 11. Mantener los acuerdos actuales.
 - Bloque 05: estadísticas de los 36 modelos jugables, motores, depósitos y componentes no bélicos pendientes. No deducir prestaciones a partir del arte. Categorías de talleres, catálogo, horario de reset y visibilidad ya aprobados en bloque 12; equilibrio, algoritmo y concurrencia pendientes.
 - Bloques 06/07/08: compatibilidades, umbrales de tamaño, abundancia, redondeos y sorteo, asignación natal, estadísticas por modelo y equilibrio pendientes. Abastecimiento de emergencia definido funcionalmente en bloque 12; cantidades, autonomía y garantía con 500 cr pendientes. Detalles técnicos de inventario y concurrencia pendientes.
-- Bloque 10: catálogo de textos y nombres, equilibrio, excepciones de asistencia/reconciliación; carga de misión, cambio de nave y rescate ordinario con carga ya concretados en bloque 12. Bloque 11: balance, precisión, navegación, condiciones de rescate ordinario; tarifa externa de reparación aprobada en bloque 12. Bloque 12: rescate/combustible cuantitativo y equilibrio. Bloques 13–16 pendientes. No añadir fabricación ni refinado a v1.
+- Bloque 10: catálogo de textos y nombres, equilibrio, excepciones de asistencia/reconciliación; carga de misión, cambio de nave y rescate ordinario con carga ya concretados en bloque 12. Bloque 11: balance, precisión, navegación, condiciones de rescate ordinario; tarifa externa de reparación aprobada en bloque 12. Bloque 12: rescate/combustible cuantitativo y equilibrio. Bloque 13: detección de conexión, nombres, límites/concurrencia, privacidad, conservación de evidencia y permisos administrativos pendientes de diseño técnico/bloques 15–16. Bloques 14–16 pendientes. No añadir fabricación ni refinado a v1.
 - Vestigios históricos: reglas aprobadas; 50 textos preparados para revisión editorial. No duplicados, comercio ni almacenamiento físico. La historia de los Nul permanece deliberadamente misteriosa.
 
 ## 5. Repositorios, recursos y procedimiento (incluye comprobaciones históricas)
@@ -82,3 +84,7 @@ Las cinco partes aprobadas están en [installations.md](installations.md): gener
 ## 9. Cierre gráfico y unificación WebP v0.29.1
 
 Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). Las 40 copias Markdown vigentes cotejadas con hashes de blob antes de editar. 7 emblemas, 7 ilustraciones raciales, 36 avatares, 41 naves, 25 recursos, 108 NPC, 35 componentes de combate y 48 instalaciones. Se verificaron los tres nombres NPC antes incorrectos, retirada de lienzos y conversión de los 122 PNG restantes. Sufijos de combate 01–05 corresponden a I–V; instalaciones por slug racial. Tamaño gráfico: 195.883.738 bytes frente a 273.123.434 bytes en la revisión anterior (incluía un lienzo). El historial precedente refleja revisiones históricas, no tareas vigentes. No se han cambiado reglas ni escrito en GitHub. Próximo bloque 13; 11/15 bloques cerrados (73,3 %).
+
+## 10. Cierre conceptual de interacción social v0.30.0
+
+Las cinco partes fueron aprobadas por el usuario: identidad y amistades, mensajería, organizaciones (aplazadas), privacidad y moderación, integración. Mantener el juego básico; crecimiento incremental según base de usuarios. No redes sociales complejas. `social.md` recoge reglas completas y `future-versions.md` ideas no comprometidas (bloque 09, organizaciones, tesorerías, almacenes, bases, misiones, expediciones, cartografía, diplomacia, flotas, territorio y comunicación avanzada). Bloqueo social no equivale a bloqueo temporal de pareja PvP. Se actualizaron los documentos afectados sin cambiar otras mecánicas. 307 ilustraciones WebP publicadas según última auditoría; ninguna nueva. Árbol main de v0.29.1 comprobado (`c32fcdde1aa788b1d6356f53a7133fdd720eb4e6`), copias vigentes cotejadas con hashes antes de editar. El usuario realiza todos los commits. No arquitectura decidida; se contemplan juego, administración y backend(s) como posibilidades, sin compromiso técnico. Próximo bloque 14, 12/15 (80 %).

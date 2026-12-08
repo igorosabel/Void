@@ -128,3 +128,7 @@ No se inicia la implementación ni se selecciona tecnología. Los acuerdos de na
 ## Integración del bloque 12 (v0.29.0)
 
 La distribución pública definitiva se define en [instalaciones §1](installations.md#1-instalaciones-públicas-y-distribución): 10 % por cuerpo sólido convencional u otro natal, 15 % santuario, máximo cinco públicas distintas por sistema procedural; natales hasta tres adicionales sin otro comercio de recursos; Nul cero. Se barajan candidatos, instalaciones permanentes, sin propiedad territorial. Bases privadas solo en cuerpos sólidos explorados de convencional/santuario, no afectan límite público, afiliación, recursos ni cartografía compartida.
+
+## Integración social (v0.30.0)
+
+La presencia de jugadores conectados se muestra solo en la ubicación real actual (punto de entrada, planeta o luna); no listado ni recuento remoto por sistema/cuerpo. Compartir ubicación por mensaje es texto voluntario y estático, sin desbloqueos ni seguimiento. No cartografía colectiva ni desplazamiento automático en grupo. Las reglas de intercambio de mapas del bloque 08 se mantienen. Véase [social.md](social.md).

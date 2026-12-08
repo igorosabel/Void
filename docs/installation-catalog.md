@@ -59,4 +59,4 @@ Cada familia usa `docs/installations/<family>/<family>-<race>.webp`, con claves 
 | outpost | 6/6 | 1/1 | 6/6 |
 | Total | 48/48 | 8/8 | 48/48 |
 
-Proceso realizado: ocho lienzos aprobados, recortados y convertidos por el usuario, 48 individuales publicados. Los lienzos originales han sido retirados del árbol. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Todas las rutas WebP esperadas presentes y tamaños no nulos, sin verificar contenido visual, dimensiones ni codificación. Total global: 307/307 individuales, sin pendientes. Siguiente bloque 13 — Interacción social.
+Proceso realizado: ocho lienzos aprobados, recortados y convertidos por el usuario, 48 individuales publicados. Los lienzos originales han sido retirados del árbol. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Todas las rutas WebP esperadas presentes y tamaños no nulos, sin verificar contenido visual, dimensiones ni codificación. Total global: 307/307 individuales, sin pendientes. Bloque 13 [Interacción social](social.md) cerrado sin nuevos recursos gráficos; siguiente bloque 14.

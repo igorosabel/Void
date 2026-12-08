@@ -201,7 +201,7 @@ Validar objetivos posibles: ubicación/recurso existente, instalación de destin
 
 ## 9. Estado y continuación
 
-Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están los 108 retratos individuales WebP; los lienzos de trabajo ya no están publicados. Bloques 11 y 12 cerrados; siguiente bloque 13. Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
+Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están los 108 retratos individuales WebP; los lienzos de trabajo ya no están publicados. Bloques 11, 12 y 13 cerrados; siguiente bloque 14. Las misiones siguen siendo individuales; no objetivos colectivos en v1 ([social](social.md)). Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
 
 ## Integración de combate (v0.28.0)
 
