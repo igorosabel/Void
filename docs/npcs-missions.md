@@ -173,7 +173,7 @@ Reconciliación: una vez por día mientras relación Hostil, 10 min de asistenci
 
 Abandonar ordinarias es voluntario, sin penalización de créditos ni reputación; caducidad tampoco. Se pierde progreso y oportunidad de recompensa; libera hueco, queda historial y no se puede volver a aceptar el mismo encargo durante ese ciclo. Carga especial de transporte se elimina, no los recursos normales obtenidos. Las misiones narrativas manuales pueden tener reglas propias. Una misma acción puede contribuir a varias misiones compatibles (p. ej. planeta volcánico cuenta para explorar tres planetas y dos volcánicos); no aceptar simultáneamente objetivos y condiciones exactamente idénticos. Mercancías consumibles solo cuentan para una entrega. Evitar doble contabilización de un mismo evento en el mismo encargo.
 
-Registro personal disponible desde cualquier ubicación: objetivos, progreso, NPC y raza/afiliación, dificultad, recompensa, plazo restante, estado; los objetivos cumplidos pendientes de entrega ocupan hueco. Historial de entregadas, abandonadas y caducadas: objetivo original, contratante, fechas de aceptación/finalización, recompensa obtenida y estado final. Sin puntos exactos de reputación. La interfaz detallada queda para bloque 15.
+Registro personal disponible desde cualquier ubicación: objetivos, progreso, NPC y raza/afiliación, dificultad, recompensa, plazo restante, estado; los objetivos cumplidos pendientes de entrega ocupan hueco. Historial de entregadas, abandonadas y caducadas: objetivo original, contratante, fechas de aceptación/finalización, recompensa obtenida y estado final. Sin puntos exactos de reputación. La interfaz conceptual se documenta en [bloque 15](interface-ux.md).
 
 ## 7. Iniciación
 
@@ -214,3 +214,7 @@ Informador en centro de misiones, garantizado natal y 50 % en centros procedural
 ## Integración con progresión (bloque 14)
 
 Las ocho misiones de iniciación son el tutorial integrado opcional sin caducidad; no campaña ni modo tutorial obligatorio. Contadores independientes de iniciación y ordinarias, estas por estado, categoría y dificultad; completada ordinaria al entregar y conceder recompensa. Logros de misión y ranking de ordinarias completadas (activado por defecto, exclusión voluntaria), sin premios adicionales ni cambios en catálogo/recompensas. [Progresión](progression.md) y [logros](achievement-catalog.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta retrato y cabecera de NPC, cuatro apartados de misiones (activas/iniciación/historial/disponibles locales), estado pendiente de entrega distinto de completada, ficha y una misión destacada opcional, tutorial integrado y libre. No cambia condiciones, plazos, recompensas o catálogo.

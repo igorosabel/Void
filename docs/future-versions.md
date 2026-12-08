@@ -1,6 +1,6 @@
 # Void Universe — Ideas para futuras versiones
 
-**Registro de ideas aplazadas · v0.31.0 · 8 de diciembre de 2026.** No es un conjunto de requisitos, una hoja de ruta comprometida ni un calendario de versiones.
+**Registro de ideas aplazadas · v0.32.0 · 8 de diciembre de 2026.** No es un conjunto de requisitos, una hoja de ruta comprometida ni un calendario de versiones.
 
 ## 1. Principio de evolución incremental
 
@@ -36,6 +36,10 @@ Posibles eventos temporales: semanas de exploración, objetivos colectivos de ex
 
 Posibles ampliaciones de catálogo: nuevos modelos de nave, categorías de equipo (por ejemplo VI), recursos, vestigios, logros, civilizaciones e instalaciones. Evaluar individualmente integración narrativa, generación de cuerpos existentes/nuevos, distribución, balance y efectos económicos. Preservar el progreso conseguido y el universo persistente; no reinicios periódicos. Nuevos logros retroactivos si hay evidencia suficiente; conservar catálogos originales de requisitos fijos. [Reglas de progresión](progression.md).
 
-## 6. Condiciones de revisión
+## 6. Ambientación e interfaz (bloque 15)
+
+**Sonido y música reservados expresamente a v2 por el usuario.** Posibles efectos: alarma de combate, aviso Nul, impacto energético/metálico, victoria, acción completada y logro; música ambiental a valorar. No audio, música, voces ni infraestructura de sonido como requisito de v1. Otras posibilidades no comprometidas: cinemáticas de viajes y acceso por proveedores externos. V1 seguirá siendo web/PWA, sin aplicaciones nativas obligatorias. Ver [interfaz](interface-ux.md).
+
+## 7. Condiciones de revisión
 
 Estas ideas no autorizan cambios en reglas de v1: sin organizaciones, permisos compartidos, tesorerías, almacenes colectivos, bases colectivas, misiones cooperativas, cartografía colectiva, combate grupal, producción ni control territorial. La cooperación inicial es informal mediante acciones individuales, amistades, mensajes y comercio existente. El alcance social aprobado se conserva en [social.md](social.md). Revisar este registro después de lanzar el juego y observar el uso real; conservar el derecho de descartar o reformular cualquier idea.

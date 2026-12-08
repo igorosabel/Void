@@ -60,3 +60,7 @@ Cada familia usa `docs/installations/<family>/<family>-<race>.webp`, con claves 
 | Total | 48/48 | 8/8 | 48/48 |
 
 Proceso realizado: ocho lienzos aprobados, recortados y convertidos por el usuario, 48 individuales publicados. Los lienzos originales han sido retirados del árbol. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Todas las rutas WebP esperadas presentes y tamaños no nulos, sin verificar contenido visual, dimensiones ni codificación. Total global: 307/307 individuales, sin pendientes. Bloque 13 [Interacción social](social.md) cerrado sin nuevos recursos gráficos; siguiente bloque 14.
+
+## Integración de interfaz (bloque 15)
+
+Se conservan las 48 imágenes cuadradas existentes. [Plan gráfico de interfaz](interface-art.md) añade 18 cabeceras apaisadas pendientes (seis talleres, seis hangares y seis bases). No generadas ni publicadas todavía; proporciones y rutas por definir tras aprobación de diseño.

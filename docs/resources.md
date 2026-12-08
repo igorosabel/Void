@@ -201,3 +201,7 @@ La luminosidad de los recursos ficticios y sus similitudes cromáticas con las c
 ## Integración con progresión (bloque 14)
 
 Contabilizar cantidades efectivamente obtenidas por extracción propia completada, acciones por tipo, unidades por recurso y récords; no compra, regalos ni botín. Colección visual de los 25 recursos, marcar al extraer al menos una unidad. Logros de extracción y vestigios sin premios adicionales; requisitos de conjuntos originales fijos. Rankings de minerales y gases separados, participación activada por defecto con exclusión voluntaria inmediata. [Progresión](progression.md) y [logros](achievement-catalog.md). No cambiar probabilidad de vestigios, reservas, rarezas ni recompensas.
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) integra recursos en ficha de cuerpo explorado, rareza, abundancia, intervalo estimado y duración, sin elegir cantidad ni revelar sorteo exacto mediante capacidad/reservas o valores inferibles. Archivo histórico usa arte racial y texto, sin 50 imágenes nuevas.

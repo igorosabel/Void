@@ -120,3 +120,7 @@ El bloque 11 define 15 armas (equilibrada/rápida/pesada por I–V), 15 generado
 ## Integración con progresión (bloque 14)
 
 Sin requisitos de nivel/experiencia ni profesión personal; se permite adquirir e instalar directamente categorías superiores según disponibilidad, precio y servicios aprobados. Colección privada de 36 modelos jugables poseídos alguna vez, incluye inicial y persiste tras venta; reutilizar arte. Contadores de compras/ventas, modelos de componente instalados por primera vez, récord de posesión simultánea y logros de patrimonio/tecnología. [Progresión](progression.md) y [logros](achievement-catalog.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta ficha de nave, diez tarjetas, desglose de prestaciones, comparador y consecuencias de sustitución/compra/venta. Software por civilización del personaje, marcos geométricos por fabricante de activa. [Arte](interface-art.md) deja componentes no bélicos pendientes del catálogo definitivo; no fijar estadísticas por ejemplos.

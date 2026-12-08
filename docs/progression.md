@@ -99,4 +99,8 @@ Mostrar nombre público vigente del descubridor y fecha en la ficha de sistema o
 
 ## 7. Alcance y evolución
 
-No eventos especiales, campañas temporales, objetivos colectivos o temporadas en v1. Ideas anotadas en [future-versions.md](future-versions.md). Principio de preservar progreso y universo persistente en ampliaciones, estudiar impactos en catálogos, economía, bienes y generación individualmente. No comprometer categoría VI, nuevas razas ni otros contenidos. Sin arte nuevo: 307 ilustraciones existentes; colecciones reutilizan naves/recursos, rankings avatares, logros iconos vectoriales. Pendientes: interfaz (bloque 15), equilibrio de umbrales y ritmos, correcciones administrativas, privacidad, seguridad y retención (bloque 16), concurrencia e implementación. No iniciar código.
+No eventos especiales, campañas temporales, objetivos colectivos o temporadas en v1. Ideas anotadas en [future-versions.md](future-versions.md). Principio de preservar progreso y universo persistente en ampliaciones, estudiar impactos en catálogos, economía, bienes y generación individualmente. No comprometer categoría VI, nuevas razas ni otros contenidos. Sin arte nuevo: 307 ilustraciones existentes; colecciones reutilizan naves/recursos, rankings avatares, logros iconos vectoriales. Interfaz conceptual aprobada en [bloque 15](interface-ux.md). Pendientes: equilibrio de umbrales y ritmos, correcciones administrativas, privacidad, seguridad y retención (bloque 16), concurrencia e implementación. No iniciar código.
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta terminal Personaje, diplomacia, estadísticas, insignias, archivo histórico, colecciones, rankings y «Registro de a bordo». No cambia logros, recompensas, retención ni privacidad. Rankings activados por defecto, exclusión inmediata. No nuevas ilustraciones.

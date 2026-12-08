@@ -76,7 +76,7 @@ Equipar cualquier nave presente sin activarla: pieza de almacén o bodega de cua
 
 Carga de misión: se permite almacenar nave portadora y cambiar activa, incluso con carga especial, que permanece vinculada a nave original; debe retomarse esa nave para entregar. No transferir, vender ni descartar carga especial ni vender nave portadora hasta completar/abandonar/caducar. Al abandonar/caducar desaparece aunque nave esté inactiva. Rescate ordinario conserva carga; derrota destruye la de nave derrotada y fracasa misión según bloque 11. No afectar otras naves almacenadas.
 
-Interfaz orientativa (bloque 15): resumen, naves, almacén, taller, ampliar. Mostrar capacidad, reservas, créditos, requisitos/carencias y pérdidas antes de confirmar. Una ilustración interior por civilización, común a diez niveles.
+Interfaz aprobada conceptualmente ([bloque 15](interface-ux.md)): resumen, naves, almacén, taller, ampliar. Mostrar capacidad, reservas, créditos, requisitos/carencias y pérdidas antes de confirmar. Una ilustración interior por civilización, común a diez niveles.
 
 ## 7. Bases avanzadas privadas
 
@@ -127,3 +127,7 @@ Cinco partes aprobadas; 48/48 imágenes WebP publicadas en [catálogo](installat
 ## Integración con progresión (bloque 14)
 
 Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades, costes, materiales ni reglas secuenciales. Estado y contadores privados de hangar, base, construcciones y reparaciones; logros de primera base y hangar 10 permanentes. [Progresión](progression.md) y [logros](achievement-catalog.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta terminal Locales/Conocidas/Hangar/Base, NPC y servicios reutilizables, gestión de naves, almacén y ampliaciones. [Plan gráfico](interface-art.md): 18 cabeceras apaisadas adicionales para talleres, hangares y bases, una por raza/tipo, sin sustituir imágenes cuadradas ni multiplicar por nivel. Ninguna nueva instalación ni operación remota.

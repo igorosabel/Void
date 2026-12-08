@@ -180,3 +180,7 @@ El bloque 10 define recompensas de encargos y compensación de suministro del 12
 ## Integración con progresión (bloque 14)
 
 Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones efectivas de NPC, comercio directo y bazar, recompensas y pérdidas por origen, máximo saldo. Reservar/liberar créditos no es gasto/ingreso. No calcular patrimonio monetario total ni ranking económico. Logros de ventas a NPC y saldo alcanzado sin recompensas adicionales, reconocimiento voluntario del hito no revela saldo actual. [Progresión](progression.md) y [logros](achievement-catalog.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta catálogos, precios/stock local vs referencia remota, comparación de nave/componentes, resumen y consecuencias de transacción, depósitos vs reservas, comercio directo bilateral y cuatro pestañas de bazar. No cambia precios, reglas de acceso, comisión ni custodia.

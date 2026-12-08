@@ -126,3 +126,7 @@ Amistades no conceden acceso a almacenes, naves ni combustible de terceros. Sin 
 ## Integración con progresión (bloque 14)
 
 Historial ordinario de actividad de 90 días, contadores acumulados permanentes y registros de auditoría conservados según necesidades. Las operaciones de inventario no crean experiencia, puntuación ni recompensas adicionales; no publicar patrimonio. [Progresión](progression.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta listado agrupado, filtros, selector común de cantidades, carga especial, capacidad y transferencias con dos inventarios sin drag obligatorio. No mostrar cantidades exactas o deducibles de reserva de extracción oculta; no cambiar validaciones, descarte ni recuperación.

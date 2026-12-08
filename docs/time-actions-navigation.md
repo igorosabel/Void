@@ -46,7 +46,7 @@ La interfaz conservará una barra global de acción visible independientemente d
 
 **Confirmado:** órbitas circulares y bidimensionales, movimiento lento, perceptible, continuo y sincronizado por tiempo del servidor. No hay simulación gravitatoria ni necesidad de ejecutar continuamente una simulación física en el servidor.
 
-Se propone representar cada órbita mediante radio en UA, período, fase inicial, sentido y referencia temporal común. La posición angular resulta del tiempo transcurrido y el período; las posiciones de las lunas se obtienen sumando su posición relativa a la posición actual del planeta padre. Es un modelo conceptual, no una elección de estructura de datos. Para calcular la distancia entre dos cuerpos se utilizan sus posiciones en un mismo sistema de referencia, incluidas las lunas de planetas diferentes.
+Se aprueba que cada planeta y luna tenga su radio orbital propio persistente en UA (respecto a centro del sistema o planeta padre, respectivamente); se mantiene el modelo de período, fase inicial, sentido y referencia temporal común. El esquema definitivo de entidades queda pendiente. La posición angular resulta del tiempo transcurrido y el período; las posiciones de las lunas se obtienen sumando su posición relativa a la posición actual del planeta padre. Es un modelo conceptual, no una elección de estructura de datos. Para calcular la distancia entre dos cuerpos se utilizan sus posiciones en un mismo sistema de referencia, incluidas las lunas de planetas diferentes.
 
 Los períodos se adaptarán al ritmo del juego y serán configurables desde administración. Ejemplos orientativos: planeta interior 5 minutos, intermedio 10, exterior 20; luna interior 3 minutos, exterior 8. No son valores de equilibrio definitivos. La aplicación de cambios de configuración a órbitas existentes debe definirse sin provocar saltos de posición ni cambios inesperados en viajes en curso.
 
@@ -84,7 +84,7 @@ Una sola pantalla con tres niveles de profundidad. Se utiliza el generador visua
 
 ### 5.5. Escala visual e interacción
 
-- Los tamaños y distancias representados no estarán estrictamente a escala astronómica. Los radios de órbita se adaptan al espacio disponible sin perder el orden orbital; el tiempo de viaje usa las distancias en UA del modelo, nunca la escala dibujada.
+- Los tamaños y distancias representados no estarán estrictamente a escala astronómica. Los radios de órbita se comprimen en función de sus valores reales, adaptados al espacio sin perder el orden ni homogeneizar las separaciones: conservar agrupaciones interiores y espacios mayores entre órbitas; el tiempo de viaje usa las distancias en UA del modelo, nunca la escala dibujada.
 - Sí se respetará una escala relativa de tamaños: un cuerpo físicamente mayor debe resultar visualmente mayor que otro menor en la misma vista. Se establecerán tamaños de representación mínimo y máximo y una relación porcentual dependiente del radio físico. La función exacta de normalización (lineal o comprimida), límites y tratamiento de valores iguales se definirán en el diseño visual; no se impone una escala absoluta común entre los tres niveles de zoom.
 - El área interactiva será mayor que la imagen cuando sea necesario, especialmente en cuerpos pequeños y pantallas táctiles. Resaltado visual al pasar el ratón, sin exigir hover para poder seleccionar en móvil.
 - La velocidad debe permitir seleccionar cómodamente todos los cuerpos sin perseguirlos con el puntero o el dedo. El movimiento seguirá siendo perceptible. Se probarán velocidades máximas en pantalla, separación entre órbitas, tamaños de objetivos, resolución de solapamientos y accesibilidad en escritorio y móvil. No se ha aprobado detener órbitas al pasar el ratón ni modificar la posición real de un cuerpo por interacción visual.
@@ -167,3 +167,7 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Integración social (v0.30.0)
 
 [Interacción social](social.md): consulta de perfiles, amigos, mensajes, gestión de amistades, bloqueos y denuncias no consumen acción principal ni interrumpen viajes o trabajos. Compartir ubicación como texto estático no concede conocimiento cartográfico ni navegación automática. Presencia local solo de conectados en ubicación real; no radar por sistema. Notificaciones generales centralizadas para eventos de juego y solicitudes/aceptaciones/avisos administrativos; contador de mensajes sin leer separado, sin duplicar cada mensaje. Detección técnica de conexión y detalles de interfaz pendientes.
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz y experiencia](interface-ux.md) concreta terminales Universo/Sistema, estados del mapa, controles y listados alternativos, rutas, confirmaciones, ficha de cuerpo y extracción, barras y alertas globales. La escala visual no fija distancias; los radios orbitales persistentes permiten variación no homogénea. No nuevas mecánicas ni cambios de temporizadores; alcance del escáner, punto de entrada y rescate ordinario pendientes.

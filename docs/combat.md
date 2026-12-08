@@ -149,7 +149,7 @@ Informes privados de combate PvE/PvP: fecha/ubicación, participantes, modelos, 
 
 ## 9. Estado y continuación
 
-Seis partes aprobadas, incluida revisión completa de rondas y ampliación final de créditos. 35/35 diseños de combate aprobados, siete familias de cinco, siete láminas aprobadas; 35/35 individuales WebP publicados, véase [catálogo](combat-components.md) (estado v0.29.1). Bloques 12, 13 y 14 cerrados; siguiente bloque 15 Interfaz y experiencia de usuario. No iniciar código. Pendientes: valores definitivos de los 36 modelos, motores/depósitos y resto de componentes, pruebas de balance y economía, precisión y concurrencia, detalles de huida/cancelación simultánea, equilibrio de talleres y recuperación de movilidad, interfaz y administración. No confundir cierre conceptual con especificación técnica ni validar equilibrio mediante ejemplos ilustrativos.
+Seis partes aprobadas, incluida revisión completa de rondas y ampliación final de créditos. 35/35 diseños de combate aprobados, siete familias de cinco, siete láminas aprobadas; 35/35 individuales WebP publicados, véase [catálogo](combat-components.md) (estado v0.29.1). Bloques 12–15 cerrados conceptualmente; siguiente fase gráfica de interfaz y bloque 16. No iniciar código. Pendientes: valores definitivos de los 36 modelos, motores/depósitos y resto de componentes, pruebas de balance y economía, precisión y concurrencia, detalles de huida/cancelación simultánea, equilibrio de talleres y recuperación de movilidad, interfaz y administración. No confundir cierre conceptual con especificación técnica ni validar equilibrio mediante ejemplos ilustrativos.
 
 ## Integración del bloque 12 (v0.29.0)
 
@@ -158,3 +158,7 @@ Seis partes aprobadas, incluida revisión completa de rondas y ampliación final
 ## 10. Integración social (v0.30.0)
 
 Véase [social.md](social.md). Amistad o bloqueo social no alteran las reglas de PvP, protección, reputación, botín ni temporizadores Nul. El bloqueo bidireccional de 30 min tras combate es distinto del bloqueo social. No intervención de terceros ni combate cooperativo; las acciones sociales básicas no consumen acción principal. Las suspensiones administrativas cierran sesiones y siguen reglas offline, incluidos combates ya iniciados. Presencia y datos visibles siguen §5.1; no radar remoto de jugadores.
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta cabina normal/alerta/combate, monitor táctico común, efectos visuales de eventos servidor, turnos e historial, confirmación PvP, huida y cuatro protocolos, informes y rescate. Sin cambios de reglas, ni sonido en v1 (reservado a v2).

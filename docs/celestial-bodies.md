@@ -206,3 +206,7 @@ Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas
 ## Integración con progresión (bloque 14)
 
 Mostrar nombre público vigente del primer explorador global y fecha de descubrimiento en la ficha del cuerpo cuando el jugador tenga acceso a su información; no revelar datos desconocidos ni otorgar cartografía, recompensas o derechos de nombre adicionales. Los cuerpos natales mantienen sus reglas. Contadores individuales de planetas/lunas explorados y descubiertos separados; natal preexplorado no cuenta como acción. [Progresión](progression.md).
+
+## Integración de interfaz (bloque 15)
+
+Cada planeta y luna dispone de radio orbital propio persistente en UA, diferente de radio físico en km; modelo de movimiento conforme a [navegación](time-actions-navigation.md). En [interfaz](interface-ux.md) se aprueba escala relativa comprimida con separaciones no homogéneas, conservando orden, diferencias entre radios y legibilidad; agrupaciones próximas y órbitas externas más separadas son ejemplos, no nuevas condiciones astronómicas. Generador SVG reproducible, tres niveles y listados alternativos. No revelar número de recursos/instalaciones de cuerpos desconocidos. No se fija esquema técnico ni catálogo natal nuevo.

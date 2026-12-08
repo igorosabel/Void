@@ -132,3 +132,7 @@ La distribución pública definitiva se define en [instalaciones §1](installati
 ## Integración social (v0.30.0)
 
 La presencia de jugadores conectados se muestra solo en la ubicación real actual (punto de entrada, planeta o luna); no listado ni recuento remoto por sistema/cuerpo. Compartir ubicación por mensaje es texto voluntario y estático, sin desbloqueos ni seguimiento. No cartografía colectiva ni desplazamiento automático en grupo. Las reglas de intercambio de mapas del bloque 08 se mantienen. Véase [social.md](social.md).
+
+## Integración de interfaz (bloque 15)
+
+[Interfaz](interface-ux.md) concreta mapa 2D personal a escala espacial uniforme, tres estados (señal, cartografiado, visitado), color de afiliación conocida, seguridad separada, buscador/filtros/listado, escáner y rutas guardadas manuales. No radar ni fronteras rígidas dibujadas; no ampliar conocimiento por UI.
