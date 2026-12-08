@@ -1,0 +1,15 @@
+# Void Universe — Punto de continuidad posterior al bloque 16
+
+8 de diciembre de 2026. Complemento a [continuity.md](continuity.md) y al [GDD v0.32.1](void-universe-gdd.md).
+
+El usuario ha aprobado la parte 6/6 y el cierre de toda la definición funcional de v1. El estado de diseño de los 15 bloques incluidos es aprobado (15/15); el bloque 09 sigue aplazado. La parte 6 queda documentada en [administration-balance.md](administration-balance.md), junto con los acuerdos recuperados de las partes 1–5 y sus límites de recuperación. Administrador único y Colaboradores con iguales permisos salvo gestión de colaboradores. Este complemento prevalece sobre la indicación histórica de comenzar el bloque 16 que figura en v0.32.1, exclusivamente respecto al estado de aprobación y punto de reanudación. No sustituye tablas ni reglas de juego previas.
+
+## Antes de consolidar definitivamente v0.33.0
+
+- Recuperar el texto íntegro de las partes 1–3 y las tablas aprobadas de las partes 4–5 del chat original, sin recalcular ni inventar parámetros.
+- Contrastar y actualizar los documentos especializados afectados, el GDD, README y continuidad; registrar la versión definitiva.
+- Revisar la fase gráfica C y revisión editorial de vestigios como tareas independientes, no como reapertura del diseño.
+
+## Próximo paso: diseño técnico
+
+Discutir, sin implementar todavía, arquitectura y separación de aplicaciones, tecnologías y versiones, modelo de datos, API, concurrencia, tiempo persistente, seguridad, pruebas, despliegue y fases de implementación. Repositorios existentes: `igorosabel/Void` y `igorosabel/ApiVoid`. El usuario realiza los commits y publicaciones; el asistente prepara entregables. No se ha modificado GitHub.
