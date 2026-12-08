@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.32.0 · 8 de diciembre de 2026.
+**Versión del conjunto:** 0.32.1 · 8 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -44,11 +44,11 @@
 
 [Interfaz y experiencia de usuario — bloque 15](interface-ux.md) — seis partes aprobadas: cabina modular con doble identidad racial, terminales, navegación orbital, gestión, combate, progresión, comunicaciones y acceso.
 
-[Identidad gráfica y recursos de interfaz](interface-art.md) — logotipo, símbolo, monocromo, icono PWA, favicon y 18 cabeceras apaisadas pendientes; equipo no bélico diferido hasta cerrar catálogo.
+[Identidad gráfica y recursos de interfaz](interface-art.md) — logotipo, símbolo, monocromo, icono PWA, favicon y 18 cabeceras apaisadas publicados; equipo no bélico diferido hasta cerrar catálogo.
 
 [Ideas para futuras versiones](future-versions.md) — ampliaciones no comprometidas, incluido refinado/fabricación y organizaciones; evolución incremental según necesidades reales.
 
-**Siguiente fase: identidad corporativa y 18 cabeceras apaisadas; después bloque 16 — Administración y equilibrio.** Diseño conceptual: 14/15 (93,3 %). 307 WebP existentes, sin recortes pendientes; bloque 09 fuera de v1. Sonido y música para v2.
+**Siguiente bloque: 16 — Administración y equilibrio.** Diseño conceptual: 14/15 (93,3 %). 330 recursos publicados (325 WebP y 5 PNG), sin recortes pendientes; bloque 09 fuera de v1. Sonido y música para v2.
 
 ## Civilizaciones
 
@@ -71,4 +71,4 @@
 - `resources/minerals/` y `resources/gases/` alojan las 25 ilustraciones aprobadas (15 minerales y 10 gases), según confirmación del usuario. Las rutas de catálogo se documentan en `resources.md`; rutas y tamaños verificados, dimensiones y contenido binario sin inspeccionar.
 - `npc-catalog.md` y las fichas `races/<raza>/npcs.md` registran los 108 retratos generados, sus rutas y su publicación completa.
 - El GDD registra los cambios de versión del conjunto. El historial detallado de cada archivo queda en Git.
-- El usuario es quien incorpora y publica los archivos en los repositorios. 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). Los 307 archivos ocupan 195.883.738 bytes en el árbol actual (no el historial Git). No hay código de juego todavía.
+- El usuario es quien incorpora y publica los archivos en los repositorios. Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia. No hay código de juego todavía.

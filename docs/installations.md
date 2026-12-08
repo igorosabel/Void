@@ -118,7 +118,7 @@ Registrar construcción, ampliación, desmantelamiento, ampliación hangar, tran
 
 ## 9. Cierre y siguientes pasos
 
-Cinco partes aprobadas; 48/48 imágenes WebP publicadas en [catálogo](installation-catalog.md) (ocho lienzos de seis aprobados y retirados tras el recorte). 307/307 ilustraciones individuales aprobadas y publicadas en WebP; cero recortes pendientes, cero PNG y cero lienzos en el árbol actual. Verificación de rutas, extensiones y tamaños (no de contenido visual, dimensiones ni codificación binaria). Pendientes: estadísticas de navegación y autonomía, rescate ordinario, equilibrio de precios/abundancia y reparación, algoritmo exacto de selección y concurrencia, detalles de interfaz, revisión de vestigios y resto de equipamiento no ilustrado. Las decisiones no aprobadas no se convierten en reglas. Bloque 13 cerrado; siguiente bloque 14 Progresión y objetivos.
+Cinco partes aprobadas; 48/48 imágenes WebP publicadas en [catálogo](installation-catalog.md) (ocho lienzos de seis aprobados y retirados tras el recorte). En el cierre gráfico v0.29.1 se verificaron 307 WebP. Estado gráfico actualizado en [catálogo](installation-catalog.md). Pendientes: estadísticas de navegación y autonomía, rescate ordinario, equilibrio de precios/abundancia y reparación, algoritmo exacto de selección y concurrencia, detalles de interfaz, revisión de vestigios y resto de equipamiento no ilustrado. Las decisiones no aprobadas no se convierten en reglas. Bloques 13–15 cerrados; siguiente bloque 16 Administración y equilibrio.
 
 ## Integración social (v0.30.0)
 
@@ -130,4 +130,4 @@ Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades
 
 ## Integración de interfaz (bloque 15)
 
-[Interfaz](interface-ux.md) concreta terminal Locales/Conocidas/Hangar/Base, NPC y servicios reutilizables, gestión de naves, almacén y ampliaciones. [Plan gráfico](interface-art.md): 18 cabeceras apaisadas adicionales para talleres, hangares y bases, una por raza/tipo, sin sustituir imágenes cuadradas ni multiplicar por nivel. Ninguna nueva instalación ni operación remota.
+[Interfaz](interface-ux.md) concreta terminal Locales/Conocidas/Hangar/Base, NPC y servicios reutilizables, gestión de naves, almacén y ampliaciones. [Plan gráfico](interface-art.md): 18 cabeceras apaisadas adicionales aprobadas y publicadas en v0.32.1 para talleres, hangares y bases, una por raza/tipo, sin sustituir imágenes cuadradas ni multiplicar por nivel. Ninguna nueva instalación ni operación remota.

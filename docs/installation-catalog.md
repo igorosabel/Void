@@ -1,6 +1,6 @@
 # Catálogo gráfico — Instalaciones y bases
 
-**Estado:** cerrado gráfica y conceptualmente · GDD v0.29.1 · 7 de diciembre de 2026. 48/48 diseños aprobados, 8/8 lienzos de trabajo aprobados, 48/48 individuales WebP publicados.
+**Estado:** cerrado gráfica y conceptualmente · GDD v0.32.1 · 8 de diciembre de 2026. 48 ilustraciones cuadradas y 18 cabeceras apaisadas aprobadas y publicadas (66 WebP); 11 lienzos de trabajo aprobados y recortados.
 
 [Índice](README.md) · [Instalaciones](installations.md) · [GDD](void-universe-gdd.md)
 
@@ -59,8 +59,18 @@ Cada familia usa `docs/installations/<family>/<family>-<race>.webp`, con claves 
 | outpost | 6/6 | 1/1 | 6/6 |
 | Total | 48/48 | 8/8 | 48/48 |
 
-Proceso realizado: ocho lienzos aprobados, recortados y convertidos por el usuario, 48 individuales publicados. Los lienzos originales han sido retirados del árbol. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Todas las rutas WebP esperadas presentes y tamaños no nulos, sin verificar contenido visual, dimensiones ni codificación. Total global: 307/307 individuales, sin pendientes. Bloque 13 [Interacción social](social.md) cerrado sin nuevos recursos gráficos; siguiente bloque 14.
+Proceso realizado: ocho lienzos aprobados, recortados y convertidos por el usuario, 48 individuales publicados. Los lienzos originales han sido retirados del árbol. Árbol de `main` verificado el 7 de diciembre de 2026: `42a1c0f8dd0e908bd96793c3805f2d7f764889ba`. Todas las rutas WebP esperadas presentes y tamaños no nulos, sin verificar contenido visual, dimensiones ni codificación. Total global en aquella auditoría: 307 WebP. Véase cierre actual más abajo.
 
-## Integración de interfaz (bloque 15)
+## 5. Cabeceras de interfaz (bloque 15)
 
-Se conservan las 48 imágenes cuadradas existentes. [Plan gráfico de interfaz](interface-art.md) añade 18 cabeceras apaisadas pendientes (seis talleres, seis hangares y seis bases). No generadas ni publicadas todavía; proporciones y rutas por definir tras aprobación de diseño.
+Se conservan las 48 imágenes cuadradas. Las 18 cabeceras adicionales están aprobadas y publicadas, seis por familia. Tres lienzos horizontales 3:2, cuadrícula de dos columnas y tres filas, proporción objetivo de celda 9:4, orden por filas Humanos/Nexari, Varkhan/Aqualis, Elyth/Kryon. No se sustituyen las imágenes cuadradas.
+
+| Familia | Patrón de ruta | Publicadas |
+|---|---|---:|
+| Taller | `docs/installations/workshop/workshop-banner-<race>.webp` | 6/6 |
+| Hangar | `docs/installations/hangar/hangar-banner-<race>.webp` | 6/6 |
+| Base | `docs/installations/outpost/outpost-banner-<race>.webp` | 6/6 |
+
+Slugs: `humans`, `nexari`, `varkhan`, `aqualis`, `elyth`, `kryon`. Véase [identidad gráfica](interface-art.md). Una cabecera por tipo y arquitectura, sin variantes por nivel. Taller y hangar interiores; base exterior rocosa con plataforma vacía. La nave del hangar es ambiental. Total instalaciones: 66 WebP. No se añaden servicios ni se modifican mecánicas.
+
+Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia.

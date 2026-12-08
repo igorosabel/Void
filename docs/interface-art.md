@@ -1,18 +1,18 @@
-# Void Universe — Identidad gráfica y recursos de interfaz pendientes
+# Void Universe — Identidad gráfica y recursos de interfaz
 
-**Plan aprobado · v0.32.0 · 8 de diciembre de 2026.** Complementa [interfaz y experiencia](interface-ux.md). No contiene arte generado ni nombres de archivo definitivos. El usuario aprobará cada diseño antes de publicarlo. Mantener el flujo habitual: documentación primero, propuesta de prompt, generación, validación, conversión y subida por el usuario.
+**Fases A y B aprobadas y publicadas · v0.32.1 · 8 de diciembre de 2026.** Complementa [interfaz y experiencia](interface-ux.md). Fase C (equipo no bélico) pendiente. Mantener el flujo habitual: documentación primero, propuesta de prompt, generación, validación, conversión y subida por el usuario.
 
 ## 1. Identidad corporativa neutral
 
-| Recurso | Cantidad de entregables de referencia | Uso |
-|---|---:|---|
-| Logotipo horizontal | 1 | Cabecera y acceso |
-| Símbolo independiente | 1 | Identidad del juego, base del icono y favicon |
-| Versión monocromática | 1 | Documentos/fondos donde convenga |
-| Icono de aplicación | 1 | PWA y acceso directo |
-| Favicon | 1 | Pestañas y marcadores del navegador |
+| Recurso | Archivo publicado en `docs/branding/` | Uso |
+|---|---|---|
+| Logotipo horizontal | `logo.png` | Cabecera y acceso |
+| Símbolo independiente | `symbol.png` | Identidad del juego, base del icono y favicon |
+| Versión monocromática | `logo-monochrome.png` | Documentos/fondos donde convenga |
+| Icono de aplicación | `app-icon.png` | PWA y acceso directo |
+| Favicon | `favicon.png` | Pestañas y marcadores del navegador |
 
-Una identidad coherente, independiente de las siete civilizaciones. Símbolo legible a tamaños reducidos, icono y favicon derivados del mismo. No confundir los símbolos orbitales provisionales de los wireframes con logotipo aprobado. Formatos, resoluciones, variantes claras/oscuras si necesarias, área segura, transparencia, nombres y rutas se concretan al diseñar; los cinco entregables no necesariamente son cinco ilustraciones diferentes ni limitan las variantes técnicas necesarias para PWA/favicon.
+Una identidad coherente, independiente de las siete civilizaciones. Símbolo legible a tamaños reducidos, icono y favicon derivados del mismo. No confundir los símbolos orbitales provisionales de los wireframes con logotipo aprobado. El usuario aprobó la segunda versión del logotipo: símbolo de sistema estelar (sol central, tres órbitas circulares segmentadas y planetas), texto VOID UNIVERSE geométrico en una línea, blanco/plata con acentos azul hielo. Logotipo y símbolo con fondo transparente previsto; versión monocromática blanca; icono cuadrado opaco azul casi negro con margen seguro; favicon de alto contraste simplificado. Los PNG son originales de diseño. Las variantes técnicas PWA (192/512 px, icono Apple y máscara cuando corresponda) y favicon ICO (16/32/48 px) se derivarán y comprobarán durante el desarrollo; no se han generado todavía. No se presupone identidad exacta píxel a píxel entre las variantes generadas.
 
 ## 2. Cabeceras apaisadas de instalaciones
 
@@ -20,14 +20,14 @@ El usuario solicitó imágenes horizontales específicas para taller, hangar per
 
 | Civilización | Taller | Hangar | Base | Dirección visual |
 |---|---|---|---|---|
-| Humanos | Pendiente | Pendiente | Pendiente | Industrial modular, acero/grafito, azul, señalización de seguridad |
-| Nexari | Pendiente | Pendiente | Pendiente | Precisión sintética, plata/grafito, geometría recta, automatización |
-| Varkhan | Pendiente | Pendiente | Pendiente | Robusta, metal oscuro, cobre/bronce, ámbar |
-| Aqualis | Pendiente | Pendiente | Pendiente | Curvas orgánicas, nácar/metal, turquesa; no entorno submarino obligatorio |
-| Elyth | Pendiente | Pendiente | Pendiente | Ligera, refinada, marfil/plata, lavanda |
-| Kryon | Pendiente | Pendiente | Pendiente | Mineral facetada, cristal tecnológico, dorado/ámbar |
+| Humanos | Publicado | Publicado | Publicado | Industrial modular, acero/grafito, azul, señalización de seguridad |
+| Nexari | Publicado | Publicado | Publicado | Precisión sintética, plata/grafito, geometría recta, automatización |
+| Varkhan | Publicado | Publicado | Publicado | Robusta, metal oscuro, cobre/bronce, ámbar |
+| Aqualis | Publicado | Publicado | Publicado | Curvas orgánicas, nácar/metal, turquesa; no entorno submarino obligatorio |
+| Elyth | Publicado | Publicado | Publicado | Ligera, refinada, marfil/plata, lavanda |
+| Kryon | Publicado | Publicado | Publicado | Mineral facetada, cristal tecnológico, dorado/ámbar |
 
-Formato apaisado aprobado; proporción exacta, resolución, composición y rutas pendientes de propuesta gráfica (no imponer 16:9 sin validación). El catálogo actual se mantiene WebP. Verificar legibilidad del contenido al recortar/adaptar en móvil y escritorio. Reutilizar referencias de las imágenes ya aprobadas.
+Tres lienzos de trabajo aprobados, de proporción general 3:2, dos columnas y tres filas, sin separadores; celdas apaisadas de proporción objetivo 9:4. Orden por filas Humanos/Nexari, Varkhan/Aqualis, Elyth/Kryon. El usuario los recortó, convirtió a WebP, renombró y publicó. Rutas: `docs/installations/<family>/<family>-banner-<race>.webp`, familias `workshop`, `hangar`, `outpost`; slugs `humans`, `nexari`, `varkhan`, `aqualis`, `elyth`, `kryon`. Taller interior con banco y componentes, hangar interior con nave ambiental (no representa necesariamente la activa), base exterior sobre terreno rocoso neutro con plataforma vacía y sin naves. Sin personajes ni servicios jugables nuevos. Comprobar dimensiones reales y adaptación responsive durante desarrollo.
 
 ## 3. Equipamiento no bélico
 
@@ -47,8 +47,10 @@ Distribución de variantes de motores por categoría pendiente. Mantener compati
 
 ## 4. Reutilización y elementos vectoriales
 
-307 WebP existentes: 7 emblemas + 7 ilustraciones raciales + 36 avatares + 36 naves jugables + 5 Nul + 25 recursos + 108 NPC + 35 componentes de combate + 48 instalaciones. Sin recortes pendientes de esos recursos. Generador SVG de estrellas/planetas/lunas, mapa, órbitas, indicador de nave, marcos geométricos de seis fabricantes, iconos, efectos tácticos e insignias de logros se desarrollan como elementos reutilizables; no cuentan como nuevas ilustraciones individuales. No cabinas realistas, 36 interiores distintos, arte por nivel de hangar/base, 42 imágenes de logros ni 50 de vestigios. Sonido y música reservados a v2.
+325 WebP publicados: 18 cabeceras apaisadas y los 307 WebP anteriores: 7 emblemas + 7 ilustraciones raciales + 36 avatares + 36 naves jugables + 5 Nul + 25 recursos + 108 NPC + 35 componentes de combate + 48 instalaciones. Más cinco PNG de identidad corporativa: 330 recursos en total, sin recortes pendientes. Generador SVG de estrellas/planetas/lunas, mapa, órbitas, indicador de nave, marcos geométricos de seis fabricantes, iconos, efectos tácticos e insignias de logros se desarrollan como elementos reutilizables; no cuentan como nuevas ilustraciones individuales. No cabinas realistas, 36 interiores distintos, arte por nivel de hangar/base, 42 imágenes de logros ni 50 de vestigios. Sonido y música reservados a v2.
 
-## 5. Próximo paso
+## 5. Verificación y próximo paso
 
-Tras publicación de v0.32.0 por el usuario, comenzar identidad corporativa (primero concepto/logotipo y símbolo, validar antes de derivar icono/favicon/monocromo); después 18 cabeceras apaisadas. No generar nuevos componentes hasta cerrar su catálogo. Actualizar estado y rutas solo después de validación y publicación. Después bloque 16 Administración y equilibrio. No iniciar código.
+Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia.
+
+Fases A y B cerradas. Siguiente bloque 16 — Administración y equilibrio. Fase C tras catálogo funcional definitivo. No iniciar código hasta acordar diseño y planificación.
