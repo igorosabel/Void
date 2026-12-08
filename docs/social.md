@@ -10,11 +10,12 @@ Void Universe es un juego, no una red social. En v1, la colaboración será volu
 
 ### 2.1. Identidad y perfil público
 
-Un personaje por cuenta, nombre público único y modificable, raza irreversible, avatar elegible de su propia civilización, sin nivel ni experiencia de personaje. Identificador interno permanente e independiente del nombre, no visible en interfaz. Un cambio de nombre preserva amistades, mensajes, bloqueos e historiales; listas y conversaciones muestran automáticamente el nombre actual. El perfil público básico contiene nombre, avatar y civilización. No contiene organización en v1. Logros y reconocimientos públicos quedan pendientes de decisión en bloque 14; sin puntuación global de poder ni nivel artificial.
+Un personaje por cuenta, nombre público único y modificable, raza irreversible, avatar elegible de su propia civilización, sin nivel ni experiencia de personaje. Identificador interno permanente e independiente del nombre, no visible en interfaz. Un cambio de nombre preserva amistades, mensajes, bloqueos e historiales; listas y conversaciones muestran automáticamente el nombre actual. El perfil público básico contiene nombre, avatar y civilización. No contiene organización en v1. El bloque 14 aprueba un único reconocimiento destacado elegido entre logros desbloqueados, opcional y por defecto ninguno; no lista pública de logros, puntuación global ni nivel artificial.
 
 | Información | Perfil remoto | Misma ubicación | Amigo remoto |
 |---|---|---|---|
 | Nombre, avatar, civilización | Sí | Sí | Sí |
+| Reconocimiento destacado elegido | Si se ha seleccionado | Si se ha seleccionado | Si se ha seleccionado |
 | Estado de conexión | No | Sí | Sí |
 | Nombre, modelo y clase de nave activa | No | Sí | No |
 | Actividad actual y protección PvP | No | Sí | No |
@@ -105,6 +106,9 @@ Administrador puede levantar sanciones y exigir cambio de nombre inapropiado. Si
 | Dato | Acceso |
 |---|---|
 | Nombre, avatar, civilización | Público entre jugadores |
+| Reconocimiento destacado | Público solo si se elige |
+| Seis estadísticas clasificatorias | Público en rankings si participa; activado por defecto, exclusión inmediata |
+| Resto de estadísticas, récords e historial de juego | Propietario |
 | Correo y datos de acceso | Privado |
 | Amigos y bloqueados | Propietario |
 | Conversaciones | Participantes |
@@ -126,4 +130,4 @@ Administradores acceden a evidencias necesarias para resolver denuncias; no vigi
 
 Tres pantallas sociales conceptuales: Amigos (lista y solicitudes), Jugadores (buscador y perfiles), Mensajes (bandeja y conversación). Bloqueados en configuración; jugadores presentes en ubicación actual. Reutilizar avatares, emblemas y naves disponibles; sin nuevas ilustraciones. Los ejemplos de nombres, perfiles y pantallas de la discusión no forman parte del catálogo oficial.
 
-Quedan para bloque 14 logros/reconocimientos y clasificaciones; bloque 15 navegación/presentación; bloque 16 gestión de denuncias, sanciones, auditoría, configuración y equilibrio. Pendientes técnicos: normalización de nombres, detección de sesiones y presencia, atomicidad de solicitudes/aceptaciones/bloqueos frente a intercambios, límites temporales y retención, permisos administrativos, privacidad y seguridad. No se ha decidido stack, número de servicios, modelos de datos, rutas ni transporte en tiempo real. Se contempla interfaz del juego, panel privado de administración y backend(s); solo reflexión preliminar, sin arquitectura aprobada. No iniciar código hasta cerrar diseño y planificación.
+Bloque 14 cerrado: [progresión](progression.md) define reconocimiento opcional, estadísticas privadas y seis rankings activados por defecto con exclusión voluntaria inmediata; la autoría histórica permanece independiente. Quedan para bloque 15 navegación/presentación; bloque 16 gestión de denuncias, sanciones, auditoría, configuración y equilibrio. Pendientes técnicos: normalización de nombres, detección de sesiones y presencia, atomicidad de solicitudes/aceptaciones/bloqueos frente a intercambios, límites temporales y retención, permisos administrativos, privacidad y seguridad. No se ha decidido stack, número de servicios, modelos de datos, rutas ni transporte en tiempo real. Se contempla interfaz del juego, panel privado de administración y backend(s); solo reflexión preliminar, sin arquitectura aprobada. No iniciar código hasta cerrar diseño y planificación.

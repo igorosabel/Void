@@ -210,3 +210,7 @@ Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-
 ## Integración del bloque 12 (v0.29.0)
 
 Informador en centro de misiones, garantizado natal y 50 % en centros procedurales; consultas permitidas incluso con hostilidad. Ciclo diario de ofertas a 03:00 UTC, generación diferida. Carga de transporte puede quedar en nave almacenada al cambiar activa; entregar con nave portadora, no transferir ni descartar; caducidad/abandono elimina carga incluso inactiva, rescate ordinario conserva. Derrota destruye carga de nave derrotada y fracasa misión. [Reglas](installations.md).
+
+## Integración con progresión (bloque 14)
+
+Las ocho misiones de iniciación son el tutorial integrado opcional sin caducidad; no campaña ni modo tutorial obligatorio. Contadores independientes de iniciación y ordinarias, estas por estado, categoría y dificultad; completada ordinaria al entregar y conceder recompensa. Logros de misión y ranking de ordinarias completadas (activado por defecto, exclusión voluntaria), sin premios adicionales ni cambios en catálogo/recompensas. [Progresión](progression.md) y [logros](achievement-catalog.md).

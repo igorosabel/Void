@@ -116,3 +116,7 @@ El bloque 11 define 15 armas (equilibrada/rápida/pesada por I–V), 15 generado
 ## Integración del bloque 12 (v0.29.0)
 
 [Instalaciones §2–6](installations.md): talleres natales I con todos los productos I (cinco unidades); categorías procedurales 50/25/15/8/2 %, catálogo base limitado, admite reventa de cualquier categoría. Instalación/retirada y reparación de cualquier categoría, tarifa pública aprobada, hostilidad bloquea servicio público. Astillero 70 % preferencia local; valoración de reventa sin margen adicional. Hangar puede equipar, reparar o repostar inactivas presentes, con una única acción principal; sin transferencias remotas, diez componentes obligatorios. Bases avanzadas no guardan naves ni ofrecen taller. Reset 03:00 UTC.
+
+## Integración con progresión (bloque 14)
+
+Sin requisitos de nivel/experiencia ni profesión personal; se permite adquirir e instalar directamente categorías superiores según disponibilidad, precio y servicios aprobados. Colección privada de 36 modelos jugables poseídos alguna vez, incluye inicial y persiste tras venta; reutilizar arte. Contadores de compras/ventas, modelos de componente instalados por primera vez, récord de posesión simultánea y logros de patrimonio/tecnología. [Progresión](progression.md) y [logros](achievement-catalog.md).

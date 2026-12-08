@@ -122,3 +122,7 @@ Las misiones de transporte proporcionan carga especial identificada que ocupa es
 ## Integración social (v0.30.0)
 
 Amistades no conceden acceso a almacenes, naves ni combustible de terceros. Sin bienes colectivos en v1; regalos e intercambios únicamente mediante [comercio directo](economy-trade.md) bajo reglas de presencia, capacidad y bloqueo social. Los mensajes no transfieren bienes. Véase [social.md](social.md).
+
+## Integración con progresión (bloque 14)
+
+Historial ordinario de actividad de 90 días, contadores acumulados permanentes y registros de auditoría conservados según necesidades. Las operaciones de inventario no crean experiencia, puntuación ni recompensas adicionales; no publicar patrimonio. [Progresión](progression.md).

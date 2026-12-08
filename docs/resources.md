@@ -197,3 +197,7 @@ La luminosidad de los recursos ficticios y sus similitudes cromáticas con las c
 ## Integración de combate (v0.28.0)
 
 [Bloque 11](combat.md) amplía obtención original de Umbracita/Nihilium a botín excepcional de Nul III–V, además de extracción exclusiva en territorio Nul. No cambia rareza, catálogo, pesos de generación, reservas ni distribución planetaria; dificultad Nul independiente de recursos de cuerpos. Botín principal y adicional según tablas de combate, sin extracción de reservas planetarias. Posibilidad de comerciar fuera se mantiene.
+
+## Integración con progresión (bloque 14)
+
+Contabilizar cantidades efectivamente obtenidas por extracción propia completada, acciones por tipo, unidades por recurso y récords; no compra, regalos ni botín. Colección visual de los 25 recursos, marcar al extraer al menos una unidad. Logros de extracción y vestigios sin premios adicionales; requisitos de conjuntos originales fijos. Rankings de minerales y gases separados, participación activada por defecto con exclusión voluntaria inmediata. [Progresión](progression.md) y [logros](achievement-catalog.md). No cambiar probabilidad de vestigios, reservas, rarezas ni recompensas.

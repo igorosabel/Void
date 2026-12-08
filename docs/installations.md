@@ -123,3 +123,7 @@ Cinco partes aprobadas; 48/48 imágenes WebP publicadas en [catálogo](installat
 ## Integración social (v0.30.0)
 
 [Interacción social](social.md) confirma que hangares y bases son privados, también frente a amigos. No permisos compartidos, consulta de almacenes ajenos, depósito o retirada de mercancías, repostaje de reservas ajenas, gestión de naves o rescate a base de otro. Ayuda mediante comercio directo permitido bajo sus reglas, sin ventajas por amistad. No bases de organizaciones en v1.
+
+## Integración con progresión (bloque 14)
+
+Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades, costes, materiales ni reglas secuenciales. Estado y contadores privados de hangar, base, construcciones y reparaciones; logros de primera base y hangar 10 permanentes. [Progresión](progression.md) y [logros](achievement-catalog.md).

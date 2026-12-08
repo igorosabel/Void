@@ -144,7 +144,7 @@ El rescate cubre, entre otros, sistemas sin planetas o sin abastecimiento accesi
 
 - Al finalizar una acción, el jugador vuelve al estado disponible y recibe automáticamente los resultados correspondientes, aunque no esté conectado. No se inicia otra acción automáticamente.
 - Si está conectado, se muestra una notificación temporal; si está desconectado, verá el resultado en el historial persistente de actividad al regresar. El historial incluye tipo de acción, resultado y fecha/hora. Ejemplos: llegada, extracción, exploración, recompensa por descubrimiento y recarga.
-- La barra global mantiene la información de la acción activa y el tiempo restante. El diseño visual, retención de historial y detalles de reconciliación se concretarán posteriormente. No se presupone envío de notificaciones push externas.
+- La barra global mantiene la información de la acción activa y el tiempo restante. El bloque 14 aprueba historial ordinario privado de 90 días, 30 acontecimientos iniciales, paginación y filtros, contadores y récords permanentes; auditoría y reconciliación pendientes. Véase [progresión](progression.md). El diseño visual queda para bloque 15. No se presupone envío de notificaciones push externas.
 
 ## 11. Estado y cuestiones diferidas
 

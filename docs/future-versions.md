@@ -1,6 +1,6 @@
 # Void Universe — Ideas para futuras versiones
 
-**Registro de ideas aplazadas · v0.30.0 · 8 de diciembre de 2026.** No es un conjunto de requisitos, una hoja de ruta comprometida ni un calendario de versiones.
+**Registro de ideas aplazadas · v0.31.0 · 8 de diciembre de 2026.** No es un conjunto de requisitos, una hoja de ruta comprometida ni un calendario de versiones.
 
 ## 1. Principio de evolución incremental
 
@@ -30,6 +30,12 @@ Idea con potencial para una gran ampliación cuando exista una base creciente de
 | Flotas y combate colectivo | Enfrentamientos múltiples y cooperación contra Nul | Rediseño sustancial del combate 1 contra 1, recompensa y equilibrio |
 | Control territorial | Instalaciones o derechos de explotación en regiones disputadas | Riesgo de monopolio y exclusión de jugadores independientes; idea a largo plazo sin compromiso |
 
-## 5. Condiciones de revisión
+## 5. Progresión, eventos y nuevos contenidos (bloque 14)
+
+Posibles eventos temporales: semanas de exploración, objetivos colectivos de extracción, campañas Nul, incrementos temporales de recompensas, misiones narrativas limitadas y aniversarios. Fuera de v1; revisar demanda, economía, acceso, abuso y costes antes de aprobar. Temporadas, logros especiales, comparativas avanzadas y gráficas históricas tampoco forman parte de v1. No compromiso de incorporarlos.
+
+Posibles ampliaciones de catálogo: nuevos modelos de nave, categorías de equipo (por ejemplo VI), recursos, vestigios, logros, civilizaciones e instalaciones. Evaluar individualmente integración narrativa, generación de cuerpos existentes/nuevos, distribución, balance y efectos económicos. Preservar el progreso conseguido y el universo persistente; no reinicios periódicos. Nuevos logros retroactivos si hay evidencia suficiente; conservar catálogos originales de requisitos fijos. [Reglas de progresión](progression.md).
+
+## 6. Condiciones de revisión
 
 Estas ideas no autorizan cambios en reglas de v1: sin organizaciones, permisos compartidos, tesorerías, almacenes colectivos, bases colectivas, misiones cooperativas, cartografía colectiva, combate grupal, producción ni control territorial. La cooperación inicial es informal mediante acciones individuales, amistades, mensajes y comercio existente. El alcance social aprobado se conserva en [social.md](social.md). Revisar este registro después de lanzar el juego y observar el uso real; conservar el derecho de descartar o reformular cualquier idea.

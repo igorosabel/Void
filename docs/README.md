@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.30.0 · 8 de diciembre de 2026.
+**Versión del conjunto:** 0.31.0 · 8 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -38,9 +38,13 @@
 
 [Interacción social — bloque 13](social.md) — cerrado conceptualmente: perfiles, presencia local, amistades, mensajes privados, bloqueo, denuncias y moderación básica; sin organizaciones en v1.
 
+[Progresión y objetivos — bloque 14](progression.md) — cerrado conceptualmente: estadísticas, historial, récords, colecciones, logros y seis clasificaciones con participación activada por defecto y exclusión voluntaria.
+
+[Catálogo de logros](achievement-catalog.md) — 42 logros, siete categorías, condiciones aprobadas; sin ilustraciones nuevas.
+
 [Ideas para futuras versiones](future-versions.md) — ampliaciones no comprometidas, incluido refinado/fabricación y organizaciones; evolución incremental según necesidades reales.
 
-**Siguiente fase: bloque 14 — Progresión y objetivos.** Diseño conceptual: 12/15 (80 %). Sin recortes pendientes; bloque 09 fuera de v1.
+**Siguiente fase: bloque 15 — Interfaz y experiencia de usuario.** Diseño conceptual: 13/15 (86,7 %). Sin recortes pendientes; bloque 09 fuera de v1.
 
 ## Civilizaciones
 
@@ -56,7 +60,7 @@
 
 ## Convenciones de mantenimiento
 
-- Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02, 03, 04, 05, 06, 07, 08 y 10 se conserva en `universe.md`, `celestial-bodies.md`, `time-actions-navigation.md`, `ships-equipment.md`, `resources.md`, `inventory-storage.md`, `economy-trade.md` y `npcs-missions.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. El bloque 13 se documenta en `social.md`; las ideas fuera del alcance de v1 se registran en `future-versions.md` sin convertirlas en requisitos. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
+- Las reglas generales se modifican en el GDD. El diseño detallado de los bloques 02, 03, 04, 05, 06, 07, 08 y 10 se conserva en `universe.md`, `celestial-bodies.md`, `time-actions-navigation.md`, `ships-equipment.md`, `resources.md`, `inventory-storage.md`, `economy-trade.md` y `npcs-missions.md`, respectivamente. La historia común se modifica en `lore/history.md` y los datos narrativos particulares en `races/<raza>/race.md`. El bloque 13 se documenta en `social.md`; el bloque 14 en `progression.md` y `achievement-catalog.md`; las ideas fuera del alcance de v1 se registran en `future-versions.md` sin convertirlas en requisitos. Evitar duplicar reglas; actualizar los resúmenes afectados cuando corresponda.
 - En `lore/fragments.md` se conservan los 50 textos coleccionables y su estado editorial; los archivos raciales enlazan al catálogo central. No confundir un rumor con un hecho aprobado.
 - `images/` contiene `emblem.webp` y `civilization.webp`; `avatars/` contiene los seis retratos de cada raza jugable (`avatar-01.webp` a `avatar-06.webp`, 512 × 512 píxeles). Los 36 retratos individuales están recortados y subidos según confirmación del usuario. Véase [catálogo gráfico](void-universe-gdd.md#34-catálogo-gráfico-inicial-aprobado). Los `.gitkeep` de carpetas NPC son marcadores de trabajo y no cuentan como recursos gráficos. La resolución efectiva de los WebP no se ha verificado en esta revisión.
 - `ships/` almacena WebP cuadrados por código de modelo en minúsculas (resolución objetivo 1024 × 1024). Los 41 WebP de naves están presentes en GitHub. Véase [catálogo](ship-catalog.md).

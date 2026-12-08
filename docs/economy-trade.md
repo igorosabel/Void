@@ -176,3 +176,7 @@ El bloque 10 define recompensas de encargos y compensación de suministro del 12
 ## Integración social (v0.30.0)
 
 [Interacción social](social.md): negociación informal por mensajes sin contratos ni transferencia de bienes/mapas/créditos; comercio directo mantiene presencia y confirmación. Si cualquiera bloquea socialmente al otro, no pueden iniciar comercio directo y se cancela la negociación pendiente liberando reservas; no se revierte una transacción ejecutada. Amistad/bloqueo no modifican diplomacia, precios o comisiones. Bazar universal independiente del bloqueo social; suspensiones no alteran transacciones ya iniciadas. Sin tesorerías ni almacenes colectivos.
+
+## Integración con progresión (bloque 14)
+
+Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones efectivas de NPC, comercio directo y bazar, recompensas y pérdidas por origen, máximo saldo. Reservar/liberar créditos no es gasto/ingreso. No calcular patrimonio monetario total ni ranking económico. Logros de ventas a NPC y saldo alcanzado sin recompensas adicionales, reconocimiento voluntario del hito no revela saldo actual. [Progresión](progression.md) y [logros](achievement-catalog.md).

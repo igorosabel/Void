@@ -202,3 +202,7 @@ Bloque 03 cerrado conceptualmente. Pendientes: revisión de categorías de lunas
 ## Integración del bloque 12 (v0.29.0)
 
 [Instalaciones](installations.md) aprueba probabilidades, límites por sistema, buscador personal, NPC responsables e informador en centro de misiones (garantizado natal, 50 % procedural). Base logística privada construible en cuerpo sólido explorado de convencional o santuario, no natal/Nul. Sin propiedad territorial, instalaciones públicas no modificables; no estaciones espaciales. No penalizar generación por entorno.
+
+## Integración con progresión (bloque 14)
+
+Mostrar nombre público vigente del primer explorador global y fecha de descubrimiento en la ficha del cuerpo cuando el jugador tenga acceso a su información; no revelar datos desconocidos ni otorgar cartografía, recompensas o derechos de nombre adicionales. Los cuerpos natales mantienen sus reglas. Contadores individuales de planetas/lunas explorados y descubiertos separados; natal preexplorado no cuenta como acción. [Progresión](progression.md).
