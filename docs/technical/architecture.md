@@ -1,6 +1,6 @@
 # T01 — Arquitectura general y separación de aplicaciones
 
-**TDD:** 0.1.0 · 9 de diciembre de 2026  
+**TDD:** 0.2.0 · 9 de diciembre de 2026  
 **Estado:** aprobado en cinco partes.  
 [Documento maestro](../technical-design.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
 
@@ -8,33 +8,37 @@ Este documento consolida las decisiones de T01. Los nombres de clases, rutas, ca
 
 ## 1. Parte 1/5 — Aplicaciones y repositorios
 
-### 1.1. Tres aplicaciones, un backend
+### 1.1. Tres aplicaciones, un backend y una biblioteca compartida
 
 - **Void** (`igorosabel/Void`, `void.osumi.es`): frontend del jugador. Registro, identidad, universo, navegación, exploración, extracción, gestión de naves y equipamiento, economía, misiones, combate, comunicaciones, animaciones, temporizadores, notificaciones y PWA. No decide resultados autoritativos.
 - **VoidAdmin** (`igorosabel/VoidAdmin`, `voidadmin.osumi.es`): frontend administrativo independiente. Jugadores, incidencias, sanciones, universo, catálogos, equilibrio, estadísticas, auditoría, mantenimiento y estado del sistema. El repositorio está creado y vacío; SSL configurado según el usuario. No requiere más configuración hasta el hito correspondiente.
 - **ApiVoid** (`igorosabel/ApiVoid`, `apivoid.osumi.es`): backend común de ambos frontends. Servicios y motores de negocio, persistencia, API HTTP, comunicación en tiempo real y tareas internas. No duplicar reglas ni crear un backend separado de administración.
 
+- **Void UI** (`osumionline/void-ui`, `voidui.osumi.dev`): biblioteca Angular independiente `@osumi/void-ui`, utilizada por Void y VoidAdmin; showcase público, sin lógica de juego ni backend propio. Véase [T02](technologies.md).
+
 ```mermaid
 flowchart TD
+  UI[Void UI] --> V
+  UI --> D
   V[Void] --> A[ApiVoid]
   D[VoidAdmin] --> A
   A --> M[(MariaDB)]
 ```
 
-Cada repositorio tendrá despliegue independiente con GitHub Actions/Plesk y su documentación específica cuando exista código. El TDD y GDD generales permanecen en Void, dentro de `docs/`. No crear repositorios adicionales de librerías compartidas o documentación sin necesidad.
+Cada repositorio tendrá despliegue independiente con GitHub Actions/Plesk y su documentación específica cuando exista código. El TDD y GDD generales permanecen en Void, dentro de `docs/`. Void UI es el cuarto repositorio aprobado en T02; no crear otros sin necesidad.
 
 ### 1.2. Infraestructura y datos
 
 Una base MariaDB por entorno (desarrollo, pruebas, producción), compartida por todas las funciones del juego y la administración. Datos y credenciales aislados entre entornos. Cuentas de administración independientes de las de jugadores. Mantener el Administrador único y los Colaboradores según el cierre funcional del bloque 16; no añadir otros roles por decisión técnica. Validación de permisos en backend, no solo en el frontend.
 
-Tres subdominios en el servidor existente. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API puede organizarse en rutas orientativas `/api/auth/`, `/api/game/`, `/api/admin/auth/`, `/api/admin/`, `/api/public/` (si procede). Contratos definitivos en T04.
+Tres subdominios de aplicaciones y el de showcase Void UI en el servidor existente. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API puede organizarse en rutas orientativas `/api/auth/`, `/api/game/`, `/api/admin/auth/`, `/api/admin/`, `/api/public/` (si procede). Contratos definitivos en T04.
 
 ### 1.3. Recursos gráficos
 
 - Elementos propios de interfaz, iconos y marcas: frontend correspondiente.
 - Imágenes de catálogo (naves, avatares, recursos, NPC, instalaciones y otros): almacenamiento servido por ApiVoid, URLs devueltas por API y gestión de catálogo independiente de recompilar Angular.
 - Originales, documentación artística y recursos de referencia: `docs/` de Void. Se mantienen los 330 recursos publicados según la última auditoría funcional; no se ha repetido la auditoría ni trasladado archivos.
-- Nginx servirá archivos estáticos sin pasar por PHP cuando proceda. Los accesos a archivos no públicos deberán respetar permisos; las URLs no deben revelar datos de exploración ocultos. Política de publicación, almacenamiento y versionado de imágenes pendiente de T09/T14.
+- Nginx servirá archivos estáticos sin pasar por PHP cuando proceda. Los accesos a archivos no públicos deberán respetar permisos; las URLs no deben revelar datos de exploración ocultos. Política base de publicación, almacenamiento y URLs versionadas aprobada en [T02](technologies.md); concreción en T03/T09/T14.
 
 ## 2. Parte 2/5 — Arquitectura del servidor
 
@@ -102,9 +106,7 @@ Modelos OFW para persistencia habitual; SQL específico para consultas complejas
 
 Base acordada OFW 9.12.1. Actualizar a OFW 10 cuando esté disponible y validado con el proyecto; objetivo de compatibilidad sin cambiar lógica de negocio, no garantía sin pruebas. No esperar al soporte nativo de WebSocket previsto inicialmente para OFW 10.3.
 
-Usar [osumionline/plugin-websocket](https://github.com/osumionline/plugin-websocket) como solución inicial, tras evolucionarlo y validarlo. En la revisión anterior `composer.json` declaraba versión 1.0.1, PHP >=8.2, Ratchet ^0.4.4 y framework ^9.0. Es una revisión estática, no prueba de ejecución ni de compatibilidad. La nueva versión prevista 1.1.0 se desarrolla en una conversación separada; el plan entregado al usuario se llama `plugin-websocket-v1.1.0-plan.md`. Su publicación no se ha confirmado. No bloquear diseño técnico de Void Universe por ello.
-
-Requisitos genéricos del plugin: acceso al event loop y timers, lifecycle de conexiones, heartbeat, sesiones y revocación, orígenes permitidos, límites y rate limiting, logs sin secretos, grupos/canales, apagado controlado, distribución extensible y tests. Confirmar API definitiva, dependencia OFW y compatibilidad PHP en T02/T07 después de validar la nueva release. No introducir mecánicas de juego en el plugin.
+Usar [osumionline/plugin-websocket](https://github.com/osumionline/plugin-websocket) **2.0.0**, publicado el 9 de diciembre de 2026, como solución inicial. Sustituye la propuesta de v1.1.0. PHP >=8.5 y OFW ^9.12.1; 240 tests según informe aportado, incluyendo compatibilidad probada con OFW 10-dev pero no declarada en Composer. Validar OFW 10 estable antes de cambiar restricciones, no forzar instalación. La infraestructura de timers, hooks, canales, autenticación/revocación, heartbeat, límites, logging y fuentes externas está disponible. Integración concreta en T07. [Informe del plugin](websocket-v2.0.0.md) · [T02](technologies.md). No introducir mecánicas de juego en el plugin.
 
 ApiVoid tendrá una interfaz/adaptador de publicación de eventos (por ejemplo, `RealtimePublisherInterface`), sin llamadas directas al plugin desde motores ni servicios de negocio. La publicación persistente respeta la transacción Outbox; no emitir antes de confirmar. Adaptar el transporte cuando el soporte nativo sea adecuado, sin modificar reglas del juego. Ratchet/ReactPHP y detalles de implementación corresponden al plugin, no se reimplementan en ApiVoid.
 
@@ -189,7 +191,7 @@ flowchart TD
   S --> DB[(MariaDB)]
 ```
 
-Todos son ejecutores del mismo ApiVoid, no microservicios. PHP-FPM atiende HTTP; WS mantiene conexiones y distribuye eventos; Game Worker procesa operaciones temporales; tasks programadas gestionan reposiciones, mantenimiento, estadísticas y copias. WS y worker supervisados por systemd. Nombres de tasks orientativos `startWebsocketServer` y `startGameWorker`. WSS en `wss://apivoid.osumi.es/ws`, Nginx termina TLS y reenvía a socket local no expuesto (puerto 8080 solo ilustrativo). Configuración final en T14.
+Todos son ejecutores del mismo ApiVoid, no microservicios. PHP-FPM atiende HTTP; WS mantiene conexiones y distribuye eventos; Game Worker procesa operaciones temporales; tasks programadas gestionan reposiciones, mantenimiento y estadísticas. WS y worker supervisados por systemd. Nombres de tasks orientativos `startWebsocketServer` y `startGameWorker`. WSS en `wss://apivoid.osumi.es/ws`, Nginx termina TLS y reenvía a socket local no expuesto (puerto 8080 solo ilustrativo). Configuración final en T14.
 
 MariaDB es fuente de verdad para cuentas, personajes, universo, naves, inventarios, créditos, operaciones, combates, misiones, subastas, eventos pendientes y presencia con caducidad. Memoria exclusivamente para conexiones, canales, datos de caché reconstruibles y estado temporal no autoritativo. Los temporizadores gráficos viven en cliente. Reiniciar procesos no pierde progreso persistente; la desconexión se aplica conforme al GDD.
 
@@ -237,9 +239,8 @@ Prioridades iniciales: alta (combates, Nul, acciones compartidas sensibles al ti
 | Comprobación integridad y estadísticas | Cada hora |
 | Limpieza de sesiones | Cada hora |
 | Limpieza de eventos y datos temporales | Diaria |
-| Copias de seguridad y verificación | Diaria |
 
-Las tasks de procesamiento por minuto planteadas en el bloque funcional 16 pasan normalmente al Game Worker para resolver a tiempo; mantener comprobaciones periódicas de recuperación según necesidad. Las reposiciones diarias son idempotentes por ciclo; coordinar concurrencia y orden con operaciones que atraviesen el reset según GDD. Evitar ejecuciones solapadas peligrosas. Frecuencias concretas y copias según T14 y acuerdos funcionales.
+Las tasks de procesamiento por minuto planteadas en el bloque funcional 16 pasan normalmente al Game Worker para resolver a tiempo; mantener comprobaciones periódicas de recuperación según necesidad. Las reposiciones diarias son idempotentes por ciclo; coordinar concurrencia y orden con operaciones que atraviesen el reset según GDD. Evitar ejecuciones solapadas peligrosas. Frecuencias concretas según T14 y acuerdos funcionales.
 
 VoidAdmin mostrará salud de API REST, WS, worker y MariaDB, señales periódicas de procesos, operaciones activas, vencidas, combates, revisiones requeridas, eventos pendientes, presencia y retraso de procesamiento. Los ejemplos de métricas mostrados en conversación eran ficticios. El panel no tendrá autoridad para alterar estado sin servicios de negocio, permisos y auditoría.
 
@@ -285,20 +286,20 @@ Fases de crecimiento no comprometidas: A (infraestructura mínima), B (optimizar
 
 ### 5.8. Despliegues y recuperación
 
-Cuando proceda: activar mantenimiento; detener controladamente procesos permanentes; realizar copia consistente; actualizar código/dependencias; migrar esquema; reiniciar procesos necesarios; validar salud; recuperar operaciones según GDD; reabrir el juego. Coordinar cambios de contratos, snapshots de operaciones y versiones de parámetros. No detener todo el universo para un cambio exclusivamente visual. Detalles, rollback y recuperación en T14. Las reglas de mantenimiento funcional prevalecen (sin nuevos ataques a desconectados, actividades pasivas según GDD).
+Cuando proceda: activar mantenimiento; detener controladamente procesos permanentes; actualizar código/dependencias; migrar esquema; reiniciar procesos necesarios; validar salud; recuperar operaciones según GDD; reabrir el juego. Coordinar cambios de contratos, snapshots de operaciones y versiones de parámetros. No detener todo el universo para un cambio exclusivamente visual. Detalles, rollback y recuperación en T14. Las reglas de mantenimiento funcional prevalecen (sin nuevos ataques a desconectados, actividades pasivas según GDD).
 
 ## 6. Pendientes explícitos para bloques siguientes
 
 | Bloque | Concreción |
 |---|---|
-| T02 | Versiones exactas, política de actualización, dependencias, toolchain y pruebas de compatibilidad OFW/plugin |
+| T02 (cerrado) | [Stack, política de actualización y dependencias](technologies.md); verificar compatibilidad efectiva al implementar |
 | T03/T06 | Esquemas, índices, precisión UTC, transacciones, reclamaciones, idempotencia, reintentos, prioridades, resolución y retención |
 | T04 | Directorios, contratos REST, DTO, errores, códigos y permisos |
 | T05 | Generación reproducible y persistencia de universo, algoritmos y semillas |
 | T07 | Catálogo y contrato de eventos, bootstrap/revisiones, canales, presencia conjunta REST/WS, heartbeat, revocación, Outbox y protocolo de recuperación |
 | T08/T09 | Organización Angular, gestión de estado, PWA, representación y recursos gráficos |
 | T10/T11 | Administración, sesiones, permisos, seguridad y privacidad |
-| T12/T13/T14 | Métricas, caché, pruebas de carga, infraestructura, copias, mantenimiento y despliegues |
+| T12/T13/T14 | Métricas, caché, pruebas de carga, infraestructura, mantenimiento y despliegues |
 | T15 | Fases e hitos de implementación; no iniciar código antes del acuerdo |
 
 T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión funcional parcial v0.33.0 no recupera los valores exactos del bloque 16; estos deben contrastarse antes de implementar los ámbitos afectados. No se han cambiado reglas de juego ni realizado commits remotos.

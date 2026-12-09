@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 9 de diciembre de 2026 · GDD v0.32.1 + cierre funcional v0.33.0 parcial · TDD v0.1.0.
+**Punto de recuperación:** 9 de diciembre de 2026 · GDD v0.32.1 + cierre funcional v0.33.0 parcial · TDD v0.2.0.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
@@ -12,8 +12,9 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 
 - Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
 - Bloque 16 y definición funcional aprobados (15/15). [Administración y equilibrio](administration-balance.md) y [cierre funcional](block-16-continuity.md) registran la consolidación v0.33.0 parcial; recuperar acuerdos exactos todavía no documentados sin inventar valores. Fase gráfica C independiente.
-- T01 aprobado en cinco partes: [arquitectura](technical/architecture.md). TDD v0.1.0. Tres repositorios (Void, ApiVoid, VoidAdmin); monolito modular, REST+WS con conectividad conjunta, OFW 9.12.1→10, plugin WebSocket en desarrollo independiente, Outbox MariaDB y Game Worker, ambos a 5 s inicialmente y configurables por entorno. Desarrollo privado hasta v1; dimensionar para autor y colaboradores puntuales, escalar según métricas tras publicación.
-- Siguiente: T02 — Tecnologías, versiones y dependencias, siguiendo el [TDD](technical-design.md). No iniciar código hasta acordar diseño técnico y planificación. El usuario realiza commits y publicaciones.
+- T01 y T02 aprobados en cinco partes cada uno: [arquitectura](technical/architecture.md) · [tecnologías](technical/technologies.md). TDD v0.2.0. Cuatro repositorios (Void, ApiVoid, VoidAdmin, osumionline/void-ui), monolito REST+WS con conectividad conjunta, PHP 8.6, OFW 9.12.1→10, [plugin WebSocket 2.0.0 publicado](technical/websocket-v2.0.0.md), MariaDB 12.3.3, Outbox y Game Worker a 5 s configurables. Desarrollo privado hasta v1, escalar según métricas tras publicación.
+- Angular 22, TypeScript 6, Node 26.15.0, SCSS, tipado explícito, ESLint, ngx-translate y OpenAPI + swagger-to-angular. @osumi/void-ui (vui-, MIT, showcase voidui.osumi.dev), desarrollo independiente e incremental; usuario confirma plan en su repo. PHPUnit, Vitest y Playwright, migraciones SQL, seeds JSON, integración MariaDB real.
+- Siguiente: T03 — Modelo de datos y persistencia, siguiendo el [TDD](technical-design.md). No iniciar código hasta acordar diseño técnico y planificación. El usuario realiza commits y publicaciones.
 - Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
@@ -37,7 +38,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 15 Interfaz y experiencia de usuario | Cerrado conceptualmente; [interfaz](interface-ux.md), [arte A/B publicado; C pendiente](interface-art.md). |
 | 16 Administración y equilibrio | Aprobado; [documentación parcial](administration-balance.md) · [cierre](block-16-continuity.md). |
 
-15 de los 15 bloques funcionales de v1 aprobados; 100 % por número de bloques, no por esfuerzo de desarrollo ni por consolidación documental. Diseño técnico: 1/15 bloques aprobados (T01, 6,7 %). Próximo T02. El historial anterior de esta guía conserva sus estados históricos.
+15 de los 15 bloques funcionales de v1 aprobados; 100 % por número de bloques, no por esfuerzo de desarrollo ni por consolidación documental. Diseño técnico: 2/15 bloques aprobados (T01–T02, 13,3 %). Próximo T03. El historial anterior de esta guía conserva sus estados históricos.
 
 ## 3. Recordatorio de reglas fundamentales
 

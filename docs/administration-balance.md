@@ -54,8 +54,6 @@ Se aprueba el uso de tareas independientes. Nombres provisionales, frecuencias i
 | `generateGameStatistics` | Cada hora |
 | `cleanupExpiredSessions` | Cada hora |
 | `cleanupTemporaryData` | Diaria |
-| `backupDatabase` | Diaria |
-| `verifyBackups` | Diaria |
 
 Las tareas sirven para procesamiento y recuperación; las peticiones correspondientes podrán resolver las operaciones vencidas inmediatamente, sin esperar al siguiente ciclo. Impedir ejecuciones simultáneas de la misma tarea cuando exista riesgo de duplicación. Estas frecuencias no cambian los horarios de reposición o actualización de mecánicas ya acordadas.
 
@@ -86,18 +84,7 @@ Registro histórico de movimientos: identificador de operación, fecha/hora, per
 
 Registrar cualquier modificación administrativa: catálogos, entrega de recursos, corrección de operaciones, bloqueo de cuentas, mantenimiento y demás cambios. Incluir responsable, fecha, entidad, valores anteriores y posteriores y motivo. Aplicar los dos roles descritos arriba; no crear cuatro perfiles nuevos sin acuerdo específico.
 
-### 6.8 Copias de seguridad
-
-| Tipo | Conservación inicial |
-|---|---|
-| Diaria | 30 días |
-| Semanal | 12 semanas |
-| Mensual | 12 meses |
-| Previa a migración importante | Indefinida inicialmente |
-
-Incluir base de datos, archivos persistentes y configuración necesaria para recuperar el servicio. Al menos una copia externa, cifrada y con acceso restringido. Procedimiento documentado de restauración y comprobaciones periódicas reales. Habilitar registros binarios de MariaDB para permitir recuperación más precisa que la última copia diaria. Implementación concreta en diseño técnico.
-
-### 6.9 Mantenimiento
+### 6.8 Mantenimiento
 
 - **Operativo:** funcionamiento normal.
 - **Solo lectura:** consultas permitidas, sin nuevas operaciones ni modificaciones del estado del universo por jugadores.
@@ -105,11 +92,11 @@ Incluir base de datos, archivos persistentes y configuración necesaria para rec
 
 Los viajes y actividades pasivas ya iniciadas conservan sus fechas de finalización. No iniciar nuevos combates; los jugadores no pueden sufrir ataques por no poder conectarse. Temporizadores Nul según reglas de desconexión aprobadas. Reconciliar operaciones pendientes al recuperar servicio. No detener el tiempo global en mantenimiento ordinario. La implementación debe distinguir reconciliación interna y acciones de usuario.
 
-### 6.10 Seguridad y abusos
+### 6.9 Seguridad y abusos
 
 Validación en backend, transacciones e idempotencia, restricciones contra saldos negativos ilegítimos, control de concurrencia, límites de frecuencia configurables por endpoint u operación, comprobación de propiedad y permisos, reloj del servidor, detección de patrones, seguridad de sesiones y auditoría administrativa. No bloquear automáticamente por actividad elevada: distinguir alerta sospechosa de infracción demostrada. No cambiar mecánicas legítimas aprobadas para prevenir hipotéticos abusos sin estudiar y acordar consecuencias.
 
-### 6.11 Estadísticas internas
+### 6.10 Estadísticas internas
 
 | Área | Indicadores |
 |---|---|
@@ -125,7 +112,7 @@ Validación en backend, transacciones e idempotencia, restricciones contra saldo
 
 La recopilación sirve para detectar desequilibrios reales, no modifica parámetros automáticamente. Los cambios serán deliberados, versionados y sujetos a reglas de publicación de catálogos. No confundir estadísticas internas con clasificaciones públicas.
 
-### 6.12 Entornos
+### 6.11 Entornos
 
 Desarrollo local, pruebas y producción, con bases de datos independientes. El entorno de pruebas permite generar personajes, recursos, créditos, sistemas y situaciones para simulaciones reproducibles de viajes, extracción, comercio y combate sin afectar al universo real. Código y esquema pueden compartirse. Topología, despliegue y versiones concretas se decidirán en la etapa técnica.
 

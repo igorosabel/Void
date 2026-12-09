@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.1.0 · 9 de diciembre de 2026  
-**Estado:** T01 aprobado (1/15 bloques); T02 pendiente de iniciar.  
+**Versión técnica:** 0.2.0 · 9 de diciembre de 2026  
+**Estado:** T01 y T02 aprobados (2/15 bloques); T03 siguiente.  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -18,7 +18,7 @@ El diseño funcional de v1 está aprobado (15/15 bloques incluidos; el bloque 09
 - Priorizar sencillez, integridad de datos, reproducibilidad y consumo mínimo en reposo. Ajustar los recursos a las necesidades reales del desarrollo, sin invertir anticipadamente en capacidad masiva.
 - Una vez completa v1, el usuario la publicará y monitorizará la carga real para decidir si ajustar intervalos, consultas, procesos o infraestructura.
 - Antes de publicar, comprobar seguridad, concurrencia, recuperación, funcionamiento de las mecánicas y una capacidad inicial razonable en un entorno controlado. Las pruebas masivas y la ampliación de infraestructura no son requisitos automáticos; se harán cuando estén justificadas. En particular, los intervalos largos de desarrollo se ajustarán para respetar la cadencia de combate de tres segundos al validar el comportamiento definitivo.
-- El diseño técnico se acuerda por bloques; después se documentan fases e hitos y se inicia la implementación. El usuario realiza los commits, pruebas en su infraestructura y publicaciones; el asistente prepara cambios y revisa resultados. No se ha iniciado código en T01.
+- El diseño técnico se acuerda por bloques; después se documentan fases e hitos y se inicia la implementación. El usuario realiza los commits, pruebas en su infraestructura y publicaciones; el asistente prepara cambios y revisa resultados. No se ha iniciado código en T01 ni T02.
 
 ## 3. Mapa de aplicaciones
 
@@ -27,15 +27,16 @@ El diseño funcional de v1 está aprobado (15/15 bloques incluidos; el bloque 09
 | Void | [igorosabel/Void](https://github.com/igorosabel/Void) | `https://void.osumi.es` | Juego Angular, PWA, documentación general |
 | ApiVoid | [igorosabel/ApiVoid](https://github.com/igorosabel/ApiVoid) | `https://apivoid.osumi.es` | Monolito modular PHP/OFW; API, lógica de juego, workers, WebSocket, tasks |
 | VoidAdmin | [igorosabel/VoidAdmin](https://github.com/igorosabel/VoidAdmin) | `https://voidadmin.osumi.es` | Administración Angular independiente |
+| Void UI | [osumionline/void-ui](https://github.com/osumionline/void-ui) | `https://voidui.osumi.dev` | Biblioteca Angular `@osumi/void-ui` y showcase independiente |
 
-VoidAdmin está creado, vacío y con certificado SSL configurado según el usuario. Cada aplicación tendrá despliegue independiente; inicialmente compartirán el servidor Debian/Plesk existente. Una base MariaDB por entorno, sin separación del universo por regiones. Frontends estáticos, sin SSR ni Node permanente para servirlos.
+VoidAdmin está creado, vacío y con certificado SSL configurado según el usuario. Void UI tiene repositorio público, plan de desarrollo incorporado y subdominio creado según el usuario. Cada aplicación tendrá despliegue independiente; inicialmente compartirán el servidor Debian/Plesk existente. Una base MariaDB por entorno, sin separación del universo por regiones. Frontends estáticos, sin SSR ni Node permanente para servirlos.
 
 ## 4. Decisiones transversales de T01
 
 - Backend único y autoritativo, organizado en dominios, servicios y motores de cálculo. Componentes HTTP ligeros. Reutilizar mecanismos nativos de OFW, ORM y SQL especializado cuando esté justificado.
 - Comenzar con OFW 9.12.1 como base acordada y migrar a OFW 10 tras su publicación y validación. Objetivo de compatibilidad sin cambios en la lógica de negocio; no dar por garantizada la compatibilidad hasta probarla.
 - REST para consultas y operaciones; WSS para eventos y presencia. Ambos son necesarios para considerar conectado al jugador. No hay modo de juego degradado solo REST.
-- Plugin WebSocket independiente `osumionline/plugin-websocket`, evolución prevista 1.1.0. Adaptador propio de ApiVoid para futura sustitución por el soporte nativo de OFW. Desarrollo externo en paralelo, sin bloquear el diseño del juego.
+- Plugin WebSocket independiente `osumionline/plugin-websocket`, 2.0.0 publicado, validado en PHP 8.5/8.6 y OFW 9.12.1 según informe aportado. Adaptador propio de ApiVoid para futura sustitución por el soporte nativo de OFW. Compatibilidad declarada con OFW 10 pendiente; no forzar Composer. Véase [informe](technical/websocket-v2.0.0.md).
 - Transactional Outbox en MariaDB, no Redis inicialmente. Presencia efectiva compartida y caducable; canales autorizados por el servidor; resincronización REST y eventos versionados.
 - Un Game Worker permanente independiente del servidor WebSocket, más tasks periódicas. Estado persistente, planificación por fechas, procesamiento bajo demanda donde sea válido, atomicidad, idempotencia y recuperación.
 - Intervalos iniciales de desarrollo: Game Worker 5 s; consumidor Outbox 5 s. Configuración separada por proceso y entorno, ambos modificables según necesidades. Un worker y un consumidor iniciales. Lotes iniciales de hasta 100 como punto de partida configurable, no benchmark.
@@ -45,13 +46,24 @@ VoidAdmin está creado, vacío y con certificado SSL configurado según el usuar
 
 Detalle normativo de T01: [technical/architecture.md](technical/architecture.md).
 
-## 5. Bloques técnicos
+## 5. Decisiones transversales de T02
+
+- PHP 8.6, OFW 9.12.1 → 10, plugin WebSocket ^2.0, PHPUnit ^13.4, Composer 2; MariaDB 12.3.3 (PDO/pdo_mysql, InnoDB, utf8mb4, UTC). Versiones iniciales, actualizar deliberadamente y validar.
+- Angular 22, TypeScript 6, Node 26 (26.15.0 instalado), npm, SCSS y CSS custom properties, standalone, zoneless, signals y RxJS. Tipado explícito incluso inferible y ESLint desde inicio; código inglés. Sin librerías de diseño externas; CDK auxiliar si aporta valor.
+- `@osumi/void-ui`, prefijos `vui-`, `Vui`, `--vui-`, MIT, publicación npm incremental desde 0.1.0; biblioteca genérica y showcase independiente, no requisito de llegar a 1.0.0. Ambos frontends consumidores. PWA solo juego inicialmente.
+- ngx-translate en ambos frontends con cambio de idioma en ejecución; JSON de UI, contenidos traducibles en DB, castellano inicial. OpenAPI desde primer endpoint y swagger-to-angular; futuro generador OFW cuando esté validado. WS contrato propio.
+- Esquema relacional con FK y restricciones, IDs numéricos (BIGINT serializado string), aritmética exacta económica, DATETIME(3) UTC candidato sujeto a prueba ORM. Migraciones SQL, seeds JSON, fixtures independientes; archivos gráficos persistentes fuera de rutas reemplazables, referencias en DB y URLs versionadas.
+- PHPUnit, Vitest, Playwright, integración MariaDB real, reloj/RNG controlados, simulaciones reproducibles y carga según necesidad. Lockfiles, CI por repo, versionado independiente, ramas simples y checklist de cierre de hito.
+
+Detalle normativo de T02: [technical/technologies.md](technical/technologies.md).
+
+## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
 |---|---|---|
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
-| T02 | Tecnologías, versiones y dependencias | Siguiente |
-| T03 | Modelo de datos y persistencia | Pendiente |
+| T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
+| T03 | Modelo de datos y persistencia | Siguiente |
 | T04 | Arquitectura del backend y API | Pendiente |
 | T05 | Motor del universo y generación procedural | Pendiente |
 | T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
@@ -65,14 +77,15 @@ Detalle normativo de T01: [technical/architecture.md](technical/architecture.md)
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
-El progreso por bloques (1/15, 6,7 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
+El progreso por bloques (2/15, 13,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
-## 6. Próximo punto de reanudación
+## 7. Próximo punto de reanudación
 
-T02. Concretar versiones base y política de actualización, PHP/OFW/Composer, MariaDB y dependencias del backend, Angular/TypeScript/Node y librerías de juego y administración, herramientas de pruebas, automatización y convenciones. Verificar versiones y compatibilidad real al decidirlas; no presuponer versiones exactas ni imponer librerías aún no aprobadas. El plugin se trata en su conversación independiente; comprobar release, pruebas y compatibilidad cuando el usuario comunique su publicación.
+T03. Diseñar modelo relacional por dominios, tomando el GDD y documentos especializados como fuente de reglas. Comenzar por convenciones, integridad, identidad y relaciones; después universo, naves/inventarios, economía, operaciones/combate, misiones/social y administración. La división es orientativa hasta aprobación. No inventar valores del bloque 16 pendiente ni iniciar SQL ejecutable o código antes de acordar el plan de implementación. Verificar posteriormente compatibilidad efectiva de toolchain, precisión ORM y OFW 10/plugin.
 
-## 7. Historial técnico
+## 8. Historial técnico
 
 | Versión | Fecha | Cambios |
 |---|---|---|
 | 0.1.0 | 2026-12-09 | T01 aprobado en cinco partes. Tres repositorios, monolito modular, REST+WSS con conectividad conjunta, migración OFW 9→10, plugin WebSocket, Outbox MariaDB, Game Worker, intervalos iniciales de 5 s, arquitectura mínima hasta v1 y crecimiento por mediciones. Inicio del TDD; sin cambios en reglas de juego. |
+| 0.2.0 | 2026-12-09 | T02 aprobado en cinco partes. PHP 8.6, plugin WebSocket 2.0.0, MariaDB 12.3.3, Angular 22, Node 26, SCSS, tipado explícito y ESLint, Void UI como cuarto repositorio, ngx-translate, OpenAPI y generación de clientes, convenciones de persistencia, testing y política de actualizaciones. T03 siguiente. |
