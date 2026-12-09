@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión del conjunto:** 0.32.1 · 8 de diciembre de 2026.
+**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.1.0 · 9 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -48,7 +48,13 @@
 
 [Ideas para futuras versiones](future-versions.md) — ampliaciones no comprometidas, incluido refinado/fabricación y organizaciones; evolución incremental según necesidades reales.
 
-**Siguiente bloque: 16 — Administración y equilibrio.** Diseño conceptual: 14/15 (93,3 %). 330 recursos publicados (325 WebP y 5 PNG), sin recortes pendientes; bloque 09 fuera de v1. Sonido y música para v2.
+[Administración y equilibrio — bloque 16](administration-balance.md) — aprobado; consolidación documental v0.33.0 parcial. Véase [cierre funcional](block-16-continuity.md).
+
+**Diseño funcional aprobado: 15/15 bloques (100 %).** El GDD maestro conserva v0.32.1 hasta completar la consolidación funcional. 330 recursos publicados (325 WebP y 5 PNG) según última auditoría, sin recortes pendientes; bloque 09 fuera de v1. Sonido y música para v2.
+
+## Diseño técnico
+
+[Technical Design Document (TDD) v0.1.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md). T01 aprobado; siguiente T02 — Tecnologías, versiones y dependencias. Desarrollo privado hasta publicar v1; sin código iniciado en T01.
 
 ## Civilizaciones
 

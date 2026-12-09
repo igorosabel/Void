@@ -1,8 +1,8 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 8 de diciembre de 2026 · GDD v0.32.1.
+**Punto de recuperación:** 9 de diciembre de 2026 · GDD v0.32.1 + cierre funcional v0.33.0 parcial · TDD v0.1.0.
 
-[Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md)
+[Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
 Este documento permite continuar el diseño sin depender de la disponibilidad del chat original. Complementa el GDD y sus documentos especializados; no sustituye sus reglas detalladas. Si se detecta una discrepancia o un acuerdo no documentado, consultar al usuario antes de cambiar reglas.
 
@@ -11,7 +11,9 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub están los 108 retratos WebP individuales. Bloques 11 y 12 también cerrados conceptual y gráficamente. Bloque 13 cerrado conceptualmente en cinco partes, sin nuevo arte. Bloque 14 cerrado conceptualmente en cuatro partes, sin nuevo arte. Bloque 15 cerrado conceptualmente en seis partes; fases gráficas A y B cerradas. 330 recursos gráficos aprobados y publicados: 325 WebP (307 anteriores y 18 cabeceras) y cinco PNG de identidad corporativa. Cero recortes pendientes. Equipo no bélico diferido hasta cerrar el catálogo. Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia. El bloque 09 queda fuera de v1.
 
 - Consultar primero [economy-trade.md](economy-trade.md), [inventory-storage.md](inventory-storage.md), [resources.md](resources.md), [ships-equipment.md](ships-equipment.md) y [GDD](void-universe-gdd.md). No redefinir reglas aprobadas.
-- Siguiente: bloque 16 — Administración y equilibrio. Consultar reglas fuente y [plan gráfico](interface-art.md), ya cerradas las fases A y B. Equipo no bélico tras cerrar catálogo; concretar parámetros pendientes, garantías de recuperación, gestión, moderación, auditoría y seguridad. No elegir stack ni iniciar código.
+- Bloque 16 y definición funcional aprobados (15/15). [Administración y equilibrio](administration-balance.md) y [cierre funcional](block-16-continuity.md) registran la consolidación v0.33.0 parcial; recuperar acuerdos exactos todavía no documentados sin inventar valores. Fase gráfica C independiente.
+- T01 aprobado en cinco partes: [arquitectura](technical/architecture.md). TDD v0.1.0. Tres repositorios (Void, ApiVoid, VoidAdmin); monolito modular, REST+WS con conectividad conjunta, OFW 9.12.1→10, plugin WebSocket en desarrollo independiente, Outbox MariaDB y Game Worker, ambos a 5 s inicialmente y configurables por entorno. Desarrollo privado hasta v1; dimensionar para autor y colaboradores puntuales, escalar según métricas tras publicación.
+- Siguiente: T02 — Tecnologías, versiones y dependencias, siguiendo el [TDD](technical-design.md). No iniciar código hasta acordar diseño técnico y planificación. El usuario realiza commits y publicaciones.
 - Los 50 vestigios conservan su revisión editorial independiente. No iniciar código hasta acordar diseño y planificación.
 
 ## 2. Fuentes de verdad y estado de bloques
@@ -33,9 +35,9 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 | 13 Interacción social | Cerrado conceptualmente. [Reglas](social.md) · [Ideas futuras](future-versions.md). |
 | 14 Progresión y objetivos | Cerrado conceptualmente; [reglas](progression.md) · [42 logros](achievement-catalog.md). |
 | 15 Interfaz y experiencia de usuario | Cerrado conceptualmente; [interfaz](interface-ux.md), [arte A/B publicado; C pendiente](interface-art.md). |
-| 16 Administración y equilibrio | Pendiente. |
+| 16 Administración y equilibrio | Aprobado; [documentación parcial](administration-balance.md) · [cierre](block-16-continuity.md). |
 
-14 de los 15 bloques del alcance de v1 cerrados conceptualmente; 93,3 % por número de bloques, no por esfuerzo de desarrollo. Después del diseño conceptual: diseño funcional, visual, planificación de MVP/hitos, técnico y desarrollo, sin iniciar código hasta acordar diseño y planificación.
+15 de los 15 bloques funcionales de v1 aprobados; 100 % por número de bloques, no por esfuerzo de desarrollo ni por consolidación documental. Diseño técnico: 1/15 bloques aprobados (T01, 6,7 %). Próximo T02. El historial anterior de esta guía conserva sus estados históricos.
 
 ## 3. Recordatorio de reglas fundamentales
 
