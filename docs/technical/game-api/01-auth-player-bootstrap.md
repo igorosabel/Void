@@ -1,0 +1,91 @@
+# T04.5.1 — Autenticación, personaje e inicialización
+
+**TDD v0.7.0 · Aprobada · 30 endpoints.** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
+
+## 1. Catálogo de contratos
+
+Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivados del nombre de la acción (excepto consultas sin parámetros); parámetros públicos indicados a continuación. Login y sesión comparten representación de cuenta/sesión; credencial y duración pendientes T11. En toda mutación comprobar autorización vigente.
+
+| # | Método y ruta | Componente | Servicio | Acceso / protección | Entrada pública | HTTP / data |
+|---:|---|---|---|---|---|---|
+| 1 | GET `/public/status` | GetPublicStatusComponent | SystemService | PUB/N | — | 200 GameServiceState público |
+| 2 | GET `/public/languages` | GetLanguagesComponent | LanguageService | PUB/N | — | 200 LanguageSummary[] |
+| 3 | POST `/auth/register` | RegisterComponent | AccountService | PUB/N | email, password | 202 status accepted |
+| 4 | POST `/auth/email/verify` | VerifyEmailComponent | AccountTokenService | PUB/N | token | 200 emailVerified |
+| 5 | POST `/auth/email/resend-verification` | ResendVerificationComponent | AccountTokenService | PUB/N | email | 202 accepted |
+| 6 | POST `/auth/login` | LoginComponent | AuthenticationService | PUB/N | email, password | 200 SessionState |
+| 7 | GET `/auth/session` | GetSessionComponent | AccountSessionService | AUTH/N | — | 200 SessionState |
+| 8 | POST `/auth/logout` | LogoutComponent | AccountSessionService | AUTH/N | — | 204 |
+| 9 | POST `/auth/password/reset-request` | RequestPasswordResetComponent | AccountTokenService | PUB/N | email | 202 accepted |
+| 10 | POST `/auth/password/reset` | ResetPasswordComponent | AccountService | PUB/N | token, newPassword | 204 |
+| 11 | POST `/auth/password/change` | ChangePasswordComponent | AccountService | AUTH/N | currentPassword, newPassword | 204 |
+| 12 | POST `/auth/email/change-request` | RequestEmailChangeComponent | AccountTokenService | AUTH/N | newEmail, currentPassword | 202 accepted |
+| 13 | POST `/auth/email/change` | ChangeEmailComponent | AccountService | AUTH/N | token | 200 AccountSummary actualizado |
+| 14 | GET `/auth/sessions` | GetSessionsComponent | AccountSessionService | AUTH/N | — | 200 SessionSummary[] |
+| 15 | DELETE `/auth/sessions/:sessionId` | RevokeSessionComponent | AccountSessionService | AUTH/N | sessionId BIGINT path | 204 |
+| 16 | GET `/game/onboarding/races` | GetPlayableRacesComponent | RaceService | AUTH verificada/N | — | 200 PlayableRaceSummary[] |
+| 17 | GET `/game/onboarding/races/:raceId` | GetPlayableRaceComponent | RaceService | AUTH verificada/N | raceId INT path | 200 PlayableRaceDetail |
+| 18 | GET `/game/onboarding/name-availability` | CheckPlayerNameComponent | PlayerService | AUTH verificada/N | name query | 200 name, available |
+| 19 | POST `/game/player` | CreatePlayerComponent | PlayerCreationService | AUTH verificada + normal/I | raceId, avatarId INT, name | 201 player, nextStep |
+| 20 | GET `/game/player` | GetOwnPlayerComponent | PlayerService | GAME/N | — | 200 PlayerIdentity |
+| 21 | PUT `/game/player/name` | ChangePlayerNameComponent | PlayerService | WRITE/I/R; excepción correctiva | name, expectedRevision | 200 id, name, revision |
+| 22 | PUT `/game/player/avatar` | ChangePlayerAvatarComponent | PlayerService | WRITE/R | avatarId, expectedRevision | 200 identidad actualizada |
+| 23 | GET `/game/player/preferences` | GetPlayerPreferencesComponent | PlayerPreferenceService | GAME/N | — | 200 PlayerPreferences |
+| 24 | PUT `/game/player/preferences` | UpdatePlayerPreferencesComponent | PlayerPreferenceService | WRITE/R | preferencias completas, expectedRevision | 200 PlayerPreferences |
+| 25 | GET `/game/player/reputations` | GetPlayerReputationsComponent | ReputationService | GAME/N | — | 200 PlayerReputation[] |
+| 26 | POST `/game/connections/prepare` | PrepareConnectionComponent | PresenceService | ACCESS/N | protocolo pendiente T07 | 200 ConnectionPreparation |
+| 27 | POST `/game/connections/:connectionId/confirm` | ConfirmConnectionComponent | PresenceService | ACCESS/N | connectionId UUID path; prueba de vinculación T07 | 200 connectionId, connected, connectionEpoch |
+| 28 | DELETE `/game/connections/:connectionId` | CloseConnectionComponent | PresenceService | AUTH propietaria/N | connectionId UUID path | 204 |
+| 29 | GET `/game/bootstrap` | GetGameBootstrapComponent | GameBootstrapService | GAME/N | — | 200 GameBootstrapResponse |
+| 30 | GET `/game/announcements` | GetGameAnnouncementsComponent | AnnouncementService | GAME/N | — | 200 GameAnnouncement[] vigentes |
+
+## 2. Estado público, identidad y sesiones
+
+`GameServiceState` público: mode, message nullable, gameVersion, apiVersion, registrationEnabled (configurable; no nueva tabla, registro de parámetros). No indicadores internos, jugadores, sistemas ni incidencias. Idiomas activos id, code, name, nativeName, isDefault; castellano inicialmente. La página puede mostrar mantenimiento sin sesión. Registro deshabilitable antes de v1; no obstaculiza consulta pública ni procedimientos técnicos permitidos.
+
+Registro con correo/contraseña, cuenta pendiente de verificación, token de un solo uso, correo después de commit. Respuesta genérica 202 para evitar enumeración; no cambiar cuenta ni contraseña existente. Reenvío y reset-request genéricos, límites T11. Token verificación no abre sesión ni crea personaje. Finalidad, vigencia, uso único y revocación verificadas atómicamente. No persistir respuestas de idempotencia ordinaria para estos endpoints; correo único y tokens/límites específicos. Reset o cambio de contraseña revoca todas las sesiones, exige login nuevo (aprobado, detalle T11). Cambio de correo conserva anterior hasta confirmar, exige contraseña actual al solicitar, token ligado a cuenta y correo de destino, revalidar unicidad al confirmar. Añadir `account_tokens.target_email` VARCHAR(254) NULL, obligatorio para email_change_verification, no aceptarlo libremente al consumir. Política de normalización, retención y revocación de otros tokens T11. No devolver hashes o secretos.
+
+Login verifica credenciales, cuenta, verificación y sanciones; revelar EMAIL_VERIFICATION_REQUIRED solo tras comprobación segura. No juego ordinario si suspendido. SessionState: account{id,email,emailVerified}, session{id string,expiresAt}, player identidad resumida o null, nextStep `create_character`, `rename_required`, `connect_game`. Identificador sesión no es credencial. Entrega de credencial, caducidades, refresh si procede, contraseña y recuperación de suspensiones antes de personaje pendientes T11; no inventar JWT/cookie. GET session recupera sin crear sesión. Logout solo revoca sesión actual y sus conexiones, no otras; 401 en reintento de logout tras revocar equivale a ausencia de sesión. GET sessions lista id, deviceDescription orientativa por agente, createdAt,lastUsedAt,expiresAt,isCurrent; DELETE solo propia. No tabla de dispositivos. Revocar invalida conexiones y presencia según agregado, negociación directa/Nul conforme reglas; no cancela viajes, extracción, construcción o combate iniciado. Borrado/anonimización de cuenta pendiente T11.
+
+## 3. Creación de personaje y dotación
+
+Flujo: registro → verificar → login → elegir raza/nombre/avatar si no existe → crear → conectar → bootstrap. Cuenta autenticada no es presencia. Seis razas activas jugables, Nul excluida. PlayableRaceSummary: id,code,name,shortDescription,emblemUrl,coverUrl,primaryColor,secondaryColor,revision. Detail: historia pública sin spoilers, ventajas/desventajas administrables, sistema/planeta natal, diplomacia y avatares de la raza (seis iniciales), dotación. No revelar coordenadas/cartografía de otros sistemas ni vestigios. Nombre válido pero ocupado devuelve 200 available false; formato inválido 422. Consulta no reserva nombre; unicidad de name_normalized decide bajo concurrencia. Validación Unicode definitiva T11 (regex de maqueta no normativa). Crear solo en normal, cuenta verificada, sin personaje, raza activa y avatar compatible. Elección irreversible tras commit.
+
+Una transacción PlayerCreationService: identidad, preferencias (es, toasts y ranking activos), seis reputaciones personales a cero, 5000 cr emisión inicial mediante WalletService, nave multipropósito propia raza con diez piezas I universales y depósitos llenos, hangar I 1 plaza/200 almacén, bodega y almacén vacíos, ubicación natal/conocimiento inicial, estadísticas, colecciones y misiones iniciación según reglas. No contar dotación como compra/ingreso comercial. Rollback completo si cualquier paso falla. UNIQUE account_id y nombre normalizado, clave I: nunca duplicar dotación. Respuesta player{id,name,raceId,avatarId,revision}, nextStep connect_game; no devolver bootstrap aún.
+
+## 4. Perfil, preferencias y reputación
+
+PlayerIdentity propia: id,name,race{id,code,name},avatar{id,imageUrl},createdAt,featuredAchievement nullable,revision. Nombre editable gratis, historial de nombres y Outbox atómicos; cambio obligatorio permitido por flujo correctivo sin conexión previa solo si existe sanción rename_required y no suspensión impeditiva; no habilita otras acciones. Avatar únicamente de su raza; no aceptar raceId en modificación. Eventos identidad solo a autorizados. Preferencias PUT sustituye representación completa: languageId, reducedMotion, largeText, showToasts, rankingEnabled, featuredAchievementId nullable, expectedRevision. Defaults false,false,true,true, logro null; añadir revision BIGINT NOT NULL inicial 1 a player_preferences. Logro propio concedido vigente. Exclusión rankings inmediata; reentrada siguiente ciclo. Menú, zoom y disposición locales a dispositivo. Revisión evita sobrescrituras; R implica recuperar estado ante pérdida de respuesta.
+
+Reputación: seis relaciones, raceId, raceCode, diplomaticRelation, reputationLevel, revision según proyección; no valores personales ni afinidad/puntuación numérica. Inicial personal 0; afinidad propia/aliada +20, enemiga −20, neutral 0, todas inicialmente neutral por intervalo efectivo −20..20. Distinción relación estructural vs reputación efectiva.
+
+## 5. Conexión y bootstrap
+
+Prepare: websocketUrl wss://apivoid.osumi.es/ws, connectionId UUID y mecanismo de autenticación pendiente. No crear fila player_connections con server_instance_uuid desconocido; registro materializado al vincular instancia servidor. Confirm valida sesión y ambos transportes, no confiar en websocketConnected del cliente. connectionEpoch string; tiempos y pruebas T07/T11. Cierre por propietario, 204, sin revocar sesión; cierre de pestaña es mejor esfuerzo, vencimientos autoritativos. No REST-only.
+
+Bootstrap: GameBootstrapService reconcilia actividades vencidas mediante resolutor compartido, lectura breve consistente posterior (aislamiento T06), no transacción abierta durante envío. Buffer WS antes de pedir bootstrap, aplicar snapshot y acontecimientos no reflejados, revisiones y resincronización T07; habilitar interacción después. No ruta Angular devuelta. UI decide terminal Sistema, tránsito, combate, rescate, bienvenida o hangar si sin activa.
+
+| Bloque data | Contenido |
+|---|---|
+| player | identidad propia |
+| preferences | PlayerPreferences |
+| activeShip | resumen nave, casco, combustible, prestaciones; null tras venta activa |
+| wallet | balance,reservedCredits,availableCredits,revision |
+| location | systemId,systemName,systemCode,bodyId/bodyName nullable, isInTransit, revision |
+| activeOperation | OperationSummary o null |
+| combat, nulEncounter | estado autorizado o null |
+| reputations | seis relaciones |
+| unread | privateMessages,notifications string, friendRequests number |
+| service | modo, mensaje, revision y comunicados vigentes |
+
+Incluir revisiones e instante de referencia de magnitudes variables (escudo). No cantidad reservada de extracción ni cifras que la permitan deducir. Bajo demanda: mapa conocido, sistema completo, catálogos, historial económico/operaciones, conversaciones y avisos, turnos completos, logros y vestigios. Comunicados `id,type,severity,title,body,startsAt,expiresAt,revision`, vigentes; no duplicarlos en player_notifications ni contarlos como no leídos. Durante mantenimiento, status público informa indisponibilidad.
+
+## 6. Errores candidatos y pruebas
+
+401 INVALID_CREDENTIALS, SESSION_EXPIRED, SESSION_REVOKED; 400 INVALID_OR_EXPIRED_TOKEN; 403 EMAIL_VERIFICATION_REQUIRED, REGISTRATION_DISABLED, PLAYER_REQUIRED, PLAYER_RENAME_REQUIRED, PLAYER_SUSPENDED; 409 PLAYER_ALREADY_EXISTS, PLAYER_NAME_UNAVAILABLE, GAME_CONNECTION_REQUIRED, REVISION_CONFLICT, SERVICE_READ_ONLY; 422 PLAYER_NAME_INVALID, RACE_NOT_PLAYABLE, AVATAR_NOT_AVAILABLE, ACHIEVEMENT_NOT_AVAILABLE; 503 SERVICE_MAINTENANCE. Errores genéricos públicos sin ACCOUNT_NOT_FOUND. Aplicar 404/no revelación a sesiones ajenas. Comunes T04.4.
+
+Pruebas: registro correo simultáneo, token dos usos, correo sin verificar, token admin rechazado, doble alta y nombre simultáneo, avatar ajeno, rollback dotación al fallar inventario, replay sin doble emisión, raceId adicional inválido, preferencias concurrentes, revocación remota y presencia agregado, recuperación sesión sin WS, bootstrap combate/reconciliación vencida/sin activa, suspensión socket abierto. MariaDB real para concurrencia/atomicidad. Política correo, transporte, nombre Unicode y seguridad pendiente T11.
+
+## 7. Organización
+
+Routes/Public.php, Auth.php, GamePlayer.php, GameConnection.php; servicios Auth, Player, Race, Catalog, Realtime, System, inyección acordada. Esquemas candidatos AccountSummary, SessionSummary, PlayerIdentity, PlayerPreferences, PlayableRaceSummary/Detail, RaceAvatarSummary, PlayerReputation, GameServiceState, GameAnnouncement, GameBootstrapResponse. No cambios de repo ni implementación.

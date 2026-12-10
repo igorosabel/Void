@@ -101,3 +101,7 @@ Persistente: universo materializado, propiedad, conocimiento, estadísticas, log
 ## 8. Verificación pendiente de implementación
 
 Probar MariaDB real: PK y timestamps, comentarios, FK simples/compuestas, tipo/unsigned, CHECK, NULL, claves generadas y collation, round-trip BIGINT/DECIMAL/DATETIME(3)/JSON/DOUBLE, transacciones multi-servicio, propiedad, leases, deduplicación, migraciones y datos iniciales. OFW 9.12.1 validación estática confirma OPK y exactamente un OCreatedAt y OUpdatedAt; save() usa segundos. Revisar OFW10 antes de elegir adaptador; véase sugerencias. No confundir revisión de diccionario con DDL probado. Pruebas T06/T11/T13, rendimiento T12. Recuperar parámetros pendientes bloque16 antes de sembrar catálogos o certificar equilibrio.
+
+## Integración T04.5.1–3
+
+Token de cambio de correo vinculado al target_email y cuenta, verificar unicidad al consumir; revision de preferencias aumenta en toda modificación. Revisiones e identidad de ruta/selección no se confunden con revisión de nave. Sustitución de equipo atómica con destino pieza retirada, revisar todos los inventarios y depósitos bajo bloqueo; transferencias all no parciales; reservas de extracción no se exponen ni por inferencia. Ver [catálogo](game-api.md).

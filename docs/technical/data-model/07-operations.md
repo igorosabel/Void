@@ -447,3 +447,7 @@ Pruebas obligatorias con reloj controlado: dos dispositivos inician a la vez; de
 ## Inventario de tablas
 
 **18 tablas**: `operations`, `operation_participants`, `player_active_operations`, `operation_attempts`, `idempotency_requests`, `player_locations`, `player_saved_routes`, `player_saved_route_steps`, `interstellar_travels`, `interstellar_travel_steps`, `internal_travels`, `ship_fuel_reservations`, `ship_fuel_movements`, `exploration_operations`, `extraction_operations`, `repair_operations`, `emergency_recharge_operations`, `rescue_operations`.
+
+## Integración T04.5.2
+
+Viaje interno: recalcular al iniciar, respetar máximos explícitos de combustible/duración aceptados y revisiones; no igualdad exacta de distancia móvil ni tolerancia oculta. Rutas guardadas requieren identidad y revisión al sustituir/eliminar; no automatizar viajes. GET active/detail y POST cancel son contratos comunes, no endpoint complete; vencimiento gana cancelación. Escáner desde cualquier ubicación estacionaria (entrada/cuerpo) con nave y disponibilidad. Rescate ordinario sigue pendiente de política. Véase [catálogo](../game-api/02-universe-navigation.md).

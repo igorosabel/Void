@@ -330,7 +330,7 @@ Nombre automático `S-132#-87` (reservar patrón); cuerpos `S-132#-87 I`, `II`, 
 
 Detectado: señal/coordenadas/conexiones reveladas, no afiliación/peligrosidad/cuerpos. Cartografiado: nombre, afiliación y clasificación compartidos cuando autorizados, no cuerpos. Visitado: estrellas y cuerpos con características físicas/visuales, no recursos/instalaciones hasta exploración personal. Mapas fusionan sistemas/conexiones y nivel cartográfico autorizado, no visitas personales ni derechos, cuerpos, datos comerciales, ni actualizaciones futuras del vendedor; nombre vigente de objetos conocidos. Premios globales únicos 2.000–4.000 cr sistema, 500–1.000 planeta, 200–500 luna, según GDD y revisión de equilibrio. Primer descubridor/explorador en entidad; libro económico registra premio. No guardar filas de desconocidos.
 
-Pendientes: coordenadas natales/entrada, alcance escáner, unidades ambientales, pesos de luna, compatibilidad del generador, orden transaccional, validación ORM. No fijar nuevos parámetros por inferencia.
+T04.5.2: escáner gratuito instantáneo desde punto de entrada, planeta o luna, nave activa y personaje disponible; solo desde ubicación real, nunca remotamente. Conocimiento por niveles, filtros sobre datos autorizados y semilla visual separada. Pendientes: coordenadas natales/entrada, unidades ambientales, pesos de luna, compatibilidad del generador, orden transaccional, validación ORM. No fijar nuevos parámetros por inferencia.
 
 ## Inventario de tablas
 

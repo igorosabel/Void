@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.6.0 · 10 de diciembre de 2026  
-**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12, 206 tablas). T04 en curso: 4/7 partes aprobadas; siguiente T04.5 — Catálogo de endpoints del juego.  
+**Versión técnica:** 0.7.0 · 10 de diciembre de 2026  
+**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12, 206 tablas). T04 en curso: 4/7 partes aprobadas; T04.5.1–3 aprobadas (84 endpoints); siguiente T04.5.4 — Recursos, extracción, economía y comercio.  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -71,11 +71,11 @@ Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas co
 | 2 | [Servicios, motores y persistencia](technical/backend-services.md) | Aprobada |
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
-| 5 | Catálogo de endpoints del juego | Siguiente |
+| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | En curso: 3/9 aprobadas, 84 endpoints |
 | 6 | Catálogo de endpoints administrativos | Pendiente |
 | 7 | OpenAPI, clientes e integración final | Pendiente |
 
-24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Quince middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial, clientes separados con swagger-to-angular. 206 tablas y 111 reglas previas conservadas; 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
+24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Quince middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial, clientes separados con swagger-to-angular. 206 tablas; 2094 columnas y 113 reglas (111 anteriores, INV-04 completada, INV-07/08 nuevas); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
 
 ## 6. Bloques técnicos
 
@@ -84,7 +84,7 @@ Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas co
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
 | T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 206 tablas |
-| T04 | Arquitectura del backend y API | En curso: 4/7 aprobadas (57,1 %) |
+| T04 | Arquitectura del backend y API | En curso: 4/7 aprobadas (57,1 %); T04.5 3/9 |
 | T05 | Motor del universo y generación procedural | Pendiente |
 | T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
 | T07 | Comunicación en tiempo real | Pendiente |
@@ -101,7 +101,7 @@ El progreso por bloques (3/15, 20 %) no representa esfuerzo de programación ni 
 
 ## 7. Próximo punto de reanudación
 
-T04.5 — Catálogo de endpoints del juego. Aplicar las convenciones aprobadas T04.1–4 y consultar GDD, modelo y fórmulas; después T04.6 administración y T04.7 OpenAPI/clientes. No inventar reglas ni declarar contratos completos antes de discutirlos. No iniciar código antes del plan de implementación; conservar pendientes de equilibrio, pruebas ORM y propuesta OFW independiente.
+T04.5.4 — Recursos, extracción, economía y comercio. Consultar [catálogo aprobado](technical/game-api.md), economy-trade.md, resources.md, installations.md y fórmulas. Aplicar las convenciones aprobadas T04.1–4 y consultar GDD, modelo y fórmulas; después T04.6 administración y T04.7 OpenAPI/clientes. No inventar reglas ni declarar contratos completos antes de discutirlos. No iniciar código antes del plan de implementación; conservar pendientes de equilibrio, pruebas ORM y propuesta OFW independiente.
 
 ## 8. Historial técnico
 
@@ -113,3 +113,4 @@ T04.5 — Catálogo de endpoints del juego. Aplicar las convenciones aprobadas T
 | 0.4.0 | 2026-12-10 | Segundo checkpoint T03: partes 1–10 aprobadas, 174 tablas y 1728 columnas, 67 tablas nuevas de combate, instalaciones, NPC/misiones/progresión; reconocimiento destacado, integración de relaciones y catálogo central de fórmulas. Siguiente parte 11 — Social y comunicaciones. Sin cambio GDD ni implementación. |
 | 0.5.0 | 2026-12-10 | Cierre T03: 206 tablas, 2092 columnas de diseño, 111 reglas de cálculo; social/administración, integridad, migraciones, ubicación compartida y sugerencias OFW. Siguiente T04. Sin código ni DDL ejecutado. |
 | 0.6.0 | 2026-12-10 | Checkpoint T04.1–4 aprobadas, estructura, DI, servicios, transacciones, HTTP, DTO, serialización y errores; 14 sugerencias OFW; TINYINT(1) para booleanos. T04.5 siguiente. Sin código ni DDL ejecutado. |
+| 0.7.0 | 2026-12-10 | T04.5.1–3 aprobadas: 84 endpoints, dos columnas de identidad, 113 reglas de cálculo, INV-04 repostaje entero, máximos de viaje interno y escáner estacionario. T04.5.4 siguiente. Sin código ni DDL ejecutado. |

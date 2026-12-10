@@ -1,6 +1,6 @@
 # Void Universe — Catálogo de fórmulas y reglas de cálculo
 
-**TDD v0.5.0 · 10 de diciembre de 2026 · Segunda edición (T03 completo).**
+**TDD v0.7.0 · 10 de diciembre de 2026 · Tercera edición (T03 y T04.5.1–3). 113 reglas.**
 
 [Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
 
@@ -35,7 +35,7 @@ Fuente: [navegación](../time-actions-navigation.md), [T03.7](data-model/07-oper
 | ID | Estado | Cálculo / variables | Ejemplo y restricciones |
 |---|---|---|---|
 | NAV-01 | A | d_salto=Σ distancias de conexiones (al), t=d/v (s), combustible=d×consumo_unitario | 10 al/0,5 al/s=20 s; 3 tramos 15+22+18=55 al, a 0,2 al/s 275 s, 0,5 u/al →27,5 u (valores de ejemplo). Hasta 3 enlaces, intermedios visitados personalmente, única acción indivisible, sin llegadas intermedias. |
-| NAV-02 | A | d_interno=sqrt((x_dest−x_orig)²+(y_dest−y_orig)²) UA a fecha inicial; t=d/v, combustible=d×c | Δx=3 UA, Δy=4 UA →5 UA, v=0,1 UA/s →50 s, c=2 u/UA→10 u (ejemplo). Destino se mueve pero fecha y coste quedan fijados. No interceptación física. |
+| NAV-02 | A | d_interno=sqrt((x_dest−x_orig)²+(y_dest−y_orig)²) UA a fecha inicial; t=d/v, combustible=d×c | Δx=3 UA, Δy=4 UA →5 UA, v=0,1 UA/s →50 s, c=2 u/UA→10 u (ejemplo). Destino se mueve pero fecha y coste quedan fijados. No interceptación física. T04.5.2: iniciar solo si consumo y duración recalculados no superan máximos aceptados y demás precondiciones; 9,8u/49s ≤10u/50s válido, 10,2u/51s requiere nueva confirmación. |
 | NAV-03 | A/D | Duración en ms = t_s×1000 antes de cuantizar; vencimiento = inicio+duración; progreso=clamp((ahora−inicio)/duración,0,1) | Inicio 10:00 y duración 180000ms, vence 10:03; resolución 10:03:02.150 no suma tiempo ni autoriza resultado anticipado. UI espera confirmación; duración mínima y redondeos pendientes, no viajes de coste cero por redondeo. Cancelación solo antes de vencimiento, empate gana finalización. |
 | NAV-04 | A | Veltrio disponible = cantidad depósito−reservas activas; Astralio análogo | Viajes consumen al inicio (irrevocables); huida reserva, consume éxito. 12−3=9 u disponibles. No convertir depósitos en mercancía. |
 | NAV-05 | A | Exploración t=clamp(radio_km/tasa_km_s,t_min,t_max) | Referencia orientativa tasa100, min5 s max180 s: Tierra6371→63,71 s, Luna1737→17,37 s, Júpiter69911→180 s. Parámetros no definitivos. Gratuita, solo entrega final. |
@@ -92,9 +92,11 @@ Fuente: [inventarios](../inventory-storage.md), [T03.5](data-model/05-inventory.
 | INV-01 | A | Ocupación O=Σ(q_i×espacio_i)+Σ carga misión activa; libre=max(0,C−O−R_capacidad) | 50 minerales+2 motores pulso×18+10 misión=96; C=100, R=3→1 libre. Mercancía reservada sigue ocupando, no restarla de O. No equipo instalado/depósitos en carga. |
 | INV-02 | A | Mercancía disponible=q−Σ reservas de ítem vigentes | 50−20=30 vendible. Reservas de comercio directo, construcción y demás se consumen/liberan en transacción. |
 | INV-03 | A/D | Recuperación ordenada: q_rec=min(q_ofrecida,floor(libre/u)); libre'=libre−q_rec×u; q_perdida=q_ofrecida−q_rec | Espacio35; hierro25 ocupa25; oro6 ocupa6; blindaje30 no cabe, omitir; oxígeno15 recupera4, pierde11. No elegir manualmente ni perder piezas que quepan después. Venta nave y botín según sus reglas. |
-| INV-04 | A/P | Repostaje desde reserva: limitar por cantidad de reserva disponible y capacidad libre del depósito; convertir unidades conforme reglas de combustible | No vaciar depósitos a mercancía; servicio presencial disponible; redondeo/conversión de cantidades fraccionales con reservas comerciales enteras pendiente. |
+| INV-04 | A | Repostaje desde mercancía entera Q=min(Q_disponible,max(0,floor(C−F_actual))); F_final=F_actual+Q; reserva_final=Q_total−Q | C100, F87,650000, reserva20 disponible→12 unidades, F99,650000 y reserva8. Sin desperdiciar fracciones; si hueco<1 no hay transferencia. No vaciar depósitos; disponible y presencia según contexto. Precisión de abastecimiento comercial directo y emergencia pendiente T04.5.4. |
 | INV-05 | A | Cambio voluntario capacidad: permitir solo si O+R≤C_nueva; reducción administrativa conserva contenido/compromisos, libre=max(0,C_nueva−O−R) | O=110, R=10, C_nueva=100: módulo voluntario rechazado; admin puede aplicar preservando excedente, bloqueando nuevas entradas, permite retirar. |
 | INV-06 | A | Carga especial transporte = cantidad de misión×1 unidad de capacidad | 40 u ocupa40; no mercancía intercambiable; desaparición por entrega/abandono/caducidad/derrota libera capacidad, sin venta. |
+| INV-07 | A/D | Sustitución: O_final=O_inicial+ΣΔO por inventario; O_final+R≤C_final para capacidad reducida voluntariamente o entradas nuevas | O180 incluye módulo nuevo25; instalar −25, conservar viejo en misma bodega +25→180; si otro destino→155. Con C200 y R0, ambos caben; verificar todos los inventarios y depósitos. INV-05 conserva exceso administrativo; política de sustitución en excedente pendiente. |
+| INV-08 | A/D | Máximo transferible=min(q_disponible,floor(espacio_libre/u)), u>0 | 12 blindajes, 2 reservados, libre75, u30→2 piezas, quedan15 de espacio. Para lote verificar suma; all íntegro, sin transferir carga especial ni comprometida. |
 
 Ocupación: recursos/combustible de reserva 1; escudo5, extractor gas8, mineral10, depósito Veltrio12, Astralio14, arma16, pulso18, hiper20, almacenamiento25, blindaje30 por pieza sin instalar. Transferencias respetan capacidad y disponibilidad, no acceso remoto ni propiedad ajena. No permitir balance negativo por doble gasto.
 

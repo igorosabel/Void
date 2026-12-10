@@ -64,7 +64,7 @@ Por cada conexión adicional: 85 % de destino nuevo y 15 % de destino existente.
 
 ### 3.1. Escaneo y primera llegada (confirmado)
 
-- Escanear es gratuito e instantáneo. Al escanear se determinan las conexiones todavía no establecidas, respetando cualquier reserva o conexión previa. La conexión de llegada cuenta en el total. Los destinos quedan fijados y son comunes a todos los jugadores; repetir el escaneo no vuelve a sortearlos.
+- Escanear es gratuito e instantáneo. T04.5.2: puede utilizarse desde el punto de entrada, planeta o luna del sistema actual con nave activa y personaje disponible; no en tránsito, extracción, exploración, combate o rescate. Al escanear se determinan las conexiones todavía no establecidas, respetando cualquier reserva o conexión previa. La conexión de llegada cuenta en el total. Los destinos quedan fijados y son comunes a todos los jugadores; repetir el escaneo no vuelve a sortearlos.
 - El escáner revela las coordenadas y distancia de los destinos desconocidos conectados. No revela su civilización, tipo (incluidos Nul y santuario), planetas, lunas ni recursos. Esta información se obtiene visitando el sistema o mediante información cartográfica compartida, en función de su contenido.
 - Si el destino es nuevo, se reserva una posición válida y su conexión, sin materializar el sistema completo. Una señal reservada no es un sistema descubierto. Se aplica la separación mínima también a las reservas y se impiden duplicidades.
 - Al completarse la primera llegada se genera el sistema completo y sus características, se registra el descubridor y se entrega la recompensa. Si otro jugador ya lo descubrió, se recupera el mismo sistema, se incorpora su conocimiento al mapa personal y no se repite la recompensa.

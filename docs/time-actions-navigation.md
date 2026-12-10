@@ -30,7 +30,7 @@ La interfaz conservará una barra global de acción visible independientemente d
 
 - Se mantienen las coordenadas galácticas, conexiones y reglas de descubrimiento del [bloque 02](universe.md). Distancia en años luz (al), velocidad interestelar en al/s; duración de salto básico `t = d / v`.
 - Al llegar a un sistema la nave queda en un punto general de entrada, no en un planeta ni luna elegidos automáticamente. Desde allí puede consultar el sistema, usar el escáner gratuito e instantáneo o iniciar un viaje permitido.
-- El punto de entrada debe tener una ubicación definida para calcular desplazamientos internos; sus coordenadas y relación con el centro orbital están pendientes. Se permite iniciar un salto interestelar directamente desde cualquier planeta o luna sin regresar al punto de entrada. El alcance del escáner desde otras ubicaciones queda por concretar.
+- El punto de entrada debe tener una ubicación definida para calcular desplazamientos internos; sus coordenadas y relación con el centro orbital están pendientes. Se permite iniciar un salto interestelar directamente desde cualquier planeta o luna sin regresar al punto de entrada. T04.5.2 aprueba el escáner desde cualquier ubicación estacionaria del sistema (entrada, planeta o luna), con nave activa y estando disponible.
 - Las rutas y saltos múltiples se rigen por el apartado 9.
 
 ### 3.2. Interna
@@ -170,4 +170,4 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 
 ## Integración de interfaz (bloque 15)
 
-[Interfaz y experiencia](interface-ux.md) concreta terminales Universo/Sistema, estados del mapa, controles y listados alternativos, rutas, confirmaciones, ficha de cuerpo y extracción, barras y alertas globales. La escala visual no fija distancias; los radios orbitales persistentes permiten variación no homogénea. No nuevas mecánicas ni cambios de temporizadores; alcance del escáner, punto de entrada y rescate ordinario pendientes.
+[Interfaz y experiencia](interface-ux.md) concreta terminales Universo/Sistema, estados del mapa, controles y listados alternativos, rutas, confirmaciones, ficha de cuerpo y extracción, barras y alertas globales. La escala visual no fija distancias; los radios orbitales persistentes permiten variación no homogénea. No nuevas mecánicas ni cambios de temporizadores; punto de entrada y rescate ordinario pendientes; alcance del escáner cerrado en T04.5.2. Para confirmar un viaje interno, el servidor recalcula al iniciar y respeta los máximos explícitos de consumo y duración aceptados; no tolerancias ocultas. Véase [contratos](technical/game-api/02-universe-navigation.md).

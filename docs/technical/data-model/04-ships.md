@@ -384,7 +384,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- PK/FK player_ships; never (default), shield_empty, hull_threshold, immediate; umbral 10–90 % (pasos 5 en maqueta). Solo aplica según motor de combate.
+- PK/FK player_ships; never (default), shield_empty, hull_threshold, immediate; umbral 10–90 % (pasos 5 en maqueta). Solo aplica según motor de combate. T04.5.3: fijar configuración automática al iniciar combate; modificaciones persistentes aplican al siguiente, no sustituyen acciones manuales. Detalle del snapshot T04.5.6/T06.
 
 ### `hangar_levels`
 

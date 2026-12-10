@@ -460,6 +460,10 @@ Venta nave: transferir automáticamente por entry_order al almacén natal, recup
 
 Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y equilibrio, verificación física de FK bases/misiones, validación física de reservas resueltas y borrado de entrada (solución en schema-integrity.md), exactitud de tipos ORM y estrategia de bloqueo global.
 
+### Integración T04.5.3
+
+Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_actual))); no desperdiciar fracciones ni convertir depósitos a mercancía. Abastecimiento comercial directo queda pendiente. Sustitución evalúa ocupación final de todos los inventarios (INV-07); cantidad máxima transferible INV-08; modalidad all sin transferencia parcial si faltan capacidades o existen reservas impeditivas, confirmar conjunto y revisiones. Descarte exige confirmación. Cuando exista reserva oculta, API devuelve reserved/available null y hasHiddenReservations true; no revelar indirectamente mediante previews, eventos, errores, stock o totales. No cambiar intervalo visible hasta aclarar T09.
+
 ## Inventario de tablas
 
 **20 tablas**: `resource_rarities`, `resource_rarity_translations`, `resources`, `resource_translations`, `fuel_types`, `fuel_type_translations`, `resource_abundances`, `resource_body_sizes`, `body_resource_profiles`, `body_resource_compatibilities`, `body_resources`, `body_resource_reservations`, `goods`, `inventories`, `inventory_entries`, `inventory_item_reservations`, `inventory_capacity_reservations`, `inventory_mission_cargo`, `inventory_movements`, `inventory_movement_lines`.
