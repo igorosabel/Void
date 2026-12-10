@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.9.0 · 10 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12, 100 %); 206 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04.6 — Catálogo de endpoints de VoidAdmin (T04.1–5 aprobadas).  
+**Versión técnica:** TDD 0.10.0 · 10 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12, 100 %); 207 tablas definidas. T03 cerrado como diseño.  
+**Siguiente:** T04.6.5 — Denuncias, sanciones y moderación (T04.6.1–4 aprobadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -22,8 +22,8 @@
 | 9 | [Instalaciones y construcción](data-model/09-installations.md) | 15 | Aprobada |
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
 | 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
-| 12 | [Administración e integración final](data-model/12-administration.md) | 19 | Aprobada |
-| **Total definido** | | **206** | **12/12** |
+| 12 | [Administración e integración final](data-model/12-administration.md) | 20 | Aprobada |
+| **Total definido** | | **207** | **12/12** |
 
 Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
@@ -120,7 +120,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 ## 7. Reanudación
 
-**T04.6 — Catálogo de endpoints de VoidAdmin.** T04.1–5 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; consultar catálogo de juego completo, definir administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
+**T04.6.5 — Denuncias, sanciones y moderación.** [T04.6.1–4 aprobadas](admin-api.md) (93 endpoints). T04.1–5 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; consultar catálogo de juego completo, completar administración T04.6.5–8 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
 
 ## 8. Auditoría documental
 
@@ -132,14 +132,14 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | 3 | 14 | 144 |
 | 4 | 24 | 184 |
 | 5 | 20 | 175 |
-| 6 | 17 | 166 |
+| 6 | 17 | 167 |
 | 7 | 18 | 204 |
 | 8 | 15 | 197 |
 | 9 | 15 | 130 |
 | 10 | 37 | 410 |
 | 11 | 13 | 134 |
-| 12 | 19 | 225 |
-| **Total** | **206** | **2097** |
+| 12 | 20 | 239 |
+| **Total** | **207** | **2112** |
 
 Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 115 reglas identificadas en el catálogo, no tests ejecutados.
 
@@ -154,3 +154,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## 11. Checkpoint T04.5.7–9 (v0.9.0)
 
 207 endpoints aprobados, 206 tablas y 2097 columnas: 5 nuevas desde T03. Dos nuevas desde v0.8.0, `player_preferences.featured_mission_id` BIGINT NULL FK a misión propia y `player_statistics.interstellar_travels` BIGINT NOT NULL inicial0. 115 fórmulas conservadas, precisiones sin duplicar MSG-01..04. Nombres mínimo6 post-trim, espacios interiores, sin emojis, máximo físico32; Unicode exacto T11. T04.5 completo, siguiente T04.6. Pendientes anteriores se interpretan con decisiones posteriores: huida mutua y supresión aprobadas en v0.8.0, cinco minutos trade, compensación suministro redondeada, asistencia saldo total/repetición y reconciliación ciclo inicio, PAT-03 instancia, misión destacada, stats de viaje, retención notificación ordinaria90d. No afirmar pruebas de ORM/DDL, locks, retención legal ni recuperación garantizada. [Catálogo](game-api.md).
+
+## 12. Checkpoint T04.6.1–4 (v0.10.0)
+
+93 endpoints admin aprobados y 207 juego, 300 totales; 207 tablas y 2112 columnas. +15 desde v0.9.0: admin_tokens.target_email VARCHAR(254) NULL, game_rule_drafts (13 campos) y bazaar_listings.commission_rate DECIMAL(9,6) NOT NULL. 115 fórmulas; ECO-08 tasa fijada por publicación. Borrador persistente sustituye anterior cliente-only. Consultas administrativas sin reconciliar, acceso sensible auditado, publicación de conjunto versionada, transiciones de casco/escudo/combustible pendientes. [API administrativa](admin-api.md). No DDL ni tests de ejecución.

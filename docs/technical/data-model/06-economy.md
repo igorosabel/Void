@@ -269,6 +269,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `quantity` | BIGINT, NOT NULL | — | Cantidad entera total del lote |
 | `starting_price` | BIGINT, NOT NULL | — | Importe mínimo admitido para las pujas |
 | `buy_now_price` | BIGINT, NOT NULL | — | Precio de compra directa del lote completo |
+| `commission_rate` | DECIMAL(9,6), NOT NULL | — | Porcentaje de comisión fijado en el momento de crear la publicación |
 | `status` | VARCHAR(20), NOT NULL | — | Estado de la publicación |
 | `expires_at` | DATETIME(3), NOT NULL | — | Fecha UTC de caducidad |
 | `resolved_at` | DATETIME(3), NULL | — | Fecha UTC de venta, cancelación o expiración |
@@ -278,7 +279,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- FK players/inventories/goods; cantidad y salida>0, compra directa>salida; máximo inicial 72 h; una mercancía por lote. Al publicar retirar de bodega activa; custodia representada por publicación activa. Estados activa/vendida/cancelada/caducada (códigos definitivos pendientes). No venta automática al vencer. Índice estado+caducidad.
+- FK players/inventories/goods; cantidad y salida>0, compra directa>salida; máximo inicial 72 h; una mercancía por lote. Comisión inmutable fijada al crear, inicial2%, copiar a bazaar_sales; rango porcentual válido según registro de reglas. Al publicar retirar de bodega activa; custodia representada por publicación activa. Estados activa/vendida/cancelada/caducada (códigos definitivos pendientes). No venta automática al vencer. Índice estado+caducidad.
 
 ### `bazaar_bids`
 
@@ -383,7 +384,7 @@ Presencial en ubicación exacta, ambos conectados, sin bloqueo social, naves act
 
 ### Bazar universal
 
-Un único mercado, acceso presencial desde propio planeta natal; vendedor/comprador no tienen que coincidir online. Sin precios NPC, diplomacia ni reposición diaria. Publicar retira lote de una mercancía de bodega, salida positiva y compra directa mayor; duración inicial uniforme 72 h configurable. Pujas independientes reservan créditos, modificables/retirables mientras vigentes; no obligar a superar mayor, vendedor acepta cualquiera válida, no venta automática al caducar. Compra directa o aceptación de puja liquida una sola vez: bloquear publicación, saldos y pujas, verificar vigencia/propiedad/saldo/plazas, descontar comprador, abonar vendedor, registrar retirada comisión 2 % (floor, sin mínimo), crear sale y colección, liberar restantes y cerrar publicación + Outbox, todo atómico. Fecha >= expires_at impide venta aunque worker no haya expirado. Cancelar/caducar devuelve custodia como colección del vendedor, sin coste; venta colección comprador. No caducidad de recogida; parcial hasta agotar, a bodega activa en natal. Publicación activa y recogida nunca contienen simultáneamente el mismo lote; no almacén libre adicional.
+Un único mercado, acceso presencial desde propio planeta natal; vendedor/comprador no tienen que coincidir online. Sin precios NPC, diplomacia ni reposición diaria. Publicar retira lote de una mercancía de bodega, salida positiva y compra directa mayor; duración inicial uniforme 72 h configurable. Pujas independientes reservan créditos, modificables/retirables mientras vigentes; no obligar a superar mayor, vendedor acepta cualquiera válida, no venta automática al caducar. Compra directa o aceptación de puja liquida una sola vez: bloquear publicación, saldos y pujas, verificar vigencia/propiedad/saldo/plazas, descontar comprador, abonar vendedor, registrar retirada de comisión fijada en el lote (inicial 2 %, floor, sin mínimo), crear sale y colección, liberar restantes y cerrar publicación + Outbox, todo atómico. Fecha >= expires_at impide venta aunque worker no haya expirado. Cancelar/caducar devuelve custodia como colección del vendedor, sin coste; venta colección comprador. No caducidad de recogida; parcial hasta agotar, a bodega activa en natal. Publicación activa y recogida nunca contienen simultáneamente el mismo lote; no almacén libre adicional.
 
 Límite conjunto 10 = publicaciones activas + pujas activas + recogidas pendientes; no contador materializado inicialmente; bloquear personaje al comprobar y modificar. Publicar/puja nueva/compra directa sin puja +1, modificar 0, retirar/vender/perder puja/recoger completamente −1, ganar puja o cancelar/caducar publicación 0 (conversión a recogida), parcial 0. Compra directa sobre propia puja reutiliza plaza y reserva, pagar diferencia; revalidar bajo bloqueo. Validar partes y permisos conforme a las reglas funcionales. Historial de modificaciones de puja se concreta con auditoría y retención, no añadir tabla sin acuerdo.
 
@@ -398,3 +399,7 @@ Saldos/stock no negativos; reservas<=saldo; movimiento para todo cambio, sumas e
 ## Integración T04.5.4
 
 17 tablas, 166 columnas. Repostaje ordinario entero ECO-17, emergencia fraccional ECO-15, transporte ceil ECO-09; pérdida de venta confirmada exacta, carga misión permanece al estrenar. Trueque ECO-18; duración inicial uniforme bazar72h configurable. Compra directa convierte plaza/reserva previa si existe; confirmar recogida concreta. [Contratos](../game-api/04-resources-economy-trade.md).
+
+## Integración T04.6.4 (v0.10.0)
+
+17 tablas, 167 columnas. `bazaar_listings.commission_rate` DECIMAL(9,6) NOT NULL inmutable, porcentaje fijado al publicar lote, inicial2%; `bazaar_sales.commission_rate` copia valor aplicado. Cambiar regla global solo afecta nuevos lotes, no pujas ni ventas de lotes anteriores. ECO-08 usa tasa del lote. Stock/productos conservan ciclo diario; precios nuevos aplican a nuevas cotizaciones/operaciones. Revalidar alta si cambia versión/tasa entre preview y confirmación. Sin DDL ejecutado.

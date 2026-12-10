@@ -43,3 +43,7 @@ Propuesta de subcarpetas de `src/Model`: Identity, Race, Universe, Ship, Resourc
 - Matriz de tablas/campos/FK y tipos, índices, CHECK y columnas generadas; comentarios de todas las columnas físicas y tablas, comprobar con information_schema. Probar instalaciones reproducibles y seeds consistentes; no confundir comprobación Markdown con ejecución.
 - Pruebas round-trip de tipos/precisión y timestamps, claves compartidas, transacciones, collation, orden causal, restricciones de unicidad condicional; casos de rollback, deadlock y reintento idempotente.
 - Revisar versión OFW definitiva, compatibilidad plugin 2.x y autoload; no forzar Composer. Cada sugerencia del documento separado se evalúa con el proyecto OFW, sin convertirla en dependencia publicada inexistente.
+
+## Ampliación aprobada v0.10.0
+
+Crear game_rule_drafts tras admin_accounts, game_rule_versions y universe_generation_versions; FK a versiones/cuentas, PK, timestamps y comentarios. Añadir admin_tokens.target_email y bazaar_listings.commission_rate según diccionario. Sembrar comisión inicial 2% mediante registro de reglas; copiar al crear publicación, no default que ignore versión vigente. No existe aún BD de producción ni migraciones ejecutadas; si hubiese datos al implementar, no inventar comisión histórica. Borrador inicial vacío y publicación efectiva separadas de seeds/migraciones. No publicar reglas mediante DDL; pruebas físicas T13.

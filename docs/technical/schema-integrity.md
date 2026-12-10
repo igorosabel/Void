@@ -118,3 +118,15 @@ Token de cambio de correo vinculado al target_email y cuenta, verificar unicidad
 | player_statistics | interstellar_travels | BIGINT NOT NULL | inicial0, contador no negativo; interstellar_jumps ahora conexiones recorridas, no viaje completo |
 
 Ambas con COMMENT en castellano, sin tablas nuevas. Añadir FK en fase posterior a creación de ambas tablas si es necesario por dependencias cruzadas; política física final en migraciones, no cascada de historial. Nombre VARCHAR(32), mínimo6 post-trim, sin emoji, espacios interiores, unicidad name_normalized; collation/Unicode T11. Serialización de inserción de avisos y corte confirmado por jugador T06, no MAX(id) ingenuo. Revisar orden común entre bloqueos/trade/mensajería/solicitudes. No DDL ejecutado.
+
+## Checkpoint T04.6.1–4 (v0.10.0)
+
+| Origen | Campo | Tipo | Destino / condición |
+|---|---|---|---|
+| admin_tokens | target_email | VARCHAR(254) NULL | Obligatorio solo cambio de correo, NULL resto; unicidad admin comprobada al confirmar |
+| game_rule_drafts | base_rules_version_id / published_rules_version_id | BIGINT NOT NULL / NULL | FK game_rule_versions.id |
+| game_rule_drafts | base_generation_version_id / published_generation_version_id | INT UNSIGNED NOT NULL / NULL | FK universe_generation_versions.id |
+| game_rule_drafts | created_by_admin_id / updated_by_admin_id | INT UNSIGNED NOT NULL | FK admin_accounts.id |
+| bazaar_listings | commission_rate | DECIMAL(9,6) NOT NULL | Tasa inmutable; igualdad con bazaar_sales.commission_rate al liquidar |
+
+PK/timestamps/comentarios en 13 campos del borrador, status cerrado draft/published/discarded y referencias publicadas ambas presentes solo published; no cascadas destructivas de versiones/cuentas. Revisiones monotónicas y finalizados inmutables, JSON cerrado en servicio. Nueva versión, actualizaciones catálogo, punteros, cierre y auditoría+Outbox en una transacción. Revalidar versión al contratar nuevas operaciones; locks/aislamiento y transición T06. No DDL ni comprobación física ejecutada.

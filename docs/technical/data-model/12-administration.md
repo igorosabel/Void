@@ -62,6 +62,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `admin_account_id` | INT UNSIGNED, NOT NULL | — | Cuenta destinataria |
 | `token_type` | VARCHAR(32), NOT NULL | — | Finalidad del token |
 | `token_hash` | CHAR(64), NOT NULL | — | Hash seguro del token |
+| `target_email` | VARCHAR(254), NULL | — | Correo electrónico de destino asociado al token de cambio de dirección |
 | `expires_at` | DATETIME(3), NOT NULL | — | Vencimiento UTC |
 | `used_at` | DATETIME(3), NULL | — | Fecha UTC de utilización |
 | `revoked_at` | DATETIME(3), NULL | — | Fecha UTC de invalidación |
@@ -70,7 +71,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 **Restricciones y ciclo de vida:**
 
-- FK admin_accounts; UNIQUE(token_hash) propuesto como convención de seguridad; activación de colaborador, verificación, recuperación. Un solo uso; T11 autentificación reforzada.
+- FK admin_accounts; UNIQUE(token_hash) propuesto como convención de seguridad; activación de colaborador, verificación, recuperación y confirmación de cambio de correo. target_email obligatorio solo para cambio de correo; NULL en los demás. Invitación inicial48h configurable; revocación al reenviar/deshabilitar. Un solo uso; T11 autentificación reforzada.
 
 ### `player_sanctions`
 
@@ -248,6 +249,30 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 **Restricciones y ciclo de vida:**
 
 - FK game_rule_versions/admin_accounts. Independiente de cambios ajenos al generador. Nodos reservados conservan versión asignada; materializados no se regeneran. Mantener algoritmos antiguos compatibles o transición explícita; división reserva/materialización T05.
+
+### `game_rule_drafts`
+
+**Comentario SQL de tabla:** Borradores persistentes de cambios administrativos en catálogos y reglas de equilibrio.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador del borrador |
+| `base_rules_version_id` | BIGINT, NOT NULL | — | Versión de reglas utilizada como base |
+| `base_generation_version_id` | INT UNSIGNED, NOT NULL | — | Versión procedural utilizada como base |
+| `created_by_admin_id` | INT UNSIGNED, NOT NULL | — | Responsable de creación del borrador |
+| `updated_by_admin_id` | INT UNSIGNED, NOT NULL | — | Responsable de la última modificación del borrador |
+| `title` | VARCHAR(150), NOT NULL | — | Título identificativo del conjunto de cambios |
+| `status` | VARCHAR(20), NOT NULL | — | Estado del ciclo de vida del borrador |
+| `changes` | JSON, NOT NULL | — | Conjunto tipado de modificaciones propuestas |
+| `published_rules_version_id` | BIGINT, NULL | — | Versión de reglas resultante de la publicación |
+| `published_generation_version_id` | INT UNSIGNED, NULL | — | Versión procedural efectiva tras la publicación |
+| `revision` | BIGINT, NOT NULL | — | Revisión creciente del borrador |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+**Restricciones y ciclo de vida:**
+
+- FK base/published rules a game_rule_versions, base/published generation a universe_generation_versions, created/updated_by a admin_accounts. Estados draft/published/discarded, ambas referencias publicadas NOT NULL exclusivamente published y NULL en otros estados, revisión inicial1. Finalizados inmutables, cambios JSON tipados cerrados, múltiples borradores compartidos. Validar/rebase/publish según revisión y versiones activas; nueva versión y cierre atómicos, auditoría de creación/edición/rebase/descarte/publicación. No estado validated persistido. No borrar referencias históricas. [T04.6.4](../admin-api/04-catalogs-rules-balance.md).
 
 ### `system_runtime_state`
 
@@ -450,7 +475,7 @@ Auditoría actor/fecha/acción/entidad/motivo/antes/después, acceso evidencias 
 
 ### Versionado de equilibrio y estado operativo
 
-Configuración técnica OFW por entorno; catálogos especializados actuales; reglas globales tipadas versionadas en DB. No duplicar precios ni secretos. Publicación de borrador en cliente, sin tablas de borradores: comprobar versión base, validar cambios y dependencias, aplicar catálogo, crear versión y valores/snapshot inmutables, activar puntero, auditoría e invalidación en misma transacción; segundo publicador concurrente debe revisar. Catálogo snapshot histórico no reemplaza tablas especializadas. Versionado de algoritmo/semillas para simulación; digest no suficiente. Ejemplos códigos (verificar valores contra GDD/equilibrio antes de seeds): social.friends.max=100, social.requests.outgoing.max=20, social.messages.minute.max=10, social.messages.daily.max=500, combat.turn.duration_ms=3000, combat.max_rounds=20, combat.pvp.protection_s=120, combat.nul.alert_s=300, combat.nul.repair_s=1800, bazaar.commission_pct=2, bases.max_per_player=1, lore.discovery_probability_pct=1. Cambios ejemplo 100→120 amigos y 1→1,5% vestigio son ilustrativos, NO nuevos parámetros. Revisiones de catálogo distintas de versión global y procedural. Conservar costes/duraciones/recompensas/ataque ya contratados; capacidad reducida no destruye mercancías/compromisos; reducir límites no elimina propiedad/amistades; nuevas extracciones según política fijada; generar con versión reservada. T05 concreta semántica y transición de versiones antiguas.
+Configuración técnica OFW por entorno; catálogos especializados actuales; reglas globales tipadas versionadas en DB. No duplicar precios ni secretos. Borradores persistentes compartidos en game_rule_drafts (T04.6.4 sustituye decisión cliente-only): comprobar ambas versiones base y revisión, validar conjunto y advertencias, rebase con resolución explícita de conflictos, aplicar catálogo, crear versión y valores/snapshot inmutables, crear versión procedural si cambia, activar punteros, cerrar borrador y auditoría/Outbox en misma transacción; segundo publicador concurrente debe revisar. Restaurar mediante nuevo borrador, no retroceder puntero. Transiciones no implementadas bloquean publicación; contexto coherente y protocolo T06. Catálogo snapshot histórico no reemplaza tablas especializadas. Versionado de algoritmo/semillas para simulación; digest no suficiente. Ejemplos códigos (verificar valores contra GDD/equilibrio antes de seeds): social.friends.max=100, social.requests.outgoing.max=20, social.messages.minute.max=10, social.messages.daily.max=500, combat.turn.duration_ms=3000, combat.max_rounds=20, combat.pvp.protection_s=120, combat.nul.alert_s=300, combat.nul.repair_s=1800, bazaar.commission_pct=2, bases.max_per_player=1, lore.discovery_probability_pct=1. Cambios ejemplo 100→120 amigos y 1→1,5% vestigio son ilustrativos, NO nuevos parámetros. Revisiones de catálogo distintas de versión global y procedural. Conservar costes/duraciones/recompensas/ataque ya contratados; capacidad reducida no destruye mercancías/compromisos; reducir límites no elimina propiedad/amistades; nuevas extracciones según política fijada; generar con versión reservada. T05 concreta semántica y transición de versiones antiguas.
 
 Modo normal, readonly (lectura, sin modificaciones por jugadores, reconciliación interna permitida) y maintenance (acceso ordinario bloqueado con mensaje); VoidAdmin independiente. No nuevos combates, no vulnerar protección desconectados; actividades iniciadas conservan fechas y se reconcilian. Comunicados generales una fila activa en intervalo, no duplicación masiva. Avisos individuales por notificaciones.
 
@@ -466,4 +491,8 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 
 ## Inventario de tablas
 
-**19 tablas, 225 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`.
+**20 tablas, 239 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `game_rule_drafts`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`.
+
+## Integración T04.6.1–4
+
+[93 endpoints administrativos](../admin-api.md). Estados de cuentas admin pending_activation/active/disabled; gestión exclusiva colaborador, inicialización controlada y autoría conservada. Auditoría sensible de consulta individual y evidencia, no secretos ni explorador general de mensajes. VoidAdmin solo REST suficiente; observación no reconcilia ni materializa. Borradores persistentes sustituyen el diseño anterior. Panel 30s visible, instantáneas y observedAt, desconocido no cero. Transiciones casco/escudo/combustible y locks de publicación pendientes T06; credenciales T11. No DDL ejecutado.

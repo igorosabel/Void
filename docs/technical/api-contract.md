@@ -154,3 +154,7 @@ Roundtrip BIGINT > safe y fuera rango; decimal exceso; booleano string; identida
 ## Precisión de nombre público (T04.5.9)
 
 Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios interiores permitidos, emojis no; máximo VARCHAR(32) del modelo. Unicidad global normalizada sin distinción mayúsculas/minúsculas. Compartir validación entre alta, consulta disponibilidad, cambios voluntarios y correctivos administrativos. T11 concretará Unicode, collation, repertorio exacto y reutilización de nombres. Mensajes y detalles de denuncia admiten emojis; máximo1000 puntos de código Unicode, no UTF-16/bytes, con validación de codificación. No reutilizar validación de nombres para texto social.
+
+## Integración T04.6.1–4
+
+[Contratos administrativos](admin-api.md), 93 rutas aprobadas. Separar DTO de diagnóstico de juego, incluir observedAt/revisiones y distinguir desconocido de cero. Consultas sensibles auditadas, sin reconciliar. Catálogos por adaptadores cerrados, oneOf tipado por familia/acción, no tabla/columna SQL arbitraria. Borrador/rebase/publicación con revisión y ambas versiones base, token validación ligado al actor/candidato, advertencias aceptadas y revalidación, idempotencia en publicación. Autenticación sensible fuera de replay genérico. Formato definitivo de tokens, estados HTTP no fijados, paginación y esquemas T04.7/T11.

@@ -92,3 +92,7 @@ Imágenes públicas de catálogo Nginx estático URL versionada, caché apropiad
 ## Pruebas y cuestiones pendientes
 
 Sin sesión; token cruzado entre ámbitos; cuenta sin personaje; suspensión; pérdida WS con otro dispositivo conectado; readonly consulta sí/compra no; colaborador no crea colaborador; identidad y path manipulados; JSON malformado; 404/405; replay tras respuesta perdida; descarga protegida; registro de rutas y cobertura middleware, preflight y errores previos. Confirmar nombres públicos de middleware, composición y orden real. Fuentes revisadas: [OMiddleware](https://github.com/osumionline/framework/blob/v9.12.1/src/Core/OMiddleware.php), ORoute, OCore, ORequest, ODTO, OUrl, OComponent y ApiKromoak. S10/S11/S12 documentan mejoras generales OFW, no dependencia asumida. T11 seguridad, T07 conectividad, T06 locks, T12 límites. Sin tablas nuevas, código o pruebas reales.
+
+## Integración T04.6.1–4
+
+[API administrativa](admin-api.md): APUB, ADMIN, AWRITE y OWNER abreviaturas de acceso, sin nuevos middleware. VoidAdmin sigue accesible por REST, incluso mantenimiento y WS no disponible. Consultas observacionales sin resolver operaciones; auditoría sensible puede escribir registro pero no alterar juego. Publicación de borradores con política específica de modo/transición y revalidación; no asumir que mantenimiento detiene workers. Autenticación administrativa no persiste credenciales en replay de idempotencia. Sin cambios en los 14 middleware candidatos.

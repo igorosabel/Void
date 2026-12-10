@@ -1,6 +1,6 @@
 # Void Universe — Catálogo de fórmulas y reglas de cálculo
 
-**TDD v0.9.0 · 10 de diciembre de 2026 · Quinta edición (T03 y T04.5.1–9). 115 reglas.**
+**TDD v0.10.0 · 10 de diciembre de 2026 · Sexta edición (T03, T04.5 y T04.6.1–4). 115 reglas.**
 
 [Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
 
@@ -113,7 +113,7 @@ Fuente: [economía](../economy-trade.md), [instalaciones](../installations.md), 
 | ECO-05 | A | Disponible créditos=saldo−Σ reservas monetarias activas | 18000−8000=10000. Reserva/liberación no ingreso/gasto. Pérdidas no consumen créditos ajenos comprometidos. |
 | ECO-06 | A | Stock base=referencia×factor sorteado 0,50..2,00, fijado; reset stock actual=base | Común 2000×1,5=3000. No reroll ni acumulación; no habituales base0. Compra NPC sin límite presupuesto/capacidad, venta jugador aumenta stock. |
 | ECO-07 | A | Selección recurso catálogo base: peso rareza×4 si cuerpo propio, ×2 otro cuerpo sistema, ×1 fuera; factores excluyentes | Pesos normalizados elegibles, 1–8 productos distintos; exclusivos Nul excluidos base. Coeficientes C: propio0,50..1,20, otro0,70..1,60, fuera1..2. Generación exacta y redondeo stocks pendientes. |
-| ECO-08 | A | Comisión bazar=floor(precio_final×0,02); abono vendedor=precio_final−comisión | 1234→24 comisión, 1210 neto; 49→0 comisión sin mínimo. Custodia/recogida sin tarifa; pujas reservan, no venta al expirar. 10 plazas conjuntas: publicaciones activas + pujas activas + recogidas pendientes, 72h uniforme inicial configurable; compra directa mayor que salida. |
+| ECO-08 | A | Comisión bazar=floor(precio_final×tasa_publicación/100); tasa inicial 2 % fijada al crear el lote; abono vendedor=precio_final−comisión | 1234→24 comisión, 1210 neto; 49→0 comisión sin mínimo. Custodia/recogida sin tarifa; pujas reservan, no venta al expirar. 10 plazas conjuntas: publicaciones activas + pujas activas + recogidas pendientes, 72h uniforme inicial configurable; compra directa mayor que salida. |
 | ECO-09 | A/P | Transporte compra nave=0 en planeta natal propio, si no max(1000,ceil(0,03×valor_base_nave_nueva)) | 50000→1500; 120000→3600; no depende distancia/M. Redondeo hacia arriba aprobado en T04.5.4. No incluir valor de carga ni precio real compra. |
 | ECO-10 | A | Reventa V=0,50×(estructura×fracción_casco+Σ valor_base_componentes_instalados); precio=floor(V×C×(1+M)) | Estructura28000, casco50%, equipo22000→V18000; C=1, M=0,05→18900. Sin margen 0,80 adicional; C por modelo0,80..1,20; combustible no añade valor. No vender última, carga especial bloquea, nave usada desaparece. |
 | ECO-11 | A/P | Estructura de referencia=precio_base_nueva−valor_equipo_inicial_referencia si inequívoco | 50000−22000=28000; versionado definitivo de estructura/equipo pendiente, no recalcular histórica arbitrariamente. |
@@ -241,3 +241,7 @@ Pendientes transversales: orden de multiplicadores exacto, precisión de dinero/
 ## Precisiones v0.9.0 sin nuevas fórmulas
 
 MSG-01/02/03/04 ya cubrían contador entrante, cursor monotónico y frecuencia diaria/móvil; no duplicar identificadores. NOT-01 corte seguro pendiente de prueba. PRO-01: viaje completado +1, conexiones +N, distancia suma de pasos y récord máximo paso; natal conocido no instalación localizada, mutual_flee según PRO-02; NPC operación efectiva una vez, ingreso bazar neto. Catálogos de logros y ocho iniciación cotejados con originales en diseño; no inferir requisitos de maquetas. MIS-05/07/08 precisadas, no nuevas semillas. Nombre público 6–32 después de trim exterior, sin emoji, espacios interiores permitidos, unicidad normalizada case insensitive; T11 exactitud Unicode. Longitud de mensajes y detalles denuncia 1000 puntos de código (no bytes ni UTF16). 115 IDs anteriores conservados.
+
+## Precisión v0.10.0
+
+ECO-08 conserva ID y redondeo, tasa porcentual exacta del lote (`bazaar_listings.commission_rate`, inicial2%), no tasa vigente al vender. Ejemplo: lote anterior al 2% vendido por 10000 → 200 comisión y 9800 neto aunque nueva regla hipotética 3%; nuevo lote al 3% → 300 y 9700. Ningún nuevo valor aprobado. Simulaciones comparan motores con escenarios sintéticos, estimaciones de T04.6.3 no fórmulas normativas nuevas. Consolidación escudo al cambiar parámetros y transiciones casco/combustible T06, no cerrar algoritmo aquí.

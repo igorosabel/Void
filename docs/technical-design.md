@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.9.0 · 10 de diciembre de 2026  
-**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12, 206 tablas). T04 en curso: 5/7 partes aprobadas; T04.5 cerrado (207 endpoints); siguiente T04.6 — Catálogo de endpoints de VoidAdmin.  
+**Versión técnica:** 0.10.0 · 10 de diciembre de 2026  
+**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12; 207 tablas vigentes tras T04.6.4). T04 en curso: 5/7 partes aprobadas; T04.5 cerrado (207 endpoints); T04.6.1–4 aprobadas (93 endpoints, 4/8); siguiente T04.6.5 — Denuncias, sanciones y moderación.  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -61,9 +61,9 @@ Detalle normativo de T02: [technical/technologies.md](technical/technologies.md)
 
 [Índice y convenciones T03](technical/data-model.md) · [Identidad y razas](technical/data-model/02-identity.md) · [Universo](technical/data-model/03-universe.md) · [Naves](technical/data-model/04-ships.md) · [Recursos e inventarios](technical/data-model/05-inventory.md) · [Economía](technical/data-model/06-economy.md) · [Operaciones y navegación](technical/data-model/07-operations.md) · [Combate](technical/data-model/08-combat.md) · [Instalaciones](technical/data-model/09-installations.md) · [NPC, misiones y progresión](technical/data-model/10-missions-progression.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md).
 
-Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
+Partes 1–12 aprobadas: 207 tablas vigentes (14+14+24+20+17+18+15+15+37+13+20), incluida game_rule_drafts aprobada en T04.6.4. Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
 
-## 5 ter. Checkpoint T04 — API y estructura del backend (4/7)
+## 5 ter. Checkpoint T04 — API y estructura del backend (5/7)
 
 | Parte | Documento | Estado |
 |---|---|---|
@@ -72,10 +72,10 @@ Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas co
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
 | 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 207 endpoints |
-| 6 | Catálogo de endpoints administrativos | Pendiente |
+| 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | En curso: 4/8, 93 endpoints |
 | 7 | OpenAPI, clientes e integración final | Pendiente |
 
-24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial, clientes separados con swagger-to-angular. 206 tablas; 2097 columnas y 115 reglas (IDs existentes; precisiones de misiones, progresión y comunicaciones; añadidas featured_mission_id e interstellar_travels); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
+24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial, clientes separados con swagger-to-angular. 207 tablas; 2112 columnas y 115 reglas (ECO-08 conserva ID; añadidas desde v0.9.0 admin_tokens.target_email, game_rule_drafts y bazaar_listings.commission_rate); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
 
 ## 6. Bloques técnicos
 
@@ -83,8 +83,8 @@ Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas co
 |---|---|---|
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
-| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 206 tablas |
-| T04 | Arquitectura del backend y API | En curso: 5/7 aprobadas (71,4 %); T04.5 9/9 |
+| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 207 tablas vigentes |
+| T04 | Arquitectura del backend y API | En curso: 5/7 aprobadas (71,4 %); T04.5 9/9, T04.6 4/8 |
 | T05 | Motor del universo y generación procedural | Pendiente |
 | T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
 | T07 | Comunicación en tiempo real | Pendiente |
@@ -101,7 +101,7 @@ El progreso por bloques (3/15, 20 %) no representa esfuerzo de programación ni 
 
 ## 7. Próximo punto de reanudación
 
-T04.6 — Catálogo de endpoints de VoidAdmin. Consultar [catálogo aprobado](technical/game-api.md), administration-balance.md, block-16-continuity.md, diccionario 12 y fórmulas. Aplicar convenciones T04.1–5 y preservar reglas de juego; después T04.7 OpenAPI/clientes. No inventar reglas ni declarar contratos completos antes de discutirlos. No iniciar código antes del plan de implementación; conservar pendientes de equilibrio, pruebas ORM y propuesta OFW independiente.
+T04.6.5 — Denuncias, sanciones y moderación. Consultar [API administrativa](technical/admin-api.md), [catálogo de juego aprobado](technical/game-api.md), administration-balance.md, block-16-continuity.md, diccionarios 11–12 y fórmulas. Después T04.6.6–8, pausa documental y T04.7 OpenAPI/clientes. Mantener separación de inspección/intervención y evidencia de mensajes sin explorador general. No inventar reglas ni declarar contratos completos antes de discutirlos. No iniciar código antes del plan de implementación; conservar pendientes de equilibrio, pruebas ORM y propuesta OFW independiente.
 
 ## 8. Historial técnico
 
@@ -116,3 +116,4 @@ T04.6 — Catálogo de endpoints de VoidAdmin. Consultar [catálogo aprobado](te
 | 0.7.0 | 2026-12-10 | T04.5.1–3 aprobadas: 84 endpoints, dos columnas de identidad, 113 reglas de cálculo, INV-04 repostaje entero, máximos de viaje interno y escáner estacionario. T04.5.4 siguiente. Sin código ni DDL ejecutado. |
 | 0.8.0 | 2026-12-10 | T04.5.4–6 aprobadas: 69 endpoints nuevos, 153 acumulados; 206 tablas/2095 columnas, 115 reglas. Revisiones comercio, repostaje, instalaciones y doble huida/supresión automática. Siguiente T04.5.7 NPC y misiones. Sin código ni DDL ejecutado. |
 | 0.9.0 | 2026-12-10 | T04.5.7–9 aprobadas: 54 endpoints nuevos, 207 acumulados, catálogo juego completo; 206 tablas/2097 columnas, 115 reglas. featured_mission_id, interstellar_travels; nombre público mínimo6 tras trim, sin emojis y espacios interiores. Siguiente T04.6 VoidAdmin. Sin código ni DDL ejecutado. |
+| 0.10.0 | 2026-12-10 | T04.6.1–4 aprobadas (22+30+24+17=93 admin, 300 totales). 207 tablas/2112 columnas, 115 reglas. admin_tokens.target_email, game_rule_drafts, bazaar_listings.commission_rate; publicación atómica, consultas observacionales auditadas, laboratorio aislado. Siguiente T04.6.5. Sin código ni DDL ejecutado. |
