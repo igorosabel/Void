@@ -1,8 +1,8 @@
 # T03 — Parte 6/12: Economía y comercio
 
-**Estado:** aprobada · TDD 0.3.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
 
-[Índice T03](../data-model.md) · [TDD](../../technical-design.md)
+[Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
 Fuentes: [economía](../../economy-trade.md), [instalaciones](../../installations.md), [interfaz](../../interface-ux.md), [social](../../social.md), [combate](../../combat.md), [progresión](../../progression.md). Libro económico inmutable, reservas, stocks NPC y comercio directo/bazar; todos comparten servicios de crédito e inventario.
 
@@ -104,7 +104,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- PK/FK instalación pública parte 9. Tipo instalación determina servicios; reset 03:00 UTC idempotente y reconciliación al consultar. Hangar no mercado NPC.
+- PK/FK `public_installations.id` (parte 9). Tipo instalación determina servicios; reset 03:00 UTC idempotente y reconciliación al consultar. Hangar no mercado NPC.
 
 ### `npc_market_goods`
 

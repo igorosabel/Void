@@ -1,0 +1,197 @@
+# Void Universe — Catálogo de fórmulas y reglas de cálculo
+
+**TDD v0.4.0 · 10 de diciembre de 2026 · Primera edición (T03 partes 1–10).**
+
+[Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
+
+## 1. Propósito y convenciones
+
+Registro central de cálculos recuperados de los acuerdos de diseño y de los documentos funcionales/técnicos. Cada identificador es una referencia documental para implementar y probar posteriormente; no determina nombres de clases o métodos. Los parámetros configurables se obtienen del catálogo/versionado, no de constantes duplicadas en PHP y Angular. El servidor es autoritativo, Angular representa previsiones y resultados; el cálculo de cliente no confirma efectos. Las entradas contratadas se fijan en snapshots cuando corresponde. Separar parámetros iniciales aprobados (A), fórmulas derivadas matemáticamente de reglas aprobadas (D), estimaciones/ejemplos de balance (E) y decisiones pendientes (P). Un ejemplo correcto no es un seed ni prueba de equilibrio. Las tablas de las partes 8–10 se conservan en [combate](data-model/08-combat.md), [instalaciones](data-model/09-installations.md) y [misiones/progresión](data-model/10-missions-progression.md). Los datos completos de las partes 4/5 del bloque 16 todavía no están consolidados; no inferirlos.
+
+- Tiempo UTC, instantes DATETIME(3), duraciones explícitamente ms o s; 1 s=1000 ms, 1 min=60 s, 1 h=3600 s. Valores de fecha y conversiones ORM a validar. Fechas efectivas vs de procesamiento; nunca redondear prematuramente.
+- Distancias al (interestelar), UA (interno), radio km, coordenadas en unidades de su espacio, ángulos radianes en fórmulas trigonométricas; no usar píxeles. DOUBLE para geometría donde adecuado; cuantización definitiva para consumo y contadores pendiente.
+- Créditos enteros, BIGINT; cantidades de mercancía enteras y no negativas; combustible fraccional DECIMAL. Factores son adimensionales; porcentaje p% se convierte a p/100 antes de multiplicar. M es modificador fraccional (0,10 significa 10%). No utilizar float para aritmética exacta de dinero o recursos fraccionales; BCMath/decimal o enteros escalados, validar límites/overflow y serialización BIGINT como string. `ceil` hacia arriba, `floor` hacia abajo, `clamp(x,a,b)=max(a,min(b,x))`. Cuando no se ha acordado redondeo, no fijarlo por analogía.
+- Sorteos en servidor; RNG controlable en pruebas/simulaciones, semillas/versiones persistentes para generación, no permitir al cliente elegir semilla para ganancias. Pesos no son cuotas garantizadas. Evitar doble resolución, conservar sorteos ya confirmados, idempotencia y bloqueos según T03. Ejemplos esperados son vectores de prueba de cálculo, no tests ejecutados del motor.
+
+## 2. Universo y movimiento orbital
+
+Fuente: [universo](../universe.md), [cuerpos celestes](../celestial-bodies.md), [navegación](../time-actions-navigation.md), [T03.3](data-model/03-universe.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| UNI-01 | A/D | Distancia entre nodos d=sqrt((x2−x1)²+(y2−y1)²) al | (0,0)→(6,8):10 al. Nodos 2D enteros; separación mínima 10 al, conexiones 10–30 al inclusive; a<b en FK normalizada. Sin crear conexiones por distancia automáticamente. |
+| UNI-02 | A | P(k=1,2,3 conexiones totales)=(0,15;0,45;0,40). Por conexión adicional nuevo/existente 0,85/0,15 | Natales 3; incluye llegada/reservas, límites y expansión prevalecen; si no hay existente válido buscar nuevo. No es proporción final garantizada. |
+| UNI-03 | D | Peso ajustado w_i'=w_i×producto de factores válidos; P_i=w_i'/sum(w_j') | Pesos 30,25,20,15,10: 30/100=30%; si se excluye comercio, abastecimiento 25/70≈35,714%. Sin candidatos positivos, no dividir por cero: fallback específico pendiente. |
+| UNI-04 | A | Número estelar 1/2/3:75/20/5%; tipos O/B/A/F/G/K/M/gigante roja/enana blanca/neutrones/agujero negro:1/3/5/8/16/22/38/3/2/1/1% | Condicionantes sobre planetas pendientes; no efectos de supervivencia. |
+| UNI-05 | A | Planetas 0..10:3/5/8/12/16/18/15/10/7/4/2%; lunas 0..5:40/25/15/10/7/3% | Distribuciones nominales antes de condicionantes. |
+| UNI-06 | A | Tipos planetarios terrestre/desértico/helado/oceánico/volcánico/rocoso/selvático/pantanoso/tóxico/radiactivo/gigante gaseoso/gigante helado:4/15/12/5/7/20/3/3/6/5/12/8% | Lunas sólidos; pesos ajustados por estrella/planeta y entorno pendientes. |
+| UNI-07 | A | θ(t)=fase+sentido×2π×(t−época)/período; x=r cos θ; y=r sen θ | r=2 UA, fase=0, sentido=+1, t−época=P/4: (≈0,2). Luna suma posición padre y posición relativa. Período positivo, no simular permanentemente; al editar período conservar fase vigente y nueva época. Radios visuales no uniformes no sustituyen físicos. |
+| UNI-08 | P | Distribución espacial de natales, influencia racial, santuarios, Nul, coordenadas de entrada, selección de nuevas posiciones y garantías de expansión | Sol (0,0); seis natales; objetivo orientativo 20–30 conexiones entre vecinos. No recuperar porcentajes de maquetas. |
+
+## 3. Navegación, tiempo y operaciones
+
+Fuente: [navegación](../time-actions-navigation.md), [T03.7](data-model/07-operations.md), [arquitectura](architecture.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| NAV-01 | A | d_salto=Σ distancias de conexiones (al), t=d/v (s), combustible=d×consumo_unitario | 10 al/0,5 al/s=20 s; 3 tramos 15+22+18=55 al, a 0,2 al/s 275 s, 0,5 u/al →27,5 u (valores de ejemplo). Hasta 3 enlaces, intermedios visitados personalmente, única acción indivisible, sin llegadas intermedias. |
+| NAV-02 | A | d_interno=sqrt((x_dest−x_orig)²+(y_dest−y_orig)²) UA a fecha inicial; t=d/v, combustible=d×c | Δx=3 UA, Δy=4 UA →5 UA, v=0,1 UA/s →50 s, c=2 u/UA→10 u (ejemplo). Destino se mueve pero fecha y coste quedan fijados. No interceptación física. |
+| NAV-03 | A/D | Duración en ms = t_s×1000 antes de cuantizar; vencimiento = inicio+duración; progreso=clamp((ahora−inicio)/duración,0,1) | Inicio 10:00 y duración 180000ms, vence 10:03; resolución 10:03:02.150 no suma tiempo ni autoriza resultado anticipado. UI espera confirmación; duración mínima y redondeos pendientes, no viajes de coste cero por redondeo. Cancelación solo antes de vencimiento, empate gana finalización. |
+| NAV-04 | A | Veltrio disponible = cantidad depósito−reservas activas; Astralio análogo | Viajes consumen al inicio (irrevocables); huida reserva, consume éxito. 12−3=9 u disponibles. No convertir depósitos en mercancía. |
+| NAV-05 | A | Exploración t=clamp(radio_km/tasa_km_s,t_min,t_max) | Referencia orientativa tasa100, min5 s max180 s: Tierra6371→63,71 s, Luna1737→17,37 s, Júpiter69911→180 s. Parámetros no definitivos. Gratuita, solo entrega final. |
+| NAV-06 | A | Recarga solar si Veltrio inicial <0,10×capacidad; cantidad planeada=0,10×capacidad; entrega=min(planeada,max(0,capacidad−cantidad_actual_al_finalizar)) | 6/100 →16/100 tras 600 s; si se reposta a 97 durante trabajo, entrega 3, no sobrante. Exactamente 10% no elegible. No Astralio, gratis; cancelación sin avance. |
+| NAV-07 | A/P | Rescate derrota 3600 s y casco al llegar=0,10×máximo; rescate ordinario 3600 s sin reparación/combustible | Máximo 500 →50 casco; ningún crédito/combustible. Condiciones/coste/cancelación/protección ordinario pendientes. No contar como viaje motor. |
+| NAV-08 | D/E | Consultas ideales al día=86400/intervalo_s por proveedor y una consulta/ciclo | 5 s→17280; 0,25 s→345600; reducción95%. Dos procesos con una consulta cada uno→34560/día frente691200. No medir así carga real de múltiples proveedores. Lote 100, 5 reintentos, recuperación cada 5 min; lease 30 s solo ejemplo. |
+| NAV-09 | A/P | Próxima ejecución combate=min(siguiente turno, siguientes huidas, límite y eventos relevantes); en reposo polling 5 s, ajustar espera a eventos conocidos | 3 s turno y 5 s reposo no garantizan detección inmediata de combate nuevo. T06 define aviso/intervalo, orden causal, deadlines y recuperación. |
+| NAV-10 | A | Ciclo diario de 03:00 UTC: DATE(t_UTC−3h) | 10 dic 02:59→9 dic, 03:00→10 dic; no usar hora local. Cambio de hora configurable requiere transición. Se aplica a mercado, misión y ranking según sus procesos independientes; reset de reservas naturales según horario aprobado/configurable, confirmar exacto antes de migrar. |
+
+Rutas: minimizar número de conexiones (coste arco 1) o distancia (coste arco d), evitar Nul conocidos como filtro opcional; sin rutas por zonas desconocidas que revelen datos. Una ruta guardada, no cola ni reserva. Desvío conserva ruta y avisa. T05/T06 fijan algoritmos y límites de búsqueda. Prueba: una ruta de 3 enlaces cortos puede ser menor distancia que una de 2 largos; elegir según criterio, no combinar sin decisión.
+
+## 4. Naves y capacidad
+
+Fuente: [naves](../ships-equipment.md), [inventarios](../inventory-storage.md), [T03.4](data-model/04-ships.md), [combate](../combat.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| SHIP-01 | A/P | Prestación efectiva=base componente×multiplicador definitivo modelo×modificador raza del personaje donde proceda | No aplicar clase+modelo dos veces; fabricante no raza. Casco inherente al modelo. Valores de 36 naves/93 componentes pendientes consolidación bloque16. No inferir del arte. |
+| SHIP-02 | A | Capacidad carga nominal=floor(base módulo×multiplicador modelo); aplicar modificador racial donde aprobado antes de redondeo | Minería 350×1,25=437,5→437 u nominales; transporte 800×2,5=2000. Modelos iniciales equivalentes. No doble modificador clase/modelo. |
+| SHIP-03 | A | Potencia ataque Varkhan×1,10, Aqualis×0,90; Kryon escudo y blindaje×1,10; blindaje efectivo clamp(B,0,75) si B se expresa en puntos porcentuales | 30% blindaje Kryon→33%, no40%; 80% calculado→75%; ataque120 Varkhan132, Aqualis108 antes de otros factores. |
+| SHIP-04 | A/D | Escudo fuera combate S=min(Smax,Sref+Smax×r_min×max(0,(t−inicio_regen)/60)) con t en s y r_min fracción/minuto | 150/500, equilibrado 10%/min, espera60s: a 60s=150; a 120s=200; a 480s=500. No regen durante combate; consolidar antes de impacto/inicio, cambio equipo/reglas. Sustitución conserva puntos absolutos hasta nuevo máximo y espera. No casco pasivo. |
+| SHIP-05 | A | Plazas nave libres=max(0,capacidad de propiedad−naves poseídas−compromisos aplicables) | Activa cuenta; nivel 2 dos naves totales, si posee 2 libre0; no vender última. Si compra instantánea, validar la plaza dentro de su transacción; no se ha acordado tabla de reserva de plaza de nave. |
+
+Módulos I–V: 100/200/350/550/800 unidades. Multiplicadores nominales multipropósito 1; exploración 0,80; minería y gases 1,25; transporte 2,50; combate 0,75. Capacidades concretas por modelo y raza pendientes. Hangar niveles 1..10 = 1..10 naves; almacén 200/500/1000/2000/3500/5000/7500/10000/15000/20000. Coste ampliación por nivel 0/10000/25000/50000/100000/200000/350000/600000/1000000/2000000; acumulado último 4335000. Materiales aprobados en [inventarios §3](../inventory-storage.md#3-hangar-natal-niveles-y-ampliaciones) y T03.4, no exclusivos Nul. Solo nivel siguiente, presencial instantáneo, material almacén natal. Ejemplo nivel10 almacén 20000 + diez transportes V nominal 2000 cada uno =40000 si presentes; no almacén global compartido.
+
+## 5. Recursos y extracción
+
+Fuente: [recursos](../resources.md), [T03.5](data-model/05-inventory.md).
+
+| Rareza | Peso | Reserva base | Tiempo base s | Intervalo nominal | Media uniforme ilustrativa |
+|---|---:|---:|---:|---:|---:|
+| Común | 45% | 10000 | 60 | 20–40 | 30 |
+| Poco común | 30% | 5000 | 120 | 15–30 | 22,5 |
+| Raro | 15% | 2000 | 180 | 8–16 | 12 |
+| Muy raro | 8% | 500 | 240 | 4–8 | 6 |
+| Excepcional | 2% | 100 | 300 | 1–5 | 3 |
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| RES-01 | A | Reserva máxima = base rareza×abundancia×tamaño | Raro 2000×2×1,50=6000; abundancias 0,25/0,50/1/1,50/2; tamaños0,75/1/1,50. Probabilidades, radios/rounding pendientes. Fijada al generar. |
+| RES-02 | A | t_extr=min(300s,tiempo_base_rareza×factor_entorno) | Fácil0,75 normal0,90 difícil1. Raro 135/162/180s. Excepcional 225/270/300s. Equipo/modelo/raza afectan cantidad, no tiempo; tamaño afecta reserva, no duración. |
+| RES-03 | A/P | Cantidad planeada=min(sorteo modificado, reserva natural disponible, floor(capacidad libre/ocupación por unidad)) | Sorteo 22, recurso restante3, espacio10→3. Si alguno <1 no iniciar; sorteo oculto, reservar recurso y capacidad al inicio, entrega final. Distribución exacta, orden combinación multiplicadores y redondeo pendientes; no inventar números. |
+| RES-04 | D | Disponible natural=max(0,reserva_actual−reservas vigentes) | 100−25=75; reserva no equivale a consumo. Reset repone máximo, conserva compromisos en curso y limita nuevas reservas; orden causal reset/entrega T06. No regeneración gradual, no excepción natal. |
+| RES-05 | E | Si distribución entera uniforme [a,b], esperanza=(a+b)/2; rendimiento efectivo q/t | Común media30 y 45s fácil →0,667 u/s (referencia matemática, no extracción gradual ni distribución definitiva). |
+
+Compatibilidad: sólidos según tabla de resources.md §4 y body_resource_profiles; gigantes gaseosos/helados sin minerales, gases solo presentes en atmósfera. No sumar porcentaje atmosférico como rendimiento. Nul exclusivos Umbracita/Nihilium solo extracción natural Nul (también botín Nul), no stock base NPC. Selección sin duplicar, pesos rareza normalizados entre compatibles, no inventar recursos si falta candidato; estériles/umbrales/catálogos natales pendientes. Discrepancia intervalo de extracción visible en interface-ux.md frente a ocultación en resources.md: mantener parte 5 sin mostrar intervalo hasta acuerdo T09.
+
+## 6. Inventarios y reservas
+
+Fuente: [inventarios](../inventory-storage.md), [T03.5](data-model/05-inventory.md), [T03.6](data-model/06-economy.md), [T03.7](data-model/07-operations.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| INV-01 | A | Ocupación O=Σ(q_i×espacio_i)+Σ carga misión activa; libre=max(0,C−O−R_capacidad) | 50 minerales+2 motores pulso×18+10 misión=96; C=100, R=3→1 libre. Mercancía reservada sigue ocupando, no restarla de O. No equipo instalado/depósitos en carga. |
+| INV-02 | A | Mercancía disponible=q−Σ reservas de ítem vigentes | 50−20=30 vendible. Reservas de comercio directo, construcción y demás se consumen/liberan en transacción. |
+| INV-03 | A/D | Recuperación ordenada: q_rec=min(q_ofrecida,floor(libre/u)); libre'=libre−q_rec×u; q_perdida=q_ofrecida−q_rec | Espacio35; hierro25 ocupa25; oro6 ocupa6; blindaje30 no cabe, omitir; oxígeno15 recupera4, pierde11. No elegir manualmente ni perder piezas que quepan después. Venta nave y botín según sus reglas. |
+| INV-04 | A/P | Repostaje desde reserva: limitar por cantidad de reserva disponible y capacidad libre del depósito; convertir unidades conforme reglas de combustible | No vaciar depósitos a mercancía; servicio presencial disponible; redondeo/conversión de cantidades fraccionales con reservas comerciales enteras pendiente. |
+| INV-05 | A | Cambio voluntario capacidad: permitir solo si O+R≤C_nueva; reducción administrativa conserva contenido/compromisos, libre=max(0,C_nueva−O−R) | O=110, R=10, C_nueva=100: módulo voluntario rechazado; admin puede aplicar preservando excedente, bloqueando nuevas entradas, permite retirar. |
+| INV-06 | A | Carga especial transporte = cantidad de misión×1 unidad de capacidad | 40 u ocupa40; no mercancía intercambiable; desaparición por entrega/abandono/caducidad/derrota libera capacidad, sin venta. |
+
+Ocupación: recursos/combustible de reserva 1; escudo5, extractor gas8, mineral10, depósito Veltrio12, Astralio14, arma16, pulso18, hiper20, almacenamiento25, blindaje30 por pieza sin instalar. Transferencias respetan capacidad y disponibilidad, no acceso remoto ni propiedad ajena. No permitir balance negativo por doble gasto.
+
+## 7. Economía, comercio y diplomacia
+
+Fuente: [economía](../economy-trade.md), [instalaciones](../installations.md), [T03.2](data-model/02-identity.md), [T03.6](data-model/06-economy.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| ECO-01 | A | E=clamp(P+A,−100,100) con P reputación personal, A afinidad: propia/aliada+20, neutral0, enemiga−20 | P=−40, enemiga−20→−60 Hostil; P=95, +20→100. Hostil≤−60, desfavorable−59..−21, neutral−20..20, favorable21..59, aliado≥60. No exponer puntos. |
+| ECO-02 | A | P_nuevo=clamp(P+Δ,−100,100); Δ_aplicada=P_nuevo−P | P=98,+6→100, aplicada+2. Nul sin reputación. |
+| ECO-03 | A | M=E/100×0,10+R, R humano+0,05, Varkhan−0,05, otros0 | E=60 humano→0,11; M entre−0,15,+0,15. Neutralidad santuario: sin parte E, mantener R. Hostilidad bloquea servicios ordinarios, no excepciones. |
+| ECO-04 | A | Compra/u=ceil(V×C×1,20×(1−M)), venta/u=floor(V×C×0,80×(1+M)); total=q×precio_unitario | V=45, C=1, M=0,11: compra ceil48,06=49; venta floor39,96=39; 100 compra4900. Al máximo M=0,15, factores1,02/0,92; no arbitraje mismo coeficiente. Precios no dependen de stock, confirmar cambios. |
+| ECO-05 | A | Disponible créditos=saldo−Σ reservas monetarias activas | 18000−8000=10000. Reserva/liberación no ingreso/gasto. Pérdidas no consumen créditos ajenos comprometidos. |
+| ECO-06 | A | Stock base=referencia×factor sorteado 0,50..2,00, fijado; reset stock actual=base | Común 2000×1,5=3000. No reroll ni acumulación; no habituales base0. Compra NPC sin límite presupuesto/capacidad, venta jugador aumenta stock. |
+| ECO-07 | A | Selección recurso catálogo base: peso rareza×4 si cuerpo propio, ×2 otro cuerpo sistema, ×1 fuera; factores excluyentes | Pesos normalizados elegibles, 1–8 productos distintos; exclusivos Nul excluidos base. Coeficientes C: propio0,50..1,20, otro0,70..1,60, fuera1..2. Generación exacta y redondeo stocks pendientes. |
+| ECO-08 | A | Comisión bazar=floor(precio_final×0,02); abono vendedor=precio_final−comisión | 1234→24 comisión, 1210 neto; 49→0 comisión sin mínimo. Custodia/recogida sin tarifa; pujas reservan, no venta al expirar. 10 plazas conjuntas: publicaciones activas + pujas activas + recogidas pendientes, 72h máximo; compra directa mayor que salida. |
+| ECO-09 | A/P | Transporte compra nave=0 en planeta natal propio, si no max(1000,0,03×valor_base_nave_nueva) | 50000→1500; 120000→3600; no depende distancia/M. Redondeo si precio no múltiplo pendiente. No incluir valor de carga ni precio real compra. |
+| ECO-10 | A | Reventa V=0,50×(estructura×fracción_casco+Σ valor_base_componentes_instalados); precio=floor(V×C×(1+M)) | Estructura28000, casco50%, equipo22000→V18000; C=1, M=0,05→18900. Sin margen 0,80 adicional; C por modelo0,80..1,20; combustible no añade valor. No vender última, carga especial bloquea, nave usada desaparece. |
+| ECO-11 | A/P | Estructura de referencia=precio_base_nueva−valor_equipo_inicial_referencia si inequívoco | 50000−22000=28000; versionado definitivo de estructura/equipo pendiente, no recalcular histórica arbitrariamente. |
+| ECO-12 | A | Componente de categoría I–V: valor I×factor 1/3/8/20/50 | Arma I2000→III16000; variantes mismo tipo/categoría igual valor inicial; coeficiente taller0,80..1,20 y ECO-04. |
+| ECO-13 | A | Primer descubrimiento global: sistema 2000–4000, planeta500–1000, luna200–500 | Exclusivo una vez y autoría; natal inicial no premio, otros cuerpos natales sí. Distribución exacta dentro intervalo pendiente. |
+| ECO-14 | A | Abastecimiento ordinario: precio ECO-04, V Veltrio5/Astralio20; C independiente0,50..2 | Stock natal 10000/5000, procedural50–200%→5000–20000/2500–10000, ambos garantizados catálogo, finitos. Reserva en bodega y repostaje mismo precio/stock. |
+| ECO-15 | A/P | Abastecimiento emergencia precio conjunto=min(500,Σ unidades_necesarias×valor_base_combustible) | 40 Veltrio×5+20 Astralio×20=600→500 (ejemplo no prueba de ruta viable). Solo propio natal, directamente depósitos, sin M/márgenes/stock, mínima ruta viable, cantidad/rounding/repetibilidad pendientes. |
+| ECO-16 | D | Libro monetario: saldo final=saldo previo+Σ líneas confirmadas; transferencia pura Σ variaciones=0; emisión/destrucción explícita | PvP pérdida 10000: −10000 derrotado,+10000 ganador; comisión 24: comprador−1234,vendedor+1210, sum−24. Saldo inicial 5000, sin duplicados. |
+
+Valores base de recursos (cr/u), referencias aprobadas: hierro10,cobre12,silicio14,aluminio35,titanio45,níquel40,cobalto120,litio140,plata160,oro450,platino550,iridio650,krysalita2000,asterita2500,umbracita4000; hidrógeno10,nitrógeno12,oxígeno35,metano40,helio130,argón150,neón500,xenón600,eterión2500,nihilium4000. Stock referencia por rareza común2000,poco común1000,raro400,muy raro100,excepcional20. Naves nuevas equipadas por clase: 50000/120000/180000/180000/300000/400000; estructuras referencia 28000/98000/158000/158000/278000/378000. No catálogo definitivo por modelo. Valores equipo I: escudo1500, depósito Veltrio1000,Astralio2000,extractor gas2000,mineral2000,pulso2000,hiper4000,almacenamiento3000,blindaje2500,arma2000; total22000. Comercio directo sin impuesto, confirmar revisiones iguales de ambas ofertas, reservas, capacidad final tras retirar propias aportaciones, mapas solo conocimiento permitido, no inventar precio fijo.
+
+## 8. Combate
+
+Fuente: [combate](../combat.md) y [T03.8](data-model/08-combat.md), donde se conservan cinco modelos Nul, niveles, lotes y recompensas. No usar antiguas fórmulas de ataques con intervalos independientes.
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| COM-01 | A | Iniciativa = mayor velocidad efectiva relativa al pulso referencia, igualdad exacta sorteo50/50 | vA1,0 vs vB1,2 gana B; agresor sin prioridad. Precisión de igualdad pendiente. |
+| COM-02 | A/D | turno k a inicio+3k s; ronda=ceil(k/2); atacante alterna, máximo 40 turnos/20 rondas/120 s | k=1→3s, k=2→6s ronda1; k=40→120s ronda20. Derrota inmediata sin contraataque. Omitir turnos propios durante huida, no retrasar calendario. |
+| COM-03 | A | absorción=min(S,A×fS); potencia_restante=max(0,A−absorción/fS); daño_bruto=restante×fC; daño_casco=min(H,max(1,daño_bruto×(1−B))) si restante>0, si no 0; S'=S−absorción, H'=H−daño_casco | Ataque A120, rápida fS1,2 fC0,9, S72, H500, B0,25→absorbe72, restante60, bruto54, casco40,5, H459,5 antes de redondeo. S144→absorbe144, restante0, daño casco0. Sin críticos/fallos, B máx0,75. Redondeo definitivo pendiente. |
+| COM-04 | A | t_huida=clamp(20/v,10,40) s, v pulso relativo positivo; Veltrio coste=0,05×capacidad depósito básico I ajustado eficiencia efectiva | v=0,25→40s, v=1→20s, v=3→10s; coste exacto con catálogo pendiente, no depósito instalado. Reservar, consumir solo éxito; no desplazamiento automático. |
+| COM-05 | A | Protección tras PvP: fin+120s para ambos; bloqueo pareja fin+1800s; propia huida protección Nul y PvP120s | 10:00 fin→10:02 protección,10:30 pareja; agresión voluntaria revoca protección general, no el cooldown de pareja. |
+| COM-06 | A | Nul alerta entrada/reconexión elegible+300s, victoria+1800s reparación, huida/empate+300s alerta, derrota rescate+3600s | Cada personaje independiente. Reentrada/reconexión reinicia alerta incluso reparación, no combate iniciado; llegada offline alerta al reconectar. Vencido en tránsito espera llegada, no plazo extra. Protección huida concurrente. |
+| COM-07 | A | PvP al iniciar: Δ atacada−10, aliada−5, enemiga+5, neutral0, clamp ECO-02; defensor0 | Humano ataca Aqualis: −10 Aqualis,−5 Varkhan,+5 Humanos. Solo 1 ganancia positiva por pareja dirigida/24h y max10 por raza/24h, ventana móvil y uso autorizado/aplicado pendientes. Pérdidas siempre. |
+| COM-08 | A | Perdida_cr=min(saldo_disponible,floor(V_base_nave_nueva_equipada×p/100)), p entero uniforme 10..50 | V=50000,p35→17500 teórico, disponible10000→10000 real, saldo18000→8000 reservados. PvP transferencia, derrota PvE destrucción. V fijado al inicio, saldo real al resolver. |
+| COM-09 | A | Recompensa PvE victoria=valor_Nul×p/100, p entero uniforme10..50; redondeo definitivo si fracción | I10000→1000–5000, II25000→2500–12500, III50000→5000–25000, IV100000→10000–50000, V200000→20000–100000. No saldo enemigo; huida/empate 0. |
+| COM-10 | A | Número mercancías perdidas=50% unidades comerciales; si N impar sortear floor/ceil 50/50 | N94→47, N95→47 o48. No volumen ni valor; carga misión excluida y destruida íntegra en derrota. Muestreo uniforme sin reemplazo, algoritmo agrupado equivalente (hipergeométrico) a verificar estadísticamente. |
+| COM-11 | A/D | perdido+generado=recuperado+destruido; recuperación INV-03 | 25 unidades perdidas, espacio10→10 recuperadas,15 destruidas. PvE derrota destruye todas, PvP no genera, PvE victoria genera lotes. No almacén posterior. |
+| COM-12 | A/D | Probabilidad de exclusivo Nul por lote excepcional=P(lote adicional)×2/5 | III15%×0,4=6%; IV35%×0,4=14%; V100%×0,4=40%. Antes de bodega. Cada lote un recurso uniforme entre 5, cantidad uniforme entera, principal antes de adicional. |
+| COM-13 | A | Reparación f=puntos contratados/casco_max; B=0,10×valor_estructura×f; privada ceil(B×N), pública ceil(B×R×(1−M)×N); N=1,10 Nexari resto1; R taller0,80..1,20 | Estructura28000, casco10→100% f0,9→2520 base, Nexari2772; pública ejemplo R1,1 M0,05 Nexari: ceil(2520×1,1×0,95×1,1)=2897. No margen 1,20. |
+| COM-14 | A | t_repar=max(60s,600s×f), no iniciar f=0 | 90%→540s (9min); 5%→60s. Reserva créditos, consumo al final, no reparación parcial por cancelación. |
+
+Armas: equilibrada fS/fC=1/1; rápida1,20/0,90; pesada0,90/1,20. Ataque base por I–V 120/180/260/380/540. Escudo equilibrado500/750/1100/1600/2300; reforzado650/975/1430/2080/2990 (130%); rápido400/600/880/1280/1840 (80%). Regeneración por minuto respectivamente10/7/15% de máximo efectivo, espera60s; blindaje base15/25/35/45/55%, cap75%. No aplicar multiplicador variante dos veces. Reglas de impacto primero, derrota, huida, límite en simultaneidad; doble huida y protocolo tras cancelación pendientes. Todos efectos de resultado transaccionales, no distribuir botín ni aplicar pérdidas por huida/timeout. Récords/porcentajes en progresión. Rescate derrota NAV-07. Valores iniciales no validados por simulaciones completas; falta catálogo final de naves, motores y equipo.
+
+## 9. Instalaciones, bases y generación
+
+Fuente: [instalaciones](../installations.md), [T03.9](data-model/09-installations.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| INS-01 | A | Sorteo positivo por cuerpo sólido elegible p=0,10 convencional/natal adicional o 0,15 santuario; cantidad 1..5 con 60/25/10/4/1%; tipos 30/25/20/15/10 | Barajar candidatos, normalizar elegibles, máximo5 y no repetir tipo en sistema procedural. Natal 6 garantizadas +máximo3 adicionales, sin segundo mercado/bazar y no duplicar por cuerpo. Nul y gigantes p0. |
+| INS-02 | D/E | P(sin instalación)=(1−p)^n; P(K=k)=C(n,k)p^k(1−p)^(n−k) | n6,p0,10→P0=0,531441 (53,1%), al menos una46,8559%. Teórico sorteos independientes antes de límites; K cuerpos positivos, no número de instalaciones. |
+| INS-03 | A | Categoría taller I–V 50/25/15/8/2%; pesos componentes40/25/18/12/5 normalizados hasta máximo | TallerIII elegibles suma83: I48,19%, II30,12%, III21,69%; garantizar al menos un III, selección sin repetir productos. No representa marginal exacta tras garantía. |
+| INS-04 | A | Astillero procedural selección fabricante afiliado70% y otros30%, clases iguales, santuario seis fabricantes iguales | 1–6 modelos,1–3 por modelo, sin reemplazo, redistribuir al agotar; natales seis propios. No convertir pesos en cuota exacta. |
+| INS-05 | A | Plaza base libre=max(0,L−B−R) | L1, activas0,reserva1→0; desmantelada no cuenta. Preservar plazas legítimas ante cambio límite. |
+| INS-06 | A/D | Inversión acumulada créditos=Σ precio_nivel; recursos por tipo=Σ requisitos; tiempo obras=Σ duración_nivel | I50000,175u,10min; II100000,400u,20min; III250000,975u,30min; acumulado400000cr,1550u,60min. Capacidad500/1500/3000; no incremento parcial. |
+| INS-07 | E | Valor económico equivalente=Σ créditos+Σ(q×valor_base) | Materiales I3100, II15250, III92750, total111100; total511100. No cotización real, no devolución al desmantelar. |
+| INS-08 | A/D | Tras ampliación capacidad=nivel_objetivo, ocupación=ocupación_previa−materiales_consumidos (si nada más cambia) | 475/500, reserva400, completar→75/1500, cancelar→475/500 y sin reserva. No doble consumo. |
+| INS-09 | A | Informador adicional p=0,50 en centros procedurales, natal garantizado | NPC identidad fija, no sorteo por visita. Arquitectura santuario uniforme entre seis, NPC raza independiente, afiliación neutral. |
+
+Requisitos completos en T03.9 y GDD. Desmantelamiento: solo presente/disponible, almacén vacío, sin reservas, confirmación, sin reembolso; no cálculo de producción ni mantenimiento. Repuestos/reparación COM-13/14, combustible emergencia ECO-15. 
+
+## 10. Misiones, vestigios y progreso
+
+Fuente: [NPC y misiones](../npcs-missions.md), [vestigios](../lore/fragments.md), [progresión](../progression.md), [logros](../achievement-catalog.md), [T03.10](data-model/10-missions-progression.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| MIS-01 | A/D | w'=w_categoría×m_afiliación×m_entorno; normalizar candidatos válidos | Humanos ×2 suministro y transporte, suma135: suministro50/135≈37,04%, transporte20/135≈14,81%, extracción20/135≈14,81%; entorno1 en ejemplo. Otras preferencias por subtipo y parámetros en T03.10. |
+| MIS-02 | A | Pesos dificultad35/30/20/10/5; plazo=aceptación+duración 24/48/72/120/168h | Aceptada10 dic 12:00 nivelII→12 dic12:00. Objetivos cumplidos no congelan plazo; entrega antes, al vencer no. Cinco ofertas por centro/ciclo NAV-10, cinco ordinarias activas/ready. |
+| MIS-03 | A | Plazas ordinarias libres=max(0,5−activas−ready) | 3 activas+1 ready→1 libre; iniciación y especiales recuperación fuera del límite. |
+| MIS-04 | A/D | Progreso acumulativo mostrado=min(objetivo,Σ contribuciones elegibles únicas) | Extracción 38 después de aceptar, objetivo100 y previo50→88; reintento mismo event_key→88. Una acción puede contar en otras misiones. Suministro muestra disponibilidad actual, no acumula; requerir todas cantidades al entregar. |
+| MIS-05 | A | Compensación suministro=1,20×Σ(q_i×V_i); premio total=base+compensación | 100 Titanio×45×1,20=5400, base2500→7900 cr. Fijar V/recompensa al aceptar, no precio real pagado, redondeo fracción pendiente. |
+| MIS-06 | A | Rep ordinaria inicial R=2d, d I–V; Δ contratante+R, aliada+R/2, enemiga−R/2, otras0; clamp ECO-02 | NivelIII +6/+3/−3, nivelV +10/+5/−5; neutral ninguna. Elegibilidad por E ECO-01: Hostil ninguna ordinaria, desfavorable I–II, neutral I–III, favorable I–IV, aliado I–V. Comprobar al aceptar, no bloquear entrega por hostilidad posterior. |
+| MIS-07 | A/P | Asistencia especial económica 600s,500cr si saldo<500; reconciliación600s,+10 personal directa,0cr, una por civilización hostil/ciclo | Resolver automáticamente éxito, cancelar0. Saldo total/disponible, repetición/salvaguardas y cruce de ciclo pendientes; preservar recuperación. Ordinaria tiene 5/10/20/30/45min y recompensas propias en T03.10. |
+| MIS-08 | A | Ocho iniciación, premios 250+500+500+750+500+250+1500+750=5000 | Auto al cumplir sin caducidad/rep, fuera 5, hechos fuera de orden de presentación reconocibles, secuencia interna de compuestos. Un único premio por personaje/plantilla. |
+| LOR-01 | A | Sorteo p=0,01 por extracción válida completada; selección uniforme entre U vestigios activos no descubiertos (si U>0, probabilidad individual p/U) | U50→0,0002=0,02% de un vestigio específico en primera extracción; si U0, no hallazgo. Sin duplicados, no repetir sorteo por reintento. |
+| LOR-02 | D/E | P(al menos uno tras n)=1−(1−p)^n; E(n para k éxitos)=k/p | p0,01 n100→63,397%, n300→95,096%; k50→5000 extracciones promedio. Hipótesis independientes, p constante, colección sin ampliación, no garantía. |
+| PRO-01 | A/D | contador'=contador+cantidad efectiva; récord'=max(récord previo,valor actual) | Extracción38 suma38 recursos,+1 acción; max anterior40 no cambia. Sin doble incremento por reintento. Saldo max inicial5000 incl reservas, naves max1, sistemas visitados inicial1 natal, sin descubrimiento ni exploración realizada. |
+| PRO-02 | A | VictoriasPct=0 si C=0, si no 100×V/C; C todos combates finalizados modalidad | 70 victorias,15 derrotas,10 huidas,5 sin vencedor →70%, no82,35%. Huida rival no victoria. Nul victorias por modelo, PvP agresor/defensor aparte. |
+| PRO-03 | A/D | Progreso colección/logro simple=elementos válidos/objetivo, acotado visualmente [0,1]; condiciones AND v1 | 7840/10000=78,4%; 12/42=28,57%. Conjunto original fijo de 25 recursos,50 vestigios,5 Nul, no total dinámico. No representar puntos de reputación con barra. Logros permanentes y sin premio. |
+| PRO-04 | A | Ranking competitivo posición_i=1+count(j con valor_j>valor_i), orden estable ID interno entre empates | Valores 100,90,90,80→1,2,2,4. Máximo100 filas incluso corte empate, exclusión inmediata sin recalcular/restaurar hueco hasta ciclo siguiente, reactivación próximo diario. Seis criterios simples, no combinación ni ranking riqueza/PvP. |
+
+Los 42 umbrales de logros y condiciones aprobadas se conservan en [achievement-catalog.md](../achievement-catalog.md), fuente normativa de semillas. No introducir otros por deducción. En particular: EXP 1 salida natal/10 sistemas fuera natal/25 planetas/25 lunas/1 y10 descubrimientos de sistema; EXT 100/10000/100000 mineral,100/10000 gas,todos 25 recursos originales; ECO 1/100/500 ventas NPC,50000/250000/1000000 saldo máximo; COM 1/10/50/100 Nul,Extinction,5 modelos originales; PAT componente II+,V,nave comprada distinta inicial (precisar modelo vs instancia),5 naves simultáneas,primera base,hangar10; MIS 8 iniciación,1/10/50/100 ordinarias,una V; HIS 1/10/25/50 originales vestigios,otra raza Favorable/Aliado. Retroactividad con evidencia, no quitar por perder requisito, corrección auditada. Clasificaciones: sistemas descubiertos, planetas explorados, minerales, gases, Nul derrotados, ordinarias completadas. Privadas todas demás stats, historial últimos30/90 días visibles, no efecto de depuración sobre acumulados.
+
+## 11. Matriz de implementación y validación posterior
+
+- T05: UNI-01..08, RES-01/03/04, INS-01..04/09, generación MIS-01/02; pruebas de distribución, restricciones, reproducibilidad y casos sin candidatos; verificar catálogos y pesos completos.
+- T06: NAV, SHIP, RES/INV, ECO, COM, INS-05..08, MIS/PRO; reloj falso, RNG controlado, exactitud/overflow/redondeos, colisiones de eventos, operaciones y reservas atómicas, reconciliación antes de actuar, no duplicar efectos por reintentos. Probar límites 0, máximos, equality, timestamps exactos, cambios admin y casos de error.
+- T04/T07/T08/T09: DTO tipados y sin datos privados/ocultos, indicaciones de unidades, visualización no autoritativa, sincronizar hora y revisión, no enviar sorteo, puntos diplomáticos ni equipo adversario. Ejemplos interactivos previos se conservan como vectores/reglas, no código UI obligatorio.
+- T13: contrastar fórmulas mediante casos nominales, límites, propiedad y distribución; simulaciones reproducibles y métricas de equilibrio. Las cifras de widgets administrativos/maquetas no son resultados de pruebas. Registrar versión reglas, seed, inputs, outputs, redondeos y entorno. Recuperar parámetros pendientes del bloque16 antes de sembrar catálogos definitivos.
+
+Pendientes transversales: orden de multiplicadores exacto, precisión de dinero/combustible/daños/geometría, redondeos de tiempos/consumos/recompensas, aleatoriedad y fallback de generación, autonomía de recuperación, cambios administrativos sobre compromisos, consistencia de estadísticas tras correcciones auditadas, orden causal de reset, ataques y expiraciones, retención y seguridad. No implementar por analogía ni convertir una estimación en una decisión de balance. Este catálogo es primera consolidación de cálculos identificados hasta T03.10; se ampliará y contrastará en bloques posteriores. No se afirma que se hayan recuperado íntegramente los datos numéricos de las partes funcionales no consolidadas.

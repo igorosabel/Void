@@ -1,8 +1,8 @@
 # T03 — Parte 5/12: Recursos e inventarios
 
-**Estado:** aprobada · TDD 0.3.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
 
-[Índice T03](../data-model.md) · [TDD](../../technical-design.md)
+[Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
 Fuentes: [recursos](../../resources.md), [inventarios](../../inventory-storage.md), [instalaciones](../../installations.md), [economía](../../economy-trade.md). Catálogo común goods, inventarios físicos privados y reservas transaccionales. Las existencias comerciales y custodia del bazar se diseñan separadas en parte 6.
 
@@ -282,7 +282,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- CHECK exactamente un propietario no nulo; UNIQUE individual de cada FK (player_ships,player_hangars,base a diseñar parte 9). Capacidad derivada, no duplicada. No inventario físico adicional del personaje; no incluir stocks NPC ni custodia bazar.
+- CHECK exactamente un propietario no nulo; UNIQUE individual de cada FK (player_ships,player_hangars,player_bases (parte 9)). Capacidad derivada, no duplicada. No inventario físico adicional del personaje; no incluir stocks NPC ni custodia bazar.
 
 ### `inventory_entries`
 
@@ -358,7 +358,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- FK inventories y misión parte 10. Solo bodega, no goods, ocupa capacidad. No vender, transferir, descartar, depositar ni publicar; bloquea venta nave; puede almacenar nave, rescate ordinario conserva, derrota destruye y fracasa misión. Abandono/caducidad retira incluso inactiva.
+- FK inventories y player_missions (parte 10). Solo bodega, no goods, ocupa capacidad. No vender, transferir, descartar, depositar ni publicar; bloquea venta nave; puede almacenar nave, rescate ordinario conserva, derrota destruye y fracasa misión. Abandono/caducidad retira incluso inactiva.
 
 ### `inventory_movements`
 
@@ -455,7 +455,7 @@ Transferencias ordinarias presenciales/disponible: nave↔hangar, naves propias 
 
 Venta nave: transferir automáticamente por entry_order al almacén natal, recuperar unidades que quepan, no dividir componentes; si una pieza no cabe saltar según GDD y seguir; perder exceso tras confirmación explícita. Simular y ejecutar con mismo cálculo, recalcular bajo bloqueo; si resultado cambió solicitar nueva confirmación. Nave con carga especial no vendible. Stocks comerciales y custodia bazar no inventarios físicos privados, aunque comparten goods.
 
-Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y equilibrio, FK bases/misiones, conservación de reservas resueltas frente a borrado de entrada, exactitud de tipos ORM y estrategia de bloqueo global.
+Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y equilibrio, verificación física de FK bases/misiones, conservación de reservas resueltas frente a borrado de entrada, exactitud de tipos ORM y estrategia de bloqueo global.
 
 ## Inventario de tablas
 

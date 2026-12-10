@@ -1,8 +1,8 @@
 # T03 — Parte 3/12: Universo y exploración
 
-**Estado:** aprobada · TDD 0.3.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
 
-[Índice T03](../data-model.md) · [TDD](../../technical-design.md)
+[Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
 Fuentes: [universo](../../universe.md), [cuerpos celestes](../../celestial-bodies.md), [navegación](../../time-actions-navigation.md), [economía](../../economy-trade.md), [recursos](../../resources.md). Se distinguen posición reservada, sistema materializado y conocimiento individual. Los timestamps omitidos se incorporan tras la revisión ORM; la parte 5 añade `resource_body_size_id` a celestial_bodies.
 
@@ -314,7 +314,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 Sol (0,0), coordenadas enteras, mínimo 10 al entre nodos, conexiones 10–30 al permanentes. Grado 1/2/3: 15/45/40 % nominal; natal siempre 3. Contar reservas para límite; no cuarta conexión. Garantizar expansión y unión futura de regiones; hexágono conceptual, parejas aliadas próximas, vecinos a unos 20–30 saltos; coordenadas y algoritmo T05. Los seis sistemas iniciales se materializan por seeds, no sorteo; reservas internas no visibles ni materializadas. Materializar al llegar por primera vez, bloquear nodo y comprobar existencia; sistemas y cuerpos, recursos, instalaciones, autoría, premio, conocimiento y Outbox atómicos. Orden efectivo de llegadas, desempate por ID a precisar en T06; bloqueo solo garantiza unicidad, no orden.
 
-Natales: Humanos Sol/Tierra, Nexari Axiom/Nexum, Varkhan Kharos/Varkara, Aqualis Thalassa/Neridia, Elyth Aetheris/Elyria, Kryon Litharis/Krysal. 6 sistemas, 7 objetos centrales, 38 planetas, 54 lunas (92 cuerpos, 86 premiables; 6 planetas natales excluidos). Composición exacta en celestial-bodies.md. Nul dificultad I Specter 40 %, II Stalker 30 %, III Ravager 15 %, IV Oblivion 10 %, V Extinction 5 %. Prestaciones Nul parte 8.
+Natales: Humanos Sol/Tierra, Nexari Axiom/Nexum, Varkhan Kharos/Varkara, Aqualis Thalassa/Neridia, Elyth Aetheris/Elyria, Kryon Litharis/Krysal. 6 sistemas, 7 objetos centrales, 38 planetas, 54 lunas (92 cuerpos, 86 premiables; 6 planetas natales excluidos). Composición exacta en celestial-bodies.md. Nul dificultad I Specter 40 %, II Stalker 30 %, III Ravager 15 %, IV Oblivion 10 %, V Extinction 5 %. Prestaciones Nul en [parte 8](08-combat.md).
 
 Objetos centrales: 1/2/3 con 75/20/5 %. Pesos: O 1, B 3, A 5, F 8, G 16, K 22, M 38, gigante roja 3, enana blanca 2, neutrones 1, agujero negro 1 (%). Planetas: terrestre 4, desértico 15, helado 12, oceánico 5, volcánico 7, rocoso 20, selvático 3, pantanoso 3, tóxico 6, radiactivo 5, gigante gaseoso 12, gigante helado 8 (%). Condicionantes y pesos lunares T05. Estimación ilustrativa nominal: 1,30 objetos centrales, 4,83 planetas, 1,28 lunas/planeta, 6,18 lunas/sistema, 11,01 cuerpos/sistema; no benchmark ni tamaño real de DB.
 

@@ -1,8 +1,8 @@
 # T03 — Parte 2/12: Cuentas, personajes y civilizaciones
 
-**Estado:** aprobada · TDD 0.3.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
 
-[Índice T03](../data-model.md) · [TDD](../../technical-design.md)
+[Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
 Fuentes funcionales: [GDD](../../void-universe-gdd.md), [economía](../../economy-trade.md), [social](../../social.md), [progresión](../../progression.md), [interfaz](../../interface-ux.md). Separación entre identidad privada, personaje, catálogos y preferencias. Se incorporan los campos de fecha omitidos en la propuesta inicial, tal como se aprobó al revisar OFW.
 
@@ -123,12 +123,13 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `large_text` | BOOLEAN, NOT NULL | — | Activa textos de mayor tamaño |
 | `show_toasts` | BOOLEAN, NOT NULL | — | Muestra avisos breves ordinarios |
 | `ranking_enabled` | BOOLEAN, NOT NULL | — | Participación en clasificaciones públicas |
+| `featured_achievement_id` | INT UNSIGNED, NULL | — | Logro desbloqueado elegido como reconocimiento público |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
-- FK players y languages. Defaults: castellano, reduced_motion=0, large_text=0, show_toasts=1, ranking_enabled=1. Menú compacto, zoom y disposición de paneles locales al dispositivo; idioma con caché local.
+- FK players y languages. Defaults: castellano, reduced_motion=0, large_text=0, show_toasts=1, ranking_enabled=1. Menú compacto, zoom y disposición de paneles locales al dispositivo; idioma con caché local. T03.10: FK featured_achievement_id a achievement_definitions; comprobar concesión propia vigente en player_achievements, NULL por defecto y retirar reconocimiento al revocar. La misión destacada de interfaz se concretará sin dar por añadida una columna no acordada.
 
 ### `languages`
 

@@ -1,8 +1,8 @@
 # T03 — Parte 4/12: Naves y equipamiento
 
-**Estado:** aprobada · TDD 0.3.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
 
-[Índice T03](../data-model.md) · [TDD](../../technical-design.md)
+[Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
 Fuentes: [naves](../../ships-equipment.md), [catálogo](../../ship-catalog.md), [inventarios](../../inventory-storage.md), [combate](../../combat.md), [administración y equilibrio](../../administration-balance.md). Separación de modelo comercial, prestaciones, propiedad, equipamiento instalado, nave activa y hangar. Las estadísticas exactas del bloque 16 no recuperadas no se inventan.
 
@@ -69,7 +69,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(code); FK races/ship_classes. 36 jugables, 5 Nul no adquiribles; no UNIQUE fabricante/clase para permitir expansión. Estadísticas Nul específicas parte 8. Ejemplos HU-01 Pionero, HU-02 Horizonte, HU-03 Forja, NX-01 Nexus, NX-02 Vector, NL-01 Specter; catálogo oficial manda.
+- UNIQUE(code); FK races/ship_classes. 36 jugables, 5 Nul no adquiribles; no UNIQUE fabricante/clase para permitir expansión. Estadísticas Nul específicas en `nul_ship_stats` ([parte 8](08-combat.md)). Ejemplos HU-01 Pionero, HU-02 Horizonte, HU-03 Forja, NX-01 Nexus, NX-02 Vector, NL-01 Specter; catálogo oficial manda.
 
 ### `ship_model_translations`
 
@@ -505,7 +505,7 @@ Prestaciones calculadas por ApiVoid: base de componente × multiplicador definit
 |9|9|15.000|1.000.000|
 |10|10|20.000|2.000.000|
 
-Valores publicados de referencia hasta contraste con bloque 16. Nivel 2: 100 hierro, 50 cobre, 25 silicio, 10.000 cr; resto requisitos en GDD. Ampliación secuencial, presencial, instantánea; sin exclusivos Nul. Guardar costes efectivos. Administrable niveles futuros; capacidad no se duplica. Inventario separado (parte 5). Equipar, reparar o repostar inactivas presentes según GDD sin activarlas. Las cinco estadísticas Nul se diseñan en parte 8.
+Valores publicados de referencia hasta contraste con bloque 16. Nivel 2: 100 hierro, 50 cobre, 25 silicio, 10.000 cr; resto requisitos en GDD. Ampliación secuencial, presencial, instantánea; sin exclusivos Nul. Guardar costes efectivos. Administrable niveles futuros; capacidad no se duplica. Inventario separado (parte 5). Equipar, reparar o repostar inactivas presentes según GDD sin activarlas. Las cinco estadísticas Nul están definidas en [parte 8](08-combat.md).
 
 Pendientes: catálogo exacto de equilibrio, fórmula de estructura versionada, imágenes no bélicas fase C, precisión y reglas de cambios administrativos de capacidades, compatibilidad ORM. Todas las tablas tienen los timestamps aunque sean inmutables.
 
