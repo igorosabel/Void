@@ -31,7 +31,7 @@ Cada repositorio tendrá despliegue independiente con GitHub Actions/Plesk y su 
 
 Una base MariaDB por entorno (desarrollo, pruebas, producción), compartida por todas las funciones del juego y la administración. Datos y credenciales aislados entre entornos. Cuentas de administración independientes de las de jugadores. Mantener el Administrador único y los Colaboradores según el cierre funcional del bloque 16; no añadir otros roles por decisión técnica. Validación de permisos en backend, no solo en el frontend.
 
-Tres subdominios de aplicaciones y el de showcase Void UI en el servidor existente. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API puede organizarse en rutas orientativas `/api/auth/`, `/api/game/`, `/api/admin/auth/`, `/api/admin/`, `/api/public/` (si procede). Contratos definitivos en T04.
+Tres subdominios de aplicaciones y el de showcase Void UI en el servidor existente. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API se organizará en `/api/v1/auth/`, `/api/v1/game/`, `/api/v1/admin/auth/`, `/api/v1/admin/`, `/api/v1/public/` (T04.1 aprobado). Contratos concretos en T04.5–7.
 
 ### 1.3. Recursos gráficos
 
@@ -73,8 +73,9 @@ División lógica inicial (nombres orientativos):
 | Administration | Operaciones de administración |
 | Audit | Registros y trazabilidad |
 | System | Mantenimiento y configuración global |
+| Realtime | Presencia, Outbox y distribución (añadido en T04.1) |
 
-No se obliga a crear un paquete por dominio ni una estructura idéntica en todos. Árbol de directorios y convenciones definitivas en T04.
+No se obliga a crear un paquete por dominio ni una estructura idéntica en todos. 24 dominios lógicos tras T04.1. Árbol y convenciones en [backend-architecture.md](backend-architecture.md).
 
 ### 2.2. Servicios y motores
 
@@ -163,7 +164,7 @@ Inicialmente un consumidor Outbox y lotes máximos de 100 eventos, intervalo de 
 ### 3.4. Sincronización de clientes
 
 - Angular calcula la cuenta atrás a partir de fechas de inicio/fin y hora del servidor, corrigiendo diferencias de reloj. Al llegar a cero espera evento autoritativo o consulta REST. No concede recompensas localmente.
-- Endpoint de inicialización orientativo `GET /api/game/bootstrap`: personaje, raza, reputación, nave activa, prestaciones, créditos, ubicación, operación activa, avisos, estado del servicio y hora. Cargar el resto por terminal según necesidad.
+- Endpoint de inicialización orientativo `GET /api/v1/game/bootstrap`: personaje, raza, reputación, nave activa, prestaciones, créditos, ubicación, operación activa, avisos, estado del servicio y hora. Cargar el resto por terminal según necesidad.
 - Arranque: restaurar sesión, autenticar WS, almacenar eventos temporalmente, obtener snapshot REST, reconciliar y aplicar los eventos posteriores. Evitar pérdida de eventos durante la carga mediante revisiones de estado/mecanismo de corte a concretar en T07.
 - Reconexión con backoff base 1, 2, 4, 8, 16, 30 s y jitter; máximo 30 s entre reintentos como valor inicial, salvo autenticación o condiciones que exijan otro tratamiento. Resincronización REST al recuperar ambos transportes. No asumir historial completo de eventos offline.
 - Indicadores de conectado, reconectando, desconectado y mantenimiento. Distinción técnica de causas para diagnóstico sin ofrecer modo degradado al jugador.

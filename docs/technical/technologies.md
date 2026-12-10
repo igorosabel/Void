@@ -137,3 +137,7 @@ T03 — Modelo de datos y persistencia cerrado (12/12 partes, 206 tablas). Sigui
 
 
 Cierre T03: [integridad](schema-integrity.md), [migraciones](database-migrations.md), [sugerencias OFW 10](ofw-suggestions.md). Las mejoras de framework son propuestas, validar rama real y publicar antes de depender de ellas.
+
+## Actualización transversal T04.1–4 (TDD 0.6.0)
+
+Contrato JSON camelCase (propiedades DTO públicas igual, resto PHP snake_case), TINYINT(1) 0/1 con CHECK para booleanos SQL y OField::BOOL/PHP bool/JSON boolean, prefijos /api/v1, 24 dominios, inyección en constructor según usuario, transacción común ORM/SQL pendiente de prueba, DTO estricto, errores y paginación, idempotencia 7 días configurable. Consultar [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Siguiente T04.5. Las 14 sugerencias OFW son backlog independiente. No se han ejecutado pruebas de integración ni iniciado código.

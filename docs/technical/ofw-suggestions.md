@@ -1,6 +1,6 @@
 # Sugerencias para Osumi Framework 10
 
-**Documento independiente de propuestas · 10 de diciembre de 2026 · Origen: diseño técnico de Void Universe, T03.**
+**Documento independiente de propuestas · 10 de diciembre de 2026 · Origen: diseño técnico de Void Universe, T03 y T04.1–4 · TDD 0.6.0.**
 
 [Modelo de datos](data-model.md) · [Integridad](schema-integrity.md) · [Migraciones](database-migrations.md)
 
@@ -37,7 +37,7 @@ Propuestas: ampliar atributos de OField/OPK con metadatos de tipo, signación, p
 
 ## OFW-S05 — Mapeo de modelos y subdirectorios (media)
 
-**Origen:** ~206 tablas. OCore::load() del tag revisado no escanea Model de forma plana; probar autoload, namespaces y resolución de nombres de tabla (incluidas PK compartidas/compuestas). Si herramientas auxiliares `build`/`generate` solo recorren carpeta plana, valorar descubrimiento recursivo compatible, orden determinista, sin incluir archivos arbitrarios; ApiVoid no depende de esas tareas. Atributo de nombre de tabla explícito si necesario y no existente. Tests dos subdirectorios, nombre de clase repetido en namespaces distintos, mapeo correcto, autocarga CLI/FPM, evitar colisiones de cachés de metadata. No es requisito cambiar OCore si funciona con autoloader actual.
+**Origen:** ~206 tablas. OCore::load() del tag revisado no escanea Model de forma plana; probar autoload, namespaces y resolución de nombres de tabla (incluidas PK compartidas/compuestas). Si herramientas auxiliares `build`/`generate` solo recorren carpeta plana, valorar descubrimiento recursivo compatible, orden determinista, sin incluir archivos arbitrarios; ApiVoid no depende de esas tareas. Atributo de nombre de tabla explícito si necesario y no existente. T04.1–2: getTableName() deriva snake_case singular; se detectan llamadas self::getTableName() que podrían no respetar la sobrescritura. Probar todos caminos de consulta, count, insert, update, delete y relaciones; si necesario usar metadato explícito coherente y late static binding. No asumir override suficiente. Tests dos subdirectorios, nombre de clase repetido en namespaces distintos, mapeo correcto, autocarga CLI/FPM, evitar colisiones de cachés de metadata. No es requisito cambiar OCore si funciona con autoloader actual.
 
 ## OFW-S06 — Metadatos de esquema, comentarios y restricciones (media)
 
@@ -46,6 +46,34 @@ Propuestas: ampliar atributos de OField/OPK con metadatos de tipo, signación, p
 ## OFW-S07 — Reloj, workers y ciclo de vida de conexiones (media)
 
 **Origen:** procesos CLI persistentes independientes, distintas del ciclo HTTP de OCore::run(). Revisar si ya existen mecanismos de reconexión, cierre ordenado, reinicio de contexto de petición, límites de memoria/cache y salud de conexión. Si falta, exponer utilidades genéricas de ciclo de vida de ODB y reloj/tiempo monotónico para duración de ejecución; no usar monotónico como fecha UTC persistida. Evitar reconectar en mitad de una transacción como si hubiera continuado. Tests de caída, recuperación fuera de transacción, rollback, reutilización en CLI, estabilidad memoria. El worker, los leases, las reglas de concurrencia y el Outbox de Void siguen siendo dominio de aplicación. Coordinar con plugin WebSocket 2.x y futuro soporte nativo, no trasladar reglas del juego al core.
+
+## OFW-S08 — Descubrimiento recursivo de rutas (media)
+
+**Propuesta expresa del usuario en T04.1:** permitir organizar src/Routes en subdirectorios. OCore::load en 9.12.1 usa scandir y archivos PHP de primer nivel. Evaluar carga recursiva explícita, orden determinista compatible con precedencias actuales (incluidos archivos planos), detección clara de duplicados/conflictos de rutas, no recorrer symlinks o incluir archivos ajenos sin política definida. Conservar configuración de directorio y convenciones actuales. Tests rutas planas antiguas sin cambios, dos niveles, orden estable Linux/Windows, conflictos y middleware heredados, rendimiento del arranque. ApiVoid mantiene rutas planas mientras no esté publicada y validada la mejora.
+
+## OFW-S09 — Identidad completa de servicios inyectados (alta/media)
+
+**Origen T04.1–2:** inject() de 9.12.1 usa nombre corto de clase sin Service como clave de contenedor, por lo que clases RepairService en namespaces distintos colisionan. Propuesta: usar FQCN canónico de Reflection como identidad de instancia, preservar APIs anteriores que consulten por nombre corto mediante estrategia compatible y error claro si ambiguo. No introducir otro contenedor ni cambiar a DI automática de constructor como requisito. Usuario confirma patrón atributo privado nullable null + inject en constructor de cada consumidor, incluidos servicios. Tests dos FQCN con mismo nombre corto, inyectar repetidamente misma clase, dependencias transitivas acíclicas, compatibilidad de acceso legacy, CLI/FPM y ciclos detectables. ApiVoid usa nombres inequívocos hasta validar.
+
+## OFW-S10 — Respuestas JSON y personalización global de errores HTTP (alta)
+
+**Origen T04.3–4:** OCore v9.12.1 determina tipo esperado por plantilla (default HTML), genera 404/405 antes de middleware ordinario y errores middleware mediante templates; OStreamResponse impide sustituir su cuerpo en fases posteriores. ApiKromoak JsonResponse usa stream de memoria para JSON completo. Valorar respuesta JSON nativa no dependiente de plantilla/stream, tipo explícito de endpoint y frontera de errores configurable también para routing, DTO y excepciones previas a run. Mantener status y cabeceras, integración con middleware, preservar streaming real y APIs existentes; no convertir todos errores a 200, no exponer detalles internos. Tests 200/201/204, 400/401/403/404/405/422/500, Allow/WWW-Authenticate cuando corresponda, error de DTO antes de run, error middleware, excepción inesperada, JSON UTF-8/escape, error de codificación, headers y streaming sin regresión, compatibilidad HTML/XML. Sin prometer que intercepta fallos externos Nginx/PHP. No imponer envelope específico de Void al framework.
+
+## OFW-S11 — CORS configurable (media)
+
+**Origen T04.3:** opción general de 9.12.1 emite Access-Control-Allow-Origin: *. Evaluar configuración de orígenes permitidos por entorno, métodos/cabeceras, preflight OPTIONS, expose headers, max-age y credenciales con combinaciones válidas (no wildcard con credenciales), Vary: Origin cuando refleja origen. No usar CORS como autenticación; configuración segura y compatible con aplicaciones existentes. Tests orígenes válidos/no válidos/ausentes, preflight, error 404/401, cabeceras personalizadas Idempotency-Key/X-Request-ID, credenciales y wildcard rechazado cuando incompatible, no doble cabecera con proxy. ApiVoid definirá política en T11.
+
+## OFW-S12 — JSON malformado según Content-Type (alta)
+
+**Origen T04.3–4:** OUrl::setCheckUrl intenta decodificar raw body y puede ignorar JsonException porque no todo body es JSON. Propuesta: si media type declara JSON (incluidos tipos +json aplicables), distinguir cuerpo vacío, JSON válido y malformado; error 400 configurable, preservar otros formatos y límites. No convertir JSON malformado en petición sin parámetros; definir top-level permitido por contrato. Tests JSON truncado, UTF-8 inválido, vacío, null, objeto/array, no JSON, multipart, tamaño, formato desconocido, no double parsing innecesario. Mantener compatibilidad mediante opción si necesario.
+
+## OFW-S13 — Fuentes explícitas y validación estricta opcional de DTO (alta)
+
+**Origen T04.4:** OUrl mezcla fuentes y ODTO/ORequest realizan coerciones (getParamString convierte escalares, getParamInt acepta cadenas, getParamBool convierte). ODTOField ya tiene middleware/middlewareProperty y header. Valorar origen explícito path/query/body para cada campo, conservar tipo original y presencia, detectar colisiones y campos desconocidos según política, modo estricto opt-in sin romper DTO actuales. Path/query son textuales por naturaleza, diferenciar coerción legítima de tipo JSON incorrecto. Alias de nombre de campo solo si aporta valor. Proteger identidad de middleware contra input cliente. Diferenciar null/omitido/vacío, listas y objetos compuestos, claves duplicadas de JSON si procede. Tests body string vs number/boolean, BIGINT fuera del rango seguro, fuentes conflictivas, path int textual válido, header y context sin fallback, requiredIf, nullable y arrays, regresión DTO y benchmark de metadata. No asumir API nueva hasta revisar OFW10.
+
+## OFW-S14 — Errores estructurados de validación (alta/media)
+
+**Origen T04.4:** ODTO::getValidationErrors() devuelve list<string>. Valorar acceso estructurado adicional a código, campo/ruta y parámetros (required, invalid_type, etc.), conservar método anterior por compatibilidad y no deducir códigos mediante parseo de texto. Posibilidad de agregación de errores en DTO compuestos, no exponer valores sensibles. Permitir a aplicación mapear HTTP/idioma sin convertir framework en traductor de reglas de negocio. Tests múltiples campos, requiredIf, header/middleware, lista anidada, códigos estables, mensaje legacy, sin secretos, regresión y benchmark. ApiVoid mantiene código de error funcional propio.
 
 ## Propuesta de priorización y relación con roadmap OFW
 
@@ -56,5 +84,7 @@ Propuestas: ampliar atributos de OField/OPK con metadatos de tipo, signación, p
 | 3 | S03/S04 | Restricciones y atomicidad; primero verificar capacidades existentes. |
 | 4 | S05/S06 | Organización y herramientas, no bloquean migraciones SQL manuales. |
 | 5 | S07 | Validar con pruebas de procesos persistentes. |
+| 6 | S08/S09 | Organización, identidad de servicios y compatibilidad. |
+| 7 | S10–S14 | Contrato HTTP robusto; priorizar según pruebas y necesidades reales de OFW. |
 
 No asignar sin acuerdo a 10.0, 10.1, 10.2 o 10.3. El roadmap OFW independiente se conserva (MCP, OpenAPI/sitemap/robots/OMetadata, WebSockets según planificación previa); evaluar qué merece entrar en la base de 10 y qué puede esperar. No hacer breaking changes por Void, no forzar dependencias Composer. Comenzar ApiVoid con versión compatible realmente disponible y probar migración. Cada propuesta debe pasar revisión de código OFW, diseño API, tests regresión/integración, benchmarks y documentación antes de publicarse; cerrar o descartar si la rama actual ya resuelve la necesidad. Mantener este documento como backlog independiente y enlazar decisiones de OFW cuando se acuerden.

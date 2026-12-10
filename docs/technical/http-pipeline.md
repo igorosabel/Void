@@ -1,0 +1,94 @@
+# T04.3 — Componentes HTTP, rutas y middleware
+
+**TDD 0.6.0 · 2026-12-10 · Aprobado.** Diseño no implementación. [Arquitectura](backend-architecture.md) · [Servicios](backend-services.md) · [Contrato](api-contract.md). Revisado código OFW 9.12.1, no pruebas de ejecución.
+
+## Recorrido HTTP y OFW
+
+Void/VoidAdmin → HTTPS Nginx/PHP-FPM → router OFW → middleware generales/específicos → componente → servicios y transacción → serialización HTTP. Aprovechar ORoute y OMiddleware, no router alternativo. PHASE_BEFORE para controles previos; PHASE_AFTER_RENDER para tratamiento de respuesta; PHASE_AFTER_RESPONSE para cabeceras finales, normalización y diagnóstico. **AFTER_RESPONSE se ejecuta antes de emitir la respuesta**, no es ejecución asíncrona posterior a la petición. Confirmar negocio antes de fases posteriores. La respuesta perdida no implica rollback. Diagnóstico posterior no debe falsear el resultado de negocio.
+
+`src/Middleware/Middlewares.php` como configuración general; subdirectorios Common, Auth, Game, Admin, clases resueltas por autoload y referencias explícitas. Quince clases candidatas:
+
+| Grupo | Clase | Responsabilidad |
+|---|---|---|
+| Common | RequestContextMiddleware | Identidad técnica, correlación, instante UTC y cronómetro monotónico |
+| Common | RequestFormatMiddleware | Content-Type, tamaño, JSON válido, origen de parámetros |
+| Common | RateLimitMiddleware | Límites técnicos de uso, no reglas funcionales |
+| Common | ResponseHeadersMiddleware | Content-Type, Cache-Control, X-Request-ID, nosniff, CORS, Retry-After cuando corresponda |
+| Common | ApiResponseMiddleware | Normalización de respuestas no stream y rechazos del framework donde sea viable |
+| Common | RequestLoggingMiddleware | Diagnóstico saneado: método, ruta, código, duración, actor interno/error cuando procede |
+| Auth | PlayerAuthenticationMiddleware | Sesión de cuenta jugador, estado y ámbito |
+| Auth | AdminAuthenticationMiddleware | Sesión administrativa independiente |
+| Game | PlayerRequiredMiddleware | Personaje existente y contexto |
+| Game | GameAccessMiddleware | Suspensiones y acceso por modo operativo |
+| Game | GameMutationMiddleware | Nuevas modificaciones de juego permitidas |
+| Game | GameConnectionMiddleware | Conectividad REST+WS de la instancia solicitante |
+| Admin | AdminOwnerMiddleware | Solo Administrador para gestión colaboradores |
+| Admin | AdminMutationMiddleware | Requisitos generales de modificación administrativa y auditoría |
+
+Nombres/orden exacto en código a verificar. Prueba automática del registro de rutas para impedir rutas privadas sin controles. CORS/preflight y errores antes de router necesitan tratamiento específico, no confiar únicamente en middleware ordinarios.
+
+## Contexto técnico y logging
+
+Request ID generado por servidor para cada petición (`X-Request-ID`); correlation ID une efectos de negocio; idempotency key identifica intención reintentable. Ejemplo petición A, clave X, compra correlación Y (movimiento, nave, stats, Outbox), reintento B misma X recupera resultado Y. RequestContext incluye request_id, correlation_id, received_at UTC, started_at_monotonic, método y ruta. No usar reloj del cliente. No guardar en servicios de larga vida.
+
+Logs OFW, no tabla por petición. Registrar identificador/método/ruta (preferentemente patrón, no URL con secretos), código, duración, actor interno/error si autorizado. No registrar contraseñas, tokens, cabeceras de autorización, mensajes privados ni cuerpo completo. Auditoría/incidencias de T03 tienen otra responsabilidad. Fallos de diagnóstico posteriores no revierten negocio ya confirmado. Si falla emisión/serialización de compra confirmada, recuperar por idempotencia.
+
+## Formatos, límites, cabeceras
+
+JSON para cuerpos ordinarios; parámetros URL para identificadores/filtros; multipart para carga administrativa de archivos permitidos; binario para descargas protegidas. No formularios HTML tradicionales. Distinguir cuerpo ausente de JSON inválido (OUrl v9.12.1 ignora JsonException al intentar interpretar contenido que puede no ser JSON); validar tipos originales y fuentes antes de conversiones ODTO. Rechazar colisiones path/query/body, identidad reservada. Contrato en api-contract.md. Límites tamaño y frecuencias técnicas T11/T12, Nginx y/o ApiVoid, no Redis por defecto. Ejemplos funcionales independientes: 10 mensajes/min, 100 amigos, 5 misiones ordinarias activas, 10 participaciones bazar. Rechazo de negocio no equivale a pérdida de conectividad.
+
+Respuestas privadas no-store; catálogos públicos política específica. Content-Type explícito, X-Content-Type-Options nosniff, X-Request-ID, Retry-After cuando aplicable, CORS. Orígenes `https://void.osumi.es`, `https://voidadmin.osumi.es`, API `https://apivoid.osumi.es`; lista explícita por entorno y política compatible con autenticación T11. Evitar comodín general OFW `Access-Control-Allow-Origin: *` para API privada; no interpretar CORS como autorización. Permitir preflight legítimo y cabeceras necesarias (p.ej. Idempotency-Key), detalle T11. 
+
+## Identidad y acceso
+
+PlayerAuthentication usa accounts/account_sessions, AdminAuthentication usa admin_accounts/admin_sessions; credenciales no intercambiables, aunque mismo correo. Comprobar sesión, revocación, expiración, estado y ámbito. Cuenta autenticada puede aún no tener personaje; PlayerRequired lo exige para funcionalidades de juego. Contextos internos tipados AccountContext, PlayerContext, AdminContext, RequestContext (no ORM). OFW middleware publica `context`; `ODTOField(middleware: 'PlayerAuthentication', middlewareProperty: 'account_id')` obtiene identidad sin fallback a input. Contexto de personaje desde PlayerRequired. Servicio recibe contexto explícito, no propiedad persistente. Nunca aceptar que cliente elija actor mediante body/query.
+
+GameAccess permite consultas en solo lectura y bloquea acceso ordinario en mantenimiento; sanciones según tipo, restricción social no suspensión completa. GameMutation controla acciones según modo, no únicamente verbo HTTP; cerrar sesión y consultar estado técnico son excepciones explícitas. Reconciliación interna y actividades anteriores mantienen reglas T03. Crear personaje transaccional e idempotente, solo modo normal. AdminOwner: Administrador y Colaborador comparten permisos salvo gestión colaboradores, no permisos dinámicos; garantizar único Administrador en servicio. AdminMutation exige identidad y contexto auditado, validación de justificación y condiciones en servicios; administración no sujeta automáticamente a restricciones de jugador. VoidAdmin puede seguir utilizando REST si WS no disponible, no depende de presencia espacial.
+
+Conectividad: personaje online si alguna instancia válida, pero solicitante de acción/consulta ordinaria debe tener su **propia** conexión conjunta REST y WS válida. Teléfono sin WS no puede usar la del ordenador. Inicio técnico sin exigir conectividad preexistente: autenticar REST → identificar instancia → autenticar WS y vincular misma sesión/instancia → confirmar ambos transportes → bootstrap autoritativo y eventos → habilitar juego. No modo degradado. T07/T11 detallan credenciales, vinculación, heartbeat, intervalos y resync. Evitar bucle de requisitos para reconectar, cerrar sesión y consulta técnica. No revelar presencia fuera de ámbitos permitidos.
+
+| Categoría | Identidad | Personaje | Conexión conjunta | Modo |
+|---|---|---|---|---|
+| Público / login | No | No | No | Según endpoint, estado técnico accesible |
+| Gestión cuenta | Cuenta jugador | No obligatorio | No | Según acción, cierre sesión permitido |
+| Crear personaje | Cuenta jugador | Sin personaje | No | Normal |
+| Inicializar conexión | Cuenta jugador | Según fase | No previa | Según acceso |
+| Consulta ordinaria | Cuenta jugador | Sí | Sí | Normal/solo lectura |
+| Acción ordinaria | Cuenta jugador | Sí | Sí | Normal |
+| Admin | Cuenta admin | No | No exigencia de juego | Según acción |
+
+## Rutas y composición
+
+ORoute::prefix admite middleware del grupo, acumulados al anidar. Rutas planas por archivo, no subcarpetas hasta validar S08. Cinco prefijos `/api/v1/public`, `/api/v1/auth`, `/api/v1/game`, `/api/v1/admin/auth`, `/api/v1/admin`. Bajo game autenticación; grupos inicialización con excepciones explícitas; ordinarios PlayerRequired+GameAccess+GameConnection; acciones añaden GameMutation. Admin auth separado; administración AdminAuthentication, mutaciones AdminMutation, gestión colaboradores AdminOwner. Grupo conceptual no requiere segmento URL adicional. Clase auxiliar de conjuntos middleware si evita repetición, no router nuevo. Ejemplo ilustrativo:
+
+```php
+ORoute::prefix('/api/v1/game/navigation', static function (): void {
+    ORoute::get('/location', GetLocationComponent::class);
+    ORoute::post('/internal-travels', StartInternalTravelComponent::class, [
+        OMiddleware::PHASE_BEFORE => [GameMutationMiddleware::class]
+    ]);
+}, [OMiddleware::PHASE_BEFORE => [
+    PlayerAuthenticationMiddleware::class,
+    PlayerRequiredMiddleware::class,
+    GameAccessMiddleware::class,
+    GameConnectionMiddleware::class
+]]);
+```
+
+Sintaxis orientativa contrastada estáticamente con v9.12.1; prueba real pendiente. GET consultas, POST creaciones/inicios/comandos, PUT actualizaciones de configuración/representación, DELETE relaciones/recursos permitidos. No forzar CRUD artificial (huida/cancelación son acciones). Rutas candidatas con prefijo /api/v1: GET /game/ships/active; POST /game/ships/purchases, /game/extractions, /game/operations/:id/cancel, /game/combats/:id/flee, /game/missions/:id/accept; DELETE /game/friendships/:id. No contrato definitivo hasta T04.5/6. GET puede reconciliar efectos ya comprometidos y vencidos de forma idempotente, nunca iniciar compras/viajes nuevos; misma resolución que worker.
+
+## Componentes y servicios
+
+Un componente por acción, inyección privada nullable null/inject en constructor, inicializar OComponent conforme a OFW. Recibir DTO, verificar estructura, recuperar contexto autenticado, llamar servicio, mapear proyección y respuesta. `run()` admite como máximo un parámetro ORequest o subclase ODTO en v9.12.1, o ninguno cuando proceda; no firma run(dto, context). Contexto desde middleware/adapter. Para acción con parámetros, DTO preferente; ORequest si no se necesita estructura. `OStreamResponse` inicialmente para JSON (ver contrato), no servicio de negocio retornando HTTP. No cálculos, SQL complejo o transacciones de negocio en componente.
+
+Middleware decide si petición puede continuar; DTO valida estructura; servicio revalida autorización/estado sensible dentro de transacción al adquirir locks (T06). Otro dispositivo puede modificar saldo, hangar, actividad o stock, puede aplicarse suspensión/mantenimiento. Las validaciones de dinero, capacidad, mercancía, combustible, distancia, equipo, PvP, misión y construcción pertenecen a sus dominios, no middleware particulares. Servicios utilizables desde CLI/worker sin depender de contexto HTTP. Idempotency-Key validación sintáctica en capa HTTP; verificación/resultados atómicos en coordinador, nunca marcar como completada antes de negocio. Obligatoria propuesta aprobada para comprar nave/bienes, iniciar viaje/extracción, entregar misión, mensaje, bazar, corrección; catálogo final marcará acciones aplicables. GET no registra idempotencia ordinaria.
+
+## Errores y recursos
+
+400 JSON inválido; 401 sesión inválida; 403 no autorizado; 404 recurso no disponible; 405 método; 409 conflicto negocio/estado; 413 tamaño; 415 media type; 422 datos; 429 rate; 500 interno; 503 no disponible. Códigos funcionales y detalles autorizados en api-contract.md. 404/405 de OFW se producen antes de middleware ordinarios; OStreamResponse no permite reemplazar cuerpo en middleware; sin plantilla el tipo esperado puede ser HTML. Normalización completa pendiente de prueba, no parchear vendor ni router alternativo. Angular tolera fallos de infraestructura no JSON. 
+
+Imágenes públicas de catálogo Nginx estático URL versionada, caché apropiada; recursos protegidos endpoint autorizado (stream) y gráficos de interfaz en frontend. URL difícil no es seguridad. No publicar lore no descubierto ni datos privados en archivos estáticos. 
+
+## Pruebas y cuestiones pendientes
+
+Sin sesión; token cruzado entre ámbitos; cuenta sin personaje; suspensión; pérdida WS con otro dispositivo conectado; readonly consulta sí/compra no; colaborador no crea colaborador; identidad y path manipulados; JSON malformado; 404/405; replay tras respuesta perdida; descarga protegida; registro de rutas y cobertura middleware, preflight y errores previos. Confirmar nombres públicos de middleware, composición y orden real. Fuentes revisadas: [OMiddleware](https://github.com/osumionline/framework/blob/v9.12.1/src/Core/OMiddleware.php), ORoute, OCore, ORequest, ODTO, OUrl, OComponent y ApiKromoak. S10/S11/S12 documentan mejoras generales OFW, no dependencia asumida. T11 seguridad, T07 conectividad, T06 locks, T12 límites. Sin tablas nuevas, código o pruebas reales.

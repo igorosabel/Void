@@ -1,0 +1,152 @@
+# T04.4 — DTO, validación, serialización y errores
+
+**TDD 0.6.0 · 2026-12-10 · Aprobado.** Contrato transversal, no catálogo de endpoints final ni OpenAPI ejecutable. [HTTP](http-pipeline.md) · [Servicios](backend-services.md) · [Modelo](data-model.md). Fuentes OFW 9.12.1: [ODTO](https://github.com/osumionline/framework/blob/v9.12.1/src/DTO/ODTO.php), ODTOField, ORequest, OUrl, OComponent, OCore y ApiKromoak JsonResponse; revisión estática.
+
+## Convenciones y DTO
+
+MariaDB y variables/parámetros PHP snake_case; métodos PHP camelCase; clases PascalCase; JSON público y propiedades TS camelCase, propiedades de DTO ligadas al JSON también camelCase por mapeo de nombre de ODTO. Convención confirmada expresamente por usuario. Ejemplo destination_body_id SQL/PHP, destinationBodyId JSON/TS/DTO. Contexto interno y cabeceras pueden conservar snake_case. Código inglés, PHPDoc todos métodos, TS tipado explícito. Usar ODTO nativo y ODTOField con nullable ?string, ?int, ?float, ?bool, ?array. Atributos existentes required, requiredIf, middleware, middlewareProperty, header. Separar Request/Response por dominio; reutilizar representaciones de salida donde equivalentes; vistas pública, privada y admin separadas. Objetos de motor no son ODTO ni ORM. Nunca serializar modelo entero y filtrar después.
+
+```php
+class StartInternalTravelDTO extends ODTO {
+    #[ODTOField(required: true)]
+    public ?string $destinationBodyId = null;
+
+    #[ODTOField(required: true, middleware: 'PlayerRequired', middlewareProperty: 'player_id')]
+    public ?int $player_id = null;
+
+    #[ODTOField(required: true, header: 'Idempotency-Key')]
+    public ?string $idempotency_key = null;
+}
+```
+
+Ejemplo conceptual. Input JSON solo `{"destinationBodyId":"216"}`. Identidad de middleware, clave cabecera. No declarar player_id interno en OpenAPI como input cliente. Nave, posición, velocidad, consumo, duración, fecha final y versión de reglas obtenidos/calculados por servidor; cliente no fija rendimiento de extracción ni parámetros autoritativos.
+
+## Validación
+
+Cuatro niveles: transporte (media type, tamaño, JSON, fuentes); ODTO (presencia, tipos y requiredIf); semántica (rango, longitud, formatos, enum, objetos/listas); negocio (estado/propiedad/reservas/autorización transaccional). ORequest puede convertir escalares a string, canonical int strings a int, strings a bool, OUrl mezcla fuentes; no confiar solo en DTO hidratado para contrato estricto. Validar datos originales antes de conversión, distinguir body ausente/malformado, path/query/body/header/context por origen. Rechazar colisiones incluso si mismo valor, e identidad reservada aportada por cliente. Path y query son textuales por transporte, validación según tipo lógico; JSON exige tipo nativo correcto. Rechazar campos desconocidos en comandos; diferenciar ausente/null cuando semántica distinta, no convertir vacíos a null indiscriminadamente; validar cada elemento de lista/objeto, defaults documentados; respuestas toleran campos añadidos sin cambiar los existentes. No aceptar notación científica para entero/decimal exacto. Ejemplos BIGINT id válidos "216", "9007199254740993"; inválidos 216 (número JSON), "21.6", "2e6", "-216", "000216", true, null salvo nullable. Identificador positivo, no cero; cantidades/revisiones aplican rango propio. Validadores candidatos Infrastructure/Http/Validation/{BigIntValidator,DecimalValidator,EnumValidator,DateTimeValidator,PaginationValidator,RequestValidator}. Reutilizar, no duplicar regex; negocio no en validadores genéricos.
+
+La estrategia concreta de preservar fuente/tipo original con OFW actual está pendiente de prueba, incluidas rutas y DTO construidos antes de run. S12/S13/S14 documentan limitaciones y mejoras. No inferir errores estructurados analizando texto de getValidationErrors(). Validar presencia y null de manera explícita; evitar coerciones/errores de precisión; definir estructura de entrada según contrato de cada endpoint.
+
+## Tipos de transporte
+
+| Magnitud | JSON / TS | Reglas |
+|---|---|---|
+| INT UNSIGNED | number | Rango SQL 0..4294967295, validar campo |
+| BIGINT con signo | string | Máx. 9223372036854775807, min. -9223372036854775808 si admite negativos; sin ceros iniciales |
+| ID BIGINT | string | Positivo, no signo ni cero inicial, rango exacto |
+| Créditos/unidades BIGINT/revisiones | string | Rango según campo, importes no negativos salvo deltas |
+| DECIMAL exacto | string | Punto decimal, no miles/exponente, escala/rango por campo |
+| DOUBLE | number | Finito, geometría aproximada |
+| Booleano | boolean | SQL TINYINT(1) 0/1, ORM OField::BOOL, PHP bool, JSON true/false |
+| VARCHAR/TEXT | string | Longitud y normalización por campo |
+| DATETIME(3) UTC | string | ISO 8601 UTC YYYY-MM-DDTHH:mm:ss.SSSZ |
+| DATE | string | YYYY-MM-DD, no conversión a medianoche local |
+| Enum | string | Conjunto cerrado tipado PHP/TS |
+| Relación ausente | null | Cuando contrato nullable |
+
+Precisión aclarada por usuario: MariaDB BOOL/BOOLEAN son alias de TINYINT(1), no limitan solos a 0 y 1. DDL canónico TINYINT(1) NOT NULL/NULL según modelo, DEFAULT 0/1 cuando proceda, CHECK (campo IN (0,1)); nombre y comentario SQL español. No cambiar conteo de tablas/columnas; diccionarios BOOL/BOOLEAN semánticamente equivalentes. Validar mapeo PHP real. Un booleano JSON no se envía como 0/1 ni "true". 
+
+JS max seguro 9007199254740991, BIGINT máximo ~1024 veces mayor. Ejemplo "9007199254740993" → number 9007199254740992 (pérdida), conservar string; BigInt interno para comparar/operar enteros exactos, convertir a string antes de JSON, no Number/parseInt para magnitudes exactas grandes ni orden lexicográfico de revisiones. DECIMAL exacto entrada hasta escala admitida, salida escala canónica definida por campo; rechazar exceso en vez de redondear silenciosamente. Signo negativo solo permitido, cero normalizado. Ejemplo veltrio "87.250000", astralio "42.750000", hull "475.500000", credits "158400", distanceAu 3.274891. Presentación por idioma sin perder precisión ni alterar estado; formateador exacto para grandes, no convertir a float. Duraciones ms enteras, string si BIGINT, number si acotadas como INT; nunca cambiar tipo según valor. `durationMs:"300000"` = 5 minutos. Fecha UTC `2026-12-10T18:30:00.000Z`; cycleDate `2026-12-10`, ciclo cambia 03:00 UTC, no zona local. Nombres unidad distanceLy, distanceAu, radiusKm, temperatureC, durationMs, speedAuPerSecond, gravityG, regenerationPctPerMinute. REST y WS misma convención. Precisión de cálculo y redondeos pendientes T05/T06 donde marcado.
+
+## Respuestas satisfactorias
+
+JSON ordinario `data` tipado + `meta` con requestId y serverTime UTC ms; meta.pagination cuando aplica. No success/status ok redundante; estados funcionales en data. Ejemplo:
+
+```json
+{
+  "data": {"playerId":37,"balance":"25000","reservedCredits":"8000","availableCredits":"17000","revision":"16"},
+  "meta": {"requestId":"8b28fd17-3c89-4fde-a607-895a774f6b8c","serverTime":"2026-12-10T18:42:00.347Z"}
+}
+```
+
+HTTP 200 consulta/acción resuelta, 201 creación recurso/operación ya registrada (Location si procede), 202 aceptación de procesamiento diferido cuando corresponda, 204 sin cuerpo. Binarios/no-content excepciones expresas. Para extracción iniciada normalmente 201 no 202 por el mero hecho de durar. 
+
+```json
+{
+  "data": {"operation":{"id":"1842","type":"extraction","status":"pending","startedAt":"2026-12-10T18:30:00.000Z","scheduledEndAt":"2026-12-10T18:33:00.000Z","revision":"1"}},
+  "meta": {"requestId":"7ed71c3a-42ba-48cf-935a-4bd58e2ae905","serverTime":"2026-12-10T18:30:00.025Z"}
+}
+```
+
+Estados pending, processing, completed, failed, cancelled, requires_review (semántica T03/T06; no confundir fallo técnico reintentable con resultado final). Cliente temporizador solo visual, al cero esperar confirmación WS o reconciliar REST; no entregar unilateralmente resultado ni revelar cantidad oculta de extracción antes de confirmar. No enviar claim_token, errores internos, worker, intentos; DTO admin separado. 
+
+## Paginación y consultas
+
+Cursor preferente para mensajes, registro de a bordo, notificaciones, bazar dinámico; página/total/filtros para tablas admin cuando interesa saltar páginas; colección completa pequeña (civilizaciones, equipamiento). Por defecto 30, máximo general 100, buscador jugador 20, primera carga mensajes y registro 30. Límites específicos prevalecen. No contar total si innecesario. Filtros/ordenación explícitos, no nombres SQL arbitrarios. Cursor opaco, vinculado a orden y filtros, validar contenido y actor; no credencial de acceso. Orden total con desempate estable según endpoint; mensajes por sequence, historial fecha/id. No garantiza snapshot inmutable si cambian claves de orden; definir consistencia por colección. Ejemplo primera #105,#104,#103; llega #106; offset 3 devuelve #103 repetido; cursor anterior a #103 devuelve #102,#101. Respuesta `data` lista y `meta.pagination:{"limit":2,"hasMore":true,"nextCursor":"..."}`. Esquema concreto para página y cursor en T04.5–7, no fijar formato criptográfico del cursor aún.
+
+## Revisiones y previsualizaciones
+
+Revisión BIGINT string por entidad/representación, no global del universo; comparar valores exactos. Estado completo equivalente se aplica si recibida > local; igual/antigua descartar como duplicada/obsoleta. Parciales exigen continuidad y resync si faltan cambios, T07. REST y WS misma regla (ej. saldo rev16=25000, WS17=30000, REST16 tardío no retrocede, REST18=32000 aplica). No ordenar por hora o requestId. Bootstrap incluye revisiones independientes, corte y buffers T07. No sustituir campos de representación parcial con otra distinta solo por revisión.
+
+Previsualización de compra/venta/equipo/ampliación, etc., devuelve condiciones esperadas relevantes (importe, revisión, versión reglas según acción). Cliente confirma esas condiciones, servidor recalcula/valida bajo transacción. Si cambiaron, conflicto y nueva confirmación; ej. 50.000→55.000 no comprar automáticamente. No tabla de cotizaciones temporales. No confiar en importe cliente ni revelar resultados ocultos. Política de revisiones y valores esperados detallada por endpoint.
+
+## Errores
+
+Error ordinario `error:{code,message,details}` y `meta:{requestId,serverTime}`; code estable, message inglés genérico seguro como fallback, details parámetros autorizados (tipados por error cuando proceda). No data y error juntos ni HTTP 200 para rechazo. Ejemplo:
+
+```json
+{
+  "error":{"code":"INSUFFICIENT_CREDITS","message":"Insufficient available credits.","details":{"required":"50000","available":"37000"}},
+  "meta":{"requestId":"8b28fd17-3c89-4fde-a607-895a774f6b8c","serverTime":"2026-12-10T18:42:00.347Z"}
+}
+```
+
+HTTP 409. Angular ngx-translate usa código+parámetros para traducir/formatear, castellano inicial, euskera/inglés futuros; código desconocido fallback seguro. Servicio no conoce idioma ni HTTP. No filtrar existencia de entidad oculta/privada (404/denegación indistinguible donde proceda). Nunca SQL, trazas, rutas servidor, secretos, hashes, DB, diagnósticos worker, datos de otros ni resultado oculto. Logs/incidencias con correlación saneada. Tabla HTTP en http-pipeline.md.
+
+Códigos candidatos: AUTHENTICATION_REQUIRED, SESSION_EXPIRED, ACCESS_DENIED, PLAYER_REQUIRED, PLAYER_SUSPENDED, GAME_CONNECTION_REQUIRED, SERVICE_READ_ONLY, SERVICE_MAINTENANCE, INSUFFICIENT_CREDITS, INVENTORY_FULL, INSUFFICIENT_GOODS, INSUFFICIENT_FUEL, OPERATION_ALREADY_ACTIVE, MARKET_STOCK_CHANGED, PRICE_CHANGED, TARGET_NOT_AVAILABLE, MISSION_EXPIRED, FRIEND_LIMIT_REACHED, REVISION_CONFLICT, IDEMPOTENCY_KEY_CONFLICT, INTERNAL_ERROR, VALIDATION_FAILED. Catálogo se ampliará por endpoint. No clase por código.
+
+422 validación: `error.code=VALIDATION_FAILED`, message genérico; `details.fields=[{"field":"name","code":"MIN_LENGTH","parameters":{"minimum":3}},{"field":"avatarId","code":"REQUIRED"}]`. Recopilar errores de campos, rutas compuestas `items[2].quantity`; no devolver valor sensible de entrada. ODTO isValid y getValidationErrors list<string> existentes; necesitamos detalles estructurados sin analizar textos. 
+
+## Integración OFW y serialización
+
+Infrastructure/Http/{ApiResponse,ApiError,ApiErrorCode,ApiExceptionMapper,ApiSerializer}. Centralizar JSON encode seguro, cabeceras, HTTP status, meta, valores exactos y proyecciones explícitas. Inicialmente OStreamResponse con mecanismo JsonResponse de ApiKromoak (json_encode JSON_THROW_ON_ERROR, unicode/slashes no escapados innecesariamente, stream de memoria, rewind, cierre al fallar, Content-Type application/json, no-store, nosniff); no asumir que es memoria constante. No plantilla por respuesta ni retornar ORM. Los servicios no devuelven stream. Evaluar respuesta JSON nativa futura OFW (S10) sin parchear vendor. 
+
+Limitaciones confirmadas por lectura: OCore::getExpectedResponseType busca plantilla y por defecto html; middleware anterior puede devolver HTML en componente stream sin plantilla. Cuerpo OStreamResponse no reemplazable en middleware. 404/405 antes de middleware normales. Normalización de middleware en fase final donde viable, validación mediante mapeo, excepciones de servicio/componente ApiExceptionMapper, frontera general para construcción DTO/routing y fallos inesperados; mecanismo exacto a probar contra versión OFW real. No afirmar que ApiResponseMiddleware resuelve todo. Nginx/PHP fuera del control de aplicación puede devolver error no JSON (502, etc.); Angular maneja fallo de transporte. Cabeceras de error y preflight también se validan. Efecto confirmado + serialización perdida se recupera mediante idempotencia, no deshacer arbitrariamente.
+
+## Idempotencia HTTP
+
+Idempotency-Key UUID v4 generado por Angular una vez por intención, repetir mismo valor al recuperar; acción voluntaria nueva genera clave nueva. VARCHAR(80) existente. Ámbito (cuenta jugador/admin, action_code, clave) con separación por actor. SHA-256 de representación canónica de parámetros validados, acción, versión contractual e IDs/path relevantes; orden de propiedades de objetos no importa; orden de listas se conserva cuando significativo, normalización tipada de valores; no requestId, tiempo ni secretos. Criterio exacto de canonicalización y claves duplicadas de JSON a verificar, no inferir equivalencias incorrectas. Ejemplo {goodId:12,quantity:"100"} reordenado es misma intención. Persistir resultado y efectos en una transacción. 
+
+| Caso | Tratamiento |
+|---|---|
+| Nueva clave | Ejecutar con validación |
+| Misma clave/huella | Recuperar resultado original autorizado |
+| Misma clave/huella distinta | 409 IDEMPOTENCY_KEY_CONFLICT |
+| Original en curso | Coordinar o indicar pendiente, protocolo T06 |
+| Original revertida | Nuevo intento seguro |
+| Sesión revocada/no autorizado | Rechazo |
+
+Revalidar identidad/autorización actual antes de replay; consultar clave antes de precondiciones mutables alteradas por operación original. No devolver datos ya no autorizados. Meta requestId/serverTime de nueva respuesta, resultado original, revisiones impiden regresión. Retención inicial configurable **7 días desde confirmación**, no eliminar pendiente/requerida para recuperación. Expiración HTTP no sustituye claves de negocio permanentes. Si clave caducada y resultado desconocido, comprobar estado o solicitar confirmación nueva; no repetir compra automáticamente. Retención y recuperación definitivas T06/T11. No nuevas tablas.
+
+## OpenAPI
+
+Dos contratos versionados desde primer endpoint: openapi-game.json y openapi-admin.json (nombres candidatos) en ApiVoid/docs/openapi, separados por ámbito, juego incluye autenticación jugador/público según contrato; generar clientes TS mediante @osumi/swagger-to-angular; no editar generados; inicialmente manual, futuro OFW generateOpenAPI cuando validado. WS contrato propio T07. Esquemas reutilizables, no any genérico. Ejemplos de esquemas (no spec completa):
+
+```yaml
+components:
+  schemas:
+    BigIntId:
+      type: string
+      pattern: '^[1-9][0-9]{0,18}$'
+      maxLength: 19
+      example: '1842'
+    Decimal6:
+      type: string
+      pattern: '^-?(0|[1-9][0-9]*)\.[0-9]{6}$'
+      example: '87.250000'
+    UtcDateTime:
+      type: string
+      format: date-time
+      example: '2026-12-10T18:42:00.347Z'
+    CreditAmount:
+      type: string
+      pattern: '^(0|[1-9][0-9]*)$'
+      maxLength: 19
+      example: '25000'
+```
+
+Patrones ejemplos de salida no validan por sí solos máximo BIGINT ni precisión total DECIMAL; server valida rango exacto. Entrada hasta escala según campo, UTC ms explícito además de format date-time. Versionado de OpenAPI, nullable/oneOf, operationId y generación/validación CI se concretan T04.7, no asumir compatibilidad de ejemplos hasta probar generador.
+
+## Pruebas y decisiones pendientes
+
+Roundtrip BIGINT > safe y fuera rango; decimal exceso; booleano string; identidad/path manipulados; campo desconocido; null/omitido; listas inválidas; fecha ms; revisiones REST/WS antiguas; cambio precio; replay JSON reordenado; conflicto misma clave; middleware/404/405/DTO antes de run; error DB saneado; extracción oculta; no serializar datos privados; códigos desconocidos y fallo no JSON. Pruebas de transporte real OFW y MariaDB, no ejecutadas. T04.5/6 endpoints concretos y T04.7 contratos OpenAPI, T06 temporal/concurrencia, T07 sync, T11 autenticación/privacidad. Los números/IDs de ejemplos no son datos de catálogo; no se han generado código, migraciones ni specs ejecutables. OFW-S10–S14 backlog independiente.

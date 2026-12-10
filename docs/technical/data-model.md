@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.5.0 · 10 de diciembre de 2026  
+**Versión técnica:** TDD 0.6.0 · 10 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 206 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04 — API y estructura del backend.  
+**Siguiente:** T04.5 — Catálogo de endpoints del juego (T04.1–4 aprobadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -46,6 +46,8 @@ Por petición expresa del usuario, **todas las tablas y todas las columnas** ten
 ### Compatibilidad estructural OFW
 
 Revisión estática anterior sobre [OModel.php, v9.12.1](https://github.com/osumionline/framework/blob/v9.12.1/src/ORM/OModel.php#L78-L170), `OPK.php`, `OCreatedAt.php`, `OUpdatedAt.php`, `OField.php` del mismo tag: `validateModel()` exige al menos un `OPK`, exactamente un `OCreatedAt` y un `OUpdatedAt`, admite como máximo un `ODeletedAt`. No exige PK denominada id ni autoincremental; admite compuestas y PK/FK. Para todas las tablas del juego, incluso las que eventualmente utilicen SQL especializado, se acuerdan PK, `created_at`, `updated_at` y comentarios. Los dos timestamps son DATETIME(3) UTC en el diseño, ambos obligatorios, con `updated_at = created_at` en alta; un histórico inmutable no se modifica después (salvo la transición de un registro técnico todavía en curso, cuando proceda). `deleted_at` solo cuando justificado. Los timestamps de operación de negocio (`effective_at`, `known_at`, `arrived_at`, etc.) no sustituyen los campos comunes.
+
+Convención confirmada en T04.4: las columnas booleanas de diseño (BOOL/BOOLEAN en los diccionarios) se declararán físicamente `TINYINT(1)` con valores 0/1, CHECK (campo IN (0,1)), nulabilidad y default según cada ficha, OField::BOOL en ORM, bool en PHP y boolean true/false en JSON/TS. BOOL y BOOLEAN son alias en [MariaDB](https://mariadb.com/docs/server/reference/data-types/numeric-data-types/boolean); no limitan solos a 0/1. No cambia ninguna tabla ni columna.
 
 Tipos OFW revisados: NUMBER (INT), BIGINT, TEXT (VARCHAR), LONGTEXT, DECIMAL, BOOL, DATE, DATETIME, FLOAT. Sin tipo específico en OField para DOUBLE, JSON, SMALLINT, TINYINT, UNSIGNED ni precisión DATETIME(3); el generador SQL no cubre todas las variantes. TEXT SQL vs OField::TEXT requiere verificar mapeo concreto. `save()` genera fechas mediante `date('Y-m-d H:i:s')`, sin ms; no asumir que la hidratación/validación/escritura conserva todas las variantes. Usar migraciones SQL versionadas y reloj de servidor para tiempos efectivos, comprobar transacciones/precisión y conversiones de BIGINT/DECIMAL, JSON, DOUBLE, tipos estrechos y PK/FK compartidas antes de implementar. OFW 10 futuro se valida aparte; no modificar OFW todavía por esta razón. La revisión fue estática, no prueba de ejecución ni certificación de compatibilidad.
 
@@ -118,7 +120,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 ## 7. Reanudación
 
-**T04 — API y estructura del backend.** Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas. Diseñar estructura de ApiVoid, namespaces, componentes/rutas/DTO, servicios y motores, contratos OpenAPI y generación de clientes, errores, serialización, validaciones y límites entre dominios. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
+**T04.5 — Catálogo de endpoints del juego.** T04.1–4 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; definir endpoints de juego, administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
 
 ## 8. Auditoría documental
 
