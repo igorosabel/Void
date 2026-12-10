@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.2.0 · 9 de diciembre de 2026.
+**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.3.0 · 10 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -54,7 +54,7 @@
 
 ## Diseño técnico
 
-[Technical Design Document (TDD) v0.2.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md). T01 y T02 aprobados; siguiente T03 — Modelo de datos y persistencia. Desarrollo privado hasta publicar v1; sin código iniciado.
+[Technical Design Document (TDD) v0.3.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia (parcial)](technical/data-model.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md). T01 y T02 aprobados; T03 partes 1–7 aprobadas (7/12, 107 tablas), siguiente parte 8 — Combate. Desarrollo privado hasta publicar v1; sin código iniciado.
 
 ## Civilizaciones
 
