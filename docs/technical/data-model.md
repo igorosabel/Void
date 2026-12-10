@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.7.0 · 10 de diciembre de 2026  
+**Versión técnica:** TDD 0.8.0 · 10 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 206 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04.5.4 — Recursos, extracción, economía y comercio (T04.1–4 y 5.1–3 aprobadas).  
+**Siguiente:** T04.5.7 — NPC y misiones (T04.1–4 y 5.1–6 aprobadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -120,7 +120,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 ## 7. Reanudación
 
-**T04.5.4 — Recursos, extracción, economía y comercio.** T04.1–4 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; definir endpoints de juego, administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
+**T04.5.7 — NPC y misiones.** T04.1–4 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; definir endpoints de juego, administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
 
 ## 8. Auditoría documental
 
@@ -132,17 +132,21 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | 3 | 14 | 144 |
 | 4 | 24 | 184 |
 | 5 | 20 | 175 |
-| 6 | 17 | 165 |
+| 6 | 17 | 166 |
 | 7 | 18 | 204 |
 | 8 | 15 | 197 |
 | 9 | 15 | 130 |
 | 10 | 37 | 409 |
 | 11 | 13 | 134 |
 | 12 | 19 | 225 |
-| **Total** | **206** | **2094** |
+| **Total** | **206** | **2095** |
 
-Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 113 reglas identificadas en el catálogo, no tests ejecutados.
+Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 115 reglas identificadas en el catálogo, no tests ejecutados.
 
 ## 9. Checkpoint T04.5.1–3 (v0.7.0)
 
 206 tablas, 2094 columnas (dos nuevas en identidad: account_tokens.target_email y player_preferences.revision). [84 endpoints](game-api.md), INV-04 completada y dos reglas derivadas INV-07/08, NAV-02 máximos confirmados. Escáner presencial estacionario aprobado. No añadir tablas ni columnas por previews o comparación; configuración de combate fijada al iniciar, snapshot exacto T04.5.6. Las pruebas DDL y ORM siguen pendientes. Las nuevas columnas deben conservar comentarios, invariantes y validación.
+
+## 10. Checkpoint T04.5.4–6 (v0.8.0)
+
+153 endpoints aprobados, 206 tablas, 2095 columnas. `direct_trades.state_revision` BIGINT NOT NULL con comentario; revision DB sigue versión de ofertas; JSON offerRevision y revision de estado. ECO-17/18 derivadas, ECO-09/15 completadas en redondeo, huida mutua y supresión automática con campos existentes. No DDL ni tests de ejecución. [Catálogo](game-api.md).

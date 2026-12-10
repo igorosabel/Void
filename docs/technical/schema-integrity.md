@@ -105,3 +105,7 @@ Probar MariaDB real: PK y timestamps, comentarios, FK simples/compuestas, tipo/u
 ## Integración T04.5.1–3
 
 Token de cambio de correo vinculado al target_email y cuenta, verificar unicidad al consumir; revision de preferencias aumenta en toda modificación. Revisiones e identidad de ruta/selección no se confunden con revisión de nave. Sustitución de equipo atómica con destino pieza retirada, revisar todos los inventarios y depósitos bajo bloqueo; transferencias all no parciales; reservas de extracción no se exponen ni por inferencia. Ver [catálogo](game-api.md).
+
+## Integración T04.5.4–6
+
+`direct_trades.state_revision` BIGINT NOT NULL, revisión visible separada de `revision` contractual de ofertas. Inicializar ambas coherentemente y actualizar estado en toda mutación visible; aceptación conserva revisión de oferta. Validar `mutual_flee` (dos intentos completados, ganador/derrotado/escapado único nulos), supresión automática derivada del intento cancelado manualmente; no columna adicional. Pruebas de unicidad y referencias al implementar.

@@ -307,7 +307,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | Campo | Tipo MariaDB | Clave | Comentario SQL |
 |---|---|---|---|
 | `combat_id` | BIGINT, NOT NULL | PK | Combate resuelto |
-| `result_type` | VARCHAR(24), NOT NULL | — | Derrota, huida o límite temporal |
+| `result_type` | VARCHAR(24), NOT NULL | — | Derrota, huida, huida mutua o límite temporal |
 | `winner_participant_id` | BIGINT, NULL | — | Combatiente vencedor |
 | `defeated_participant_id` | BIGINT, NULL | — | Combatiente derrotado |
 | `escaped_participant_id` | BIGINT, NULL | — | Combatiente que completó huida |
@@ -321,7 +321,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 **Restricciones y ciclo de vida:**
 
-- PK/FK combats; FK participantes del mismo combate, movimientos y rescue_operations. Solo un resultado definitivo. Resolver circularidad con rescue_operations.combat_id mediante inserciones/referencias nulas temporales en transacción. Doble huida exacta pendiente.
+- PK/FK combats; FK participantes del mismo combate, movimientos y rescue_operations. Solo un resultado definitivo. Resolver circularidad con rescue_operations.combat_id mediante inserciones/referencias nulas temporales en transacción. Resultado mutual_flee: dos intentos completed simultáneos con ambos vivos tras impacto, ganador/derrotado/escapado único NULL; ambos consumen reserva y reciben protección.
 
 ### `combat_credit_results`
 
@@ -396,7 +396,7 @@ No escalado por jugador; dificultad fijada en sistema. Nul empieza a máximo cas
 
 ### Inicio, turnos y huida
 
-Motor único PvP/PvE sobre operations. Validar misma ubicación exacta, conectividad efectiva REST+WS, casco positivo, no tránsito/rescate/combate, agresor libre, protección y pareja, sistema elegible (no natal/santuario), prioridad de Nul pendiente. Confirmación de ataque, cancelar trabajos cancelables y negociación directa pendiente del defensor, liberar reservas, consolidar escudo, fijar estadísticas, iniciativa, equipo y reglas, ocupar participantes, aplicar reputación al agresor y Outbox en una transacción. No se revierte comercio ya confirmado ni bazar. PvP no exige consentimiento del defensor. Iniciativa por velocidad de pulso, empate 50/50 único; turno primero a 3 s y alternancia fija. Daño al escudo primero y casco remanente; fórmula en catálogo. No críticos/fallos ni regeneración de escudo durante combate. Cada turno transacción corta, claim vigente y unicidad; actualizar casco/escudo real y snapshot, siguiente evento, no mantener transacción entre turnos. Regeneración posterior tras 60 s de espera según catálogo. Sin contraataque tras derrota. Huida manual/automática (hasta final, escudo agotado, casco umbral 10–90%, desde inicio), sin atacar durante preparación, cancelable sin consumo, no desplazamiento, mismo lugar; falta combustible sigue luchando. Tiempo 10–40 s limitado, 20/v; coste 5% depósito básico I ajustado eficiencia de pulso. Coincidencia: ataque, derrota, huida, límite. Dos huidas simultáneas y reactivación automática tras cancelación pendientes.
+Motor único PvP/PvE sobre operations. Validar misma ubicación exacta, conectividad efectiva REST+WS, casco positivo, no tránsito/rescate/combate, agresor libre, protección y pareja, sistema elegible (no natal/santuario), prioridad de Nul pendiente. Confirmación de ataque, cancelar trabajos cancelables y negociación directa pendiente del defensor, liberar reservas, consolidar escudo, fijar estadísticas, iniciativa, equipo y reglas, ocupar participantes, aplicar reputación al agresor y Outbox en una transacción. No se revierte comercio ya confirmado ni bazar. PvP no exige consentimiento del defensor. Iniciativa por velocidad de pulso, empate 50/50 único; turno primero a 3 s y alternancia fija. Daño al escudo primero y casco remanente; fórmula en catálogo. No críticos/fallos ni regeneración de escudo durante combate. Cada turno transacción corta, claim vigente y unicidad; actualizar casco/escudo real y snapshot, siguiente evento, no mantener transacción entre turnos. Regeneración posterior tras 60 s de espera según catálogo. Sin contraataque tras derrota. Huida manual/automática (hasta final, escudo agotado, casco umbral 10–90%, desde inicio), sin atacar durante preparación, cancelable sin consumo, no desplazamiento, mismo lugar; falta combustible sigue luchando. Tiempo 10–40 s limitado, 20/v; coste 5% depósito básico I ajustado eficiencia de pulso. Coincidencia: ataque, derrota, huida, límite. T04.5.6: cancelar manualmente suprime reactivación automática hasta fin del combate, persistir por intento y resolution_reason; permite manual posterior. Dos huidas exactas tras impacto con ambos vivos son exitosas, mutual_flee sin vencedor, ambos consumen y reciben protección.
 
 ### Protecciones y Nul
 
@@ -408,8 +408,12 @@ Agresor PvP al inicio: −10 raza atacada, −5 aliada, +5 enemiga, resto 0, inc
 
 ### Worker, informes y pruebas
 
-5 s reposo configurable; propuesta aprobada de espera adaptada a eventos próximos conocidos; detección de nuevo combate PHP-FPM puede tardar ciclo base, reducir intervalo o aviso entre procesos en T06; no Redis inicial. Recuperar desde siguiente turno persistente, sin repetir iniciativa o impactos. Interrupción total servidor y oportunidades manuales pendientes T06/T14, no equiparar a desconexión voluntaria. Informes privados: fecha/ubicación, participantes, naves, agresor, iniciativa, turnos, daños, duración, resultados, botín, consecuencias propias, rescate y protección. No exponer equipo, carga, combustible, saldo o puntos reputación del adversario; en combate sí casco/escudo actual/máximo. Admin consulta snapshots, incidencias, tasas de victoria, duración y economía; no rankings PvP. Tests: ataques simultáneos/mutuo, desconexión antes/durante, intercepción Nul en tránsito/contra PvP, turno repetido, huida coincide con daño/límite, cancelación, cambio admin en curso, falta espacio, reservas monetarias, carga misión, fallo transacción/reinicio, resultado repetido, ciclo Nul invalidado. Precisión/rounding, límites positivos y ventanas PvP, doble huida, recuperación global y balance pendientes.
+5 s reposo configurable; propuesta aprobada de espera adaptada a eventos próximos conocidos; detección de nuevo combate PHP-FPM puede tardar ciclo base, reducir intervalo o aviso entre procesos en T06; no Redis inicial. Recuperar desde siguiente turno persistente, sin repetir iniciativa o impactos. Interrupción total servidor y oportunidades manuales pendientes T06/T14, no equiparar a desconexión voluntaria. Informes privados: fecha/ubicación, participantes, naves, agresor, iniciativa, turnos, daños, duración, resultados, botín, consecuencias propias, rescate y protección. No exponer equipo, carga, combustible, saldo o puntos reputación del adversario; en combate sí casco/escudo actual/máximo. Admin consulta snapshots, incidencias, tasas de victoria, duración y economía; no rankings PvP. Tests: ataques simultáneos/mutuo, desconexión antes/durante, intercepción Nul en tránsito/contra PvP, turno repetido, huida coincide con daño/límite, cancelación, cambio admin en curso, falta espacio, reservas monetarias, carga misión, fallo transacción/reinicio, resultado repetido, ciclo Nul invalidado. Precisión/rounding, límites positivos y ventanas PvP, recuperación global y balance pendientes.
 
 ## Inventario de tablas
 
 **15 tablas, 197 columnas.** `nul_ship_stats`, `nul_loot_rules`, `combats`, `combat_participants`, `combat_equipment_snapshots`, `combat_turns`, `combat_events`, `combat_flee_attempts`, `player_combat_protections`, `pvp_pair_cooldowns`, `player_nul_encounters`, `pvp_reputation_grants`, `combat_results`, `combat_credit_results`, `combat_loot_lines`.
+
+## Integración T04.5.6
+
+[12 endpoints](../game-api/06-combat.md), sin cambios de columnas. Configuración de huida fijada en combat_participants; validar códigos de resultado e intentos. Secuencia eventos persistente por combate, proyecciones privadas por destinatario y REST de recuperación, Outbox no historial. No enviar equipo, coste de huida, combustible ni saldo adversario.

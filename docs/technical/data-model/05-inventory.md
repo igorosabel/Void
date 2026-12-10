@@ -462,7 +462,7 @@ Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y eq
 
 ### Integración T04.5.3
 
-Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_actual))); no desperdiciar fracciones ni convertir depósitos a mercancía. Abastecimiento comercial directo queda pendiente. Sustitución evalúa ocupación final de todos los inventarios (INV-07); cantidad máxima transferible INV-08; modalidad all sin transferencia parcial si faltan capacidades o existen reservas impeditivas, confirmar conjunto y revisiones. Descarte exige confirmación. Cuando exista reserva oculta, API devuelve reserved/available null y hasHiddenReservations true; no revelar indirectamente mediante previews, eventos, errores, stock o totales. No cambiar intervalo visible hasta aclarar T09.
+Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_actual))); no desperdiciar fracciones ni convertir depósitos a mercancía. Abastecimiento comercial directo entero ECO-17; emergencia fraccional ECO-15. Sustitución evalúa ocupación final de todos los inventarios (INV-07); cantidad máxima transferible INV-08; modalidad all sin transferencia parcial si faltan capacidades o existen reservas impeditivas, confirmar conjunto y revisiones. Descarte exige confirmación. Cuando exista reserva oculta, API devuelve reserved/available null y hasHiddenReservations true; no revelar indirectamente mediante previews, eventos, errores, stock o totales. T04.5.4: no mostrar intervalo de rendimiento ni cantidad natural exacta; estado cualitativo, remoto desconocido. Identificar yacimiento con bodyResourceId y resourceId.
 
 ## Inventario de tablas
 

@@ -204,4 +204,4 @@ Contabilizar cantidades efectivamente obtenidas por extracción propia completad
 
 ## Integración de interfaz (bloque 15)
 
-[Interfaz](interface-ux.md) integra recursos en ficha de cuerpo explorado, rareza, abundancia, intervalo estimado y duración, sin elegir cantidad ni revelar sorteo exacto mediante capacidad/reservas o valores inferibles. Archivo histórico usa arte racial y texto, sin 50 imágenes nuevas.
+[Interfaz](interface-ux.md) integra recursos en ficha de cuerpo explorado, rareza, abundancia, disponibilidad cualitativa y duración; T04.5.4 confirma no mostrar intervalo de rendimiento ni reserva natural exacta, sin elegir cantidad ni revelar sorteo exacto mediante capacidad/reservas o valores inferibles. Archivo histórico usa arte racial y texto, sin 50 imágenes nuevas.
