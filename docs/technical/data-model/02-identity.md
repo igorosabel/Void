@@ -40,6 +40,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `id` | BIGINT, NOT NULL | PK | Identificador único de la sesión |
 | `account_id` | INT UNSIGNED, NOT NULL | — | Cuenta propietaria de la sesión |
 | `token_hash` | CHAR(64), NOT NULL | — | Hash del token de sesión, nunca el token original |
+| `scope` | VARCHAR(24), NOT NULL | — | Ámbito autorizado de la sesión de cuenta, ordinario o restringido a consulta de sanciones |
 | `user_agent` | VARCHAR(512), NULL | — | Información del navegador utilizado |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
 | `last_used_at` | DATETIME(3), NOT NULL | — | Fecha UTC del último uso registrado |
@@ -50,7 +51,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- FK accounts; UNIQUE(token_hash); índices account_id y expires_at. Sesiones independientes revocables; limitar escrituras last_used_at. Protocolo de tokens y caducidades T11. Sesión válida no equivale a presencia efectiva.
+- FK accounts; UNIQUE(token_hash); índices account_id y expires_at. Sesiones independientes revocables; limitar escrituras last_used_at. Protocolo de tokens y caducidades T11. Sesión válida no equivale a presencia efectiva. Scope normal (inicial) o sanctions_only, CHECK cerrado, asignado por servidor. Restringida tras autenticación válida suspendida, solo session/sanctions/logout, no WS ni elevación automática. Login nuevo para recuperar ámbito normal; T11 credenciales y caducidad.
 
 ### `account_tokens`
 

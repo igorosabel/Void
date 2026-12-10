@@ -1,6 +1,6 @@
 # Void Universe — Catálogo de fórmulas y reglas de cálculo
 
-**TDD v0.10.0 · 10 de diciembre de 2026 · Sexta edición (T03, T04.5 y T04.6.1–4). 115 reglas.**
+**TDD v0.11.0 · 11 de diciembre de 2026 · Séptima edición (T03, T04.5 y T04.6 completo). 119 reglas.**
 
 [Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
 
@@ -228,6 +228,10 @@ Fuente: [T03.12](data-model/12-administration.md), [integridad](schema-integrity
 | ADM-06 | D | retraso_ms=max(0,t_procesado−t_previsto) en ms | 18:30:02.350−18:30:00.000=2350 ms; conservar fecha efectiva por separado; no promediar p95 de horas para p95 global. |
 | ADM-07 | D | category_key=COALESCE(category_id,0), difficulty_key=COALESCE(difficulty_id,0) | NULL, NULL→0,0 técnico; UNIQUE por jugador/tipo/dimensiones; no fila catálogo0. Unicidad condicional administrador=CASE role=administrator THEN1 ELSE NULL; estados activos similares. |
 | ADM-08 | A/D | versión publicada siguiente=anterior+1 bajo bloqueo y revalidación; revisión entidad creciente en transacción | v7→v8; otro publicador basado en v7 debe revisar. No confundir revisión, id versión ni versión de software. |
+| ADM-09 | A/D | Precio medio ponderado = Σ importes / Σ cantidades | Compras 10×50 + 100×40 + 20×45: 5400/130=41,53846… cr/u; separar compra/venta NPC, bruto/neto bazar, no trueque mixto. |
+| ADM-10 | A/D | Tasa porcentual = 100×N resultado/N elegibles | 48 victorias/100 participaciones resueltas =48%; decisivos otra métrica, no doble contar combate PvP global. |
+| ADM-11 | A/D | Rendimiento por hora efectiva = 3600×Σ cantidades/Σ duraciones en segundos | 40u/120s =1200u/h de extracción, no hora real de juego. |
+| ADM-12 | A/D | Concentración monetaria =100×moneda grupo/moneda total | Top10%: ceil(0,10×población), ordenar saldo descendente y desempate estable por id; población explícita. |
 
 ## 13. Matriz de implementación y validación posterior
 
@@ -245,3 +249,7 @@ MSG-01/02/03/04 ya cubrían contador entrante, cursor monotónico y frecuencia d
 ## Precisión v0.10.0
 
 ECO-08 conserva ID y redondeo, tasa porcentual exacta del lote (`bazaar_listings.commission_rate`, inicial2%), no tasa vigente al vender. Ejemplo: lote anterior al 2% vendido por 10000 → 200 comisión y 9800 neto aunque nueva regla hipotética 3%; nuevo lote al 3% → 300 y 9700. Ningún nuevo valor aprobado. Simulaciones comparan motores con escenarios sintéticos, estimaciones de T04.6.3 no fórmulas normativas nuevas. Consolidación escudo al cambiar parámetros y transiciones casco/combustible T06, no cerrar algoritmo aquí.
+
+## Precisiones v0.11.0
+
+ADM-01/02: warning no restringe; medidas temporales vencen en instante exacto aunque mantenimiento tarde; rename_required termina al cumplir/levantar, revisión persistente solo por cambio real, combinar restricciones. ADM-03: validar saldo y reservas, no deuda/retirada parcial tácita ni compensación duplicada; PRO-01: no progreso artificial por compensaciones, restitución de hito con evidencia, recuperación original cuenta una vez. ADM-09–12 denominador cero→no disponible; exactitud decimal, conservar numeradores/denominadores, no media de medias/percentiles. Dato ausente no cero. ADM-05/06/08 vigentes para supervisión; vigencia comunicado por intervalo y retirada, sin ID nuevo. Pendientes instrumentación/cortes y garantías T06/T07/T12/T14.

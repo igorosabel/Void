@@ -96,3 +96,7 @@ Sin sesión; token cruzado entre ámbitos; cuenta sin personaje; suspensión; p�
 ## Integración T04.6.1–4
 
 [API administrativa](admin-api.md): APUB, ADMIN, AWRITE y OWNER abreviaturas de acceso, sin nuevos middleware. VoidAdmin sigue accesible por REST, incluso mantenimiento y WS no disponible. Consultas observacionales sin resolver operaciones; auditoría sensible puede escribir registro pero no alterar juego. Publicación de borradores con política específica de modo/transición y revalidación; no asumir que mantenimiento detiene workers. Autenticación administrativa no persiste credenciales en replay de idempotencia. Sin cambios en los 14 middleware candidatos.
+
+## Integración T04.6.5–8
+
+AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET /auth/sanctions, POST /auth/logout (rutas públicas independientes); sin conexiones jugables ni elevación. Correctivo nombre excepción readonly, sin suspensión. SanctionAccessPolicy común, fechas efectivas, revalidación transaccional T06. Admin evidencia explícita auditada antes de devolver, sin replay genérico. Readonly/maintenance barrera efectiva contra nuevas mutaciones y cancelar trades; mantenimiento invalida conexiones jugables, conserva sesiones válidas; no cambiar contratos temporales. Retorno exige disponibilidad global. Admin REST independiente. Sin nuevo middleware; 14 candidatos, detalles T06/T07/T11.

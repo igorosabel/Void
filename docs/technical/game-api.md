@@ -1,12 +1,12 @@
 # T04.5 — Catálogo de endpoints del juego
 
-**TDD v0.9.0 · 10 de diciembre de 2026 · Partes 5.1–5.9 aprobadas (9/9).** Diseño de contrato, no implementación ni OpenAPI ejecutable.
+**TDD v0.11.0 · 11 de diciembre de 2026 · Partes 5.1–5.9 aprobadas (9/9), ampliación de moderación.** Diseño de contrato, no implementación ni OpenAPI ejecutable.
 
 [Volver al TDD](../technical-design.md) · [Contrato común](api-contract.md) · [HTTP](http-pipeline.md) · [Servicios](backend-services.md) · [Modelo](data-model.md) · [Fórmulas](calculation-rules.md)
 
 | Parte | Documento | Endpoints | Estado |
 |---|---|---:|---|
-| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 30 | Aprobada |
+| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 31 | Aprobada |
 | 5.2 | [Universo, cartografía, exploración y navegación](game-api/02-universe-navigation.md) | 25 | Aprobada |
 | 5.3 | [Naves, equipamiento, hangares e inventarios](game-api/03-ships-inventory.md) | 29 | Aprobada |
 | 5.4 | [Recursos, extracción, economía y comercio](game-api/04-resources-economy-trade.md) | 43 | Aprobada |
@@ -15,7 +15,7 @@
 | 5.7 | [NPC y misiones](game-api/07-npcs-missions.md) | 20 | Aprobada |
 | 5.8 | [Progresión, estadísticas, logros y vestigios](game-api/08-progression.md) | 11 | Aprobada |
 | 5.9 | [Interacción social, mensajes y notificaciones](game-api/09-social-communications.md) | 23 | Aprobada |
-| **Total aprobado** | | **207** | 100 % de partes |
+| **Total aprobado** | | **208** | 100 % de partes |
 
 ## Convenciones
 
@@ -24,7 +24,7 @@ Todas las rutas de las tablas tienen prefijo `/api/v1`. Los nombres de component
 | Acceso | Significado |
 |---|---|
 | PUB | Público, sin sesión |
-| AUTH | Cuenta de jugador autenticada; verificación de correo según endpoint |
+| AUTH | Cuenta de jugador autenticada; verificación de correo según endpoint; scope normal salvo excepciones explícitas |
 | PLAYER | AUTH + personaje |
 | ACCESS | PLAYER + acceso al universo permitido; no exige conectividad conjunta previa |
 | GAME | ACCESS + instancia REST/WS vinculada y vigente; consultas permitidas en solo lectura |
@@ -37,7 +37,7 @@ Las rutas de acceso correctivo, conexión y alta tienen excepciones explícitas.
 - 206 tablas conservadas; 2097 columnas (nuevas en T04.5: `account_tokens.target_email`, `player_preferences.revision`, `direct_trades.state_revision`, `player_preferences.featured_mission_id`, `player_statistics.interstellar_travels`). 115 reglas de cálculo: conservar IDs existentes; completar MIS-05/07/08, PRO, MSG y NOT-01 sin duplicar fórmulas. NAV-02 incluye máximos confirmados. No DDL ni tests de ejecución.
 - Rutas de operación comunes son reutilizadas por extracción, reparación, construcción, rescate y combate; no añadir endpoints de finalización voluntaria. No duplicar compra/venta con gestión patrimonial; comercio en 5.4. Bases reutilizan inventarios en 5.5.
 - No revelar recursos desconocidos, cantidades reservadas de extracción ni secretos de generación; evitar inferencias por errores, filtros, disponibilidad, totales, previews y WebSocket. La representación de catálogo no equivale a conocimiento de oferta comercial.
-- Catálogo administrativo separado: [T04.6.1–4 aprobadas](admin-api.md), siguiente T04.6.5. Consultar administration-balance.md, block-16-continuity.md y diccionario 12; administración no es CRUD indiscriminado de tablas. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, T04.7 OpenAPI/clientes. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
+- Catálogo administrativo separado: [T04.6 completo](admin-api.md), siguiente T04.7. Consultar administration-balance.md, block-16-continuity.md y diccionario 12; administración no es CRUD indiscriminado de tablas. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, T04.7 OpenAPI/clientes. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
 
 ## Aclaraciones de consolidación
 
@@ -52,3 +52,7 @@ T04.5.5 aclara que estrenar o cambiar nave conserva carga especial en la portado
 ## Integración administrativa v0.10.0
 
 Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar al crear lote (inicial2%, ECO-08), nueva columna y precisión de preview/confirmación en 04-resources-economy-trade.md. Total de diseño vigente 207 tablas/2112 columnas. Los recuentos del cierre v0.9.0 anterior son históricos.
+
+## Integración administrativa v0.11.0
+
+208 endpoints: + GET /auth/sanctions (T04.6.5), permitido con ámbito normal o sanctions_only; este último solo session/sanctions/logout, no WS/juego y no elevación automática. Exclusión de rankings por suspensión o rename_required; retorno siguiente ciclo. Correcciones no generan progreso artificial. Readonly cancela negociación directa pendiente, permite consulta y excepción correctiva identidad; mantenimiento conserva sesión válida pero invalida conexiones, no nuevos ataques, contratos continúan. Ver [moderación](admin-api/05-moderation.md) y [mantenimiento](admin-api/08-maintenance-system-audit.md). Total vigente 207 tablas/2114 columnas/119 fórmulas; recuentos anteriores históricos. Detalles T06/T07/T11 y contratos T04.7.

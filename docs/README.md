@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.10.0 · 10 de diciembre de 2026.
+**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.11.0 · 11 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -54,7 +54,7 @@
 
 ## Diseño técnico
 
-[Technical Design Document (TDD) v0.10.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW 10](technical/ofw-suggestions.md). [T04.1 Arquitectura backend](technical/backend-architecture.md) · [T04.2 Servicios](technical/backend-services.md) · [T04.3 HTTP](technical/http-pipeline.md) · [T04.4 Contrato](technical/api-contract.md). T01–T03 aprobados; T04.1–5 aprobadas (5/7); [T04.5 Catálogo del juego](technical/game-api.md), partes 5.1–9 aprobadas (207 endpoints, 9/9). [T04.6 Catálogo de VoidAdmin](technical/admin-api.md), partes 6.1–4 aprobadas (93 endpoints, 4/8). Siguiente T04.6.5 — Denuncias, sanciones y moderación. Desarrollo privado hasta publicar v1; sin código iniciado.
+[Technical Design Document (TDD) v0.11.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW 10](technical/ofw-suggestions.md). [T04.1 Arquitectura backend](technical/backend-architecture.md) · [T04.2 Servicios](technical/backend-services.md) · [T04.3 HTTP](technical/http-pipeline.md) · [T04.4 Contrato](technical/api-contract.md). T01–T03 aprobados; T04.1–6 aprobadas (6/7); [T04.5 Catálogo del juego](technical/game-api.md), partes 5.1–9 aprobadas (208 endpoints, 9/9). [T04.6 Catálogo de VoidAdmin](technical/admin-api.md), partes 6.1–8 aprobadas (162 endpoints, 8/8). Total 370 endpoints, 207 tablas, 2114 columnas y 119 fórmulas. Siguiente T04.7 — OpenAPI y generación de clientes Angular. Desarrollo privado hasta publicar v1; sin código iniciado.
 
 ## Civilizaciones
 

@@ -92,12 +92,13 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `lifted_by_admin_id` | INT UNSIGNED, NULL | — | Responsable del levantamiento |
 | `lift_reason` | TEXT, NULL | — | Motivo de levantamiento |
 | `fulfilled_at` | DATETIME(3), NULL | — | Cumplimiento de medida correctiva UTC |
+| `revision` | BIGINT, NOT NULL | — | Revisión creciente del estado persistente de la medida administrativa |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
-- FK players/player_reports/admin_accounts; warning,social_restriction,temporary_suspension,permanent_suspension,rename_required. Vigencia por fechas, no booleano desactualizado. Combinar restricciones, advertencia informativa; levantamiento auditado no reactiva tokens. Temporal exige fin, permanente no. Sanción puede ser independiente de denuncia.
+- FK players/player_reports/admin_accounts; warning,social_restriction,temporary_suspension,permanent_suspension,rename_required. Vigencia por fechas, no booleano desactualizado. Combinar restricciones, advertencia informativa; levantamiento auditado no reactiva tokens. Temporal exige fin, permanente no. Sanción puede ser independiente de denuncia. Revisión inicial1, incrementar al levantar/cumplir, no por vencer; warning retirada conserva antecedente; vencida/cumplida no levantable ordinariamente. Inicio inmediato, sin programación. Motivo interno y player_message separados; combinar medidas vigentes. Véase T04.6.5.
 
 ### `admin_audit_events`
 
@@ -491,8 +492,12 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 
 ## Inventario de tablas
 
-**20 tablas, 239 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `game_rule_drafts`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`.
+**20 tablas, 240 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `game_rule_drafts`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`.
 
 ## Integración T04.6.1–4
 
 [93 endpoints administrativos](../admin-api.md). Estados de cuentas admin pending_activation/active/disabled; gestión exclusiva colaborador, inicialización controlada y autoría conservada. Auditoría sensible de consulta individual y evidencia, no secretos ni explorador general de mensajes. VoidAdmin solo REST suficiente; observación no reconcilia ni materializa. Borradores persistentes sustituyen el diseño anterior. Panel 30s visible, instantáneas y observedAt, desconocido no cero. Transiciones casco/escudo/combustible y locks de publicación pendientes T06; credenciales T11. No DDL ejecutado.
+
+## Integración T04.6.5–8 (v0.11.0)
+
+[Catálogo completo 162 endpoints](../admin-api.md). Moderación manual y evidencia explícita protegida, no explorador de conversaciones; resolución+sanción opcional atómicas, suspensión revoca sesiones, scope restringido en identidad, exclusión ranking; revision de sanción. Reintento operación requires_review único intento con lease/efecto idempotente, no reset contador; cancelación ordinaria elegible; correcciones tipadas preview/confirmación en admin_corrections/effects, libros inmutables, no progreso ficticio. Incidencia agrupada abierta/reconocida, nueva tras cierre, garantía concurrente T06. Métricas horarias/diarias03 UTC, registry, dimensiones/cobertura, numeradores/denominadores, no dato ausente=0, observar versión efectiva y contractual; ADM-09–12. Runtime preview/PUT modo, barrera lógica y limpieza segura, readonly cancela trades; mantenimiento invalida conexiones, no revoca sesiones válidas, sin reloj detenido; retorno exige disponibilidad global. Anuncios programables una fila, vigencia derivada, aviso individual notification, auditoría correlacionada; sin programación automática modo ni shell. Retry tarea 202 misma ejecución lógica, persistencia de solicitud/lease/efectos T06/T14. Sin nuevas tablas; posibles ampliaciones se propondrán tras diseñar garantías. No DDL ni tests ejecutados.

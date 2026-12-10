@@ -451,3 +451,7 @@ Pruebas obligatorias con reloj controlado: dos dispositivos inician a la vez; de
 ## Integración T04.5.2
 
 Viaje interno: recalcular al iniciar, respetar máximos explícitos de combustible/duración aceptados y revisiones; no igualdad exacta de distancia móvil ni tolerancia oculta. Rutas guardadas requieren identidad y revisión al sustituir/eliminar; no automatizar viajes. GET active/detail y POST cancel son contratos comunes, no endpoint complete; vencimiento gana cancelación. Escáner desde cualquier ubicación estacionaria (entrada/cuerpo) con nave y disponibilidad. Rescate ordinario sigue pendiente de política. Véase [catálogo](../game-api/02-universe-navigation.md).
+
+## Integración T04.6.6–8
+
+Reintento administrativo solo requires_review, un intento explícito con reclamación exclusiva, preservar contrato/sorteos/efectos confirmados e historial; no reset de contador. failed no agotamiento automático; precisión causal y recuperación T06. Cancelación administrativa ordinaria misma elegibilidad temporal que jugador, sin presencia; aborto técnico solo estrategia segura. Modo readonly/maintenance impide nuevas contrataciones, contratos vigentes conservados, resolver bajo orden causal al recuperar; barrera y limpieza T06/T07. [Operaciones](../admin-api/06-operations-incidents-corrections.md) · [Sistema](../admin-api/08-maintenance-system-audit.md).

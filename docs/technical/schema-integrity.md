@@ -130,3 +130,7 @@ Ambas con COMMENT en castellano, sin tablas nuevas. Añadir FK en fase posterior
 | bazaar_listings | commission_rate | DECIMAL(9,6) NOT NULL | Tasa inmutable; igualdad con bazaar_sales.commission_rate al liquidar |
 
 PK/timestamps/comentarios en 13 campos del borrador, status cerrado draft/published/discarded y referencias publicadas ambas presentes solo published; no cascadas destructivas de versiones/cuentas. Revisiones monotónicas y finalizados inmutables, JSON cerrado en servicio. Nueva versión, actualizaciones catálogo, punteros, cierre y auditoría+Outbox en una transacción. Revalidar versión al contratar nuevas operaciones; locks/aislamiento y transición T06. No DDL ni comprobación física ejecutada.
+
+## Checkpoint v0.11.0
+
+account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida no autoriza WS/juego ni eleva automáticamente. player_sanctions.revision BIGINT NOT NULL inicial1, levantar/cumplir bajo bloqueo; vigencia temporal derivada. Resolución+sanción/aviso atómicos, evidencia auditada antes de acceso. Corrección con referencias y efectos únicos, no compensación doble entre claves, reservas legítimas intactas. Métricas coherentes con cobertura/versiones, no dato faltante=0. Barrera de modo, invalidación conexiones, cancelación trade, reclamaciones y reintentos de tareas por ciclo requieren protocolo T06/T07; no asumir nuevas columnas hasta diseñarlo. 207 tablas/2114 columnas, 119 reglas. Pruebas físicas pendientes.

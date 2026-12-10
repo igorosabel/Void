@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.10.0 · 10 de diciembre de 2026  
+**Versión técnica:** TDD 0.11.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 207 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04.6.5 — Denuncias, sanciones y moderación (T04.6.1–4 aprobadas).  
+**Siguiente:** T04.7 — OpenAPI y clientes Angular (T04.6 completo).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -120,7 +120,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 ## 7. Reanudación
 
-**T04.6.5 — Denuncias, sanciones y moderación.** [T04.6.1–4 aprobadas](admin-api.md) (93 endpoints). T04.1–5 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; consultar catálogo de juego completo, completar administración T04.6.5–8 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
+**T04.7 — OpenAPI y clientes Angular.** [T04.6 completo](admin-api.md) (162 endpoints), [T04.5 completo](game-api.md) (208 endpoints). Revisar contratos comunes, tipos exactos, DTO, errores, esquemas y generación separada. T06 concurrencia y motor, T07 eventos, T11 seguridad; no iniciar código antes del plan de implementación.
 
 ## 8. Auditoría documental
 
@@ -128,7 +128,7 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 
 | Parte | Tablas | Columnas documentadas |
 |---|---:|---:|
-| 2 | 14 | 128 |
+| 2 | 14 | 129 |
 | 3 | 14 | 144 |
 | 4 | 24 | 184 |
 | 5 | 20 | 175 |
@@ -138,10 +138,10 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | 9 | 15 | 130 |
 | 10 | 37 | 410 |
 | 11 | 13 | 134 |
-| 12 | 20 | 239 |
-| **Total** | **207** | **2112** |
+| 12 | 20 | 240 |
+| **Total** | **207** | **2114** |
 
-Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 115 reglas identificadas en el catálogo, no tests ejecutados.
+Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 119 reglas identificadas en el catálogo, no tests ejecutados.
 
 ## 9. Checkpoint T04.5.1–3 (v0.7.0)
 
@@ -158,3 +158,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## 12. Checkpoint T04.6.1–4 (v0.10.0)
 
 93 endpoints admin aprobados y 207 juego, 300 totales; 207 tablas y 2112 columnas. +15 desde v0.9.0: admin_tokens.target_email VARCHAR(254) NULL, game_rule_drafts (13 campos) y bazaar_listings.commission_rate DECIMAL(9,6) NOT NULL. 115 fórmulas; ECO-08 tasa fijada por publicación. Borrador persistente sustituye anterior cliente-only. Consultas administrativas sin reconciliar, acceso sensible auditado, publicación de conjunto versionada, transiciones de casco/escudo/combustible pendientes. [API administrativa](admin-api.md). No DDL ni tests de ejecución.
+
+## 13. Checkpoint T04.6.5–8 (v0.11.0)
+
+162 admin +208 juego =370 endpoints; 207 tablas y 2114 columnas. + account_sessions.scope VARCHAR(24) NOT NULL (normal|sanctions_only), player_sanctions.revision BIGINT NOT NULL inicial1; +ADM-09–12 (119 IDs). Sin nuevas tablas. Revisión de vigencia/compensación/progreso; ver [API administrativa](admin-api.md). No dar por resueltas las necesidades de barrera de modo, reclamaciones, deduplicación, cortes estadísticos e instrumentación: T06/T07/T12/T14 pueden requerir cambios explícitos. No DDL ejecutado.

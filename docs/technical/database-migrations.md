@@ -47,3 +47,7 @@ Propuesta de subcarpetas de `src/Model`: Identity, Race, Universe, Ship, Resourc
 ## Ampliación aprobada v0.10.0
 
 Crear game_rule_drafts tras admin_accounts, game_rule_versions y universe_generation_versions; FK a versiones/cuentas, PK, timestamps y comentarios. Añadir admin_tokens.target_email y bazaar_listings.commission_rate según diccionario. Sembrar comisión inicial 2% mediante registro de reglas; copiar al crear publicación, no default que ignore versión vigente. No existe aún BD de producción ni migraciones ejecutadas; si hubiese datos al implementar, no inventar comisión histórica. Borrador inicial vacío y publicación efectiva separadas de seeds/migraciones. No publicar reglas mediante DDL; pruebas físicas T13.
+
+## Ampliación aprobada v0.11.0
+
+Dos columnas de diseño, sin nuevas tablas: account_sessions.scope VARCHAR(24) NOT NULL (normal inicial, CHECK normal|sanctions_only); player_sanctions.revision BIGINT NOT NULL (inicial1). Comentarios castellano según diccionario. Migración física, defaults definitivos y tests MariaDB/ORM pendientes; no DDL ejecutado. Recuento 207 tablas/2114 columnas.
