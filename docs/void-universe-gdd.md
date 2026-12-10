@@ -72,7 +72,7 @@ Inventario conceptual de propiedades, sin definir todavía modelos de datos ni c
 | Ubicación | Sistema, punto de entrada, planeta, luna o viaje en curso (véase [bloque 04](time-actions-navigation.md)) |
 | Fecha de incorporación | Propuesta de dato informativo |
 
-Quedan pendientes las reglas de nombres permitidos, normalización, reutilización de nombres anteriores y comportamiento frente a abusos. No se incorporarán niveles, atributos personales progresivos, árbol de habilidades ni experiencia de personaje (bloque 14).
+Decisión expresa del usuario (10 de diciembre de 2026, cierre T04.5): nombre público mínimo seis caracteres después de trim exterior, espacios interiores permitidos, sin emojis (ejemplo Sir Lancelot); máximo 32 según el modelo técnico vigente, unicidad global sin distinción de mayúsculas/minúsculas. Quedan pendientes repertorio exacto de caracteres, normalización Unicode, reutilización de nombres anteriores y comportamiento frente a abusos (T11). No se incorporarán niveles, atributos personales progresivos, árbol de habilidades ni experiencia de personaje (bloque 14).
 
 ### 2.2. Catálogo racial
 
@@ -502,3 +502,7 @@ Las entradas siguientes documentan el estado de cada versión en su fecha, no la
 | 0.31.0 | 2026-12-08 | Cierre conceptual del bloque 14: progresión sin XP, estadísticas y récords, historial ordinario 90 días, colecciones, 42 logros, reconocimiento opcional, seis rankings activados por defecto con exclusión inmediata y autoría histórica. Sin nuevo arte; 13/15 (86,7 %); siguiente bloque 15. |
 | 0.32.0 | 2026-12-08 | Cierre conceptual del bloque 15: cabina modular de doble identidad, ocho terminales, radios orbitales variables persistentes, UI de gestión/combate/progresión/social, acceso, castellano traducible y PWA. Sonido/música v2. Nuevos interface-ux.md e interface-art.md; 18 cabeceras y cinco entregables de identidad pendientes; 307 WebP existentes. 14/15 (93,3 %); siguiente fase gráfica y bloque 16. |
 | 0.32.1 | 2026-12-08 | Cierre gráfico de interfaz: cinco PNG de identidad y 18 cabeceras WebP aprobados y publicados, 330 recursos totales (325 WebP, 5 PNG); rutas y tamaños verificados, sin recortes pendientes. Fase C pendiente; siguiente bloque 16. Sin cambios de mecánicas. |
+
+## Precisiones posteriores del diseño técnico (T04.5 completo)
+
+Sin cambiar la versión funcional ni declarar recuperado el bloque16 parcial: [catálogo de la API de juego](technical/game-api.md), 207 endpoints aprobados, TDD v0.9.0. [NPC/misiones](technical/game-api/07-npcs-missions.md), [progresión](technical/game-api/08-progression.md) y [social](technical/game-api/09-social-communications.md) consolidan las precisiones aprobadas en esos apartados. Las decisiones más recientes completan las anteriores; no sustituir reglas de juego ni semillas por ejemplos técnicos. Siguiente T04.6.

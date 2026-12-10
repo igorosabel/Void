@@ -67,7 +67,7 @@ Solo victorias PvE reales, no huida ni combate sin vencedor. No incentivar PvP p
 | PAT-05 | Un hogar entre las estrellas | Construir primera base avanzada |
 | PAT-06 | Gran hangar | Ampliar hangar personal hasta nivel 10 |
 
-Instalar V directamente concede también PAT-01 si pendiente. No exigir niveles previos de equipo; las ampliaciones de hangar siguen reglas secuenciales. Compra de nave es un evento distinto a concesión de la inicial; precisar si se exige un modelo distinto o solo una nueva nave, sin introducir requisitos por clase.
+Instalar V directamente concede también PAT-01 si pendiente. No exigir niveles previos de equipo; las ampliaciones de hangar siguen reglas secuenciales. T04.5.8: PAT-03 exige comprar otra nave individual, aunque sea del mismo modelo que la inicial; la concesión inicial no cuenta como compra. No exigir modelo/fabricante/clase diferente.
 
 ## 6. Misiones
 

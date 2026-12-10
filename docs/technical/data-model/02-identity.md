@@ -92,7 +92,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(account_id), UNIQUE(name_normalized); FK accounts y races; FK compuesta (race_id,avatar_id) a race_avatars(race_id,id). Raza jugable e irreversible por servicio. Sin XP, nivel o atributos progresivos. Saldo, ubicación, nave activa y estadísticas en otros dominios.
+- UNIQUE(account_id), UNIQUE(name_normalized); nombre mínimo6 tras trim inicial/final, sin emojis, espacios interiores permitidos, máximo32 según tipo, unicidad case insensitive; T11 normalización Unicode/repertorio exacto y collation; FK accounts y races; FK compuesta (race_id,avatar_id) a race_avatars(race_id,id). Raza jugable e irreversible por servicio. Sin XP, nivel o atributos progresivos. Saldo, ubicación, nave activa y estadísticas en otros dominios.
 
 ### `player_name_history`
 
@@ -125,13 +125,14 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `show_toasts` | BOOLEAN, NOT NULL | — | Muestra avisos breves ordinarios |
 | `ranking_enabled` | BOOLEAN, NOT NULL | — | Participación en clasificaciones públicas |
 | `featured_achievement_id` | INT UNSIGNED, NULL | — | Logro desbloqueado elegido como reconocimiento público |
+| `featured_mission_id` | BIGINT, NULL | — | Identificador de la misión seleccionada para seguimiento destacado |
 | `revision` | BIGINT, NOT NULL | — | Revisión creciente de las preferencias del personaje |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
-- FK players y languages. Defaults: castellano, reduced_motion=0, large_text=0, show_toasts=1, ranking_enabled=1. Menú compacto, zoom y disposición de paneles locales al dispositivo; idioma con caché local. T03.10: FK featured_achievement_id a achievement_definitions; comprobar concesión propia vigente en player_achievements, NULL por defecto y retirar reconocimiento al revocar. La misión destacada de interfaz se concretará sin dar por añadida una columna no acordada. T04.5.1: revision inicial 1, aumentar atómicamente por modificación; PUT completo con revisión esperada, no permitir respuesta obsoleta. Registro habilitable por regla global; cambio de contraseña revoca todas las sesiones según T11.
+- FK players y languages. Defaults: castellano, reduced_motion=0, large_text=0, show_toasts=1, ranking_enabled=1. Menú compacto, zoom y disposición de paneles locales al dispositivo; idioma con caché local. T03.10: FK featured_achievement_id a achievement_definitions; comprobar concesión propia vigente en player_achievements, NULL por defecto y retirar reconocimiento al revocar. T04.5.7: featured_mission_id FK player_missions.id, NULL por defecto; solo misión propia pendiente de resolver (active/ready, incluye iniciación), limpiar al cerrar en misma transacción e incrementar revision. Validar propiedad; no cascada de historial. T04.5.1: revision inicial 1, aumentar atómicamente por modificación; PUT completo con revisión esperada, no permitir respuesta obsoleta. Registro habilitable por regla global; cambio de contraseña revoca todas las sesiones según T11.
 
 ### `languages`
 

@@ -29,7 +29,7 @@ La visibilidad específica de participantes durante un combate se mantiene confo
 
 ### 2.2. Búsqueda y presencia
 
-Buscador accesible desde cualquier ubicación, por nombre público sin distinguir mayúsculas/minúsculas, coincidencia parcial por prefijo con mínimo tres caracteres, exacta para nombres más cortos si se permiten; máximo 20 resultados. Permite buscar desconectados. No buscar por ubicación, patrimonio o potencia; no listado global de conectados. Reglas de nombres/normalización/unicidad y reutilización de nombres anteriores aún pendientes.
+Buscador accesible desde cualquier ubicación, por nombre público sin distinguir mayúsculas/minúsculas, coincidencia parcial por prefijo con mínimo tres caracteres; máximo 20 resultados, orden alfabético estable, sin listado global. No hay nombres válidos de menos de seis caracteres. Permite buscar desconectados. No buscar por ubicación, patrimonio o potencia; no listado global de conectados. Nombre público: mínimo seis tras trim exterior, sin emojis, espacios interiores permitidos, máximo32 según modelo, unicidad global sin distinguir mayúsculas/minúsculas (decisión expresa usuario al cerrar T04.5). T11 normalización Unicode, caracteres exactos y reutilización histórica pendientes.
 
 Cada planeta, luna y punto general de entrada del sistema muestra los jugadores conectados físicamente allí (no desconectados ni en tránsito). No radar de personas ni recuentos en otros cuerpos del mismo sistema ni mapa global. La selección de un cuerpo en la interfaz no equivale a desplazarse. Desde la presencia local, consultar perfil, pedir amistad, enviar mensaje, proponer comercio o atacar si las reglas lo permiten. No se revela la ubicación remota por amistad o bloqueo.
 
@@ -59,7 +59,7 @@ Una sola conversación persistente por pareja de personajes, exclusivamente entr
 
 | Parámetro inicial configurable | Valor |
 |---|---:|
-| Longitud máxima por mensaje | 1.000 caracteres |
+| Longitud máxima por mensaje | 1.000 puntos de código Unicode |
 | Mensajes enviados por minuto | 10 |
 | Mensajes enviados por día | 500 |
 | Carga inicial de historial | 30 mensajes |
@@ -86,7 +86,7 @@ Lista privada de bloqueados en configuración; desbloqueo sin notificación, no 
 
 ### 5.2. Denuncias
 
-Denunciar un mensaje privado concreto o el perfil público de un jugador. Motivos: insultos/acoso, nombre inapropiado, spam/publicidad, trampas o aprovechamiento de errores, otros. Información adicional opcional, hasta 1.000 caracteres; máximo cinco denuncias por día (configurable). Conservar copia del mensaje denunciado, remitente, destinatario y fecha, incluso al expirar el historial ordinario. La identidad del denunciante no se comunica al denunciado por el sistema.
+Denunciar un mensaje privado concreto o el perfil público de un jugador. Motivos: insultos/acoso, nombre inapropiado, spam/publicidad, trampas o aprovechamiento de errores, otros. Información adicional opcional, hasta 1.000 puntos de código Unicode; máximo cinco denuncias por día (configurable). Conservar copia del mensaje denunciado, remitente, destinatario y fecha, incluso al expirar el historial ordinario. La identidad del denunciante no se comunica al denunciado por el sistema.
 
 Revisión manual desde administración, tres estados: pendiente (sin revisar), resuelta (considerada procedente, no implica sanción obligatoria), descartada (no procedente). Sin sanción automática por cantidad de denuncias. No sistema complejo de expedientes, votaciones, tribunales ni conversaciones de moderación. La conservación final de evidencias, permisos, seguridad y detalles de resolución se definen en bloque 16 y planificación técnica.
 
@@ -95,7 +95,7 @@ Revisión manual desde administración, tres estados: pendiente (sin revisar), r
 | Herramienta manual | Efecto |
 |---|---|
 | Advertencia | Notificación al jugador sobre su comportamiento |
-| Restricción social temporal | Impide enviar mensajes y solicitudes de amistad durante un periodo |
+| Restricción social temporal | Impide enviar mensajes y nuevas solicitudes de amistad durante un periodo; permite responder recibidas, leer, bloquear y denunciar |
 | Suspensión temporal | Impide acceso al juego hasta fecha determinada |
 | Suspensión permanente | Impide acceso indefinidamente |
 
@@ -135,3 +135,7 @@ Bloque 14 cerrado: [progresión](progression.md) define reconocimiento opcional,
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta Comunicaciones, amigos, perfiles, mensajes en dos columnas/escritorio y sucesivas/móvil, ubicación como texto, centro de notificaciones, privacidad, bloqueo/denuncia, acceso por correo verificado y creación de personaje. No cambia privacidad, presencia ni límites. Seguridad y retención en bloque 16 y diseño técnico.
+
+## Precisiones aprobadas T04.5.9
+
+Nombre de ejemplo válido «Sir Lancelot» (trim exterior, mínimo6, espacios interiores, sin emojis); mismo validador para creación/disponibilidad/cambio/corrección. Buscador mínimo3 permanece. Se puede solicitar amistad aun sin plaza, comprobar capacidad al aceptar. Conversación se materializa con primer envío, consulta no marca leído; lectura explícita monotónica por dispositivo propio, sin recibos ajenos; mensajes conservados entrantes después del cursor cuentan. Unicode puntos de código para mensajes y detalles denuncia (emoji permitido en texto social, no en nombre); frecuencia por remitente 10/60s móvil, 500 por ciclo 03:00 UTC; solo éxitos, replay no duplica. No revelar dirección inversa del bloqueo ni notificación explícita; cancelar negociación pendiente atómicamente. Denuncias propias consultables sin notas internas ni sanciones ajenas, evidencia capturada por servidor, no autodenuncia ni mensaje propio/ajeno. Restricción social no impide responder solicitudes recibidas. Notificaciones ordinarias90 días configurables por categoría, admin política específica; marcar todas hasta corte confirmado protegido de nuevos avisos, concurrencia T06. Resumen contadores separados; REST acciones, WS eventos. Ver [contratos](technical/game-api/09-social-communications.md). Seguridad, legalidad, retención de evidencia y concurrencia siguen pendientes.

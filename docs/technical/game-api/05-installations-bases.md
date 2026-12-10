@@ -50,3 +50,7 @@ Errores 404 INSTALLATION_NOT_AVAILABLE, BASE_NOT_FOUND; 422 DISMANTLE_CONFIRMATI
 Tests: cuerpo desconocido, cartografía no desbloquea instalación, nombre derivado, stock remoto oculto; natal/Nul rechazo, santuario válido, múltiples bases privadas, dos inicios una plaza, cancelación/offline/rollback almacén; origen materiales correcto, no salto niveles, capacidad anterior, renombrado durante obra, ataque temporal, privacidad, reducción admin, desmantelar vacío/reservas/carrera transferencia, replay finalización. Pendientes T06/T07, no DDL ni tests ejecutados.
 
 Integración: carga de misión permanece en nave portadora al almacenarla o estrenar otra; venta portadora prohibida, entregar requiere recuperar nave. Consulta de yacimiento ambos bodyResourceId/resourceId. Estas precisiones no añaden columnas.
+
+## Complemento T04.5.7
+
+GET /game/universe/bodies/:bodyId/installations del planeta natal propio cuenta como hecho informativo de iniciación tras consulta válida, no bootstrap, idempotente; premio único según 07-npcs-missions.md. No modificar acceso a instalaciones desconocidas.

@@ -1,6 +1,6 @@
 # T04.5 — Catálogo de endpoints del juego
 
-**TDD v0.8.0 · 10 de diciembre de 2026 · Partes 5.1–5.6 aprobadas (6/9).** Diseño de contrato, no implementación ni OpenAPI ejecutable.
+**TDD v0.9.0 · 10 de diciembre de 2026 · Partes 5.1–5.9 aprobadas (9/9).** Diseño de contrato, no implementación ni OpenAPI ejecutable.
 
 [Volver al TDD](../technical-design.md) · [Contrato común](api-contract.md) · [HTTP](http-pipeline.md) · [Servicios](backend-services.md) · [Modelo](data-model.md) · [Fórmulas](calculation-rules.md)
 
@@ -12,10 +12,10 @@
 | 5.4 | [Recursos, extracción, economía y comercio](game-api/04-resources-economy-trade.md) | 43 | Aprobada |
 | 5.5 | [Instalaciones, bases y construcción](game-api/05-installations-bases.md) | 14 | Aprobada |
 | 5.6 | [Combate PvP y Nul](game-api/06-combat.md) | 12 | Aprobada |
-| 5.7 | NPC y misiones | — | Siguiente |
-| 5.8 | Progresión, estadísticas, logros y vestigios | — | Pendiente |
-| 5.9 | Interacción social, mensajes y notificaciones | — | Pendiente |
-| **Total aprobado** | | **153** | 66,7 % de partes |
+| 5.7 | [NPC y misiones](game-api/07-npcs-missions.md) | 20 | Aprobada |
+| 5.8 | [Progresión, estadísticas, logros y vestigios](game-api/08-progression.md) | 11 | Aprobada |
+| 5.9 | [Interacción social, mensajes y notificaciones](game-api/09-social-communications.md) | 23 | Aprobada |
+| **Total aprobado** | | **207** | 100 % de partes |
 
 ## Convenciones
 
@@ -34,13 +34,17 @@ Las rutas de acceso correctivo, conexión y alta tienen excepciones explícitas.
 
 ## Integración y verificación
 
-- 206 tablas conservadas; 2095 columnas (nuevas en T04.5: `account_tokens.target_email`, `player_preferences.revision`, `direct_trades.state_revision`). 115 reglas de cálculo: 113 anteriores y ECO-17/18. NAV-02 incluye máximos confirmados. No DDL ni tests de ejecución.
+- 206 tablas conservadas; 2097 columnas (nuevas en T04.5: `account_tokens.target_email`, `player_preferences.revision`, `direct_trades.state_revision`, `player_preferences.featured_mission_id`, `player_statistics.interstellar_travels`). 115 reglas de cálculo: conservar IDs existentes; completar MIS-05/07/08, PRO, MSG y NOT-01 sin duplicar fórmulas. NAV-02 incluye máximos confirmados. No DDL ni tests de ejecución.
 - Rutas de operación comunes son reutilizadas por extracción, reparación, construcción, rescate y combate; no añadir endpoints de finalización voluntaria. No duplicar compra/venta con gestión patrimonial; comercio en 5.4. Bases reutilizan inventarios en 5.5.
 - No revelar recursos desconocidos, cantidades reservadas de extracción ni secretos de generación; evitar inferencias por errores, filtros, disponibilidad, totales, previews y WebSocket. La representación de catálogo no equivale a conocimiento de oferta comercial.
-- Próxima parte: 5.7; consultar npcs-missions.md, progression.md, diccionario 10 y fórmulas. Reutilizar ubicación, instalaciones, cartera, inventarios, operaciones y combate. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, T04.7 OpenAPI/clientes. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
+- Próxima parte: T04.6 — Catálogo de endpoints de VoidAdmin. Consultar administration-balance.md, block-16-continuity.md y diccionario 12; administración no es CRUD indiscriminado de tablas. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, T04.7 OpenAPI/clientes. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
 
 ## Aclaraciones de consolidación
 
-Las maquetas y ejemplos de la conversación son ilustrativos, no seeds. Se conservan los contratos aprobados y se explicitan incompatibilidades a verificar: revisión de conocimiento vs nombre global, revisión de selección activa vs nave, capacidad derivada de reglas vs revisión de inventario, paginación y cierre de inventarios históricos, vinculación de tokens y política de correo, y la sincronización del estado de comercio y representaciones derivadas. El intervalo de extracción visible queda cerrado en 5.4: no comunicarlo. Ninguna de ellas autoriza cambios de mecánicas por suposición. Las reglas explícitas de 5.1–5.6 completan el GDD en los puntos aprobados; los detalles no cerrados siguen pendientes.
+Las maquetas y ejemplos de la conversación son ilustrativos, no seeds. Se conservan los contratos aprobados y se explicitan incompatibilidades a verificar: revisión de conocimiento vs nombre global, revisión de selección activa vs nave, capacidad derivada de reglas vs revisión de inventario, paginación y cierre de inventarios históricos, vinculación de tokens y política de correo, y la sincronización del estado de comercio y representaciones derivadas. El intervalo de extracción visible queda cerrado en 5.4: no comunicarlo. Ninguna de ellas autoriza cambios de mecánicas por suposición. Las reglas explícitas de 5.1–5.9 completan el GDD en los puntos aprobados; los detalles no cerrados siguen pendientes.
 
-T04.5.5 aclara que estrenar o cambiar nave conserva carga especial en la portadora; venta portadora prohibida. El listado de yacimientos incluye bodyResourceId y resourceId. GET /game/location/players se reutilizará en 5.9, no duplicar. Los ejemplos no fijan balance. Revisar política de huida ante modo operativo, sincronización de revisiones compuestas, límites PvP y cronología T06/T07; códigos HTTP y DTO no ejemplificados son candidatos de consolidación por convención, verificar T04.7.
+T04.5.5 aclara que estrenar o cambiar nave conserva carga especial en la portadora; venta portadora prohibida. El listado de yacimientos incluye bodyResourceId y resourceId. GET /game/location/players se reutiliza en 5.9, no duplicar. Los ejemplos no fijan balance. Revisar política de huida ante modo operativo, sincronización de revisiones compuestas, límites PvP y cronología T06/T07; códigos HTTP y DTO no ejemplificados son candidatos de consolidación por convención, verificar T04.7.
+
+## Cierre T04.5 (v0.9.0)
+
+207 endpoints, 9/9 grupos aprobados. Nombre público mínimo 6 tras trim exterior, espacios interiores permitidos, sin emojis, máximo físico existente 32, unicidad normalizada sin distinción de mayúsculas; T11 concretará repertorio y normalización. Buscador conserva mínimo3, sin excepción nombres cortos. Las 54 nuevas rutas completan NPC/misiones, progresión y social; se incorporan dos columnas, sin tablas nuevas. GET excepcionales de catálogo diario diferido e iniciación son acotados, no voluntarias nuevas en modo solo lectura; semántica exacta de ese modo pendiente. Los códigos de respuesta y protección no discutidos individualmente son candidatos de consolidación, revisar T04.7 (rutas literales, métodos, precedencia, esquemas, tipos). Retención, orden de bloqueos, sincronización de vistas derivadas y seguridad pendientes; corte read-all no garantiza orden de commit sin serialización probada. Ningún código de producción ni migración.

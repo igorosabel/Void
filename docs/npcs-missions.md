@@ -71,7 +71,7 @@ Antes de aceptar: mostrar objetivo, requisitos, dificultad, plazo, recompensa ec
 | IV | Experta | 7.500–15.000 | 120 h | +8 |
 | V | Excepcional | 15.000–30.000 | 168 h | +10 |
 
-Asistencia tiene intervalos específicos; iniciación, reconciliación y emergencia tienen reglas propias. Misiones de suministro añaden al premio ordinario una compensación del 120 % del valor base de los recursos entregados, no del precio realmente pagado por el jugador. Redondeo exacto de la compensación pendiente si cambian valores base. Ejemplo: 100 Titanio × 45 × 1,20 = 5.400 cr. adicionales. No se ajustan las recompensas a los precios comerciales personales.
+Asistencia tiene intervalos específicos; iniciación, reconciliación y emergencia tienen reglas propias. Misiones de suministro añaden al premio ordinario una compensación del 120 % del valor base de los recursos entregados, no del precio realmente pagado por el jugador. T04.5.7: compensación redondeada hacia abajo una sola vez sobre el importe conjunto. Ejemplo: 100 Titanio × 45 × 1,20 = 5.400 cr. adicionales. No se ajustan las recompensas a los precios comerciales personales.
 
 ## 4. Categorías de misión
 
@@ -123,7 +123,7 @@ El NPC proporciona carga especial al aceptar; el jugador necesita espacio sufici
 | IV | 250–500 u. | 4–6 saltos |
 | V | 500–1.500 u. | 6–10 saltos |
 
-La generación no garantiza capacidad en la nave actual para cualquier misión de alta dificultad; para aceptar transporte sí se exige espacio. Tratamiento de carga de misión en derrota definido en [combate](combat.md); rescate ordinario, cambio de nave, descarte y operaciones que afecten a capacidad pendientes de diseño funcional sin habilitar apropiación de mercancías de misión.
+La generación no garantiza capacidad en la nave actual para cualquier misión de alta dificultad; para aceptar transporte sí se exige espacio. Tratamiento de carga de misión en derrota definido en [combate](combat.md); T04.5.5/7: rescate ordinario y cambio de nave conservan carga en portadora; no descartar/transferir/vender portadora con carga especial. Derrota de portadora fracasa, caducidad/abandono elimina incluso inactiva.
 
 ### 4.6. Combate
 
@@ -153,7 +153,7 @@ Trabajo temporal presencial en instalación (clasificación, documentación, man
 | IV | 30 min | 2.000–3.000 |
 | V | 45 min | 3.000–4.500 |
 
-Emergencia económica: encargo especial natal, saldo inferior a 500 cr., 10 min, 500 cr., sin combustible, recursos, reputación ni restricciones diplomáticas. No modifica reglas de abastecimiento especial; consultar [economía](economy-trade.md). Repetibilidad, salvaguardas y compatibilidad exacta con límite de misiones a concretar garantizando recuperación incluso en situación límite.
+Emergencia económica: encargo especial natal, saldo inferior a 500 cr., 10 min, 500 cr., sin combustible, recursos, reputación ni restricciones diplomáticas. No modifica reglas de abastecimiento especial; consultar [economía](economy-trade.md). T04.5.7: saldo total (incluye créditos reservados) inferior a 500 al iniciar, repetible sin límite diario si se vuelve a cumplir, fuera de huecos ordinarios, aceptación e inicio atómicos, premio automático y contratado incluso si llega otro ingreso legítimo; comprobar recuperación efectiva y casos límite en T13.
 
 ## 5. Diplomacia
 
@@ -167,7 +167,7 @@ Se conserva la escala personal −100/+100, afinidad histórica y relación efec
 | Favorable | I–IV |
 | Aliado | I–V |
 
-Reconciliación: una vez por día mientras relación Hostil, 10 min de asistencia presencial, sin pago, +10 puntos personales solo con esa civilización, sin cambios cruzados. Permite reparar reputación incluso desde el mínimo. No usar para subir por encima de Hostil mediante aceptación de nuevos encargos; detalles de aceptación/entrega y límite de huecos pendientes. No confundir reconciliación con asistencia económica.
+Reconciliación: una vez por día mientras relación Hostil, 10 min de asistencia presencial, sin pago, +10 puntos personales solo con esa civilización, sin cambios cruzados. Permite reparar reputación incluso desde el mínimo. No usar para subir por encima de Hostil mediante aceptación de nuevos encargos. T04.5.7: fuera de huecos ordinarios, aceptación e inicio atómicos, imputar al ciclo de inicio, reservar uso y consumir al éxito, cancelar libera; conservar premio contratado aunque cambie la relación durante trabajo. No confundir reconciliación con asistencia económica.
 
 ## 6. Abandono, caducidad, compatibilidad e historial
 
@@ -201,11 +201,11 @@ Validar objetivos posibles: ubicación/recurso existente, instalación de destin
 
 ## 9. Estado y continuación
 
-Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están los 108 retratos individuales WebP; los lienzos de trabajo ya no están publicados. Bloques 11, 12 y 13 cerrados; siguiente bloque 14. Las misiones siguen siendo individuales; no objetivos colectivos en v1 ([social](social.md)). Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, reglas especiales de asistencia/reconciliación, tratamiento de carga en derrota/rescate y demás interacciones, sincronización y seguridad servidor, balance e interfaz. No escribir código todavía.
+Decisiones conceptuales del bloque 10 aprobadas. Consultar [npc-catalog.md](npc-catalog.md) para identidad y plan gráfico. 36 retratos natales + 72 procedurales = 108 individuales; 18 láminas de seis. 18/18 láminas aprobadas y 108/108 retratos generados. En GitHub están los 108 retratos individuales WebP; los lienzos de trabajo ya no están publicados. Bloques 11, 12 y 13 cerrados; siguiente bloque 14. Las misiones siguen siendo individuales; no objetivos colectivos en v1 ([social](social.md)). Pendientes: textos completos y catálogos de nombres, parámetros detallados de generación y validación, viabilidad de recuperación, equilibrio y demás interacciones, sincronización y seguridad servidor, balance e interfaz; consultar precisiones T04.5.7. No escribir código todavía.
 
 ## Integración de combate (v0.28.0)
 
-[Bloque 11](combat.md) confirma objetivos de combate I 1–2 Specter, II–V 1–3 del modelo correspondiente. Solo victorias efectivas tras aceptar, no huida/empate. Recompensas y reputación de misión al entregar, independientes de botín y créditos de victoria Nul. Derrota destruye toda carga especial de transporte portada, marca misión fracasada sin penalización adicional; no es botín, libera espacio. Otras misiones conservan progreso y plazo. Cancelar acciones por combate sin progreso parcial; rescate ordinario y cambio de nave con carga especial pendientes.
+[Bloque 11](combat.md) confirma objetivos de combate I 1–2 Specter, II–V 1–3 del modelo correspondiente. Solo victorias efectivas tras aceptar, no huida/empate. Recompensas y reputación de misión al entregar, independientes de botín y créditos de victoria Nul. Derrota destruye toda carga especial de transporte portada, marca misión fracasada sin penalización adicional; no es botín, libera espacio. Otras misiones conservan progreso y plazo. Cancelar acciones por combate sin progreso parcial; rescate ordinario y cambio de nave conservan carga vinculada a portadora.
 
 ## Integración del bloque 12 (v0.29.0)
 
@@ -218,3 +218,7 @@ Las ocho misiones de iniciación son el tutorial integrado opcional sin caducida
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta retrato y cabecera de NPC, cuatro apartados de misiones (activas/iniciación/historial/disponibles locales), estado pendiente de entrega distinto de completada, ficha y una misión destacada opcional, tutorial integrado y libre. No cambia condiciones, plazos, recompensas o catálogo.
+
+## Precisiones aprobadas T04.5.7 (TDD v0.9.0)
+
+Identidad básica de NPC conocido consultable remotamente, saludo/opciones y diálogo presenciales. Catálogo diario diferido 03:00 UTC; solo excepcionalmente, tras intentos acotados y alternativas compatibles, persistir menos de cinco ofertas válidas y registrar incidencia; no reroll ni inventar destino. Asistencia ordinaria solo iniciar si fin previsto estrictamente anterior al vencimiento, cancelar trabajo no abandona encargo; entrega presencial posterior. Especiales recuperación resuelven automáticamente, no ocupan hueco ordinario; elegibilidad se comprueba al inicio y se mantiene recompensa contratada. Iniciación opcional sin caducidad, fuera de orden de presentación y secuencia interna de compuestos; «Un nuevo comienzo» reconoce consultas deliberadas de nave activa y cuerpo natal (instalaciones), no bootstrap ni precarga, premio único idempotente. Misión destacada propia activa/ready incl iniciación, persistente entre dispositivos, por defecto ninguna, retirar al terminar; no modifica objetivos ni navegación. Misiones narrativas especiales futuras con tipos implementados, sin código arbitrario ni heredar exenciones por suposición. Ver [contratos](technical/game-api/07-npcs-missions.md). Concurrencia, parámetros y balance pendientes.

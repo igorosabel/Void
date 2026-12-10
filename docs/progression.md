@@ -25,12 +25,13 @@ Ficha privada del propietario: antigüedad desde creación del personaje, resume
 | Planetas/lunas explorados | Cuerpos distintos cuya exploración personal se ha completado, por separado; natal preexplorado no cuenta como acción realizada |
 | Planetas/lunas descubiertos | Primeras exploraciones globales válidas por tipo de cuerpo |
 | Instalaciones localizadas | Instalaciones distintas localizadas personalmente |
-| Saltos interestelares completados | Saltos completados; tratamiento del contador en rutas múltiples pendiente de precisión, sin visitas intermedias nuevas |
+| Viajes interestelares completados | Operaciones de viaje completadas, incluso si recorren varias conexiones |
+| Saltos interestelares completados | Conexiones recorridas dentro de viajes completados; sin visitas intermedias nuevas |
 | Viajes dentro de sistemas | Viajes internos completados, incluidas visitas repetidas |
 | Distancia interestelar recorrida | Suma de distancias efectivas de saltos completados, en al |
 | Distancia interna recorrida | Suma de distancias de viajes internos completados, en UA |
 
-No sumar una visita repetida como sistema distinto; no contabilizar compra de mapa como visita, descubrimiento ni exploración. El planeta natal preexplorado no es descubrimiento ni exploración realizada por el personaje. Distinguir rescates o traslados instantáneos de saltos de motor; concretar detalles de registro de rutas y casos especiales en diseño técnico sin alterar navegación.
+No sumar una visita repetida como sistema distinto; no contabilizar compra de mapa como visita, descubrimiento ni exploración. El planeta natal preexplorado no es descubrimiento ni exploración realizada por el personaje. Instalaciones natales conocidas no cuentan como localizadas personalmente. Natal cuenta como un sistema visitado inicial, ninguno fuera de él; viajes y saltos comienzan a cero. Distinguir rescates o traslados instantáneos de saltos de motor; concretar detalles de registro de rutas y casos especiales en diseño técnico sin alterar navegación.
 
 ### 2.2. Extracción
 
@@ -54,7 +55,7 @@ Estado actual: naves poseídas, nivel del hangar (también máximo por irreversi
 
 ### 2.7. Récords personales
 
-Permanentes, sin premios: mayor saldo alcanzado, mayor extracción mineral individual, mayor extracción gaseosa individual, mayor recompensa de misión, salto interestelar individual más largo y máximo número de naves poseídas simultáneamente. Datos privados. Definir con precisión el saldo con reservas y eventos de actualización en diseño técnico; no usar reservas liberadas como ingresos.
+Permanentes, sin premios: mayor saldo alcanzado, mayor extracción mineral individual, mayor extracción gaseosa individual, mayor recompensa de misión, salto interestelar individual más largo y máximo número de naves poseídas simultáneamente. Datos privados. El saldo récord incluye reservas; recompensa récord incluye compensación de suministro, salto récord es una conexión individual. No usar reservas liberadas como ingresos.
 
 ### 2.8. Historial y retención
 
@@ -66,7 +67,7 @@ Estadísticas detalladas, patrimonio, récords e historial privados, sin configu
 
 [Catálogo de 42 logros](achievement-catalog.md), siete categorías de seis. Automáticos, sin aceptación, caducidad, repetición ni premios económicos/ventajas. Disponibles para todas las razas, sin logros PvP. Todos visibles desde el principio; mostrar requisito, progreso, estado y fecha de desbloqueo. Permanentes incluso si se pierde patrimonio o reputación; no retirarlos por ampliar catálogo o cambiar umbrales, salvo correcciones administrativas justificadas por errores/trampas (bloque 16). Sin puntos, nivel de prestigio, logros secretos, estacionales, diarios, colectivos, por antigüedad o invitaciones.
 
-Definición configurable con identidad estable, nombre, descripción, categoría, icono, condición y umbral. Comprobar logros pertinentes tras eventos válidos, exactamente una concesión por personaje y logro; varios pueden desbloquearse con la misma operación (incluso offline). Notificación general persistente, sin interrupción de acción. Los nuevos logros se conceden retroactivamente cuando existan datos suficientes, sin reset de contadores. Los requisitos sobre los catálogos originales de recursos/vestigios conservan esos conjuntos fijos aun si crecen; no confundir con el total dinámico de la colección. Fecha de concesión retroactiva y datos insuficientes pendientes técnicos.
+Definición configurable con identidad estable, nombre, descripción, categoría, icono, condición y umbral. Comprobar logros pertinentes tras eventos válidos, exactamente una concesión por personaje y logro; varios pueden desbloquearse con la misma operación (incluso offline). Notificación general persistente, sin interrupción de acción. Los nuevos logros se conceden retroactivamente cuando existan datos suficientes, sin reset de contadores. Los requisitos sobre los catálogos originales de recursos/vestigios conservan esos conjuntos fijos aun si crecen; no confundir con el total dinámico de la colección. Concesión retroactiva solo con evidencia suficiente, fecha real de concesión, hito histórico separado si conocido; evaluación masiva controlada, no cada consulta.
 
 Reconocimiento destacado opcional: un único nombre de logro desbloqueado en perfil público, por defecto ninguno; elección/cambio/retirada gratis. No catálogo independiente de títulos, lista pública de logros ni puntuación de poder. Mostrar un logro patrimonial revela voluntariamente el hito histórico, nunca saldo actual. Iconos vectoriales reutilizables con color por categoría y plantilla común; diseño definitivo en bloque 15, sin nuevas ilustraciones.
 
@@ -89,9 +90,9 @@ Seis rankings de estadísticas acumuladas, sin fórmulas adicionales:
 | Combatientes | Naves Nul derrotadas |
 | Aventureros | Misiones ordinarias completadas |
 
-Primeros 100 de cada ranking, actualización diaria a las 03:00 UTC mediante proceso independiente del reset comercial, histórico acumulado sin reinicios. Empates comparten posición, orden estable por identificador interno (no mostrarlo). Sin clasificación por raza, semanal/mensual, temporada, recompensas ni ranking general. No clasificaciones de riqueza, patrimonio, potencia, PvP, amigos, horas o logros.
+Primeros 100 de cada ranking con valor positivo, actualización diaria a las 03:00 UTC mediante proceso independiente del reset comercial, histórico acumulado sin reinicios. Empates comparten posición, orden estable por identificador interno (no mostrarlo). Sin clasificación por raza, semanal/mensual, temporada, recompensas ni ranking general. No clasificaciones de riqueza, patrimonio, potencia, PvP, amigos, horas o logros.
 
-**Decisión final del usuario: participación activada por defecto**, no desactivada como en la propuesta inicial. Una única opción de privacidad para activar/desactivar gratis cuando se quiera, sin pérdida de estadísticas ni progreso. Informar claramente al jugador de la exposición de nombre, avatar, civilización y valores de las seis estadísticas cuando figure en clasificaciones; no publicar otras estadísticas ni ubicación/actividad. Al desactivar, ocultación pública inmediata aunque la siguiente actualización sea al día siguiente. Momento exacto de reincorporación al activar pendiente, respetando actualización diaria. No revelar identificadores internos ni conservar una ficha pública histórica de participantes excluidos. Diseño exacto del recálculo de posiciones al excluir, límites de empates en el corte, tratamiento de cuentas sancionadas y requisitos de privacidad pendientes; la exclusión inmediata es obligatoria. Los aspectos legales y de información al usuario se revisarán antes de publicar el juego, sin dar por validado cumplimiento normativo.
+**Decisión final del usuario: participación activada por defecto**, no desactivada como en la propuesta inicial. Una única opción de privacidad para activar/desactivar gratis cuando se quiera, sin pérdida de estadísticas ni progreso. Informar claramente al jugador de la exposición de nombre, avatar, civilización y valores de las seis estadísticas cuando figure en clasificaciones; no publicar otras estadísticas ni ubicación/actividad. Al desactivar, ocultación pública inmediata aunque la siguiente actualización sea al día siguiente. Reincorporación al activar en próximo cálculo diario, no restaurar entrada anterior. No revelar identificadores internos ni conservar una ficha pública histórica de participantes excluidos. Excluir sin recalcular/rellenar hasta siguiente ciclo, máximo100 filas aun con empates, orden estable interno; tratamiento de cuentas sancionadas y requisitos de privacidad pendientes; exclusión inmediata obligatoria. Los aspectos legales y de información al usuario se revisarán antes de publicar el juego, sin dar por validado cumplimiento normativo.
 
 ## 6. Autoría histórica
 
@@ -104,3 +105,7 @@ No eventos especiales, campañas temporales, objetivos colectivos o temporadas e
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta terminal Personaje, diplomacia, estadísticas, insignias, archivo histórico, colecciones, rankings y «Registro de a bordo». No cambia logros, recompensas, retención ni privacidad. Rankings activados por defecto, exclusión inmediata. No nuevas ilustraciones.
+
+## Precisiones aprobadas T04.5.8
+
+Un viaje múltiple suma un viaje y N conexiones; distancia suma pasos, récord paso máximo; rescate/traslado instantáneo excluidos. Operación NPC confirmada cuenta una vez (bienes/componentes/naves, repostaje ordinario compra); transporte accesorio no segunda compra. Bazar ingreso neto, saldo inicial no ingreso, reservas no gasto; correcciones auditadas con clasificación propia. Huida mutua: una huida propia a cada participante, sin duplicar escape adversario. PAT-03 compra de otra nave individual aunque mismo modelo inicial. Vestigios no encontrados ocultan texto, título, raza y era; los originales permanecen conjunto fijo para logro. Rankings positivos únicamente, conservar último snapshot válido ante fallo, sin recalcular posiciones al excluir; privacidad inmediata. Reconocimiento destacado y misión destacada usan preferencias y sincronización entre dispositivos. [Contratos](technical/game-api/08-progression.md).

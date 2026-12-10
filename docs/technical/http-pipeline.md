@@ -6,7 +6,7 @@
 
 Void/VoidAdmin → HTTPS Nginx/PHP-FPM → router OFW → middleware generales/específicos → componente → servicios y transacción → serialización HTTP. Aprovechar ORoute y OMiddleware, no router alternativo. PHASE_BEFORE para controles previos; PHASE_AFTER_RENDER para tratamiento de respuesta; PHASE_AFTER_RESPONSE para cabeceras finales, normalización y diagnóstico. **AFTER_RESPONSE se ejecuta antes de emitir la respuesta**, no es ejecución asíncrona posterior a la petición. Confirmar negocio antes de fases posteriores. La respuesta perdida no implica rollback. Diagnóstico posterior no debe falsear el resultado de negocio.
 
-`src/Middleware/Middlewares.php` como configuración general; subdirectorios Common, Auth, Game, Admin, clases resueltas por autoload y referencias explícitas. Quince clases candidatas:
+`src/Middleware/Middlewares.php` como configuración general; subdirectorios Common, Auth, Game, Admin, clases resueltas por autoload y referencias explícitas. Catorce clases candidatas:
 
 | Grupo | Clase | Responsabilidad |
 |---|---|---|

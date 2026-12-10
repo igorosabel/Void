@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.8.0 · 10 de diciembre de 2026  
+**Versión técnica:** TDD 0.9.0 · 10 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 206 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04.5.7 — NPC y misiones (T04.1–4 y 5.1–6 aprobadas).  
+**Siguiente:** T04.6 — Catálogo de endpoints de VoidAdmin (T04.1–5 aprobadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -107,20 +107,20 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 | Sesiones/tokens, email, nombre normalizado y collation, seguridad, privacidad/cierre de cuenta, idempotencia y caducidad | T04/T11 |
 | Negociaciones: caducidad inactividad, reservas ante reaceptación, huella cartográfica/versionado, historial de pujas y política de precio/capacidad cuando cambian reglas | T06 |
 | Cambio administrativo de capacidades/escudos/órbitas y parámetros versionados; coherencia sin actualizaciones retroactivas | T05/T06 |
-| Discrepancia intervalo visible de extracción: resources.md no mostrar, interface-ux.md menciona intervalo estimado; mantener temporalmente restricción de parte 5 | T09, consultar antes de resolver |
+| Intervalo visible de extracción cerrado en T04.5.4: no mostrar intervalo ni reserva exacta | Aplicar en T08/T09 |
 | Fase C arte de componentes no bélicos y revisión editorial de vestigios | Independientes; no bloquean este checkpoint |
 
 ### Pendientes adicionales de partes 8–10
 
-- Combate: precisión interna/empates de velocidad, huida simultánea, reactivación de protocolo automático tras cancelación, criterio exacto de ventana 24h y puntos autorizados vs aplicados; recuperación de combate durante interrupción total del servidor, intervalo base/aviso del worker, equilibrio y algoritmo agrupado de pérdidas.
+- Combate: precisión interna/empates de velocidad, criterio exacto de ventana 24h y puntos autorizados vs aplicados; recuperación de combate durante interrupción total del servidor, intervalo base/aviso del worker, equilibrio y algoritmo agrupado de pérdidas.
 - Instalaciones: generación y restricciones globales por sistema, ajuste de capacidad y compromisos, autonomía de emergencia, precio/consumo/redondeo, parámetros definitivos de catálogo. Los 66 WebP ya existentes se referencian, sin nuevo arte.
-- Misiones: cinco ofertas válidas cuando faltan candidatos, modificadores de entorno, reglas de seeds/snapshots y plazos, digest y unicidad de objetivos distintos, asistencia económica (saldo total/disponible, repetición/abuso), reconciliación atraviesa reset y liberación de reserva diaria, garantía de una iniciación por plantilla/personaje, parámetros de compensación y exactitud, catálogo de nombres/diálogos. No inventar nuevos destinos ni contenido.
-- Progresión: unicidad con NULL en estadísticas de misiones, inicio de contador de instalaciones natales, clasificación de créditos y correcciones auditadas, evidencia/fecha de logro retroactivo, PAT-03 modelo vs instancia, reconocimiento destacado y misión destacada de interfaz, sanciones y retención técnica de rankings, privacidad y caché. Los datos no pueden contradecir exclusión inmediata ni revelar puntos diplomáticos o conocimiento oculto. Los cambios de catálogo preservan conjuntos originales.
+- Misiones: modificadores de entorno, reglas de seeds/snapshots y plazos, digest y unicidad de objetivos distintos, pruebas de catálogo incompleto, viabilidad recuperación económica, orden temporal y liberación de reserva diaria, garantía de una iniciación por plantilla/personaje, catálogo de nombres/diálogos. No inventar nuevos destinos ni contenido.
+- Progresión: unicidad con NULL en estadísticas de misiones, clasificación de créditos y correcciones auditadas, evidencia/fecha de logro retroactivo, sincronización de revisiones compuestas, sanciones y retención técnica de rankings, privacidad y caché. Los datos no pueden contradecir exclusión inmediata ni revelar puntos diplomáticos o conocimiento oculto. Los cambios de catálogo preservan conjuntos originales.
 - Parte 12: revisar integridad de todas las FK, referencias compuestas, PK compartidas, ciclos (combate/rescate, movimientos/operaciones), códigos y tipos coherentes (`pve`/`nul`), restricciones NULL y CHECK, retención de históricos y reservas, índices y orden de migraciones. Verificar OFW y DATETIME(3), no afirmar DDL probado. Diferenciar revisiones de catálogo y versión global de reglas. No crear tablas futuras por suposición.
 
 ## 7. Reanudación
 
-**T04.5.7 — NPC y misiones.** T04.1–4 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; definir endpoints de juego, administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
+**T04.6 — Catálogo de endpoints de VoidAdmin.** T04.1–5 aprobadas: [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas; consultar catálogo de juego completo, definir administración T04.6 y OpenAPI T04.7. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
 
 ## 8. Auditoría documental
 
@@ -128,7 +128,7 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 
 | Parte | Tablas | Columnas documentadas |
 |---|---:|---:|
-| 2 | 14 | 127 |
+| 2 | 14 | 128 |
 | 3 | 14 | 144 |
 | 4 | 24 | 184 |
 | 5 | 20 | 175 |
@@ -136,10 +136,10 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | 7 | 18 | 204 |
 | 8 | 15 | 197 |
 | 9 | 15 | 130 |
-| 10 | 37 | 409 |
+| 10 | 37 | 410 |
 | 11 | 13 | 134 |
 | 12 | 19 | 225 |
-| **Total** | **206** | **2095** |
+| **Total** | **206** | **2097** |
 
 Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 115 reglas identificadas en el catálogo, no tests ejecutados.
 
@@ -150,3 +150,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## 10. Checkpoint T04.5.4–6 (v0.8.0)
 
 153 endpoints aprobados, 206 tablas, 2095 columnas. `direct_trades.state_revision` BIGINT NOT NULL con comentario; revision DB sigue versión de ofertas; JSON offerRevision y revision de estado. ECO-17/18 derivadas, ECO-09/15 completadas en redondeo, huida mutua y supresión automática con campos existentes. No DDL ni tests de ejecución. [Catálogo](game-api.md).
+
+## 11. Checkpoint T04.5.7–9 (v0.9.0)
+
+207 endpoints aprobados, 206 tablas y 2097 columnas: 5 nuevas desde T03. Dos nuevas desde v0.8.0, `player_preferences.featured_mission_id` BIGINT NULL FK a misión propia y `player_statistics.interstellar_travels` BIGINT NOT NULL inicial0. 115 fórmulas conservadas, precisiones sin duplicar MSG-01..04. Nombres mínimo6 post-trim, espacios interiores, sin emojis, máximo físico32; Unicode exacto T11. T04.5 completo, siguiente T04.6. Pendientes anteriores se interpretan con decisiones posteriores: huida mutua y supresión aprobadas en v0.8.0, cinco minutos trade, compensación suministro redondeada, asistencia saldo total/repetición y reconciliación ciclo inicio, PAT-03 instancia, misión destacada, stats de viaje, retención notificación ordinaria90d. No afirmar pruebas de ORM/DDL, locks, retención legal ni recuperación garantizada. [Catálogo](game-api.md).

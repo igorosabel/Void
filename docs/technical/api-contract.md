@@ -95,7 +95,7 @@ HTTP 409. Angular ngx-translate usa código+parámetros para traducir/formatear,
 
 Códigos candidatos: AUTHENTICATION_REQUIRED, SESSION_EXPIRED, ACCESS_DENIED, PLAYER_REQUIRED, PLAYER_SUSPENDED, GAME_CONNECTION_REQUIRED, SERVICE_READ_ONLY, SERVICE_MAINTENANCE, INSUFFICIENT_CREDITS, INVENTORY_FULL, INSUFFICIENT_GOODS, INSUFFICIENT_FUEL, OPERATION_ALREADY_ACTIVE, MARKET_STOCK_CHANGED, PRICE_CHANGED, TARGET_NOT_AVAILABLE, MISSION_EXPIRED, FRIEND_LIMIT_REACHED, REVISION_CONFLICT, IDEMPOTENCY_KEY_CONFLICT, INTERNAL_ERROR, VALIDATION_FAILED. Catálogo se ampliará por endpoint. No clase por código.
 
-422 validación: `error.code=VALIDATION_FAILED`, message genérico; `details.fields=[{"field":"name","code":"MIN_LENGTH","parameters":{"minimum":3}},{"field":"avatarId","code":"REQUIRED"}]`. Recopilar errores de campos, rutas compuestas `items[2].quantity`; no devolver valor sensible de entrada. ODTO isValid y getValidationErrors list<string> existentes; necesitamos detalles estructurados sin analizar textos. 
+422 validación: `error.code=VALIDATION_FAILED`, message genérico; `details.fields=[{"field":"name","code":"MIN_LENGTH","parameters":{"minimum":6}},{"field":"avatarId","code":"REQUIRED"}]`. Recopilar errores de campos, rutas compuestas `items[2].quantity`; no devolver valor sensible de entrada. ODTO isValid y getValidationErrors list<string> existentes; necesitamos detalles estructurados sin analizar textos. 
 
 ## Integración OFW y serialización
 
@@ -150,3 +150,7 @@ Patrones ejemplos de salida no validan por sí solos máximo BIGINT ni precisió
 ## Pruebas y decisiones pendientes
 
 Roundtrip BIGINT > safe y fuera rango; decimal exceso; booleano string; identidad/path manipulados; campo desconocido; null/omitido; listas inválidas; fecha ms; revisiones REST/WS antiguas; cambio precio; replay JSON reordenado; conflicto misma clave; middleware/404/405/DTO antes de run; error DB saneado; extracción oculta; no serializar datos privados; códigos desconocidos y fallo no JSON. Pruebas de transporte real OFW y MariaDB, no ejecutadas. T04.5/6 endpoints concretos y T04.7 contratos OpenAPI, T06 temporal/concurrencia, T07 sync, T11 autenticación/privacidad. Los números/IDs de ejemplos no son datos de catálogo; no se han generado código, migraciones ni specs ejecutables. OFW-S10–S14 backlog independiente.
+
+## Precisión de nombre público (T04.5.9)
+
+Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios interiores permitidos, emojis no; máximo VARCHAR(32) del modelo. Unicidad global normalizada sin distinción mayúsculas/minúsculas. Compartir validación entre alta, consulta disponibilidad, cambios voluntarios y correctivos administrativos. T11 concretará Unicode, collation, repertorio exacto y reutilización de nombres. Mensajes y detalles de denuncia admiten emojis; máximo1000 puntos de código Unicode, no UTF-16/bytes, con validación de codificación. No reutilizar validación de nombres para texto social.

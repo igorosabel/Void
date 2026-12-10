@@ -13,7 +13,7 @@
 | public_installations | generation_version pasa BIGINT a INT UNSIGNED | FK universe_generation_versions.id, coherente con universe_nodes. |
 | player_missions | rules_version BIGINT | FK game_rule_versions.id para condiciones efectivas incluidas especiales e iniciación. |
 | mission_objective_contributions | distinct_subject_key VARCHAR(128) NULL (longitud candidata) | UNIQUE(objective_id, distinct_subject_key) cuando objetivo requiere sujeto distinto; event_key sigue idempotente. |
-| mission_special_daily_usage | status admite released | Reutilizar fila de disponibilidad diaria, no borrar misión cancelada; nuevo vínculo al reservar de nuevo; cruce 03:00 pendiente T06. |
+| mission_special_daily_usage | status admite released | Reutilizar fila de disponibilidad diaria, no borrar misión cancelada; nuevo vínculo al reservar de nuevo; imputación a ciclo de inicio aprobada; orden temporal T06. |
 | player_combat_statistics / combats | códigos pvp/nul | PvE es denominación visible, no código alternativo. |
 | player_ships | sin nueva columna | Usar shield_reference_value/at, shield_regeneration_at y estado de participante durante combate; sincronizar en transacción. Regeneración según COM. |
 
@@ -109,3 +109,12 @@ Token de cambio de correo vinculado al target_email y cuenta, verificar unicidad
 ## Integración T04.5.4–6
 
 `direct_trades.state_revision` BIGINT NOT NULL, revisión visible separada de `revision` contractual de ofertas. Inicializar ambas coherentemente y actualizar estado en toda mutación visible; aceptación conserva revisión de oferta. Validar `mutual_flee` (dos intentos completados, ganador/derrotado/escapado único nulos), supresión automática derivada del intento cancelado manualmente; no columna adicional. Pruebas de unicidad y referencias al implementar.
+
+## Checkpoint T04.5.7–9 (v0.9.0)
+
+| Origen | Campo | Tipo | Destino / condición |
+|---|---|---|---|
+| player_preferences | featured_mission_id | BIGINT NULL | FK player_missions.id BIGINT; verificar misión propia activa/ready, NULL inicial y limpiar al cerrar; revision++ |
+| player_statistics | interstellar_travels | BIGINT NOT NULL | inicial0, contador no negativo; interstellar_jumps ahora conexiones recorridas, no viaje completo |
+
+Ambas con COMMENT en castellano, sin tablas nuevas. Añadir FK en fase posterior a creación de ambas tablas si es necesario por dependencias cruzadas; política física final en migraciones, no cascada de historial. Nombre VARCHAR(32), mínimo6 post-trim, sin emoji, espacios interiores, unicidad name_normalized; collation/Unicode T11. Serialización de inserción de avisos y corte confirmado por jugador T06, no MAX(id) ingenuo. Revisar orden común entre bloqueos/trade/mensajería/solicitudes. No DDL ejecutado.
