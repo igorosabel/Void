@@ -1,10 +1,10 @@
 # T03 — Parte 8/12 — Combate
 
-**TDD v0.4.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
+**TDD v0.5.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
 
 [Índice T03](../data-model.md) · [Reglas de cálculo](../calculation-rules.md) · [Combate funcional](../../combat.md) · [Operaciones](07-operations.md)
 
-Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales se cerrarán en parte 12.
+Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales: ver schema-integrity.md y validación física posterior.
 
 ### `nul_ship_stats`
 
@@ -59,7 +59,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | Campo | Tipo MariaDB | Clave | Comentario SQL |
 |---|---|---|---|
 | `operation_id` | BIGINT, NOT NULL | PK | Operación temporal de combate |
-| `combat_type` | VARCHAR(16), NOT NULL | — | Modalidad PvP o Nul |
+| `combat_type` | VARCHAR(16), NOT NULL | — | Modalidad pvp o nul |
 | `system_id` | BIGINT, NOT NULL | — | Sistema del enfrentamiento |
 | `body_id` | BIGINT, NULL | — | Planeta o luna, NULL en punto de entrada |
 | `initiative_slot` | TINYINT UNSIGNED, NOT NULL | — | Posición del combatiente que ataca primero |
@@ -74,6 +74,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- Códigos internos pvp/nul, coherentes con estadísticas.
 
 - PK/FK operations; FK compuesta cuerpo/sistema; dos combatientes. Estado y fechas principales en operations. next_run_at es siguiente acontecimiento, no necesariamente turno. 3 s turno, 6 s ronda, 20 rondas/120 s.
 
@@ -205,6 +207,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- Unicidad condicional de intento activo por combatiente; conservar intentos resueltos.
 
 - UNIQUE(combat_participant_id,attempt_number); FK combat_participants, ship_fuel_reservations y ship_fuel_movements. Solo un preparing por jugador; estados preparing/completed/cancelled/interrupted. Acción interna, no otra operation principal. Reserva por intento, consumo solo al éxito.
 

@@ -70,7 +70,7 @@ Sin límite de conversaciones. Una tarea elimina mensajes anteriores a 90 días,
 
 ### 3.2. Compartir ubicación
 
-Botón que inserta como texto en el campo de escritura los datos de ubicación actual (sistema y cuerpo cuando corresponda). Envío voluntario; referencia estática en el momento del envío, no seguimiento. No mensajes especiales, navegación automática ni mapas interactivos. No desbloquea sistemas, conexiones, cartografía ni detalles de cuerpos. No sustituye compra/intercambio de mapas. No permite compartir automáticamente la ubicación de terceros. Casos exactos de viaje en curso se concretarán posteriormente.
+Botón que inserta como texto en el campo de escritura los datos de ubicación actual: nombre público del sistema, denominación original derivada de sus coordenadas con patrón `S-{X}#{Y}` y cuerpo cuando corresponda. Ejemplo: «Estoy en el sistema Nueva Esperanza (S-37#84), planeta Aurora.» En un natal, «Sol (S-0#0)». No repetir el código si coincide con el nombre público; indicar luna o punto de entrada según contexto. Envío voluntario; referencia estática en el momento del envío, no seguimiento. No mensajes especiales, navegación automática ni mapas interactivos. No desbloquea sistemas, conexiones, cartografía ni detalles de cuerpos. No sustituye compra/intercambio de mapas. No permite compartir automáticamente la ubicación de terceros. Deshabilitar la inserción automática durante viaje interno, salto interestelar o rescate; se puede escribir normalmente. Precisión aprobada al cerrar T03.11, 10 de diciembre de 2026.
 
 ## 4. Agrupaciones y cooperación
 

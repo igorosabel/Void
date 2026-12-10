@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.4.0 · 10 de diciembre de 2026  
-**Estado:** partes 1–10 aprobadas (10/12, 83,3 %); 174 tablas definidas. T03 sigue abierto.  
-**Siguiente:** parte 11/12 — Social y comunicaciones.  
+**Versión técnica:** TDD 0.5.0 · 10 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12, 100 %); 206 tablas definidas. T03 cerrado como diseño.  
+**Siguiente:** T04 — API y estructura del backend.  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -21,11 +21,11 @@
 | 8 | [Combate](data-model/08-combat.md) | 15 | Aprobada |
 | 9 | [Instalaciones y construcción](data-model/09-installations.md) | 15 | Aprobada |
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
-| 11 | Social y comunicaciones | — | Siguiente |
-| 12 | Administración e integración final | — | Pendiente |
-| **Total definido** | | **174** | **10/12** |
+| 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
+| 12 | [Administración e integración final](data-model/12-administration.md) | 19 | Aprobada |
+| **Total definido** | | **206** | **12/12** |
 
-Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01/T02 son los únicos bloques técnicos cerrados (2/15). Las partes 11–12 no se adelantan ni se crean tablas de esos dominios por suposición. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
+Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
 ## 2. Fundamentos aprobados en la parte 1
 
@@ -77,7 +77,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 - Parte 5 añade `celestial_bodies.resource_body_size_id` (FK resource_body_sizes) a la tabla de parte 3. Parte 6 amplía `inventory_item_reservations` con origen alternativo `trade_participant_id`, `operation_id` pasa a nullable y se exige exactamente un origen. Unicidad/retención de reservas resueltas frente a reaceptación y borrado de entradas se concreta al cierre. Ambas correcciones están incorporadas directamente en los diccionarios originales; no se cuentan nuevas tablas.
 - Parte 7 establece `operations` y las relaciones de reservas/históricos a ella. `player_active_operations` garantiza una acción principal por personaje; `operation_participants` admite PvP compartido y nave inactiva reparada. Las referencias a operaciones antes pendientes se conservan. Tipos específicos, contexto y efectos están en tablas del dominio, no gran JSON genérico.
 - T01 distinguía trabajo multipaso incluyendo rutas. Precisión de parte 7: salto interestelar múltiple es una única acción indivisible, no una operación por tramo; persistir pasos como snapshot, procesar llegada final. Planificación manual independiente. Se actualiza architecture.md para evitar contradicción. Combate sí tiene múltiples pasos. Otros vencimientos con fecha propia pueden consultarse desde tablas de dominio sin duplicar operaciones. Un Game Worker, 5 s reposo configurable; consumidor Outbox 5 s independiente, 100 por lote inicialmente, 5 reintentos, recuperación cada 5 min; ajustar para combate. La estimación de consultas de T01 suponía una consulta por ciclo, no se extiende automáticamente a todos los proveedores del worker.
-- Integridad transaccional: servicios compartidos para saldos/inventario/combustible/operaciones, idempotencia, reserva vs propiedad, bloqueos y revalidación; histórico monetario y auditoría inmutables y correcciones compensatorias. No eventos sensibles antes de commit. Resultados y Outbox en misma transacción; detalle Outbox parte 11. No nuevos ataques offline; sesión no implica presencia; REST y WSS necesarios. La ubicación confirmada no permite interacción durante tránsito. T06 define orden global y causal, no confiar solo en FIFO de worker, prioridades o primero en obtener bloqueo.
+- Integridad transaccional: servicios compartidos para saldos/inventario/combustible/operaciones, idempotencia, reserva vs propiedad, bloqueos y revalidación; histórico monetario y auditoría inmutables y correcciones compensatorias. No eventos sensibles antes de commit. Resultados y Outbox en misma transacción; detalle Outbox en parte 11. No nuevos ataques offline; sesión no implica presencia; REST y WSS necesarios. La ubicación confirmada no permite interacción durante tránsito. T06 define orden global y causal, no confiar solo en FIFO de worker, prioridades o primero en obtener bloqueo.
 - Los cambios de balance/versiones no recalculan viajes en curso ni snapshots de coste. Preservar mercancías ante capacidad rebajada administrativamente; cambios voluntarios respetan contenido y reservas. Parámetros gráficos persistentes; posiciones orbitales/escudo calculables sin actualización continua. Cambios globales de reglas requieren política de aplicación que mantenga los estados coherentes.
 
 - Parte 8: motor común PvP/Nul, `combats.operation_id` PK/FK, dos combatientes, snapshots de los diez componentes de jugadores, turnos y huida idempotentes, resultados, botín, protecciones, parejas y ciclos Nul. `rescue_operations.combat_id` referencia combate; combustible de huida usa reservas existentes. Adaptar espera del worker a eventos conocidos, sin asumir detección inmediata de nuevos combates; T06. No duplicar estadísticas de equipo ni exponer datos privados al rival.
@@ -85,14 +85,12 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 - Parte 10: NPC persistentes, informador 50% procedural/garantizado natal, catálogos diferidos por jugador/centro/ciclo 03:00, misiones y objetivos con idempotencia, carga especial FK a player_missions; estadísticas y logros junto a transacción de origen. Se añade `player_preferences.featured_achievement_id` (1 columna, no tabla) y se comprueba concesión vigente. Registro de a bordo 90 días visible, seis rankings con snapshots diarios, exclusión inmediata, reentrada siguiente ciclo. No XP, ranking PvP/riqueza ni recompensas por logro. Catálogo de vestigios privado hasta descubrir.
 - Por petición expresa del usuario, [calculation-rules.md](calculation-rules.md) centraliza fórmulas recuperadas de los acuerdos y fuentes, unidades, parámetros, redondeos, ejemplos esperados y pendientes. No convertir simuladores o referencias en datos definitivos. Cada bloque posterior debe actualizarlo cuando cambie o complete reglas.
 
-## 5. Relaciones pendientes con las partes aún no diseñadas
+## 5. Integración final de partes 11 y 12
 
-| Parte futura | Referencias y temas que debe completar |
-|---|---|
-| 11 Social y comunicaciones | Presencia real y expiración REST+WS, amistades, bloqueos sociales/negociaciones, mensajes, denuncias, avisos, Outbox, revisión y sincronización. |
-| 12 Administración e integración | idempotency_requests.admin_account_id; cuentas administrativas (Administrador único y colaboradores, permisos acordados), configuración versionada de reglas/parametrización, auditoría, agregados, retención, FK/índices/checks, revisión global de esquema y diagramas. |
-
-No se asignan nombres o tipos definitivos a tablas futuras por inferencia. Las FK indicadas se completan cuando se diseñe el dominio correspondiente; no son migraciones ejecutables aún. `rules_version` se enlazará con el mecanismo de versión que se acuerde en parte 12.
+- Presencia efectiva por instancia REST+WSS, agregado y transiciones, amistades, conversaciones con secuencias/cursor privado, bloqueos, denuncias/evidencias, notificaciones y Outbox en misma transacción; consumidor en daemon WS 5s configurable. [Diccionario social](data-model/11-social-communications.md). Ubicación compartida incluye código original por coordenadas, sin cartografía (SOC-08).
+- Administración única + colaboradores, sesiones separadas, sanciones derivadas, auditoría inmutable, correcciones compensatorias, versiones de reglas y generación, estado operativo, comunicados, heartbeat, tareas, incidencias, métricas y migraciones. [Diccionario administración](data-model/12-administration.md).
+- [Integridad transversal](schema-integrity.md): relaciones, reservas históricas, unicidad condicional y NULL, claves compuestas, índices, invariantes, retención y concurrencia. [Migraciones](database-migrations.md): orden conceptual, organización por dominios y pruebas. [Sugerencias OFW](ofw-suggestions.md): propuestas independientes, no funcionalidades publicadas.
+- Cambios aprobados a fichas previas: cuentas sin suspensión redundante, inventario reserva con referencia histórica y FK viva nullable, versionado coherente, misión con versión y clave de sujeto distinto, reconciliación released, códigos pvp/nul, unicidad activa e iniciación. No nuevas tablas por estos ajustes. Columnas auxiliares generadas físicas pendientes; no contabilizadas en fichas hasta DDL.
 
 ## 6. Pendientes técnicos y de equilibrio que no deben perderse
 
@@ -103,10 +101,10 @@ No se asignan nombres o tipos definitivos a tablas futuras por inferencia. Las F
 | Rescate ordinario: condiciones, coste, cancelabilidad/protección/interrupciones y evitar abuso; autonomía y recuperación viable con asistencia 500 cr | GDD/bloque 16, T06/T13; no declarar cerrado |
 | Milisegundos, tipos ORM, precisiones, redondeos y tiempos mínimos; no consumir cero por redondeo, aritmética exacta | T03/T06/T13 |
 | Reclamación/lease, intentos, política de reintento, orden causal global, llegadas simultáneas, reset, vencimientos, bloqueos/deadlocks, proveedores de trabajo | T06 |
-| Retención de operaciones y reservas resueltas, integridad al eliminar entradas, FKs históricas, revisión administrativa y compensaciones, auditoría | Partes 11/12, T06/T11 |
+| Retención de operaciones y reservas resueltas, integridad al eliminar entradas, FKs históricas, revisión administrativa y compensaciones, auditoría | T06/T11 |
 | Sesiones/tokens, email, nombre normalizado y collation, seguridad, privacidad/cierre de cuenta, idempotencia y caducidad | T04/T11 |
-| Negociaciones: caducidad inactividad, reservas ante reaceptación, huella cartográfica/versionado, historial de pujas y política de precio/capacidad cuando cambian reglas | T06/parte 12 |
-| Cambio administrativo de capacidades/escudos/órbitas y parámetros versionados; coherencia sin actualizaciones retroactivas | T05/T06/parte 12 |
+| Negociaciones: caducidad inactividad, reservas ante reaceptación, huella cartográfica/versionado, historial de pujas y política de precio/capacidad cuando cambian reglas | T06 |
+| Cambio administrativo de capacidades/escudos/órbitas y parámetros versionados; coherencia sin actualizaciones retroactivas | T05/T06 |
 | Discrepancia intervalo visible de extracción: resources.md no mostrar, interface-ux.md menciona intervalo estimado; mantener temporalmente restricción de parte 5 | T09, consultar antes de resolver |
 | Fase C arte de componentes no bélicos y revisión editorial de vestigios | Independientes; no bloquean este checkpoint |
 
@@ -120,25 +118,25 @@ No se asignan nombres o tipos definitivos a tablas futuras por inferencia. Las F
 
 ## 7. Reanudación
 
-**T03 — Parte 11/12: Social y comunicaciones.** Leer primero [social.md](../social.md), [interfaz](../interface-ux.md), [arquitectura](architecture.md), [identidad](data-model/02-identity.md), [economía](data-model/06-economy.md), [operaciones](data-model/07-operations.md), [combate](data-model/08-combat.md) y [progresión](data-model/10-missions-progression.md). Diseñar presencia efectiva REST+WebSocket, amistades/solicitudes, bloqueo social independiente de PvP, mensajes privados y límites/retención, denuncias/evidencias y moderación, notificaciones persistentes, Outbox transaccional y comunicación/revisiones. Sin organizaciones o mecánicas colectivas en v1. Parte 12 cerrará administración, auditoría, configuración/versionado, agregados, revisión integral de modelo/relaciones/índices/migraciones y consistencia ORM. Todas las tablas PK/timestamps/comentarios. Mantener catálogo de fórmulas. Continuar con aprobación expresa antes de cada parte y checkpoint final de T03; no iniciar código o DDL ejecutable hasta acordar diseño y planificación. El usuario realiza commits y publicaciones.
+**T04 — API y estructura del backend.** Leer TDD, arquitectura, tecnologías, diccionario completo, integridad, migraciones y fórmulas. Diseñar estructura de ApiVoid, namespaces, componentes/rutas/DTO, servicios y motores, contratos OpenAPI y generación de clientes, errores, serialización, validaciones y límites entre dominios. Detalle de autenticación T11, concurrencia T06, eventos T07. No iniciar código hasta plan de implementación. Mantener checkpoints y catálogo de fórmulas. Evaluar sugerencias OFW10 en proyecto independiente sin asumir publicación.
 
 ## 8. Auditoría documental
 
-Checkpoint previo v0.3.0: main `ead923c1e4cfc28e9356bda00f6a6c58d8084129`, comparado TDD/T01/T02. Checkpoint actual: árbol main `f800242ec98cc13901c543ffd07fa4c7284caf96`, los diez Markdown técnicos de ZIP v0.3.0 coinciden exactamente con hashes Git blob remotos antes de editar. Partes 8–10 recuperadas de conversación actual y contrastadas con GDD y fuentes funcionales; no recuperar datos numéricos faltantes del bloque 16 por inferencia. Las fórmulas consolidadas incluyen ejemplos matemáticos, no pruebas de motor. Campos, comentarios y restricciones de diseño, con normalización editorial; sin DDL validado, migraciones, ejecución MariaDB/OFW o cambios remotos. No cambios de versión GDD ni gráficos.
-
-### Cobertura del diccionario
+Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho (corrección del recuento expresado en el chat). Los nueve hashes Git blob coinciden con el árbol publicado 548021cf5292c8639d7d681251f81ebf5b3bce7c. 174 tablas y 1728 columnas antes de cambios. Las partes 11–12 se documentan a partir de las propuestas aprobadas, preservando los acuerdos del GDD y la precisión del usuario sobre coordenadas. Se han comprobado además los tipos de 14 referencias explícitas nuevas/ajustadas. No se han ejecutado migraciones/ORM ni revisado exhaustivamente todas las FK físicas. Los valores exactos faltantes del bloque16 no se sustituyen por ejemplos. Los campos auxiliares de columnas generadas todavía no están contabilizados.
 
 | Parte | Tablas | Columnas documentadas |
 |---|---:|---:|
 | 2 | 14 | 125 |
 | 3 | 14 | 144 |
 | 4 | 24 | 184 |
-| 5 | 20 | 172 |
+| 5 | 20 | 175 |
 | 6 | 17 | 165 |
 | 7 | 18 | 204 |
 | 8 | 15 | 197 |
 | 9 | 15 | 130 |
-| 10 | 37 | 407 |
-| **Total** | **174** | **1728** |
+| 10 | 37 | 409 |
+| 11 | 13 | 134 |
+| 12 | 19 | 225 |
+| **Total** | **206** | **2092** |
 
-Comprobación estructural de fichas: nombres únicos, PK y timestamps presentes, comentarios no vacíos en todos los campos. Incluye nueva columna de reconocimiento destacado de parte 2. No equivale a validación de DDL ni ejecución ORM.
+Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 111 reglas identificadas en el catálogo, no tests ejecutados.

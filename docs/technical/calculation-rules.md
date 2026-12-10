@@ -1,6 +1,6 @@
 # Void Universe — Catálogo de fórmulas y reglas de cálculo
 
-**TDD v0.4.0 · 10 de diciembre de 2026 · Primera edición (T03 partes 1–10).**
+**TDD v0.5.0 · 10 de diciembre de 2026 · Segunda edición (T03 completo).**
 
 [Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
 
@@ -187,11 +187,49 @@ Fuente: [NPC y misiones](../npcs-missions.md), [vestigios](../lore/fragments.md)
 
 Los 42 umbrales de logros y condiciones aprobadas se conservan en [achievement-catalog.md](../achievement-catalog.md), fuente normativa de semillas. No introducir otros por deducción. En particular: EXP 1 salida natal/10 sistemas fuera natal/25 planetas/25 lunas/1 y10 descubrimientos de sistema; EXT 100/10000/100000 mineral,100/10000 gas,todos 25 recursos originales; ECO 1/100/500 ventas NPC,50000/250000/1000000 saldo máximo; COM 1/10/50/100 Nul,Extinction,5 modelos originales; PAT componente II+,V,nave comprada distinta inicial (precisar modelo vs instancia),5 naves simultáneas,primera base,hangar10; MIS 8 iniciación,1/10/50/100 ordinarias,una V; HIS 1/10/25/50 originales vestigios,otra raza Favorable/Aliado. Retroactividad con evidencia, no quitar por perder requisito, corrección auditada. Clasificaciones: sistemas descubiertos, planetas explorados, minerales, gases, Nul derrotados, ordinarias completadas. Privadas todas demás stats, historial últimos30/90 días visibles, no efecto de depuración sobre acumulados.
 
-## 11. Matriz de implementación y validación posterior
+## 11. Social, comunicaciones y tiempo real
+
+Fuente: [T03.11](data-model/11-social-communications.md), [social](../social.md), [arquitectura](architecture.md). A/D son reglas aprobadas o derivadas; E son estimaciones, no mediciones. UTC y fechas efectivas, validar expiración antes de actuar.
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| SOC-01 | A/D | V_c=min(V_REST,V_WS,V_sesión); válida si ahora<V_c y autenticada, no cerrada/revocada/suspendida y misma instancia | REST vence12:00:10, WS12:00:15, sesión13:00→vence12:00:10. NULL o instancia inválida no válida. Heartbeat y tolerancias T07. |
+| SOC-02 | A | Conectado=OR de conexiones conjuntamente válidas | Tres conexiones, dos válidas; cerrar una mantiene presencia; perder última desconecta. No combinar transportes entre dispositivos. |
+| SOC-03 | D | connected_until=max(V_c de conexiones válidas); NULL sin válidas | Vencen12:00:10 y12:00:30→12:00:30. Reconciliar transiciones intermedias y epoch, no confiar solo en agregado. |
+| SOC-04 | D | Par canónico=(min(A,B),max(A,B)); A≠B | (9,3)→(3,9); no duplicar amistad/conversación. |
+| SOC-05 | A/D | plazas=max(0,L−amistades activas), L=100 inicial; pendientes no cuentan | 99→1; ambos requieren plaza; límites salientes20/entrantes100 pendientes vigentes; expiradas no cuentan. |
+| SOC-06 | A | vence=solicitud+7d; reenvío permitido desde rechazo+24h | 10dic12:00→17dic12:00; rechazo10dic13:00→11dic13:00. Configurable. Reconciliar en igualdad. |
+| SOC-07 | A | bloqueados(A,B)=B(A→B) OR B(B→A) | Si solo A bloquea, ambos restringidos en mensajes/amistad/trade directo, no PvP/bazar. |
+| SOC-08 | A/D | código original=concatenar 'S-', X entero, '#', Y entero; texto con nombre visible y código si distinto | (37,84)→S-37#84; (132,−87)→S-132#-87; (−3,0)→S--3#0; Sol (S-0#0). «Estoy en el sistema Nueva Esperanza (S-37#84), planeta Aurora.» Luna/punto entrada según contexto; no duplicar código, sin cartografía, no automático en tránsito/rescate. |
+| MSG-01 | A/D | no_leídos(p)=count(m conservados con seq>last_read_p y remitente≠p) | secuencia 1..8, cursor5, mensajes6..8 entrantes→3; propios no cuentan; caducados no cuentan. |
+| MSG-02 | A/D | cursor'=max(cursor previo,cursor confirmado válido) | 25 y petición retrasada20→25; no confirmar más allá de mensajes realmente recibidos/última secuencia, T04. |
+| MSG-03 | A/D | disponibles=max(0,L−count envíos exitosos en ventana (t−60s,t]), L=10 inicial | 10 recientes→0; al cumplir 60s el más antiguo sale de ventana→1. Serializar por remitente; reintentos no cuentan doble. |
+| MSG-04 | A/D | ciclo=NAV-10; disponibles=max(0,500−envíos exitosos ciclo); denuncias análogo L=5 | 499→1; 03:00 nuevo ciclo. Usar hora servidor, cambios reset controlados. |
+| NOT-01 | D | no_leídas=count avisos destinatario con read_at NULL, vigentes/conservados | 4 avisos,1 leído→3; contador mensajes separado; marcar todas con corte confirmado seguro frente a inserciones concurrentes. |
+| RT-01 | A/D | snapshot aplica si r_recibida>r_local; delta exige siguiente revisión, si hueco resync | r16 saldo15000 después r15 saldo12000→mantener15000; duplicado16 ignorar; REST antiguo también. No comparar BIGINT por orden lexicográfico ni JS number. |
+| RT-02 | D/E | consultas teóricas/día=86400/intervalo_s por consumidor con una consulta por ciclo | 5s→17280; 0,25s→345600; ambos worker y outbox a5s→34560 bajo mismo supuesto; reducción95%. No carga real ni incluye procesamiento. |
+| RT-03 | E | espera media de detección≈intervalo/2 con llegada uniforme sin colas | 5s→2,5s, 250ms→125ms. No SLA; añadir ejecución/red/colas; ajustar para turnos 3s. |
+
+## 12. Administración e integridad
+
+Fuente: [T03.12](data-model/12-administration.md), [integridad](schema-integrity.md).
+
+| ID | Estado | Cálculo / variables | Ejemplo y restricciones |
+|---|---|---|---|
+| ADM-01 | A/D | temporal vigente si starts_at≤t<expires_at y no levantada; permanente sin fin y no levantada; medidas correctivas dejan de aplicar al cumplir | 72h ejemplo: 71h59m vigente, 72h no; levantamiento temprano termina vigencia; warning no restringe. Duración real decisión admin. |
+| ADM-02 | A/D | restricciones resultantes=unión de restricciones de sanciones vigentes | Social + suspensión→no acceso; levantar social no levanta suspensión. No revivir tokens. |
+| ADM-03 | A/D | saldo'=saldo+delta_compensación, validar invariantes y registrar nuevo movimiento | 12000−1500−1500+1500=10500; no borrar cobro ni confundir devolución con ingreso legítimo de progreso. |
+| ADM-04 | A/D | moneda final=moneda inicial+emitida−retirada; transferencias neto0, reservas no retiran propiedad | 8,4M+0,8M−0,5M=8,7M. Incluir dotaciones y compensaciones según tipo de emisión/retirada, no contar transferencia doble; observación y periodo coherentes. |
+| ADM-05 | D | instancia activa si t<heartbeat_expires_at y stopped_at NULL | Vence12:00:10: a12:00:09 válida, a12:00:10 no. No garantiza salud de todos subsistemas. |
+| ADM-06 | D | retraso_ms=max(0,t_procesado−t_previsto) en ms | 18:30:02.350−18:30:00.000=2350 ms; conservar fecha efectiva por separado; no promediar p95 de horas para p95 global. |
+| ADM-07 | D | category_key=COALESCE(category_id,0), difficulty_key=COALESCE(difficulty_id,0) | NULL, NULL→0,0 técnico; UNIQUE por jugador/tipo/dimensiones; no fila catálogo0. Unicidad condicional administrador=CASE role=administrator THEN1 ELSE NULL; estados activos similares. |
+| ADM-08 | A/D | versión publicada siguiente=anterior+1 bajo bloqueo y revalidación; revisión entidad creciente en transacción | v7→v8; otro publicador basado en v7 debe revisar. No confundir revisión, id versión ni versión de software. |
+
+## 13. Matriz de implementación y validación posterior
 
 - T05: UNI-01..08, RES-01/03/04, INS-01..04/09, generación MIS-01/02; pruebas de distribución, restricciones, reproducibilidad y casos sin candidatos; verificar catálogos y pesos completos.
 - T06: NAV, SHIP, RES/INV, ECO, COM, INS-05..08, MIS/PRO; reloj falso, RNG controlado, exactitud/overflow/redondeos, colisiones de eventos, operaciones y reservas atómicas, reconciliación antes de actuar, no duplicar efectos por reintentos. Probar límites 0, máximos, equality, timestamps exactos, cambios admin y casos de error.
 - T04/T07/T08/T09: DTO tipados y sin datos privados/ocultos, indicaciones de unidades, visualización no autoritativa, sincronizar hora y revisión, no enviar sorteo, puntos diplomáticos ni equipo adversario. Ejemplos interactivos previos se conservan como vectores/reglas, no código UI obligatorio.
 - T13: contrastar fórmulas mediante casos nominales, límites, propiedad y distribución; simulaciones reproducibles y métricas de equilibrio. Las cifras de widgets administrativos/maquetas no son resultados de pruebas. Registrar versión reglas, seed, inputs, outputs, redondeos y entorno. Recuperar parámetros pendientes del bloque16 antes de sembrar catálogos definitivos.
 
-Pendientes transversales: orden de multiplicadores exacto, precisión de dinero/combustible/daños/geometría, redondeos de tiempos/consumos/recompensas, aleatoriedad y fallback de generación, autonomía de recuperación, cambios administrativos sobre compromisos, consistencia de estadísticas tras correcciones auditadas, orden causal de reset, ataques y expiraciones, retención y seguridad. No implementar por analogía ni convertir una estimación en una decisión de balance. Este catálogo es primera consolidación de cálculos identificados hasta T03.10; se ampliará y contrastará en bloques posteriores. No se afirma que se hayan recuperado íntegramente los datos numéricos de las partes funcionales no consolidadas.
+Pendientes transversales: orden de multiplicadores exacto, precisión de dinero/combustible/daños/geometría, redondeos de tiempos/consumos/recompensas, aleatoriedad y fallback de generación, autonomía de recuperación, cambios administrativos sobre compromisos, consistencia de estadísticas tras correcciones auditadas, orden causal de reset, ataques y expiraciones, retención y seguridad. No implementar por analogía ni convertir una estimación en una decisión de balance. Este catálogo consolida los cálculos identificados hasta T03.12; se ampliará y contrastará en bloques posteriores. No se afirma que se hayan recuperado íntegramente los datos numéricos de las partes funcionales no consolidadas.

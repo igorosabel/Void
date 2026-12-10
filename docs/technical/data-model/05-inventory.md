@@ -1,6 +1,6 @@
 # T03 — Parte 5/12: Recursos e inventarios
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -300,7 +300,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(inventory_id,good_id); FK inventories/goods. Sin límite de pila. Añadir/retirar parcialmente conserva orden; vaciar elimina entrada (estrategia de reservas históricas pendiente); reintroducir recibe nueva posición de next_entry_order.
+- UNIQUE(inventory_id,good_id); FK inventories/goods. Sin límite de pila. Añadir/retirar parcialmente conserva orden; vaciar elimina entrada (preservar reservas resueltas según schema-integrity.md); reintroducir recibe nueva posición de next_entry_order.
 
 ### `inventory_item_reservations`
 
@@ -309,7 +309,10 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | Campo | Tipo MariaDB | Clave | Comentario SQL |
 |---|---|---|---|
 | `id` | BIGINT, NOT NULL | PK | Identificador de la reserva |
-| `inventory_entry_id` | BIGINT, NOT NULL | — | Entrada de mercancía comprometida |
+| `inventory_entry_id` | BIGINT, NULL | — | Entrada viva comprometida; obligatoria mientras reserved |
+| `inventory_id` | BIGINT, NOT NULL | — | Inventario de origen permanente |
+| `good_id` | INT UNSIGNED, NOT NULL | — | Mercancía reservada permanentemente identificada |
+| `entry_reference_id` | BIGINT, NOT NULL | — | Identificador histórico de la entrada original |
 | `operation_id` | BIGINT, NULL | — | Operación que ha solicitado la reserva |
 | `trade_participant_id` | BIGINT, NULL | — | Participante de comercio directo que compromete mercancías (añadido parte 6) |
 | `quantity` | BIGINT, NOT NULL | — | Unidades de mercancía comprometidas |
@@ -320,7 +323,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- FK inventory_entries/operations/direct_trade_participants; parte 6 amplía origen a uno de operación o participante (exactamente uno), antes era operation_id obligatorio. UNIQUE(operation_id,inventory_entry_id) en origen operación; unicidad equivalente por participante y entrada a concretar para reaceptaciones. quantity>0; reserved/consumed/released; estrategia eliminación y retención pendiente. Nunca eliminar entrada con reserva activa.
+- FK inventory_entries/operations/direct_trade_participants; parte 6 amplía origen a uno de operación o participante (exactamente uno), antes era operation_id obligatorio. Unicidad condicional de reserva activa por origen tipado y entrada; nuevas reservas tras liberar. quantity>0; reserved/consumed/released. FK inventories/goods; conservar entrada original como referencia histórica sin FK. FK a entrada viva SET NULL tras resolver, nunca eliminar entrada con reserva activa. Ver schema-integrity.md.
 
 ### `inventory_capacity_reservations`
 
@@ -455,7 +458,7 @@ Transferencias ordinarias presenciales/disponible: nave↔hangar, naves propias 
 
 Venta nave: transferir automáticamente por entry_order al almacén natal, recuperar unidades que quepan, no dividir componentes; si una pieza no cabe saltar según GDD y seguir; perder exceso tras confirmación explícita. Simular y ejecutar con mismo cálculo, recalcular bajo bloqueo; si resultado cambió solicitar nueva confirmación. Nave con carga especial no vendible. Stocks comerciales y custodia bazar no inventarios físicos privados, aunque comparten goods.
 
-Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y equilibrio, verificación física de FK bases/misiones, conservación de reservas resueltas frente a borrado de entrada, exactitud de tipos ORM y estrategia de bloqueo global.
+Pendientes: pesos abundancia/compatibilidades, umbrales de radio, redondeos y equilibrio, verificación física de FK bases/misiones, validación física de reservas resueltas y borrado de entrada (solución en schema-integrity.md), exactitud de tipos ORM y estrategia de bloqueo global.
 
 ## Inventario de tablas
 

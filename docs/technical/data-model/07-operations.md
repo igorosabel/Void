@@ -1,6 +1,6 @@
 # T03 — Parte 7/12: Tiempo, navegación y operaciones
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -38,6 +38,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- FK rules_version → game_rule_versions.id.
 
 - Estados pending, processing, completed, failed, cancelled, requires_review. Índices candidatos (status,next_run_at,priority,id), (status,claim_expires_at); EXPLAIN posterior. Tipo/estado cerrado enum+CHECK; próxima ejecución NULL si no procede. Versionado de reglas/snapshots relevantes. 5 reintentos máximos, agotados revisión; no liberar compromisos sin resolución controlada.
 
@@ -121,6 +123,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- FK admin_account_id → admin_accounts.id.
 
 - Exactamente una cuenta no nula; FK accounts/administrativa parte 12/operations. Unicidad por identidad, acción, clave (dos índices según origen, no uno con NULL ambiguo). Repetición mismo hash devuelve resultado, diferente rechaza. Efectos y confirmación atómicos. Expiración no sustituye idempotencia de negocio permanente; retención T04/T11.
 

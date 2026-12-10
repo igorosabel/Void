@@ -1,10 +1,10 @@
 # T03 — Parte 9/12 — Instalaciones y construcción
 
-**TDD v0.4.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
+**TDD v0.5.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
 
 [Índice T03](../data-model.md) · [Reglas de cálculo](../calculation-rules.md) · [Instalaciones funcional](../../installations.md) · [Catálogo gráfico](../../installation-catalog.md) · [Inventarios](05-inventory.md)
 
-Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales se cerrarán en parte 12.
+Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales: ver schema-integrity.md y validación física posterior.
 
 ### `installation_types`
 
@@ -132,12 +132,14 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `installation_type_id` | INT UNSIGNED, NOT NULL | — | Tipo público |
 | `architecture_id` | INT UNSIGNED, NOT NULL | — | Estilo arquitectónico asignado |
 | `workshop_category_id` | INT UNSIGNED, NULL | — | Categoría tecnológica solo para talleres |
-| `generation_version` | BIGINT, NOT NULL | — | Versión de generación utilizada |
+| `generation_version` | INT UNSIGNED, NOT NULL | — | Versión de generación utilizada |
 | `revision` | BIGINT, NOT NULL | — | Revisión de datos |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- FK generation_version → universe_generation_versions.id.
 
 - UNIQUE(body_id,installation_type_id); FK compuesta cuerpo/sistema y arquitectura/tipo; FK workshop_categories. Solo cuerpos sólidos, no Nul, bazar solo seis natales. Categoría obligatoria solo taller. Afiliación derivada de star_systems; ningún propietario jugador. Adicionalmente preservar regla GDD de un tipo por sistema procedural (servicio transaccional); natal excepción, no segundo mercado ni bazar. No conquista, compra, destrucción o ampliación por jugadores.
 

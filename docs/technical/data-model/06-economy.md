@@ -1,6 +1,6 @@
 # T03 — Parte 6/12: Economía y comercio
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -86,6 +86,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- Unicidad condicional de reserva activa por origen tipado y propietario (operación/trade/puja); preservar histórico de reaceptaciones, ver schema-integrity.md.
 
 - FK players/operations/direct_trade_participants/bazaar_bids. Exactamente un origen no nulo; máximo una reserva activa por origen y propietario, permitir historia y reactivaciones. amount>0; reserved/consumed/released. Suma de activas<=saldo. Reservar/liberar no es movimiento monetario, consumir sí. Pérdida por derrota limitada a disponible.
 

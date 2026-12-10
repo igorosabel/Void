@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.4.0 · 10 de diciembre de 2026  
-**Estado:** T01 y T02 aprobados (2/15 bloques); T03 en curso (10/12 partes aprobadas, 174 tablas). Siguiente T03.11 — Social y comunicaciones.  
+**Versión técnica:** 0.5.0 · 10 de diciembre de 2026  
+**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12, 206 tablas). Siguiente T04 — API y estructura del backend.  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -57,11 +57,11 @@ Detalle normativo de T01: [technical/architecture.md](technical/architecture.md)
 
 Detalle normativo de T02: [technical/technologies.md](technical/technologies.md).
 
-## 5 bis. Avance de T03 — Modelo de datos y persistencia
+## 5 bis. Cierre de T03 — Modelo de datos y persistencia
 
 [Índice y convenciones T03](technical/data-model.md) · [Identidad y razas](technical/data-model/02-identity.md) · [Universo](technical/data-model/03-universe.md) · [Naves](technical/data-model/04-ships.md) · [Recursos e inventarios](technical/data-model/05-inventory.md) · [Economía](technical/data-model/06-economy.md) · [Operaciones y navegación](technical/data-model/07-operations.md) · [Combate](technical/data-model/08-combat.md) · [Instalaciones](technical/data-model/09-installations.md) · [NPC, misiones y progresión](technical/data-model/10-missions-progression.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md).
 
-Partes 1–10 aprobadas: 174 tablas (14+14+24+20+17+18+15+15+37). Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Pendientes social/comunicaciones (incluido Outbox) y administración/integración final. No migraciones ejecutadas ni código iniciado.
+Partes 1–12 aprobadas: 206 tablas (14+14+24+20+17+18+15+15+37+13+19). Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
 
 ## 6. Bloques técnicos
 
@@ -69,7 +69,7 @@ Partes 1–10 aprobadas: 174 tablas (14+14+24+20+17+18+15+15+37). Todas con PK, 
 |---|---|---|
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
-| T03 | [Modelo de datos y persistencia](technical/data-model.md) | En curso: 10/12 partes aprobadas; 174 tablas; siguiente parte 11 |
+| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 206 tablas |
 | T04 | Arquitectura del backend y API | Pendiente |
 | T05 | Motor del universo y generación procedural | Pendiente |
 | T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
@@ -83,11 +83,11 @@ Partes 1–10 aprobadas: 174 tablas (14+14+24+20+17+18+15+15+37). Todas con PK, 
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
-El progreso por bloques (2/15, 13,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
+El progreso por bloques (3/15, 20 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T03 — Parte 11/12: Social y comunicaciones. Leer [índice T03](technical/data-model.md), [social](social.md), arquitectura y diccionarios de identidad, comercio, operaciones, combate y progresión. Diseñar presencia, amistades, mensajes, bloqueos, denuncias, notificaciones y Outbox; parte 12 administración y revisión integral. Mantener catálogo de fórmulas y pausas documentales. No inventar valores del bloque16 pendiente ni iniciar DDL/código antes de acordar el plan de implementación. Verificar posteriormente precisión ORM y OFW10/plugin.
+T04 — API y estructura del backend. Definir namespaces, componentes, rutas, DTO, servicios, contratos OpenAPI, errores y serialización, apoyándose en el modelo completo, integridad y fórmulas. No iniciar código antes del plan de implementación; conservar pendientes de equilibrio, pruebas ORM y propuesta OFW independiente.
 
 ## 8. Historial técnico
 
@@ -97,3 +97,4 @@ T03 — Parte 11/12: Social y comunicaciones. Leer [índice T03](technical/data-
 | 0.2.0 | 2026-12-09 | T02 aprobado en cinco partes. PHP 8.6, plugin WebSocket 2.0.0, MariaDB 12.3.3, Angular 22, Node 26, SCSS, tipado explícito y ESLint, Void UI como cuarto repositorio, ngx-translate, OpenAPI y generación de clientes, convenciones de persistencia, testing y política de actualizaciones. T03 siguiente. |
 | 0.3.0 | 2026-12-10 | Checkpoint parcial T03: partes 1–7 aprobadas, 107 tablas, diccionario por dominio, PK/timestamps/comentarios obligatorios tras revisión ORM, correcciones cruzadas y continuidad. T03 abierto; siguiente parte 8 — Combate. Sin cambios del GDD ni implementación. |
 | 0.4.0 | 2026-12-10 | Segundo checkpoint T03: partes 1–10 aprobadas, 174 tablas y 1728 columnas, 67 tablas nuevas de combate, instalaciones, NPC/misiones/progresión; reconocimiento destacado, integración de relaciones y catálogo central de fórmulas. Siguiente parte 11 — Social y comunicaciones. Sin cambio GDD ni implementación. |
+| 0.5.0 | 2026-12-10 | Cierre T03: 206 tablas, 2092 columnas de diseño, 111 reglas de cálculo; social/administración, integridad, migraciones, ubicación compartida y sugerencias OFW. Siguiente T04. Sin código ni DDL ejecutado. |

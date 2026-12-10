@@ -1,0 +1,103 @@
+# T03 — Integridad transversal del esquema
+
+**TDD v0.5.0 · 10 de diciembre de 2026 · Parte 12 aprobada.** Diseño, no DDL ejecutado.
+
+[Diccionario](data-model.md) · [Administración](data-model/12-administration.md) · [Migraciones](database-migrations.md) · [Sugerencias OFW](ofw-suggestions.md)
+
+## 1. Correcciones aprobadas
+
+| Tabla | Cambio | Integridad |
+|---|---|---|
+| accounts | status representa ciclo de vida pending_verification/active/closed | Suspensión derivada de sanción vigente, revocar sesiones; T11 resuelve acceso antes de personaje y cierre/anonimización. |
+| inventory_item_reservations | inventory_entry_id nullable tras resolución; inventory_id y entry_reference_id nuevos BIGINT, good_id INT UNSIGNED | Entrada obligatoria mientras reserved, FK a inventario y goods, referencia histórica sin FK; FK a entrada con SET NULL solo tras validar resolución. No cascada de historial. |
+| public_installations | generation_version pasa BIGINT a INT UNSIGNED | FK universe_generation_versions.id, coherente con universe_nodes. |
+| player_missions | rules_version BIGINT | FK game_rule_versions.id para condiciones efectivas incluidas especiales e iniciación. |
+| mission_objective_contributions | distinct_subject_key VARCHAR(128) NULL (longitud candidata) | UNIQUE(objective_id, distinct_subject_key) cuando objetivo requiere sujeto distinto; event_key sigue idempotente. |
+| mission_special_daily_usage | status admite released | Reutilizar fila de disponibilidad diaria, no borrar misión cancelada; nuevo vínculo al reservar de nuevo; cruce 03:00 pendiente T06. |
+| player_combat_statistics / combats | códigos pvp/nul | PvE es denominación visible, no código alternativo. |
+| player_ships | sin nueva columna | Usar shield_reference_value/at, shield_regeneration_at y estado de participante durante combate; sincronizar en transacción. Regeneración según COM. |
+
+Ubicación compartida: nombre público y código original derivado de coordenadas S-{X}#{Y}; no nueva columna ni cambio de visibilidad cartográfica. Véase SOC-08 y social.md.
+
+## 2. Relaciones interdominio completadas en partes 11–12
+
+| Origen | Campo | Destino |
+|---|---|---|
+| idempotency_requests | admin_account_id | admin_accounts.id |
+| player_reports | resolved_by_admin_id | admin_accounts.id |
+| operations | rules_version | game_rule_versions.id |
+| mission_daily_catalogs | rules_version | game_rule_versions.id |
+| player_missions | rules_version | game_rule_versions.id |
+| universe_nodes | generation_version | universe_generation_versions.id |
+| public_installations | generation_version | universe_generation_versions.id |
+| player_connections | server_instance_uuid | service_instances.instance_uuid (UNIQUE) |
+| player_connections | account_session_id | account_sessions.id, validar propietario |
+| player_sanctions | report_id | player_reports.id (opcional) |
+| admin_corrections | incident_id | system_incidents.id (opcional) |
+| admin_correction_effects | credit_movement_id / inventory_movement_id / fuel_movement_id / reputation_history_id | credit_movements.id / inventory_movements.id / ship_fuel_movements.id / player_reputation_history.id |
+| admin_correction_effects | affected_operation_id | operations.id |
+| game_metric_snapshots | task_run_id | scheduled_task_runs.id |
+| system_runtime_state | active_rules_version_id / active_generation_version_id | game_rule_versions.id / universe_generation_versions.id |
+
+Conservar FK anteriores, entre otras inventarios-bases, mercados-instalaciones, misiones-carga, rescate-combate, inventario-movimientos, preferencias-logros. Revisiones de entidad no son FK de versión global. Referencias históricas polimórficas y contexto JSON no se confunden con FK de propiedad. Antes de DDL, construir matriz exhaustiva origen/columnas → destino/columnas, nulabilidad, índice y acción de borrado; validar contra information_schema. Los diccionarios contienen relaciones de diseño, no catálogo físico exhaustivamente verificado.
+
+## 3. Unicidad condicional y NULL
+
+MariaDB permite varias filas con NULL en UNIQUE. Estrategia aprobada: columnas generadas indexadas cuando sea apropiado, no sustituir FK ausentes por registros ficticios. Nombres/tipos físicos de auxiliares aún candidatos; todas deberán tener COMMENT. No contar como tablas nuevas. Probar soporte MariaDB 12.3.3 y que ORM no intente escribirlas. Usar expresiones deterministas sin reloj actual; reconciliar estado vencido antes de insertar, bajo bloqueo. Ejemplos conceptuales:
+
+| Entidad | Garantía física propuesta |
+|---|---|
+| admin_accounts | UNIQUE de CASE WHEN role='administrator' THEN 1 ELSE NULL END; instalación garantiza existencia; servicio no permite eliminar/cambiar rol único. |
+| player_friend_requests | Pareja canónica min/max de remitente/destinatario con clave condicional solo para pending; expiradas se resuelven antes de nueva alta. |
+| combat_flee_attempts | Identificador de combatiente solo para estado activo; UNIQUE; conservar intentos históricos. |
+| credit_reservations | Un origen (operación/trade/puja) por reserva; clave activa por origen tipado + propietario, no colisión entre IDs de distintos dominios. |
+| inventory_item_reservations | Clave activa por origen tipado y entrada; nuevas reservas tras liberar, histórico permanece. |
+| player_mission_statistics | category_key=COALESCE(category_id,0), difficulty_key=COALESCE(difficulty_id,0), UNIQUE(player_id,mission_kind,category_key,difficulty_key); cero técnico, nunca FK de catálogo. |
+| player_missions | UNIQUE condicional por personaje y plantilla solo para initiation; ordinarias repetibles. |
+| mission_objective_contributions | UNIQUE objetivo/evento y objetivo/sujeto distinto nullable; sin segundo progreso por volver a visitar mismo sistema. |
+| system_incidents | Una agrupación activa por clave de deduplicación, nueva fila al reaparecer tras resolución (restricción física candidata). |
+
+Historial de reservas: marcar consumed/released primero, comprobar no existen activas, eliminar entrada solo a continuación y conservar inventario/good/entry_reference_id. SET NULL sobre referencia viva no implica cambiar evidencia histórica. Si la estrategia CHECK/FK/columnas generadas resulta incompatible en MariaDB, probar alternativa transaccional equivalente sin cambiar invariante; no desactivar restricciones globalmente.
+
+## 4. FK y borrado
+
+Tipos exactos compatibles, incluida signación, longitud/collation cuando sea texto. PK compartida no autoincremental; FK compuestas requieren clave candidata y orden compatible. Ejemplos: (player_id,ship_id) → player_ships(player_id,id); (system_id,body_id) → celestial_bodies(system_id,id); raza/avatar; planeta padre mismo sistema; tipo/modelo componente; tipo/arquitectura; combate/participante; operación/ocupación. Verificar nombres finales en cada ficha. FK nullable compuesta no basta para validar todas combinaciones: CHECK y servicio complementarios. Exactamente dos combatientes/miembros y diez componentes son invariantes interfilas, no un CHECK simple.
+
+RESTRICT por defecto en patrimonio, movimientos e historial; catálogo referenciado se retira lógicamente. CASCADE solo en dependencias puramente temporales o traducciones de catálogo realmente eliminable. SET NULL solo en referencia histórica opcional si se conserva contexto. No cascada de auditoría, libro económico, progresión o universo al cerrar cuenta. T11 anonimización y derechos de datos, no retención indefinida por suposición. Claves de ciclos combate/rescate y movimientos/operaciones podrán añadirse tras crear tablas; comprobar altas sin valores circulares obligatorios.
+
+## 5. Índices candidatos y validación
+
+| Patrón | Índice candidato (ajustar nombres y orden al DDL) |
+|---|---|
+| Operaciones vencidas | status,next_run_at,priority,id |
+| Leases abandonados | status,claim_expires_at |
+| Outbox | status,available_at,id |
+| Propiedad naves | player_id,sold_at (o campo de retirada real) |
+| Bodega | inventory_id,good_id |
+| Conexiones interestelares | ambos extremos |
+| Ubicación | system_id,body_id,player_id |
+| Mensajes | conversation_id,message_sequence; sender_player_id,sent_at; sent_at |
+| Notificaciones | player_id,read_at,id; expiración |
+| Actividad | player_id,effective_at,id |
+| Solicitudes | cada extremo,status,expires_at |
+| Subastas | estado y vencimiento |
+| Nul | status,fecha siguiente alerta según ficha |
+| Auditoría | entidad, actor, fecha |
+
+No indexar indiscriminadamente. EXPLAIN con datos representativos, medir lecturas/escrituras y espacio. Prioridad de vencimientos no garantiza orden causal; T06. Dos centenas de tablas no implican trabajo continuo; volumen/consultas/concurrencia importan, catálogos pequeños y temporales depurables.
+
+## 6. Invariantes y concurrencia
+
+- Cartera total ≥0 y reserva activa ≤ saldo; créditos emitidos/retirados/transfers coherentes, compensaciones inmutables. Inventario cantidad ≥0, reserva ≤ existencias, capacidad y compromisos; combustible disponible coherente; tras reducir capacidad no destruir mercancía. No retirar recursos reservados.
+- Máximo una acción principal por jugador; nave activa del propietario; equipamiento diez piezas compatibles; combate dos participantes y resultado único; base propiedad/ubicación/plaza válida. No recompensas duplicadas; eventos solo tras commit y misma transacción de origen.
+- Amistades y conversaciones parejas ordenadas sin autorrelación; solicitudes activas únicas; bloqueos revalidados junto con comercio y mensajes; presencia REST y WS válida en misma instancia, transiciones idempotentes; no PvP nuevo offline.
+- Versiones inmutables y activas existentes; snapshots conservan contrato; historial admin obligatorio y saneado; alertas no sancionan ni corrigen patrimonio automáticamente.
+- Bloquear personajes implicados por ID ascendente. Orden global entre dominios, reclamaciones, expiraciones, reset, resolución simultánea y reintentos de deadlock T06; no fingir que el orden parcial elimina todo deadlock. Transacción compartida entre servicios, rollback completo; no operaciones de red dentro de bloqueos largos; idempotencia persistente y comprobación del estado.
+
+## 7. Conservación
+
+Persistente: universo materializado, propiedad, conocimiento, estadísticas, logros/vestigios. Historial económico y auditoría protegidos. Versiones publicadas mientras necesarias para trazabilidad, reproducción y referencias. Mensajes 90 días desde envío (mantener identidad y secuencia de conversación); actividad ordinaria 90 días visibles, no confundir con eliminación de libro. Solicitudes conservar para ventana de rechazo y amistad vigente; conexiones/sesiones y Outbox resuelto retención técnica limitada; incidencias pendientes hasta resolución; evidencias, denuncias, notificaciones, reservas históricas y operaciones resueltas política específica T06/T11. Eliminar en lotes, nunca romper FK ni evidencia, nunca modificar contadores acumulados por depuración. No fijar plazos legales por inferencia. Depurar instancia solo cuando no referenciada. Datos de autoría de colaboradores conservados.
+
+## 8. Verificación pendiente de implementación
+
+Probar MariaDB real: PK y timestamps, comentarios, FK simples/compuestas, tipo/unsigned, CHECK, NULL, claves generadas y collation, round-trip BIGINT/DECIMAL/DATETIME(3)/JSON/DOUBLE, transacciones multi-servicio, propiedad, leases, deduplicación, migraciones y datos iniciales. OFW 9.12.1 validación estática confirma OPK y exactamente un OCreatedAt y OUpdatedAt; save() usa segundos. Revisar OFW10 antes de elegir adaptador; véase sugerencias. No confundir revisión de diccionario con DDL probado. Pruebas T06/T11/T13, rendimiento T12. Recuperar parámetros pendientes bloque16 antes de sembrar catálogos o certificar equilibrio.

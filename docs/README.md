@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.4.0 · 10 de diciembre de 2026.
+**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.5.0 · 10 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -54,7 +54,7 @@
 
 ## Diseño técnico
 
-[Technical Design Document (TDD) v0.4.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia (parcial)](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md). T01 y T02 aprobados; T03 partes 1–10 aprobadas (10/12, 174 tablas), siguiente parte 11 — Social y comunicaciones. Desarrollo privado hasta publicar v1; sin código iniciado.
+[Technical Design Document (TDD) v0.5.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW 10](technical/ofw-suggestions.md). T01–T03 aprobados; T03 cerrado (12/12, 206 tablas), siguiente T04 — API y estructura del backend. Desarrollo privado hasta publicar v1; sin código iniciado.
 
 ## Civilizaciones
 

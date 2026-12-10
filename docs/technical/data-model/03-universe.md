@@ -1,6 +1,6 @@
 # T03 — Parte 3/12: Universo y exploración
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -27,6 +27,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- FK generation_version → universe_generation_versions.id.
 
 - UNIQUE(x,y); CHECK grado 1..3 o NULL; índices de región; coordenadas inmutables. Separación mínima 10 al incluso reservas; serialización inicial de generación, algoritmo T05.
 

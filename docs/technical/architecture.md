@@ -303,3 +303,8 @@ Cuando proceda: activar mantenimiento; detener controladamente procesos permanen
 | T15 | Fases e hitos de implementación; no iniciar código antes del acuerdo |
 
 T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión funcional parcial v0.33.0 no recupera los valores exactos del bloque 16; estos deben contrastarse antes de implementar los ámbitos afectados. No se han cambiado reglas de juego ni realizado commits remotos.
+
+
+## Integración de cierre T03
+
+[Social y comunicaciones](data-model/11-social-communications.md), [administración](data-model/12-administration.md) e [integridad](schema-integrity.md). Presencia por instancia conjunta, agregado y transiciones; Outbox eventos/destinos, consumidor inicialmente integrado en daemon WS vía addEventSource(), PDO síncrono sujeto a medición; notificaciones persistentes separadas de mensajes/eventos. Versionado de reglas y generación, estado singleton, auditoría, correcciones y supervisión. No nuevos procesos permanentes ni dependencias.

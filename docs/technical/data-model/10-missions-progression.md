@@ -1,10 +1,10 @@
 # T03 — Parte 10/12 — NPC, misiones y progresión
 
-**TDD v0.4.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
+**TDD v0.5.0 · 10 de diciembre de 2026 · Parte aprobada.** Diseño, no DDL ejecutable.
 
 [Índice T03](../data-model.md) · [Reglas de cálculo](../calculation-rules.md) · [NPC y misiones](../../npcs-missions.md) · [Progresión](../../progression.md) · [Logros](../../achievement-catalog.md) · [Vestigios](../../lore/fragments.md)
 
-Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales se cerrarán en parte 12.
+Campos no marcados NULL se interpretan NOT NULL, pendientes de validación física. PK independiente autoincremental; PK compartida no autoincremental. Todas las tablas tienen los dos timestamps UTC y comentarios SQL en castellano. FK, tipos y acciones referenciales: ver schema-integrity.md y validación física posterior.
 
 ### `npc_roles`
 
@@ -296,6 +296,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 **Restricciones y ciclo de vida:**
 
+- FK rules_version → game_rule_versions.id.
+
 - UNIQUE(player_id,installation_id,cycle_date), FK players/public_installations. Primera consulta del ciclo 03:00 UTC genera/persiste cinco ofertas atómicamente; no reset de aceptadas, ni regenerar por consulta, reconexión, entrega/abandono. Semilla privada servidor, no predecible por cliente; alcance de reglas y retención pendientes.
 
 ### `player_missions`
@@ -309,6 +311,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `daily_catalog_id` | BIGINT, NULL | — | Catálogo diario de origen |
 | `offer_position` | TINYINT UNSIGNED, NULL | — | Posición dentro del catálogo |
 | `template_id` | INT UNSIGNED, NOT NULL | — | Plantilla de origen |
+| `rules_version` | BIGINT, NOT NULL | — | Versión efectiva de las reglas contratadas |
 | `template_revision` | BIGINT, NOT NULL | — | Revisión utilizada |
 | `mission_kind` | VARCHAR(24), NOT NULL | — | Clase de misión |
 | `category_id` | INT UNSIGNED, NULL | — | Categoría funcional |
@@ -336,6 +339,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- FK rules_version → game_rule_versions.id; unicidad condicional por personaje y plantilla para iniciación, no ordinarias.
 
 - UNIQUE(daily_catalog_id,offer_position); FK players, catálogos, plantillas, categoría/dificultad, npcs/races, public_installations y movimientos. Catálogo/posición obligatorios ordinarias; otros tipos independientes. Cinco ordinarias activas+ready, bloqueo jugador; no objetivos/condiciones idénticos en oferta ni simultáneos activos, digest canónico. available/active/ready_to_deliver/completed/abandoned/expired/failed; oferta expira al ciclo sin contar caducidad de aceptada. Suministro puede regresar active si existencias cambian. Fijar recompensa y condiciones al aceptar, reloj real offline, no congelar plazo al cumplir. Entregar antes del vencimiento. Hostilidad posterior no impide entrega. Iniciación/especial sin límite ordinario.
 
@@ -374,6 +379,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 |---|---|---|---|
 | `id` | BIGINT, NOT NULL | PK | Identificador de contribución |
 | `objective_id` | BIGINT, NOT NULL | — | Objetivo beneficiado |
+| `distinct_subject_key` | VARCHAR(128), NULL | — | Clave canónica de sujeto distinto cuando el objetivo lo requiere |
 | `event_key` | VARCHAR(128), NOT NULL | — | Identificador estable de acontecimiento original |
 | `operation_id` | BIGINT, NULL | — | Operación temporal de origen |
 | `quantity` | BIGINT, NOT NULL | — | Cantidad de progreso reconocida |
@@ -383,7 +389,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(objective_id,event_key), FK objetivos/operations. Evento puede contribuir a varias compatibles, nunca dos veces a misma; objetivos de cuerpos/sistemas distintos exigen identidad de objeto y no solo evento. Entrega de recursos no usa este progreso acumulativo.
+- UNIQUE(objective_id,event_key), UNIQUE(objective_id,distinct_subject_key) cuando corresponda, FK objetivos/operations. Evento puede contribuir a varias compatibles, nunca dos veces a misma; objetivos de cuerpos/sistemas distintos exigen identidad de objeto y no solo evento. Entrega de recursos no usa este progreso acumulativo.
 
 ### `mission_reputation_effects`
 
@@ -436,14 +442,14 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `special_type` | VARCHAR(32), NOT NULL | — | Tipo de encargo especial |
 | `cycle_date` | DATE, NOT NULL | — | Ciclo diario |
 | `player_mission_id` | BIGINT, NOT NULL | — | Misión que usa disponibilidad |
-| `status` | VARCHAR(20), NOT NULL | — | Estado reservado o consumido |
+| `status` | VARCHAR(20), NOT NULL | — | Estado reservado, consumido o liberado |
 | `consumed_at` | DATETIME(3), NULL | — | Fecha UTC de utilización efectiva |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(player_id,race_id,special_type,cycle_date), FK players/races/player_missions. Inicialmente reconciliación, reservar al aceptar, consumir al éxito, cancelación permite reintento sin beneficio; cómo liberar/reutilizar fila conservando historial y cruce 03:00 pendientes. No imponer este límite a asistencia económica sin acuerdo.
+- UNIQUE(player_id,race_id,special_type,cycle_date), FK players/races/player_missions. Inicialmente reconciliación, reservar al aceptar, consumir al éxito, cancelación permite reintento sin beneficio; marcar released y reutilizar fila con nueva referencia a misión al reservar de nuevo; conservar la misión cancelada; cruce 03:00 pendiente T06. No imponer este límite a asistencia económica sin acuerdo.
 
 ### `lore_fragments`
 
@@ -584,7 +590,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 |---|---|---|---|
 | `id` | BIGINT, NOT NULL | PK | Identificador de estadística |
 | `player_id` | INT UNSIGNED, NOT NULL | — | Personaje propietario |
-| `combat_type` | VARCHAR(16), NOT NULL | — | Modalidad PvP o PvE |
+| `combat_type` | VARCHAR(16), NOT NULL | — | Modalidad pvp o nul (PvE) |
 | `completed_combats` | BIGINT, NOT NULL | — | Combates finalizados |
 | `victories` | BIGINT, NOT NULL | — | Victorias reales |
 | `defeats` | BIGINT, NOT NULL | — | Derrotas |
@@ -597,6 +603,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- Códigos internos pvp/nul; PvE solo etiqueta de interfaz.
 
 - UNIQUE(player_id,combat_type), FK players. Porcentaje=100 victorias/finalizados, 0 si denominador 0. Huida ajena no victoria. Actualizar al finalizar incluso offline, no rankings PvP. Canon de códigos PvE/nul y resolución doble huida en parte 12/T06.
 
@@ -871,7 +879,7 @@ Suministro hasta tres recursos distintos, adquiridos antes o después, todos en 
 
 Ciclo=DATE(UTC−3h), nuevo ciclo 03:00 UTC; 02:59 aún previo. Hora configurable con transición controlada. Ofertas ordinarias expiran al final del ciclo si no aceptadas (no contabilizar caducidad de aceptada); cinco activas/ready, sin duplicar objetivo+condiciones. Aceptación no acción principal, fija condiciones/recompensa/plazo; objetivo acumulativo contabiliza hechos posteriores y no se repite por reintento, mismo hecho puede contribuir a múltiples compatibles. Suministro dinámico puede volver active. Entrega presencial origen salvo destino transporte/especiales, antes de expires_at, sin congelar al cumplir; permitir incluso hostilidad posterior. Transacción bloquea misión, verifica estado/plazo/ubicación/objetivos, consume mercancía/carga, concede créditos, aplica reputación, registra estado, estadísticas/logros y Outbox. Abandono/caducidad sin pérdidas de créditos/reputación, pierden progreso/oportunidad; no repetir oferta en ciclo. Caducidad se reconcilia antes de acción aunque worker tarde. Recompensa ordinaria R=2d de reputación inicial (en configuración), aliada +R/2, enemiga −R/2, demás 0, clamp personal −100/+100. Neutral sin consecuencias/restricción; propia relación efectiva E=clamp(personal+afinidad,−100,100). Hostil ≤−60 solo reconciliación/excepciones; −59..−21 I–II; −20..20 I–III; 21..59 I–IV; ≥60 I–V. Mostrar dirección y denominación, nunca puntos exactos ni barras que los revelen.
 
-Asistencia económica natal: saldo <500 cr, 10 min, +500 cr, no rep/recursos/combustible/restricción diplomática; saldo total vs disponible, repetibilidad/salvaguardas pendientes. Reconciliación diaria por civilización hostil, 10 min, +10 personal directa, sin pago/cruce, validar hostilidad al aceptar; reservar disponibilidad diaria, consumir al éxito, cancelación reintento legítimo, cruce reset y forma de liberar pendiente. Especiales recuperación fuera cinco ordinarias, resolución automática al terminar (aprobada), persistentes offline, cancelación sin avance/recompensa. No equiparar ayuda económica con reconciliación ni abuso de reservas. Ocho iniciación opcionales sin caducidad/rep, auto al cumplir, fuera huecos, inicializar por personaje y reconocer objetivos fuera de orden de presentación; respetar secuencia interna de objetivos compuestos. Un solo premio por plantilla/personaje, garantía física final a concretar. No repetir al reiniciar.
+Asistencia económica natal: saldo <500 cr, 10 min, +500 cr, no rep/recursos/combustible/restricción diplomática; saldo total vs disponible, repetibilidad/salvaguardas pendientes. Reconciliación diaria por civilización hostil, 10 min, +10 personal directa, sin pago/cruce, validar hostilidad al aceptar; reservar disponibilidad diaria, consumir al éxito, cancelación reintento legítimo, fila released reutilizable; cruce reset pendiente. Especiales recuperación fuera cinco ordinarias, resolución automática al terminar (aprobada), persistentes offline, cancelación sin avance/recompensa. No equiparar ayuda económica con reconciliación ni abuso de reservas. Ocho iniciación opcionales sin caducidad/rep, auto al cumplir, fuera huecos, inicializar por personaje y reconocer objetivos fuera de orden de presentación; respetar secuencia interna de objetivos compuestos. Un solo premio por plantilla/personaje, unicidad condicional según schema-integrity.md, DDL a validar. No repetir al reiniciar.
 
 | Nº | Iniciación | Objetivo | cr |
 |---:|---|---|---:|
@@ -897,8 +905,8 @@ Seis criterios: Descubridores systems_discovered, Exploradores planets_explored,
 
 ### Pruebas y dependencias
 
-Generación concurrente mismo centro/ciclo, reconexión no reroll, reset no altera aceptadas, objetivos cumplidos caducan, consumo único de suministro, evento repetido sin doble progreso, un hecho contribuye a múltiples, derrota carga, expiración carga inactiva, reconciliación cancelada, entrega hostil, vestigios únicos, reintento sin duplicar stats/logros, venta conserva colección, logro permanente tras gasto, catálogos crecen sin cambiar conjuntos, exclusión ranking inmediata, depuración de historial sin pérdida de contadores. FK de carga completada; NPC de instalaciones por npcs.installation_id/role_id, integrar transacciones y agente. Quedan reglas globales versionadas, outbox, notificaciones y presencia en 11/12; precisión redondeo, parámetros de generación, asistencia económica, cruce reconciliación, unicidad NULL, logros retroactivos/revocación y casos límite, textos y revisión editorial pendientes. No migraciones ni motor probado todavía.
+Generación concurrente mismo centro/ciclo, reconexión no reroll, reset no altera aceptadas, objetivos cumplidos caducan, consumo único de suministro, evento repetido sin doble progreso, un hecho contribuye a múltiples, derrota carga, expiración carga inactiva, reconciliación cancelada, entrega hostil, vestigios únicos, reintento sin duplicar stats/logros, venta conserva colección, logro permanente tras gasto, catálogos crecen sin cambiar conjuntos, exclusión ranking inmediata, depuración de historial sin pérdida de contadores. FK de carga completada; NPC de instalaciones por npcs.installation_id/role_id, integrar transacciones y agente. Reglas globales versionadas, outbox, notificaciones y presencia completadas en 11/12; precisión redondeo, parámetros de generación, asistencia económica, cruce reconciliación, validación física de unicidad NULL, logros retroactivos/revocación y casos límite, textos y revisión editorial pendientes. No migraciones ni motor probado todavía.
 
 ## Inventario de tablas
 
-**37 tablas, 407 columnas.** `npc_roles`, `npc_portraits`, `npc_name_pool`, `npcs`, `npc_translations`, `npc_dialogue_templates`, `npc_dialogue_translations`, `mission_categories`, `mission_difficulties`, `mission_race_preferences`, `mission_objective_ranges`, `mission_templates`, `mission_template_translations`, `mission_daily_catalogs`, `player_missions`, `player_mission_objectives`, `mission_objective_contributions`, `mission_reputation_effects`, `mission_assistance_operations`, `mission_special_daily_usage`, `lore_fragments`, `lore_fragment_translations`, `player_lore_fragments`, `player_statistics`, `player_resource_statistics`, `player_combat_statistics`, `player_nul_statistics`, `player_mission_statistics`, `player_ship_model_collection`, `player_component_collection`, `achievement_definitions`, `achievement_translations`, `achievement_conditions`, `player_achievements`, `player_activity_events`, `leaderboard_runs`, `leaderboard_entries`.
+**37 tablas, 409 columnas.** `npc_roles`, `npc_portraits`, `npc_name_pool`, `npcs`, `npc_translations`, `npc_dialogue_templates`, `npc_dialogue_translations`, `mission_categories`, `mission_difficulties`, `mission_race_preferences`, `mission_objective_ranges`, `mission_templates`, `mission_template_translations`, `mission_daily_catalogs`, `player_missions`, `player_mission_objectives`, `mission_objective_contributions`, `mission_reputation_effects`, `mission_assistance_operations`, `mission_special_daily_usage`, `lore_fragments`, `lore_fragment_translations`, `player_lore_fragments`, `player_statistics`, `player_resource_statistics`, `player_combat_statistics`, `player_nul_statistics`, `player_mission_statistics`, `player_ship_model_collection`, `player_component_collection`, `achievement_definitions`, `achievement_translations`, `achievement_conditions`, `player_achievements`, `player_activity_events`, `leaderboard_runs`, `leaderboard_entries`.

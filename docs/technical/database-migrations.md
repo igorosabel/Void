@@ -1,0 +1,45 @@
+# T03 — Estrategia de migraciones SQL y modelos
+
+**TDD v0.5.0 · 10 de diciembre de 2026 · Diseño aprobado, no implementación.**
+
+[Modelo de datos](data-model.md) · [Integridad](schema-integrity.md) · [Sugerencias OFW](ofw-suggestions.md)
+
+MariaDB 12.3.3, InnoDB, utf8mb4, UTC por conexión y aplicación. Migraciones SQL versionadas son fuente física de verdad, no `build`/`generate` de OFW. Separar desarrollo, pruebas y producción; universo público al publicar v1. No ejecutar datos artificiales en producción. `schema_migrations` registra código, SHA-256, estado, fechas, versión y duración. Bootstrap controlado, una ejecución concurrente, impedir alterar archivos ya aplicados, nueva migración para corregir. DDL puede confirmar implícitamente: detectar aplicación parcial, inspeccionar antes de reintentar, no marcar como aplicada tras fallo. T14 concreta despliegue y recuperación. Sin scripts ejecutables en este checkpoint.
+
+## 1. Directorios propuestos
+
+```
+ApiVoid/
+  database/
+    migrations/     # 0001_...sql, secuencia estable
+    seeds/          # JSON oficiales por dominio
+    fixtures/       # escenarios exclusivos de pruebas
+  src/Model/        # subcarpetas por dominio
+  tests/
+```
+
+Seeds oficiales mediante códigos estables, no IDs fijos entre entornos, validar dependencias y referencias. Seis natales, civilizaciones, naves/componentes, recursos, instalaciones, NPC, logros, vestigios y equilibrio; falta recuperar valores exactos bloque16, no inventar. Importación no sobrescribe indiscriminadamente ediciones administrativas. Fixtures de simulaciones reproducibles y concurrencia, nunca automáticas en producción. Separar migración de esquema, importación de datos y publicación de reglas.
+
+## 2. Orden conceptual de dependencias
+
+1. Infraestructura y control de migraciones, cuentas administrativas básicas.
+2. Catálogos fundamentales (idiomas, razas, categorías físicas, recursos).
+3. Identidad, reputación y versiones de reglas/generación.
+4. Universo (nodos/sistemas/conexiones/cuerpos/conocimiento).
+5. Patrimonio (naves, componentes, hangares, instalaciones, bases, inventarios).
+6. Motores (economía, trade, operaciones, navegación, reservas, combate).
+7. Contenido/progresión (NPC, misiones, estadísticas, vestigios y logros).
+8. Social, presencia, mensajes, moderación, notificaciones, Outbox.
+9. Integración final (administración dependiente de negocio, relaciones cruzadas, índices y restricciones).
+
+Es un agrupamiento conceptual, **no orden topológico comprobado**. Construir grafo FK completo antes de escribir DDL. Crear tablas y claves candidatas antes de FK dependientes, dividir ciclos (combate↔rescate, movimientos↔operaciones, actor/autoría e identidad), añadir restricciones con ALTER TABLE cuando todos los extremos existan. La instalación de fila singleton de estado global requiere versiones iniciales. No dejar FOREIGN_KEY_CHECKS deshabilitado. Probar instalación desde DB vacía y actualización incremental; comprobar errores parciales y rerun controlado. No asumir rollback global del DDL.
+
+## 3. Modelos PHP y OFW
+
+Propuesta de subcarpetas de `src/Model`: Identity, Race, Universe, Ship, Resource, Inventory, Economy, Trade, Operation, Navigation, Combat, Installation, Npc, Mission, Progression, Social, Notification, Realtime, Administration, Audit, System. Ejemplos `Identity/Account.php`, `Universe/UniverseNode.php`, `Ship/PlayerShip.php`, `Operation/Operation.php`, `Combat/CombatTurn.php`, `Social/PrivateMessage.php`, `Realtime/OutboxEvent.php`. Namespaces, convenciones de nombres y mapeo final T04. OCore::load() revisado en tag v9.12.1 no escanea obligatoriamente Model de forma plana; esto no certifica el autoloader de aplicación. Probar clases en subcarpetas y mapeo de tabla con alta/lectura/actualización antes de crear en masa. No usar tareas de generación del esquema. PHPDoc completo, tipado estricto, nombres inglés. PK, created_at/updated_at y COMMENT SQL obligatorios incluso en tablas técnicas; PK compartida sin auto increment. No representar columnas generadas como campos escribibles. ORM para operaciones ordinarias, SQL especializado para locks, agregados y operaciones atómicas cuando esté justificado. Preferir mejoras genéricas upstream antes de duplicar internamente.
+
+## 4. Criterios de validación futura
+
+- Matriz de tablas/campos/FK y tipos, índices, CHECK y columnas generadas; comentarios de todas las columnas físicas y tablas, comprobar con information_schema. Probar instalaciones reproducibles y seeds consistentes; no confundir comprobación Markdown con ejecución.
+- Pruebas round-trip de tipos/precisión y timestamps, claves compartidas, transacciones, collation, orden causal, restricciones de unicidad condicional; casos de rollback, deadlock y reintento idempotente.
+- Revisar versión OFW definitiva, compatibilidad plugin 2.x y autoload; no forzar Composer. Cada sugerencia del documento separado se evalúa con el proyecto OFW, sin convertirla en dependencia publicada inexistente.

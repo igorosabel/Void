@@ -1,6 +1,6 @@
 # T03 — Parte 2/12: Cuentas, personajes y civilizaciones
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -20,7 +20,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `email` | VARCHAR(254), NOT NULL | — | Correo electrónico del usuario |
 | `email_normalized` | VARCHAR(254), NOT NULL | — | Correo normalizado para identificación y unicidad |
 | `password_hash` | VARCHAR(255), NOT NULL | — | Hash seguro de la contraseña |
-| `status` | VARCHAR(24), NOT NULL | — | Estado administrativo de la cuenta |
+| `status` | VARCHAR(24), NOT NULL | — | Estado del ciclo de vida de la cuenta |
 | `email_verified_at` | DATETIME(3), NULL | — | Fecha UTC de verificación del correo |
 | `last_login_at` | DATETIME(3), NULL | — | Fecha UTC del último acceso satisfactorio |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de registro |
@@ -29,7 +29,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 **Restricciones y ciclo de vida:**
 
-- UNIQUE(email_normalized); estados pending_verification, active, suspended, closed. Normalización, hash, cierre y anonimización en T11. El correo nunca es público.
+- UNIQUE(email_normalized); estados pending_verification, active, closed. Normalización, hash, cierre y anonimización en T11. El correo nunca es público. Suspensión derivada de player_sanctions vigente, no estado duplicado; revocación de sesiones.
 
 ### `account_sessions`
 

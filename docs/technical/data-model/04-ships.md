@@ -1,6 +1,6 @@
 # T03 — Parte 4/12: Naves y equipamiento
 
-**Estado:** aprobada · TDD 0.4.0 (avance parcial de T03) · 10 de diciembre de 2026.
+**Estado:** aprobada · TDD 0.5.0 (T03 cerrado) · 10 de diciembre de 2026.
 
 [Índice T03](../data-model.md) · [TDD](../../technical-design.md) · [Reglas de cálculo](../calculation-rules.md)
 
@@ -329,6 +329,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
+
+- Parte 12: sincronizar shield_reference_value/at y shield_regeneration_at con combate; no añadir current_shield redundante.
 
 - FK players/ship_models; UNIQUE(player_id,id) para propiedad; índices propietario y sold_at. Vendidas conservadas históricamente, no reactivables ni cuentan para hangar. Nombres no únicos ni siquiera por propietario; cambio gratuito, validación de caracteres/contenido similar a personaje.
 
