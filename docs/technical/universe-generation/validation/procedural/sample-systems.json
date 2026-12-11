@@ -1,0 +1,5614 @@
+{
+  "nul": {
+    "band": 3,
+    "bodies": [
+      {
+        "atm": {
+          "argon": 801630,
+          "methane": 97849,
+          "neon": 18106,
+          "nitrogen": 82415
+        },
+        "direction": -1,
+        "gravity": 2999,
+        "id": "planet.1",
+        "moon_count": 3,
+        "orbit": 2175,
+        "parent": null,
+        "period": 501000,
+        "phase": 3072319,
+        "pressure": 958021,
+        "rad": 2732,
+        "radiation": 7,
+        "res": {
+          "iridium": [
+            "abundant",
+            750
+          ],
+          "lithium": [
+            "scarce",
+            1000
+          ],
+          "nitrogen": [
+            "scarce",
+            5000
+          ],
+          "silicon": [
+            "abundant",
+            15000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 67,
+        "toxicity": 7,
+        "water": 18196,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 842194,
+          "nitrogen": 157806
+        },
+        "direction": -1,
+        "gravity": 362,
+        "id": "planet.1.moon.1",
+        "orbit": 19953,
+        "parent": "planet.1",
+        "period": 269718,
+        "phase": 5874564,
+        "pressure": 122530,
+        "rad": 263,
+        "radiation": 22,
+        "res": {
+          "argon": [
+            "scarce",
+            750
+          ],
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "nitrogen": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 118,
+        "toxicity": 4,
+        "water": 32500,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 177960,
+          "methane": 209347,
+          "neon": 40380,
+          "nitrogen": 568551,
+          "xenon": 3762
+        },
+        "direction": -1,
+        "gravity": 1312,
+        "id": "planet.1.moon.2",
+        "orbit": 47569,
+        "parent": "planet.1",
+        "period": 435414,
+        "phase": 3239153,
+        "pressure": 13922983,
+        "rad": 865,
+        "radiation": 25,
+        "res": {
+          "argon": [
+            "very_scarce",
+            375
+          ],
+          "copper": [
+            "normal",
+            7500
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ],
+          "neon": [
+            "very_scarce",
+            93
+          ],
+          "nitrogen": [
+            "normal",
+            7500
+          ],
+          "silicon": [
+            "very_scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 962,
+        "toxicity": 31,
+        "water": 0,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "hydrogen": 173476,
+          "nitrogen": 826524
+        },
+        "direction": -1,
+        "gravity": 1530,
+        "id": "planet.1.moon.3",
+        "orbit": 68576,
+        "parent": "planet.1",
+        "period": 561456,
+        "phase": 2058484,
+        "pressure": 769364,
+        "rad": 1429,
+        "radiation": 27,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "copper": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "nitrogen": [
+            "abundant",
+            11250
+          ],
+          "silicon": [
+            "abundant",
+            11250
+          ],
+          "titanium": [
+            "very_scarce",
+            937
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 105,
+        "toxicity": 19,
+        "water": 14326,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "helium": 3222,
+          "hydrogen": 11026,
+          "methane": 71902,
+          "nitrogen": 838571,
+          "oxygen": 71901,
+          "xenon": 3378
+        },
+        "direction": -1,
+        "gravity": 3892,
+        "id": "planet.2",
+        "moon_count": 3,
+        "orbit": 2968,
+        "parent": null,
+        "period": 596160,
+        "phase": 3803083,
+        "pressure": 1956904,
+        "rad": 3341,
+        "radiation": 14,
+        "res": {
+          "cobalt": [
+            "normal",
+            2000
+          ],
+          "helium": [
+            "normal",
+            2000
+          ],
+          "iron": [
+            "very_scarce",
+            2500
+          ],
+          "methane": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": true,
+        "sterile": false,
+        "t": 3,
+        "temp2": 50,
+        "toxicity": 8,
+        "water": 867013,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 3762,
+        "id": "planet.2.moon.1",
+        "orbit": 10730,
+        "parent": "planet.2",
+        "period": 214380,
+        "phase": 210167,
+        "pressure": 0,
+        "rad": 1806,
+        "radiation": 33,
+        "res": {
+          "iron": [
+            "normal",
+            7500
+          ],
+          "titanium": [
+            "scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -214,
+        "toxicity": null,
+        "water": 16850,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 669,
+        "id": "planet.2.moon.2",
+        "orbit": 42087,
+        "parent": "planet.2",
+        "period": 402522,
+        "phase": 6168463,
+        "pressure": 0,
+        "rad": 429,
+        "radiation": 17,
+        "res": {
+          "aluminium": [
+            "very_scarce",
+            937
+          ],
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "iridium": [
+            "very_abundant",
+            750
+          ],
+          "iron": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -81,
+        "toxicity": null,
+        "water": 12059,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 16049,
+          "etherion": 16049,
+          "helium": 193327,
+          "neon": 23103,
+          "nitrogen": 653225,
+          "oxygen": 98247
+        },
+        "direction": -1,
+        "gravity": 1439,
+        "id": "planet.2.moon.3",
+        "orbit": 59454,
+        "parent": "planet.2",
+        "period": 506724,
+        "phase": 1114595,
+        "pressure": 3393837,
+        "rad": 1808,
+        "radiation": 11,
+        "res": {
+          "argon": [
+            "abundant",
+            2250
+          ],
+          "helium": [
+            "scarce",
+            750
+          ],
+          "neon": [
+            "very_scarce",
+            93
+          ],
+          "nitrogen": [
+            "scarce",
+            3750
+          ],
+          "oxygen": [
+            "normal",
+            3750
+          ],
+          "platinum": [
+            "abundant",
+            562
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 3,
+        "temp2": 18,
+        "toxicity": 0,
+        "water": 871762,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 38217,
+          "nitrogen": 807983,
+          "oxygen": 153800
+        },
+        "direction": -1,
+        "gravity": 4026,
+        "id": "planet.3",
+        "moon_count": 0,
+        "orbit": 4327,
+        "parent": null,
+        "period": 759240,
+        "phase": 3463571,
+        "pressure": 303124,
+        "rad": 3479,
+        "radiation": 30,
+        "res": {
+          "copper": [
+            "abundant",
+            15000
+          ],
+          "gold": [
+            "abundant",
+            750
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 38,
+        "toxicity": 18,
+        "water": 10417,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "etherion": 6624,
+          "helium": 26196,
+          "hydrogen": 97366,
+          "nitrogen": 804474,
+          "oxygen": 65340
+        },
+        "direction": -1,
+        "gravity": 5367,
+        "id": "planet.4",
+        "moon_count": 0,
+        "orbit": 5796,
+        "parent": null,
+        "period": 935520,
+        "phase": 5298283,
+        "pressure": 2950070,
+        "rad": 3552,
+        "radiation": 3,
+        "res": {
+          "etherion": [
+            "normal",
+            100
+          ],
+          "helium": [
+            "scarce",
+            1000
+          ],
+          "hydrogen": [
+            "abundant",
+            15000
+          ],
+          "iron": [
+            "normal",
+            10000
+          ],
+          "nitrogen": [
+            "abundant",
+            15000
+          ],
+          "oxygen": [
+            "normal",
+            5000
+          ],
+          "titanium": [
+            "very_scarce",
+            1250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 6,
+        "temp2": 79,
+        "toxicity": 16,
+        "water": 207923,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 15680,
+          "etherion": 1541,
+          "helium": 37451,
+          "hydrogen": 824506,
+          "methane": 37450,
+          "neon": 5276,
+          "nihilium": 5329,
+          "nitrogen": 53458,
+          "oxygen": 19309
+        },
+        "direction": -1,
+        "gravity": 26638,
+        "id": "planet.5",
+        "moon_count": 5,
+        "orbit": 7690,
+        "parent": null,
+        "period": 1162800,
+        "phase": 1391720,
+        "pressure": 1000000,
+        "rad": 53418,
+        "radiation": 34,
+        "res": {
+          "argon": [
+            "scarce",
+            1500
+          ],
+          "helium": [
+            "abundant",
+            4500
+          ],
+          "hydrogen": [
+            "very_abundant",
+            30000
+          ],
+          "methane": [
+            "normal",
+            7500
+          ],
+          "neon": [
+            "normal",
+            750
+          ],
+          "nihilium": [
+            "scarce",
+            75
+          ],
+          "nitrogen": [
+            "abundant",
+            22500
+          ],
+          "oxygen": [
+            "abundant",
+            11250
+          ]
+        },
+        "rings": true,
+        "sterile": false,
+        "t": 10,
+        "temp2": -243,
+        "toxicity": 34,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "hydrogen": 773660,
+          "neon": 226340
+        },
+        "direction": -1,
+        "gravity": 3892,
+        "id": "planet.5.moon.1",
+        "orbit": 10561,
+        "parent": "planet.5",
+        "period": 213366,
+        "phase": 5735315,
+        "pressure": 17571331,
+        "rad": 1843,
+        "radiation": 36,
+        "res": {
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "platinum": [
+            "scarce",
+            187
+          ],
+          "titanium": [
+            "very_abundant",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 530,
+        "toxicity": 41,
+        "water": 0,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 434,
+        "id": "planet.5.moon.2",
+        "orbit": 29041,
+        "parent": "planet.5",
+        "period": 324246,
+        "phase": 3131441,
+        "pressure": 0,
+        "rad": 1148,
+        "radiation": 4,
+        "res": {
+          "iron": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -47,
+        "toxicity": null,
+        "water": 4691,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 297610,
+          "hydrogen": 702390
+        },
+        "direction": -1,
+        "gravity": 1078,
+        "id": "planet.5.moon.3",
+        "orbit": 37713,
+        "parent": "planet.5",
+        "period": 376278,
+        "phase": 5271346,
+        "pressure": 1702278,
+        "rad": 2013,
+        "radiation": 3,
+        "res": {
+          "argon": [
+            "abundant",
+            2250
+          ],
+          "cobalt": [
+            "abundant",
+            2250
+          ],
+          "hydrogen": [
+            "abundant",
+            11250
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "krysalite": [
+            "scarce",
+            37
+          ],
+          "silicon": [
+            "very_abundant",
+            15000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -299,
+        "toxicity": 1,
+        "water": 43059,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 509,
+        "id": "planet.5.moon.4",
+        "orbit": 56234,
+        "parent": "planet.5",
+        "period": 487404,
+        "phase": 1435290,
+        "pressure": 0,
+        "rad": 284,
+        "radiation": 31,
+        "res": {
+          "cobalt": [
+            "normal",
+            1500
+          ],
+          "copper": [
+            "normal",
+            7500
+          ],
+          "lithium": [
+            "scarce",
+            750
+          ],
+          "silver": [
+            "very_abundant",
+            3000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -111,
+        "toxicity": null,
+        "water": 16104,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 119508,
+          "hydrogen": 785860,
+          "neon": 94632
+        },
+        "direction": 1,
+        "gravity": 3654,
+        "id": "planet.5.moon.5",
+        "orbit": 68729,
+        "parent": "planet.5",
+        "period": 562374,
+        "phase": 3533346,
+        "pressure": 10915865,
+        "rad": 2460,
+        "radiation": 35,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "argon": [
+            "normal",
+            1500
+          ],
+          "cobalt": [
+            "normal",
+            1500
+          ],
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "neon": [
+            "very_scarce",
+            93
+          ],
+          "silicon": [
+            "very_scarce",
+            1875
+          ],
+          "silver": [
+            "normal",
+            1500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 836,
+        "toxicity": 37,
+        "water": 0,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 946527,
+          "helium": 53473
+        },
+        "direction": -1,
+        "gravity": 10632,
+        "id": "planet.6",
+        "moon_count": 5,
+        "orbit": 9719,
+        "parent": null,
+        "period": 1406280,
+        "phase": 396351,
+        "pressure": 632203,
+        "rad": 6193,
+        "radiation": 8,
+        "res": {
+          "argon": [
+            "normal",
+            2000
+          ],
+          "copper": [
+            "normal",
+            10000
+          ],
+          "helium": [
+            "scarce",
+            1000
+          ],
+          "iron": [
+            "normal",
+            10000
+          ],
+          "lithium": [
+            "very_abundant",
+            4000
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": -10,
+        "toxicity": 7,
+        "water": 6913,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 638152,
+          "nitrogen": 361848
+        },
+        "direction": -1,
+        "gravity": 2240,
+        "id": "planet.6.moon.1",
+        "orbit": 7879,
+        "parent": "planet.6",
+        "period": 197274,
+        "phase": 5470086,
+        "pressure": 1267716,
+        "rad": 2225,
+        "radiation": 2,
+        "res": {
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "methane": [
+            "scarce",
+            1875
+          ],
+          "nickel": [
+            "abundant",
+            5625
+          ],
+          "nitrogen": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -134,
+        "toxicity": 5,
+        "water": 27805,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 330617,
+          "nitrogen": 669383
+        },
+        "direction": -1,
+        "gravity": 997,
+        "id": "planet.6.moon.2",
+        "orbit": 23825,
+        "parent": "planet.6",
+        "period": 292950,
+        "phase": 1729234,
+        "pressure": 2833320,
+        "rad": 1992,
+        "radiation": 19,
+        "res": {
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -399,
+        "toxicity": 3,
+        "water": 19713,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 3988,
+        "id": "planet.6.moon.3",
+        "orbit": 42378,
+        "parent": "planet.6",
+        "period": 404268,
+        "phase": 1640355,
+        "pressure": 0,
+        "rad": 2800,
+        "radiation": 22,
+        "res": {
+          "cobalt": [
+            "very_scarce",
+            500
+          ],
+          "iron": [
+            "abundant",
+            15000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -84,
+        "toxicity": null,
+        "water": 8805,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2202,
+        "id": "planet.6.moon.4",
+        "orbit": 59050,
+        "parent": "planet.6",
+        "period": 504300,
+        "phase": 1366180,
+        "pressure": 0,
+        "rad": 1219,
+        "radiation": 26,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "platinum": [
+            "normal",
+            375
+          ],
+          "silicon": [
+            "very_scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 80,
+        "toxicity": null,
+        "water": 37063,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 4111,
+        "id": "planet.6.moon.5",
+        "orbit": 67925,
+        "parent": "planet.6",
+        "period": 557550,
+        "phase": 4480768,
+        "pressure": 0,
+        "rad": 1951,
+        "radiation": 19,
+        "res": {
+          "aluminium": [
+            "very_abundant",
+            7500
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -99,
+        "toxicity": null,
+        "water": 3817,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "etherion": 6711,
+          "helium": 95202,
+          "hydrogen": 720735,
+          "methane": 59249,
+          "neon": 5203,
+          "nihilium": 448,
+          "nitrogen": 32574,
+          "oxygen": 73167,
+          "xenon": 6711
+        },
+        "direction": -1,
+        "gravity": 14196,
+        "id": "planet.7",
+        "moon_count": 5,
+        "orbit": 12435,
+        "parent": null,
+        "period": 1732200,
+        "phase": 6209966,
+        "pressure": 1000000,
+        "rad": 37051,
+        "radiation": 10,
+        "res": {
+          "etherion": [
+            "normal",
+            150
+          ],
+          "helium": [
+            "abundant",
+            4500
+          ],
+          "hydrogen": [
+            "abundant",
+            22500
+          ],
+          "methane": [
+            "very_scarce",
+            1875
+          ],
+          "neon": [
+            "normal",
+            750
+          ],
+          "nitrogen": [
+            "abundant",
+            22500
+          ],
+          "oxygen": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": true,
+        "sterile": false,
+        "t": 10,
+        "temp2": -48,
+        "toxicity": 60,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 3252,
+        "id": "planet.7.moon.1",
+        "orbit": 9221,
+        "parent": "planet.7",
+        "period": 205326,
+        "phase": 3311161,
+        "pressure": 0,
+        "rad": 1746,
+        "radiation": 24,
+        "res": {
+          "cobalt": [
+            "normal",
+            1500
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "platinum": [
+            "very_abundant",
+            750
+          ],
+          "silver": [
+            "normal",
+            1500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 92,
+        "toxicity": null,
+        "water": 17473,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 1867,
+        "id": "planet.7.moon.2",
+        "orbit": 25602,
+        "parent": "planet.7",
+        "period": 303612,
+        "phase": 3394770,
+        "pressure": 0,
+        "rad": 2007,
+        "radiation": 21,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 2,
+        "temp2": -381,
+        "toxicity": null,
+        "water": 46458,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 1012,
+        "id": "planet.7.moon.3",
+        "orbit": 40366,
+        "parent": "planet.7",
+        "period": 392196,
+        "phase": 5492278,
+        "pressure": 0,
+        "rad": 850,
+        "radiation": 21,
+        "res": {
+          "copper": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "silver": [
+            "very_abundant",
+            3000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 149,
+        "toxicity": null,
+        "water": 886,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 2891,
+        "id": "planet.7.moon.4",
+        "orbit": 52909,
+        "parent": "planet.7",
+        "period": 467454,
+        "phase": 3686212,
+        "pressure": 0,
+        "rad": 1503,
+        "radiation": 28,
+        "res": {
+          "copper": [
+            "scarce",
+            3750
+          ],
+          "lithium": [
+            "very_abundant",
+            3000
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "silicon": [
+            "very_scarce",
+            1875
+          ],
+          "titanium": [
+            "scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -131,
+        "toxicity": null,
+        "water": 19511,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 1291,
+        "id": "planet.7.moon.5",
+        "orbit": 69077,
+        "parent": "planet.7",
+        "period": 564462,
+        "phase": 950414,
+        "pressure": 0,
+        "rad": 2257,
+        "radiation": 22,
+        "res": {
+          "gold": [
+            "abundant",
+            562
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -264,
+        "toxicity": null,
+        "water": 19415,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 8374,
+        "id": "planet.8",
+        "moon_count": 1,
+        "orbit": 15380,
+        "parent": null,
+        "period": 1800000,
+        "phase": 2969237,
+        "pressure": 0,
+        "rad": 4063,
+        "radiation": 5,
+        "res": {
+          "iron": [
+            "normal",
+            10000
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 73,
+        "toxicity": null,
+        "water": 16539,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 822195,
+          "nihilium": 177805
+        },
+        "direction": -1,
+        "gravity": 1103,
+        "id": "planet.8.moon.1",
+        "orbit": 38049,
+        "parent": "planet.8",
+        "period": 378294,
+        "phase": 940917,
+        "pressure": 163364,
+        "rad": 704,
+        "radiation": 9,
+        "res": {
+          "asterite": [
+            "normal",
+            75
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ],
+          "silver": [
+            "scarce",
+            750
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 43,
+        "toxicity": 2,
+        "water": 4552,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 5231,
+        "id": "planet.9",
+        "moon_count": 2,
+        "orbit": 19094,
+        "parent": null,
+        "period": 1800000,
+        "phase": 1338326,
+        "pressure": 0,
+        "rad": 7156,
+        "radiation": 13,
+        "res": {
+          "krysalite": [
+            "scarce",
+            50
+          ],
+          "nickel": [
+            "very_scarce",
+            1250
+          ],
+          "titanium": [
+            "abundant",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -308,
+        "toxicity": null,
+        "water": 28802,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "helium": 204140,
+          "methane": 130264,
+          "nitrogen": 665596
+        },
+        "direction": 1,
+        "gravity": 1079,
+        "id": "planet.9.moon.1",
+        "orbit": 12782,
+        "parent": "planet.9",
+        "period": 226692,
+        "phase": 43199,
+        "pressure": 1874693,
+        "rad": 1648,
+        "radiation": 25,
+        "res": {
+          "aluminium": [
+            "scarce",
+            1875
+          ],
+          "copper": [
+            "normal",
+            7500
+          ],
+          "helium": [
+            "normal",
+            1500
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "nitrogen": [
+            "abundant",
+            11250
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -209,
+        "toxicity": 4,
+        "water": 33378,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 5796,
+        "id": "planet.9.moon.2",
+        "orbit": 57372,
+        "parent": "planet.9",
+        "period": 494232,
+        "phase": 4380956,
+        "pressure": 0,
+        "rad": 2905,
+        "radiation": 27,
+        "res": {
+          "iridium": [
+            "normal",
+            500
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 44,
+        "toxicity": null,
+        "water": 12322,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "etherion": 8965,
+          "hydrogen": 698710,
+          "methane": 292325
+        },
+        "direction": -1,
+        "gravity": 15733,
+        "id": "planet.10",
+        "moon_count": 5,
+        "orbit": 23252,
+        "parent": null,
+        "period": 1800000,
+        "phase": 1759479,
+        "pressure": 1000000,
+        "rad": 30402,
+        "radiation": 21,
+        "res": {
+          "hydrogen": [
+            "normal",
+            15000
+          ],
+          "methane": [
+            "very_scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 11,
+        "temp2": -423,
+        "toxicity": 60,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 1776,
+        "id": "planet.10.moon.1",
+        "orbit": 5983,
+        "parent": "planet.10",
+        "period": 185898,
+        "phase": 856674,
+        "pressure": 0,
+        "rad": 1940,
+        "radiation": 2,
+        "res": {
+          "cobalt": [
+            "normal",
+            1500
+          ],
+          "lithium": [
+            "normal",
+            1500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -317,
+        "toxicity": null,
+        "water": 17957,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 51509,
+          "methane": 164171,
+          "nitrogen": 769180,
+          "xenon": 15140
+        },
+        "direction": -1,
+        "gravity": 1500,
+        "id": "planet.10.moon.2",
+        "orbit": 22644,
+        "parent": "planet.10",
+        "period": 285864,
+        "phase": 512851,
+        "pressure": 642424,
+        "rad": 3611,
+        "radiation": 8,
+        "res": {
+          "copper": [
+            "abundant",
+            15000
+          ],
+          "iron": [
+            "scarce",
+            5000
+          ],
+          "lithium": [
+            "very_scarce",
+            500
+          ],
+          "methane": [
+            "normal",
+            5000
+          ],
+          "nitrogen": [
+            "very_abundant",
+            20000
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -343,
+        "toxicity": 7,
+        "water": 34347,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 86,
+        "id": "planet.10.moon.3",
+        "orbit": 40120,
+        "parent": "planet.10",
+        "period": 390720,
+        "phase": 3607792,
+        "pressure": 0,
+        "rad": 162,
+        "radiation": 9,
+        "res": {
+          "aluminium": [
+            "abundant",
+            5625
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -174,
+        "toxicity": null,
+        "water": 24390,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "hydrogen": 1000000
+        },
+        "direction": 1,
+        "gravity": 204,
+        "id": "planet.10.moon.4",
+        "orbit": 57108,
+        "parent": "planet.10",
+        "period": 492648,
+        "phase": 2266043,
+        "pressure": 2604227,
+        "rad": 231,
+        "radiation": 14,
+        "res": {
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -265,
+        "toxicity": 6,
+        "water": 20671,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 3457,
+        "id": "planet.10.moon.5",
+        "orbit": 69512,
+        "parent": "planet.10",
+        "period": 567072,
+        "phase": 1670834,
+        "pressure": 0,
+        "rad": 3039,
+        "radiation": 9,
+        "res": {
+          "aluminium": [
+            "abundant",
+            7500
+          ],
+          "copper": [
+            "very_scarce",
+            2500
+          ],
+          "nickel": [
+            "normal",
+            5000
+          ],
+          "silicon": [
+            "scarce",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 126,
+        "toxicity": null,
+        "water": 17627,
+        "zone": 2
+      }
+    ],
+    "difficulty": 1,
+    "eligible": 0,
+    "entry": 23821512,
+    "installations": [],
+    "profile": 1,
+    "race": "nul",
+    "scopes": 1247,
+    "stars": [
+      [
+        "red_giant",
+        95622312,
+        3447
+      ]
+    ],
+    "type": "nul",
+    "x": 167,
+    "y": -343
+  },
+  "ordinary": {
+    "band": 1,
+    "bodies": [
+      {
+        "atm": {
+          "argon": 73581,
+          "hydrogen": 795988,
+          "methane": 124755,
+          "xenon": 5676
+        },
+        "direction": 1,
+        "gravity": 14082,
+        "id": "planet.1",
+        "moon_count": 4,
+        "orbit": 407,
+        "parent": null,
+        "period": 300000,
+        "phase": 74218,
+        "pressure": 12311235,
+        "rad": 6663,
+        "radiation": 31,
+        "res": {
+          "argon": [
+            "abundant",
+            3000
+          ],
+          "hydrogen": [
+            "very_scarce",
+            2500
+          ],
+          "iridium": [
+            "normal",
+            500
+          ],
+          "iron": [
+            "abundant",
+            15000
+          ],
+          "methane": [
+            "normal",
+            5000
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ],
+          "silver": [
+            "normal",
+            2000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 981,
+        "toxicity": 30,
+        "water": 0,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 657783,
+          "etherion": 10699,
+          "helium": 137887,
+          "nitrogen": 164384,
+          "xenon": 29247
+        },
+        "direction": 1,
+        "gravity": 5493,
+        "id": "planet.1.moon.1",
+        "orbit": 9276,
+        "parent": "planet.1",
+        "period": 205656,
+        "phase": 3104816,
+        "pressure": 10304681,
+        "rad": 3115,
+        "radiation": 18,
+        "res": {
+          "argon": [
+            "very_abundant",
+            4000
+          ],
+          "cobalt": [
+            "abundant",
+            3000
+          ],
+          "copper": [
+            "scarce",
+            5000
+          ],
+          "etherion": [
+            "scarce",
+            50
+          ],
+          "gold": [
+            "normal",
+            500
+          ],
+          "iron": [
+            "scarce",
+            5000
+          ],
+          "nitrogen": [
+            "abundant",
+            15000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 496,
+        "toxicity": 65,
+        "water": 0,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 631642,
+          "helium": 72747,
+          "hydrogen": 170821,
+          "nitrogen": 112703,
+          "xenon": 12087
+        },
+        "direction": 1,
+        "gravity": 7975,
+        "id": "planet.1.moon.2",
+        "orbit": 17978,
+        "parent": "planet.1",
+        "period": 257868,
+        "phase": 1097435,
+        "pressure": 11802149,
+        "rad": 3773,
+        "radiation": 35,
+        "res": {
+          "argon": [
+            "normal",
+            2000
+          ],
+          "cobalt": [
+            "scarce",
+            1000
+          ],
+          "copper": [
+            "normal",
+            10000
+          ],
+          "hydrogen": [
+            "abundant",
+            15000
+          ],
+          "iron": [
+            "abundant",
+            15000
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "silicon": [
+            "scarce",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 718,
+        "toxicity": 42,
+        "water": 0,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 647294,
+          "hydrogen": 236873,
+          "neon": 27632,
+          "nitrogen": 88201
+        },
+        "direction": 1,
+        "gravity": 2572,
+        "id": "planet.1.moon.3",
+        "orbit": 27376,
+        "parent": "planet.1",
+        "period": 314256,
+        "phase": 4424438,
+        "pressure": 4143227,
+        "rad": 2217,
+        "radiation": 73,
+        "res": {
+          "hydrogen": [
+            "very_scarce",
+            1875
+          ],
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "neon": [
+            "very_scarce",
+            93
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": 381,
+        "toxicity": 60,
+        "water": 82804,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "helium": 1000000
+        },
+        "direction": 1,
+        "gravity": 812,
+        "id": "planet.1.moon.4",
+        "orbit": 38633,
+        "parent": "planet.1",
+        "period": 381798,
+        "phase": 1903857,
+        "pressure": 9415006,
+        "rad": 368,
+        "radiation": 100,
+        "res": {
+          "copper": [
+            "abundant",
+            11250
+          ],
+          "silicon": [
+            "abundant",
+            11250
+          ],
+          "titanium": [
+            "very_scarce",
+            937
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": 179,
+        "toxicity": 10,
+        "water": 186846,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2902,
+        "id": "planet.2",
+        "moon_count": 4,
+        "orbit": 1082,
+        "parent": null,
+        "period": 369840,
+        "phase": 3096079,
+        "pressure": 0,
+        "rad": 3021,
+        "radiation": 6,
+        "res": {
+          "cobalt": [
+            "normal",
+            2000
+          ],
+          "lithium": [
+            "normal",
+            2000
+          ],
+          "nickel": [
+            "normal",
+            5000
+          ],
+          "titanium": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -64,
+        "toxicity": null,
+        "water": 12154,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 821287,
+          "etherion": 18513,
+          "nitrogen": 139783,
+          "xenon": 20417
+        },
+        "direction": 1,
+        "gravity": 840,
+        "id": "planet.2.moon.1",
+        "orbit": 13785,
+        "parent": "planet.2",
+        "period": 232710,
+        "phase": 4842581,
+        "pressure": 4872300,
+        "rad": 568,
+        "radiation": 70,
+        "res": {
+          "argon": [
+            "abundant",
+            2250
+          ],
+          "copper": [
+            "abundant",
+            11250
+          ],
+          "iron": [
+            "very_scarce",
+            1875
+          ],
+          "nitrogen": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": -25,
+        "toxicity": 37,
+        "water": 67528,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "methane": 239695,
+          "nitrogen": 760305
+        },
+        "direction": 1,
+        "gravity": 2239,
+        "id": "planet.2.moon.2",
+        "orbit": 23515,
+        "parent": "planet.2",
+        "period": 291090,
+        "phase": 5370987,
+        "pressure": 848657,
+        "rad": 1651,
+        "radiation": 19,
+        "res": {
+          "asterite": [
+            "normal",
+            75
+          ],
+          "copper": [
+            "scarce",
+            3750
+          ],
+          "krysalite": [
+            "abundant",
+            112
+          ],
+          "nitrogen": [
+            "very_scarce",
+            1875
+          ],
+          "silver": [
+            "very_abundant",
+            3000
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 69,
+        "toxicity": 10,
+        "water": 14578,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 217,
+        "id": "planet.2.moon.3",
+        "orbit": 42025,
+        "parent": "planet.2",
+        "period": 402150,
+        "phase": 156080,
+        "pressure": 0,
+        "rad": 241,
+        "radiation": 29,
+        "res": {
+          "aluminium": [
+            "abundant",
+            5625
+          ],
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -237,
+        "toxicity": null,
+        "water": 11222,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 2565,
+        "id": "planet.2.moon.4",
+        "orbit": 56691,
+        "parent": "planet.2",
+        "period": 490146,
+        "phase": 3286555,
+        "pressure": 0,
+        "rad": 1264,
+        "radiation": 40,
+        "res": {
+          "iron": [
+            "normal",
+            7500
+          ],
+          "platinum": [
+            "normal",
+            375
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -200,
+        "toxicity": null,
+        "water": 19857,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 25720,
+          "helium": 80163,
+          "nitrogen": 894117
+        },
+        "direction": 1,
+        "gravity": 13067,
+        "id": "planet.3",
+        "moon_count": 5,
+        "orbit": 1801,
+        "parent": null,
+        "period": 456120,
+        "phase": 1826801,
+        "pressure": 436828,
+        "rad": 7418,
+        "radiation": 26,
+        "res": {
+          "aluminium": [
+            "scarce",
+            2500
+          ],
+          "argon": [
+            "normal",
+            2000
+          ],
+          "helium": [
+            "normal",
+            2000
+          ],
+          "titanium": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": -37,
+        "toxicity": 12,
+        "water": 47760,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 4326,
+        "id": "planet.3.moon.1",
+        "orbit": 11385,
+        "parent": "planet.3",
+        "period": 218310,
+        "phase": 4987431,
+        "pressure": 0,
+        "rad": 3054,
+        "radiation": 24,
+        "res": {
+          "copper": [
+            "scarce",
+            5000
+          ],
+          "silicon": [
+            "abundant",
+            15000
+          ],
+          "titanium": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 49,
+        "toxicity": null,
+        "water": 3120,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 64255,
+          "helium": 58779,
+          "nitrogen": 796768,
+          "oxygen": 78338,
+          "xenon": 1860
+        },
+        "direction": 1,
+        "gravity": 695,
+        "id": "planet.3.moon.2",
+        "orbit": 26922,
+        "parent": "planet.3",
+        "period": 311532,
+        "phase": 2513912,
+        "pressure": 17073425,
+        "rad": 462,
+        "radiation": 29,
+        "res": {
+          "helium": [
+            "scarce",
+            750
+          ],
+          "iron": [
+            "very_scarce",
+            1875
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ],
+          "nickel": [
+            "abundant",
+            5625
+          ],
+          "nitrogen": [
+            "normal",
+            7500
+          ],
+          "oxygen": [
+            "normal",
+            3750
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ],
+          "silver": [
+            "normal",
+            1500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 697,
+        "toxicity": 60,
+        "water": 0,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1785,
+        "id": "planet.3.moon.3",
+        "orbit": 40960,
+        "parent": "planet.3",
+        "period": 395760,
+        "phase": 1044720,
+        "pressure": 0,
+        "rad": 1272,
+        "radiation": 23,
+        "res": {
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -12,
+        "toxicity": null,
+        "water": 14186,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1390,
+        "id": "planet.3.moon.4",
+        "orbit": 51911,
+        "parent": "planet.3",
+        "period": 461466,
+        "phase": 656298,
+        "pressure": 0,
+        "rad": 1439,
+        "radiation": 17,
+        "res": {
+          "copper": [
+            "abundant",
+            11250
+          ],
+          "nickel": [
+            "normal",
+            3750
+          ],
+          "silicon": [
+            "abundant",
+            11250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 187,
+        "toxicity": null,
+        "water": 7904,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2763,
+        "id": "planet.3.moon.5",
+        "orbit": 64537,
+        "parent": "planet.3",
+        "period": 537222,
+        "phase": 264824,
+        "pressure": 0,
+        "rad": 2046,
+        "radiation": 11,
+        "res": {
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ],
+          "silver": [
+            "scarce",
+            750
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -103,
+        "toxicity": null,
+        "water": 6018,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 3023,
+          "etherion": 1153,
+          "helium": 6118,
+          "hydrogen": 948405,
+          "methane": 21593,
+          "neon": 164,
+          "nitrogen": 1605,
+          "oxygen": 17939
+        },
+        "direction": 1,
+        "gravity": 22923,
+        "id": "planet.4",
+        "moon_count": 5,
+        "orbit": 2658,
+        "parent": null,
+        "period": 558960,
+        "phase": 644328,
+        "pressure": 1000000,
+        "rad": 49041,
+        "radiation": 28,
+        "res": {
+          "argon": [
+            "normal",
+            3000
+          ],
+          "etherion": [
+            "very_abundant",
+            300
+          ],
+          "helium": [
+            "normal",
+            3000
+          ],
+          "hydrogen": [
+            "very_abundant",
+            30000
+          ],
+          "methane": [
+            "abundant",
+            11250
+          ],
+          "neon": [
+            "normal",
+            750
+          ],
+          "nitrogen": [
+            "normal",
+            15000
+          ],
+          "oxygen": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": true,
+        "sterile": false,
+        "t": 10,
+        "temp2": 41,
+        "toxicity": 42,
+        "water": null,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "nitrogen": 1000000
+        },
+        "direction": 1,
+        "gravity": 694,
+        "id": "planet.4.moon.1",
+        "orbit": 6428,
+        "parent": "planet.4",
+        "period": 188568,
+        "phase": 520847,
+        "pressure": 468188,
+        "rad": 776,
+        "radiation": 26,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -5,
+        "toxicity": 12,
+        "water": 16775,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 3333,
+        "id": "planet.4.moon.2",
+        "orbit": 24101,
+        "parent": "planet.4",
+        "period": 294606,
+        "phase": 1815922,
+        "pressure": 0,
+        "rad": 2459,
+        "radiation": 13,
+        "res": {
+          "copper": [
+            "abundant",
+            11250
+          ],
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "silver": [
+            "abundant",
+            2250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -37,
+        "toxicity": null,
+        "water": 9533,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1015,
+        "id": "planet.4.moon.3",
+        "orbit": 38691,
+        "parent": "planet.4",
+        "period": 382146,
+        "phase": 6019605,
+        "pressure": 0,
+        "rad": 627,
+        "radiation": 38,
+        "res": {
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "nickel": [
+            "abundant",
+            5625
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ],
+          "silver": [
+            "abundant",
+            2250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 30,
+        "toxicity": null,
+        "water": 4544,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "hydrogen": 209586,
+          "methane": 13193,
+          "nitrogen": 777221
+        },
+        "direction": 1,
+        "gravity": 2538,
+        "id": "planet.4.moon.4",
+        "orbit": 55540,
+        "parent": "planet.4",
+        "period": 483240,
+        "phase": 2382911,
+        "pressure": 1961052,
+        "rad": 2670,
+        "radiation": 9,
+        "res": {
+          "copper": [
+            "scarce",
+            5000
+          ],
+          "hydrogen": [
+            "abundant",
+            15000
+          ],
+          "methane": [
+            "very_scarce",
+            1250
+          ],
+          "nickel": [
+            "very_scarce",
+            1250
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "titanium": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -181,
+        "toxicity": 4,
+        "water": 39871,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 284,
+        "id": "planet.4.moon.5",
+        "orbit": 75129,
+        "parent": "planet.4",
+        "period": 600000,
+        "phase": 3822402,
+        "pressure": 0,
+        "rad": 156,
+        "radiation": 22,
+        "res": {
+          "aluminium": [
+            "very_scarce",
+            937
+          ],
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 19,
+        "toxicity": null,
+        "water": 19831,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 30795,
+          "helium": 8264,
+          "hydrogen": 633672,
+          "methane": 60510,
+          "nitrogen": 98063,
+          "oxygen": 156841,
+          "xenon": 11855
+        },
+        "direction": 1,
+        "gravity": 19474,
+        "id": "planet.5",
+        "moon_count": 3,
+        "orbit": 3759,
+        "parent": null,
+        "period": 691080,
+        "phase": 4958662,
+        "pressure": 24018614,
+        "rad": 9817,
+        "radiation": 33,
+        "res": {
+          "argon": [
+            "very_abundant",
+            4000
+          ],
+          "helium": [
+            "normal",
+            2000
+          ],
+          "hydrogen": [
+            "very_scarce",
+            2500
+          ],
+          "methane": [
+            "scarce",
+            2500
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ],
+          "nitrogen": [
+            "scarce",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 8,
+        "temp2": 328,
+        "toxicity": 88,
+        "water": 197175,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 207942,
+          "etherion": 54226,
+          "hydrogen": 108351,
+          "methane": 570726,
+          "neon": 4430,
+          "nitrogen": 43400,
+          "xenon": 10925
+        },
+        "direction": 1,
+        "gravity": 4829,
+        "id": "planet.5.moon.1",
+        "orbit": 16278,
+        "parent": "planet.5",
+        "period": 247668,
+        "phase": 1935260,
+        "pressure": 86173112,
+        "rad": 3653,
+        "radiation": 41,
+        "res": {
+          "hydrogen": [
+            "abundant",
+            15000
+          ],
+          "lithium": [
+            "abundant",
+            3000
+          ],
+          "methane": [
+            "normal",
+            5000
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 8,
+        "temp2": 30,
+        "toxicity": 86,
+        "water": 184004,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 22365,
+          "neon": 37827,
+          "nitrogen": 674281,
+          "oxygen": 259861,
+          "xenon": 5666
+        },
+        "direction": 1,
+        "gravity": 3061,
+        "id": "planet.5.moon.2",
+        "orbit": 46696,
+        "parent": "planet.5",
+        "period": 430176,
+        "phase": 4988170,
+        "pressure": 2809414,
+        "rad": 3478,
+        "radiation": 1,
+        "res": {
+          "cobalt": [
+            "very_scarce",
+            500
+          ],
+          "gold": [
+            "abundant",
+            750
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "oxygen": [
+            "normal",
+            5000
+          ],
+          "titanium": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 3,
+        "temp2": 43,
+        "toxicity": 10,
+        "water": 885152,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 38263,
+          "hydrogen": 652041,
+          "methane": 121106,
+          "nitrogen": 188590
+        },
+        "direction": 1,
+        "gravity": 4214,
+        "id": "planet.5.moon.3",
+        "orbit": 63567,
+        "parent": "planet.5",
+        "period": 531402,
+        "phase": 6103657,
+        "pressure": 19067421,
+        "rad": 3330,
+        "radiation": 30,
+        "res": {
+          "aluminium": [
+            "scarce",
+            2500
+          ],
+          "copper": [
+            "normal",
+            10000
+          ],
+          "methane": [
+            "abundant",
+            7500
+          ],
+          "nickel": [
+            "abundant",
+            7500
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ],
+          "silver": [
+            "normal",
+            2000
+          ],
+          "titanium": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 595,
+        "toxicity": 25,
+        "water": 0,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 52820,
+          "etherion": 5439,
+          "helium": 23457,
+          "nitrogen": 846178,
+          "oxygen": 58492,
+          "xenon": 13614
+        },
+        "direction": 1,
+        "gravity": 14293,
+        "id": "planet.6",
+        "moon_count": 0,
+        "orbit": 4807,
+        "parent": null,
+        "period": 816840,
+        "phase": 1584912,
+        "pressure": 1564741,
+        "rad": 8741,
+        "radiation": 8,
+        "res": {
+          "aluminium": [
+            "very_abundant",
+            10000
+          ],
+          "argon": [
+            "normal",
+            2000
+          ],
+          "helium": [
+            "scarce",
+            1000
+          ],
+          "iron": [
+            "abundant",
+            15000
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "oxygen": [
+            "normal",
+            5000
+          ],
+          "titanium": [
+            "very_scarce",
+            1250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 0,
+        "temp2": 49,
+        "toxicity": 2,
+        "water": 760031,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1475,
+        "id": "planet.7",
+        "moon_count": 0,
+        "orbit": 6544,
+        "parent": null,
+        "period": 1025280,
+        "phase": 5042005,
+        "pressure": 0,
+        "rad": 1125,
+        "radiation": 29,
+        "res": {
+          "silicon": [
+            "abundant",
+            11250
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -68,
+        "toxicity": null,
+        "water": 2349,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 613,
+          "etherion": 3759,
+          "helium": 28345,
+          "hydrogen": 853391,
+          "methane": 45676,
+          "neon": 6391,
+          "nitrogen": 9729,
+          "oxygen": 52096
+        },
+        "direction": 1,
+        "gravity": 7615,
+        "id": "planet.8",
+        "moon_count": 4,
+        "orbit": 8398,
+        "parent": null,
+        "period": 1247760,
+        "phase": 2571892,
+        "pressure": 1000000,
+        "rad": 20902,
+        "radiation": 38,
+        "res": {
+          "helium": [
+            "normal",
+            3000
+          ],
+          "hydrogen": [
+            "scarce",
+            7500
+          ],
+          "methane": [
+            "normal",
+            7500
+          ],
+          "nitrogen": [
+            "abundant",
+            22500
+          ],
+          "oxygen": [
+            "very_scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 11,
+        "temp2": -312,
+        "toxicity": 46,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 239,
+        "id": "planet.8.moon.1",
+        "orbit": 7659,
+        "parent": "planet.8",
+        "period": 195954,
+        "phase": 254437,
+        "pressure": 0,
+        "rad": 734,
+        "radiation": 5,
+        "res": {
+          "copper": [
+            "normal",
+            7500
+          ],
+          "iridium": [
+            "normal",
+            375
+          ],
+          "nickel": [
+            "scarce",
+            1875
+          ],
+          "silicon": [
+            "abundant",
+            11250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -365,
+        "toxicity": null,
+        "water": 22038,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 25291,
+          "helium": 57829,
+          "hydrogen": 5348,
+          "methane": 829562,
+          "oxygen": 81970
+        },
+        "direction": 1,
+        "gravity": 238,
+        "id": "planet.8.moon.2",
+        "orbit": 29097,
+        "parent": "planet.8",
+        "period": 324582,
+        "phase": 837712,
+        "pressure": 2255408,
+        "rad": 643,
+        "radiation": 18,
+        "res": {
+          "cobalt": [
+            "abundant",
+            2250
+          ],
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "helium": [
+            "scarce",
+            750
+          ],
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "very_abundant",
+            15000
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -215,
+        "toxicity": 13,
+        "water": 22337,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2363,
+        "id": "planet.8.moon.3",
+        "orbit": 45104,
+        "parent": "planet.8",
+        "period": 420624,
+        "phase": 4609054,
+        "pressure": 0,
+        "rad": 1948,
+        "radiation": 24,
+        "res": {
+          "gold": [
+            "normal",
+            375
+          ],
+          "iron": [
+            "very_scarce",
+            1875
+          ],
+          "nickel": [
+            "very_abundant",
+            7500
+          ],
+          "platinum": [
+            "normal",
+            375
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 108,
+        "toxicity": null,
+        "water": 2033,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 784570,
+          "nitrogen": 215430
+        },
+        "direction": 1,
+        "gravity": 2055,
+        "id": "planet.8.moon.4",
+        "orbit": 70251,
+        "parent": "planet.8",
+        "period": 571506,
+        "phase": 5675960,
+        "pressure": 825456,
+        "rad": 3852,
+        "radiation": 19,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 2,
+        "temp2": -308,
+        "toxicity": 5,
+        "water": 35753,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 26345,
+          "etherion": 5866,
+          "helium": 80626,
+          "hydrogen": 26942,
+          "methane": 782975,
+          "nitrogen": 75655,
+          "xenon": 1591
+        },
+        "direction": 1,
+        "gravity": 9391,
+        "id": "planet.9",
+        "moon_count": 2,
+        "orbit": 10522,
+        "parent": null,
+        "period": 1502640,
+        "phase": 4111253,
+        "pressure": 1000000,
+        "rad": 21067,
+        "radiation": 14,
+        "res": {
+          "hydrogen": [
+            "very_scarce",
+            3750
+          ],
+          "nitrogen": [
+            "normal",
+            15000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 11,
+        "temp2": -305,
+        "toxicity": 59,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 760,
+        "id": "planet.9.moon.1",
+        "orbit": 11154,
+        "parent": "planet.9",
+        "period": 216924,
+        "phase": 4196201,
+        "pressure": 0,
+        "rad": 866,
+        "radiation": 23,
+        "res": {
+          "nickel": [
+            "very_abundant",
+            7500
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -357,
+        "toxicity": null,
+        "water": 15137,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "hydrogen": 1000000
+        },
+        "direction": 1,
+        "gravity": 174,
+        "id": "planet.9.moon.2",
+        "orbit": 66832,
+        "parent": "planet.9",
+        "period": 550992,
+        "phase": 4271650,
+        "pressure": 1318383,
+        "rad": 211,
+        "radiation": 3,
+        "res": {
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "hydrogen": [
+            "abundant",
+            11250
+          ],
+          "iridium": [
+            "normal",
+            375
+          ],
+          "iron": [
+            "very_scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -412,
+        "toxicity": 7,
+        "water": 8893,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 3920,
+        "id": "planet.10",
+        "moon_count": 2,
+        "orbit": 13290,
+        "parent": null,
+        "period": 1800000,
+        "phase": 5976689,
+        "pressure": 0,
+        "rad": 4029,
+        "radiation": 17,
+        "res": {
+          "iron": [
+            "scarce",
+            5000
+          ],
+          "silicon": [
+            "scarce",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 253,
+        "toxicity": null,
+        "water": 2678,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 417,
+        "id": "planet.10.moon.1",
+        "orbit": 25859,
+        "parent": "planet.10",
+        "period": 305154,
+        "phase": 3645398,
+        "pressure": 0,
+        "rad": 420,
+        "radiation": 20,
+        "res": {
+          "aluminium": [
+            "very_scarce",
+            937
+          ],
+          "nickel": [
+            "very_scarce",
+            937
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -263,
+        "toxicity": null,
+        "water": 23006,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2006,
+        "id": "planet.10.moon.2",
+        "orbit": 66381,
+        "parent": "planet.10",
+        "period": 548286,
+        "phase": 5970146,
+        "pressure": 0,
+        "rad": 2207,
+        "radiation": 25,
+        "res": {
+          "iron": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -230,
+        "toxicity": null,
+        "water": 17703,
+        "zone": 2
+      }
+    ],
+    "difficulty": null,
+    "eligible": 5,
+    "entry": 13856381,
+    "installations": [
+      {
+        "architecture": "humans",
+        "body": "planet.3.moon.5",
+        "goods": {
+          "aluminium": [
+            0,
+            11166
+          ],
+          "argon": [
+            0,
+            11515
+          ],
+          "asterite": [
+            0,
+            7040
+          ],
+          "cobalt": [
+            0,
+            10136
+          ],
+          "copper": [
+            0,
+            11999
+          ],
+          "etherion": [
+            0,
+            12580
+          ],
+          "gold": [
+            0,
+            13469
+          ],
+          "helium": [
+            0,
+            11779
+          ],
+          "hydrogen": [
+            2702,
+            13560
+          ],
+          "iridium": [
+            0,
+            10689
+          ],
+          "iron": [
+            0,
+            6748
+          ],
+          "krysalite": [
+            0,
+            8422
+          ],
+          "lithium": [
+            783,
+            8840
+          ],
+          "methane": [
+            0,
+            12610
+          ],
+          "neon": [
+            0,
+            10899
+          ],
+          "nickel": [
+            0,
+            7113
+          ],
+          "nihilium": [
+            0,
+            10928
+          ],
+          "nitrogen": [
+            0,
+            11263
+          ],
+          "oxygen": [
+            0,
+            8493
+          ],
+          "platinum": [
+            0,
+            14967
+          ],
+          "silicon": [
+            3167,
+            9716
+          ],
+          "silver": [
+            435,
+            9578
+          ],
+          "titanium": [
+            1718,
+            7732
+          ],
+          "umbracite": [
+            0,
+            12357
+          ],
+          "xenon": [
+            0,
+            16545
+          ]
+        },
+        "npc": [
+          [
+            "humans",
+            "npc-04",
+            2
+          ]
+        ],
+        "type": "market"
+      },
+      {
+        "architecture": "humans",
+        "body": "planet.3.moon.5",
+        "goods": {
+          "astralio": [
+            3065,
+            8800
+          ],
+          "veltrio": [
+            6982,
+            10556
+          ]
+        },
+        "npc": [
+          [
+            "humans",
+            "npc-11",
+            0
+          ]
+        ],
+        "type": "supply"
+      },
+      {
+        "architecture": "humans",
+        "body": "planet.1",
+        "category": 1,
+        "npc": [
+          [
+            "humans",
+            "npc-10",
+            1
+          ]
+        ],
+        "repair": 8356,
+        "requested": 6,
+        "ship_coefficients": {
+          "AQ-01": 11755,
+          "AQ-02": 11211,
+          "AQ-03": 9070,
+          "AQ-04": 8166,
+          "AQ-05": 8307,
+          "AQ-06": 10772,
+          "EL-01": 10446,
+          "EL-02": 10519,
+          "EL-03": 11044,
+          "EL-04": 8576,
+          "EL-05": 10945,
+          "EL-06": 11865,
+          "HU-01": 11386,
+          "HU-02": 10189,
+          "HU-03": 8787,
+          "HU-04": 11152,
+          "HU-05": 11012,
+          "HU-06": 11806,
+          "KY-01": 8633,
+          "KY-02": 11188,
+          "KY-03": 9497,
+          "KY-04": 10076,
+          "KY-05": 9488,
+          "KY-06": 9136,
+          "NX-01": 10566,
+          "NX-02": 9336,
+          "NX-03": 11842,
+          "NX-04": 8038,
+          "NX-05": 10782,
+          "NX-06": 8558,
+          "VK-01": 10747,
+          "VK-02": 10129,
+          "VK-03": 8987,
+          "VK-04": 10284,
+          "VK-05": 9520,
+          "VK-06": 8919
+        },
+        "type": "workshop"
+      },
+      {
+        "architecture": "humans",
+        "body": "planet.1",
+        "npc": [
+          [
+            "humans",
+            "npc-01",
+            5
+          ]
+        ],
+        "type": "mission"
+      },
+      {
+        "architecture": "humans",
+        "body": "planet.1",
+        "goods": {
+          "AQ-01": [
+            0,
+            8014
+          ],
+          "AQ-02": [
+            0,
+            11155
+          ],
+          "AQ-03": [
+            0,
+            11576
+          ],
+          "AQ-04": [
+            0,
+            10339
+          ],
+          "AQ-05": [
+            0,
+            10688
+          ],
+          "AQ-06": [
+            0,
+            10897
+          ],
+          "EL-01": [
+            0,
+            9991
+          ],
+          "EL-02": [
+            0,
+            8857
+          ],
+          "EL-03": [
+            0,
+            11227
+          ],
+          "EL-04": [
+            2,
+            9865
+          ],
+          "EL-05": [
+            0,
+            9449
+          ],
+          "EL-06": [
+            0,
+            11819
+          ],
+          "HU-01": [
+            0,
+            11167
+          ],
+          "HU-02": [
+            0,
+            9046
+          ],
+          "HU-03": [
+            0,
+            10486
+          ],
+          "HU-04": [
+            3,
+            10342
+          ],
+          "HU-05": [
+            0,
+            10595
+          ],
+          "HU-06": [
+            0,
+            8905
+          ],
+          "KY-01": [
+            0,
+            9823
+          ],
+          "KY-02": [
+            0,
+            8074
+          ],
+          "KY-03": [
+            0,
+            8622
+          ],
+          "KY-04": [
+            0,
+            8213
+          ],
+          "KY-05": [
+            0,
+            10586
+          ],
+          "KY-06": [
+            0,
+            9057
+          ],
+          "NX-01": [
+            0,
+            9188
+          ],
+          "NX-02": [
+            0,
+            10287
+          ],
+          "NX-03": [
+            0,
+            10012
+          ],
+          "NX-04": [
+            0,
+            10571
+          ],
+          "NX-05": [
+            0,
+            8606
+          ],
+          "NX-06": [
+            0,
+            9692
+          ],
+          "VK-01": [
+            0,
+            10237
+          ],
+          "VK-02": [
+            0,
+            8759
+          ],
+          "VK-03": [
+            0,
+            9178
+          ],
+          "VK-04": [
+            0,
+            8605
+          ],
+          "VK-05": [
+            0,
+            11351
+          ],
+          "VK-06": [
+            0,
+            10348
+          ]
+        },
+        "npc": [
+          [
+            "humans",
+            "npc-02",
+            2
+          ]
+        ],
+        "type": "shipyard"
+      }
+    ],
+    "profile": 2,
+    "race": "humans",
+    "scopes": 1503,
+    "stars": [
+      [
+        "B",
+        2681833,
+        26601
+      ]
+    ],
+    "type": "ordinary",
+    "x": -80,
+    "y": 97
+  },
+  "sanctuary": {
+    "band": 3,
+    "bodies": [
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 4525,
+        "id": "planet.1",
+        "moon_count": 1,
+        "orbit": 317,
+        "parent": null,
+        "period": 300000,
+        "phase": 1069807,
+        "pressure": 0,
+        "rad": 2938,
+        "radiation": 23,
+        "res": {
+          "copper": [
+            "normal",
+            10000
+          ],
+          "iron": [
+            "normal",
+            10000
+          ],
+          "nickel": [
+            "abundant",
+            7500
+          ],
+          "silicon": [
+            "very_abundant",
+            20000
+          ],
+          "titanium": [
+            "abundant",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -100,
+        "toxicity": null,
+        "water": 7727,
+        "zone": 0
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1989,
+        "id": "planet.1.moon.1",
+        "orbit": 17833,
+        "parent": "planet.1",
+        "period": 256998,
+        "phase": 2969360,
+        "pressure": 0,
+        "rad": 1186,
+        "radiation": 5,
+        "res": {
+          "copper": [
+            "normal",
+            7500
+          ],
+          "lithium": [
+            "scarce",
+            750
+          ],
+          "platinum": [
+            "very_scarce",
+            93
+          ],
+          "titanium": [
+            "very_scarce",
+            937
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 89,
+        "toxicity": null,
+        "water": 37566,
+        "zone": 0
+      },
+      {
+        "atm": {
+          "argon": 2395,
+          "etherion": 1247,
+          "helium": 17584,
+          "hydrogen": 925711,
+          "methane": 17038,
+          "neon": 2149,
+          "nitrogen": 7750,
+          "oxygen": 24687,
+          "xenon": 1439
+        },
+        "direction": 1,
+        "gravity": 19119,
+        "id": "planet.2",
+        "moon_count": 4,
+        "orbit": 663,
+        "parent": null,
+        "period": 319560,
+        "phase": 5321173,
+        "pressure": 1000000,
+        "rad": 67671,
+        "radiation": 16,
+        "res": {
+          "argon": [
+            "normal",
+            3000
+          ],
+          "helium": [
+            "very_abundant",
+            6000
+          ],
+          "hydrogen": [
+            "very_abundant",
+            30000
+          ],
+          "methane": [
+            "abundant",
+            11250
+          ],
+          "neon": [
+            "abundant",
+            1125
+          ],
+          "nitrogen": [
+            "normal",
+            15000
+          ],
+          "oxygen": [
+            "normal",
+            7500
+          ],
+          "xenon": [
+            "scarce",
+            375
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 10,
+        "temp2": 275,
+        "toxicity": 76,
+        "water": null,
+        "zone": 1
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2744,
+        "id": "planet.2.moon.1",
+        "orbit": 4805,
+        "parent": "planet.2",
+        "period": 180000,
+        "phase": 3481480,
+        "pressure": 0,
+        "rad": 1199,
+        "radiation": 93,
+        "res": {
+          "aluminium": [
+            "scarce",
+            1875
+          ],
+          "asterite": [
+            "normal",
+            75
+          ],
+          "nickel": [
+            "very_abundant",
+            7500
+          ],
+          "titanium": [
+            "very_scarce",
+            937
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": 143,
+        "toxicity": null,
+        "water": 187311,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 10015,
+          "hydrogen": 110997,
+          "methane": 105778,
+          "neon": 13147,
+          "nitrogen": 760063
+        },
+        "direction": 1,
+        "gravity": 5385,
+        "id": "planet.2.moon.2",
+        "orbit": 13770,
+        "parent": "planet.2",
+        "period": 232620,
+        "phase": 2300873,
+        "pressure": 9263021,
+        "rad": 3024,
+        "radiation": 39,
+        "res": {
+          "copper": [
+            "abundant",
+            15000
+          ],
+          "hydrogen": [
+            "normal",
+            10000
+          ],
+          "nickel": [
+            "normal",
+            5000
+          ],
+          "nitrogen": [
+            "scarce",
+            5000
+          ],
+          "silicon": [
+            "scarce",
+            5000
+          ],
+          "titanium": [
+            "normal",
+            5000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 4,
+        "temp2": 740,
+        "toxicity": 69,
+        "water": 0,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 59695,
+          "etherion": 4271,
+          "neon": 2186,
+          "nitrogen": 821014,
+          "oxygen": 99921,
+          "xenon": 12913
+        },
+        "direction": 1,
+        "gravity": 5329,
+        "id": "planet.2.moon.3",
+        "orbit": 23240,
+        "parent": "planet.2",
+        "period": 289440,
+        "phase": 2355901,
+        "pressure": 915064,
+        "rad": 3774,
+        "radiation": 15,
+        "res": {
+          "aluminium": [
+            "abundant",
+            7500
+          ],
+          "argon": [
+            "abundant",
+            3000
+          ],
+          "copper": [
+            "normal",
+            10000
+          ],
+          "gold": [
+            "normal",
+            500
+          ],
+          "iridium": [
+            "very_abundant",
+            1000
+          ],
+          "nitrogen": [
+            "normal",
+            10000
+          ],
+          "oxygen": [
+            "scarce",
+            2500
+          ],
+          "silicon": [
+            "scarce",
+            5000
+          ],
+          "titanium": [
+            "very_scarce",
+            1250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 0,
+        "temp2": 6,
+        "toxicity": 2,
+        "water": 473962,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 863769,
+          "hydrogen": 19519,
+          "methane": 70223,
+          "oxygen": 46489
+        },
+        "direction": 1,
+        "gravity": 2947,
+        "id": "planet.2.moon.4",
+        "orbit": 32841,
+        "parent": "planet.2",
+        "period": 347046,
+        "phase": 1846146,
+        "pressure": 1417570,
+        "rad": 2694,
+        "radiation": 25,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 1,
+        "temp2": 98,
+        "toxicity": 2,
+        "water": 6411,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "helium": 201899,
+          "hydrogen": 585485,
+          "methane": 184846,
+          "oxygen": 14311,
+          "xenon": 13459
+        },
+        "direction": 1,
+        "gravity": 4154,
+        "id": "planet.3",
+        "moon_count": 1,
+        "orbit": 1089,
+        "parent": null,
+        "period": 370680,
+        "phase": 364947,
+        "pressure": 94796424,
+        "rad": 2257,
+        "radiation": 32,
+        "res": {
+          "helium": [
+            "very_scarce",
+            375
+          ],
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "methane": [
+            "abundant",
+            5625
+          ],
+          "oxygen": [
+            "abundant",
+            5625
+          ],
+          "platinum": [
+            "scarce",
+            187
+          ],
+          "xenon": [
+            "very_scarce",
+            93
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 8,
+        "temp2": 114,
+        "toxicity": 76,
+        "water": 52828,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "neon": 14640,
+          "nitrogen": 699013,
+          "oxygen": 286347
+        },
+        "direction": -1,
+        "gravity": 1561,
+        "id": "planet.3.moon.1",
+        "orbit": 31339,
+        "parent": "planet.3",
+        "period": 338034,
+        "phase": 3966464,
+        "pressure": 2875959,
+        "rad": 1155,
+        "radiation": 5,
+        "res": {
+          "iron": [
+            "normal",
+            7500
+          ],
+          "lithium": [
+            "scarce",
+            750
+          ],
+          "neon": [
+            "normal",
+            375
+          ],
+          "nickel": [
+            "very_abundant",
+            7500
+          ],
+          "nitrogen": [
+            "scarce",
+            3750
+          ],
+          "oxygen": [
+            "very_scarce",
+            937
+          ],
+          "silicon": [
+            "abundant",
+            11250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 6,
+        "temp2": 47,
+        "toxicity": 10,
+        "water": 395807,
+        "zone": 1
+      },
+      {
+        "atm": {
+          "argon": 73411,
+          "etherion": 20636,
+          "hydrogen": 821844,
+          "methane": 4516,
+          "nitrogen": 79593
+        },
+        "direction": 1,
+        "gravity": 8482,
+        "id": "planet.4",
+        "moon_count": 5,
+        "orbit": 1958,
+        "parent": null,
+        "period": 474960,
+        "phase": 3966618,
+        "pressure": 7793736,
+        "rad": 6430,
+        "radiation": 19,
+        "res": {
+          "argon": [
+            "normal",
+            2000
+          ],
+          "hydrogen": [
+            "scarce",
+            5000
+          ],
+          "methane": [
+            "normal",
+            5000
+          ],
+          "nitrogen": [
+            "abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            10000
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 8,
+        "temp2": 386,
+        "toxicity": 80,
+        "water": 290146,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1453,
+        "id": "planet.4.moon.1",
+        "orbit": 10380,
+        "parent": "planet.4",
+        "period": 212280,
+        "phase": 1107821,
+        "pressure": 0,
+        "rad": 1568,
+        "radiation": 24,
+        "res": {
+          "platinum": [
+            "normal",
+            375
+          ],
+          "silver": [
+            "scarce",
+            750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -142,
+        "toxicity": null,
+        "water": 3401,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1254,
+        "id": "planet.4.moon.2",
+        "orbit": 28511,
+        "parent": "planet.4",
+        "period": 321066,
+        "phase": 357866,
+        "pressure": 0,
+        "rad": 2026,
+        "radiation": 3,
+        "res": {
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "lithium": [
+            "normal",
+            1500
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -363,
+        "toxicity": null,
+        "water": 23805,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 1242,
+        "id": "planet.4.moon.3",
+        "orbit": 38800,
+        "parent": "planet.4",
+        "period": 382800,
+        "phase": 4308900,
+        "pressure": 0,
+        "rad": 1984,
+        "radiation": 1,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 2,
+        "temp2": -356,
+        "toxicity": null,
+        "water": 4759,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2781,
+        "id": "planet.4.moon.4",
+        "orbit": 56401,
+        "parent": "planet.4",
+        "period": 488406,
+        "phase": 3278930,
+        "pressure": 0,
+        "rad": 1879,
+        "radiation": 87,
+        "res": {
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": 197,
+        "toxicity": null,
+        "water": 151972,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2105,
+        "id": "planet.4.moon.5",
+        "orbit": 72610,
+        "parent": "planet.4",
+        "period": 585660,
+        "phase": 2067270,
+        "pressure": 0,
+        "rad": 3321,
+        "radiation": 18,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 2,
+        "temp2": -143,
+        "toxicity": null,
+        "water": 16722,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "nitrogen": 592393,
+          "oxygen": 407607
+        },
+        "direction": 1,
+        "gravity": 6629,
+        "id": "planet.5",
+        "moon_count": 5,
+        "orbit": 2891,
+        "parent": null,
+        "period": 586920,
+        "phase": 5828780,
+        "pressure": 229071,
+        "rad": 7724,
+        "radiation": 8,
+        "res": {
+          "copper": [
+            "abundant",
+            15000
+          ],
+          "lithium": [
+            "abundant",
+            3000
+          ],
+          "nickel": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -261,
+        "toxicity": 14,
+        "water": 42564,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 756359,
+          "nitrogen": 198300,
+          "oxygen": 45341
+        },
+        "direction": 1,
+        "gravity": 1032,
+        "id": "planet.5.moon.1",
+        "orbit": 13711,
+        "parent": "planet.5",
+        "period": 232266,
+        "phase": 3486211,
+        "pressure": 2878265,
+        "rad": 1202,
+        "radiation": 5,
+        "res": {
+          "nickel": [
+            "abundant",
+            5625
+          ],
+          "nitrogen": [
+            "very_abundant",
+            15000
+          ],
+          "oxygen": [
+            "scarce",
+            1875
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -270,
+        "toxicity": 0,
+        "water": 45657,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "etherion": 44451,
+          "helium": 322653,
+          "nitrogen": 632896
+        },
+        "direction": 1,
+        "gravity": 168,
+        "id": "planet.5.moon.2",
+        "orbit": 27186,
+        "parent": "planet.5",
+        "period": 313116,
+        "phase": 514390,
+        "pressure": 2839148,
+        "rad": 368,
+        "radiation": 6,
+        "res": {
+          "copper": [
+            "normal",
+            7500
+          ],
+          "helium": [
+            "very_scarce",
+            375
+          ],
+          "iron": [
+            "scarce",
+            3750
+          ],
+          "nitrogen": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -289,
+        "toxicity": 7,
+        "water": 37899,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 61228,
+          "hydrogen": 29961,
+          "neon": 9585,
+          "nitrogen": 899226
+        },
+        "direction": 1,
+        "gravity": 3248,
+        "id": "planet.5.moon.3",
+        "orbit": 44096,
+        "parent": "planet.5",
+        "period": 414576,
+        "phase": 178651,
+        "pressure": 1451120,
+        "rad": 1893,
+        "radiation": 10,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "copper": [
+            "very_scarce",
+            1875
+          ],
+          "hydrogen": [
+            "normal",
+            7500
+          ],
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "lithium": [
+            "normal",
+            1500
+          ],
+          "nitrogen": [
+            "normal",
+            7500
+          ],
+          "silicon": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 1,
+        "temp2": 81,
+        "toxicity": 10,
+        "water": 41594,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 1000000
+        },
+        "direction": 1,
+        "gravity": 1472,
+        "id": "planet.5.moon.4",
+        "orbit": 59705,
+        "parent": "planet.5",
+        "period": 508230,
+        "phase": 5290840,
+        "pressure": 8550383,
+        "rad": 1187,
+        "radiation": 73,
+        "res": {
+          "argon": [
+            "normal",
+            1500
+          ],
+          "silicon": [
+            "very_abundant",
+            15000
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 9,
+        "temp2": 183,
+        "toxicity": 47,
+        "water": 129535,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1075,
+        "id": "planet.5.moon.5",
+        "orbit": 68293,
+        "parent": "planet.5",
+        "period": 559758,
+        "phase": 5181091,
+        "pressure": 0,
+        "rad": 1563,
+        "radiation": 23,
+        "res": {
+          "nickel": [
+            "abundant",
+            5625
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -288,
+        "toxicity": null,
+        "water": 35222,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 8276,
+          "etherion": 2573,
+          "helium": 24325,
+          "hydrogen": 919434,
+          "methane": 15998,
+          "neon": 1437,
+          "nitrogen": 10194,
+          "oxygen": 17007,
+          "xenon": 756
+        },
+        "direction": 1,
+        "gravity": 9218,
+        "id": "planet.6",
+        "moon_count": 0,
+        "orbit": 4038,
+        "parent": null,
+        "period": 724560,
+        "phase": 2336658,
+        "pressure": 1000000,
+        "rad": 44628,
+        "radiation": 53,
+        "res": {
+          "argon": [
+            "scarce",
+            1500
+          ],
+          "helium": [
+            "abundant",
+            4500
+          ],
+          "hydrogen": [
+            "normal",
+            15000
+          ],
+          "methane": [
+            "normal",
+            7500
+          ],
+          "neon": [
+            "scarce",
+            375
+          ],
+          "nitrogen": [
+            "scarce",
+            7500
+          ],
+          "oxygen": [
+            "normal",
+            7500
+          ],
+          "xenon": [
+            "abundant",
+            1125
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 10,
+        "temp2": -13,
+        "toxicity": 40,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 267365,
+          "methane": 732635
+        },
+        "direction": 1,
+        "gravity": 2109,
+        "id": "planet.7",
+        "moon_count": 3,
+        "orbit": 5467,
+        "parent": null,
+        "period": 896040,
+        "phase": 2452693,
+        "pressure": 1610212,
+        "rad": 5063,
+        "radiation": 23,
+        "res": {
+          "argon": [
+            "abundant",
+            3000
+          ],
+          "copper": [
+            "scarce",
+            5000
+          ],
+          "methane": [
+            "normal",
+            5000
+          ],
+          "nickel": [
+            "abundant",
+            7500
+          ],
+          "silicon": [
+            "very_abundant",
+            20000
+          ],
+          "titanium": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -329,
+        "toxicity": 8,
+        "water": 9520,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 182199,
+          "nitrogen": 198972,
+          "oxygen": 598123,
+          "xenon": 20706
+        },
+        "direction": 1,
+        "gravity": 4047,
+        "id": "planet.7.moon.1",
+        "orbit": 20874,
+        "parent": "planet.7",
+        "period": 275244,
+        "phase": 5218508,
+        "pressure": 2785244,
+        "rad": 2950,
+        "radiation": 3,
+        "res": {
+          "iridium": [
+            "abundant",
+            750
+          ],
+          "methane": [
+            "very_abundant",
+            10000
+          ],
+          "nitrogen": [
+            "abundant",
+            15000
+          ],
+          "oxygen": [
+            "abundant",
+            7500
+          ],
+          "xenon": [
+            "scarce",
+            250
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 3,
+        "temp2": 97,
+        "toxicity": 10,
+        "water": 936767,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 119344,
+          "methane": 804066,
+          "oxygen": 74627,
+          "xenon": 1963
+        },
+        "direction": 1,
+        "gravity": 1871,
+        "id": "planet.7.moon.2",
+        "orbit": 38824,
+        "parent": "planet.7",
+        "period": 382944,
+        "phase": 3888932,
+        "pressure": 1650475,
+        "rad": 2119,
+        "radiation": 18,
+        "res": {
+          "iron": [
+            "very_scarce",
+            1875
+          ],
+          "lithium": [
+            "abundant",
+            2250
+          ],
+          "methane": [
+            "normal",
+            3750
+          ],
+          "oxygen": [
+            "abundant",
+            5625
+          ],
+          "silver": [
+            "normal",
+            1500
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -134,
+        "toxicity": 14,
+        "water": 23253,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "methane": 789942,
+          "nitrogen": 210058
+        },
+        "direction": 1,
+        "gravity": 789,
+        "id": "planet.7.moon.3",
+        "orbit": 67635,
+        "parent": "planet.7",
+        "period": 555810,
+        "phase": 3204237,
+        "pressure": 2663203,
+        "rad": 1211,
+        "radiation": 13,
+        "res": {
+          "iron": [
+            "abundant",
+            11250
+          ],
+          "nitrogen": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -168,
+        "toxicity": 0,
+        "water": 26712,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "helium": 52457,
+          "hydrogen": 35005,
+          "methane": 626701,
+          "nitrogen": 258977,
+          "xenon": 26860
+        },
+        "direction": 1,
+        "gravity": 1548,
+        "id": "planet.8",
+        "moon_count": 0,
+        "orbit": 7282,
+        "parent": null,
+        "period": 1113840,
+        "phase": 1863116,
+        "pressure": 679630,
+        "rad": 2084,
+        "radiation": 10,
+        "res": {
+          "hydrogen": [
+            "very_abundant",
+            15000
+          ],
+          "silicon": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -180,
+        "toxicity": 11,
+        "water": 34819,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 65717,
+          "etherion": 33796,
+          "helium": 75471,
+          "hydrogen": 699588,
+          "methane": 4534,
+          "neon": 5420,
+          "nitrogen": 88772,
+          "oxygen": 26702
+        },
+        "direction": 1,
+        "gravity": 20179,
+        "id": "planet.9",
+        "moon_count": 4,
+        "orbit": 9104,
+        "parent": null,
+        "period": 1332480,
+        "phase": 221857,
+        "pressure": 1000000,
+        "rad": 29352,
+        "radiation": 39,
+        "res": {
+          "hydrogen": [
+            "normal",
+            15000
+          ],
+          "methane": [
+            "very_abundant",
+            15000
+          ],
+          "neon": [
+            "scarce",
+            375
+          ],
+          "oxygen": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 11,
+        "temp2": -368,
+        "toxicity": 36,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2318,
+        "id": "planet.9.moon.1",
+        "orbit": 6453,
+        "parent": "planet.9",
+        "period": 188718,
+        "phase": 2865362,
+        "pressure": 0,
+        "rad": 3341,
+        "radiation": 19,
+        "res": {},
+        "rings": false,
+        "sterile": true,
+        "t": 2,
+        "temp2": -312,
+        "toxicity": null,
+        "water": 44,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 2980,
+        "id": "planet.9.moon.2",
+        "orbit": 34502,
+        "parent": "planet.9",
+        "period": 357012,
+        "phase": 2516064,
+        "pressure": 0,
+        "rad": 3057,
+        "radiation": 7,
+        "res": {
+          "copper": [
+            "very_scarce",
+            2500
+          ],
+          "iridium": [
+            "very_abundant",
+            1000
+          ],
+          "titanium": [
+            "scarce",
+            2500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -195,
+        "toxicity": null,
+        "water": 3887,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 374,
+        "id": "planet.9.moon.3",
+        "orbit": 48671,
+        "parent": "planet.9",
+        "period": 442026,
+        "phase": 5632615,
+        "pressure": 0,
+        "rad": 424,
+        "radiation": 21,
+        "res": {
+          "aluminium": [
+            "very_abundant",
+            7500
+          ],
+          "asterite": [
+            "normal",
+            75
+          ],
+          "iridium": [
+            "abundant",
+            562
+          ],
+          "nickel": [
+            "very_abundant",
+            7500
+          ],
+          "titanium": [
+            "abundant",
+            5625
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": -108,
+        "toxicity": null,
+        "water": 8699,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 84046,
+          "methane": 126557,
+          "oxygen": 770732,
+          "xenon": 18665
+        },
+        "direction": 1,
+        "gravity": 1109,
+        "id": "planet.9.moon.4",
+        "orbit": 74306,
+        "parent": "planet.9",
+        "period": 595836,
+        "phase": 1261326,
+        "pressure": 4215313,
+        "rad": 1314,
+        "radiation": 1,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "copper": [
+            "very_abundant",
+            15000
+          ],
+          "iron": [
+            "normal",
+            7500
+          ],
+          "methane": [
+            "scarce",
+            1875
+          ],
+          "oxygen": [
+            "scarce",
+            1875
+          ],
+          "xenon": [
+            "scarce",
+            187
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 3,
+        "temp2": 38,
+        "toxicity": 5,
+        "water": 935534,
+        "zone": 2
+      },
+      {
+        "atm": {
+          "argon": 8542,
+          "helium": 59897,
+          "hydrogen": 31757,
+          "methane": 716797,
+          "oxygen": 183007
+        },
+        "direction": 1,
+        "gravity": 20624,
+        "id": "planet.10",
+        "moon_count": 4,
+        "orbit": 11381,
+        "parent": null,
+        "period": 1605720,
+        "phase": 800762,
+        "pressure": 1000000,
+        "rad": 31646,
+        "radiation": 18,
+        "res": {
+          "helium": [
+            "abundant",
+            4500
+          ],
+          "hydrogen": [
+            "normal",
+            15000
+          ],
+          "methane": [
+            "abundant",
+            11250
+          ],
+          "oxygen": [
+            "scarce",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 11,
+        "temp2": -254,
+        "toxicity": 42,
+        "water": null,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 618,
+        "id": "planet.10.moon.1",
+        "orbit": 9443,
+        "parent": "planet.10",
+        "period": 206658,
+        "phase": 4003819,
+        "pressure": 0,
+        "rad": 1141,
+        "radiation": 23,
+        "res": {
+          "iron": [
+            "normal",
+            7500
+          ],
+          "lithium": [
+            "scarce",
+            750
+          ],
+          "titanium": [
+            "normal",
+            3750
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -424,
+        "toxicity": null,
+        "water": 21980,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 914,
+        "id": "planet.10.moon.2",
+        "orbit": 31432,
+        "parent": "planet.10",
+        "period": 338592,
+        "phase": 1289364,
+        "pressure": 0,
+        "rad": 468,
+        "radiation": 16,
+        "res": {
+          "aluminium": [
+            "normal",
+            3750
+          ],
+          "asterite": [
+            "very_scarce",
+            18
+          ],
+          "iridium": [
+            "very_abundant",
+            750
+          ],
+          "iron": [
+            "normal",
+            7500
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 332,
+        "toxicity": null,
+        "water": 5209,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": 1,
+        "gravity": 1318,
+        "id": "planet.10.moon.3",
+        "orbit": 54665,
+        "parent": "planet.10",
+        "period": 477990,
+        "phase": 1194272,
+        "pressure": 0,
+        "rad": 1123,
+        "radiation": 37,
+        "res": {
+          "iridium": [
+            "scarce",
+            187
+          ],
+          "lithium": [
+            "scarce",
+            750
+          ],
+          "platinum": [
+            "abundant",
+            562
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 5,
+        "temp2": 27,
+        "toxicity": null,
+        "water": 12836,
+        "zone": 2
+      },
+      {
+        "atm": {},
+        "direction": -1,
+        "gravity": 844,
+        "id": "planet.10.moon.4",
+        "orbit": 66353,
+        "parent": "planet.10",
+        "period": 548118,
+        "phase": 3198251,
+        "pressure": 0,
+        "rad": 1016,
+        "radiation": 14,
+        "res": {
+          "cobalt": [
+            "normal",
+            1500
+          ],
+          "platinum": [
+            "normal",
+            375
+          ]
+        },
+        "rings": false,
+        "sterile": false,
+        "t": 2,
+        "temp2": -307,
+        "toxicity": null,
+        "water": 41674,
+        "zone": 2
+      }
+    ],
+    "difficulty": null,
+    "eligible": 4,
+    "entry": 11947353,
+    "installations": [
+      {
+        "architecture": "nexari",
+        "body": "planet.10.moon.1",
+        "goods": {
+          "astralio": [
+            3054,
+            5944
+          ],
+          "veltrio": [
+            7659,
+            11258
+          ]
+        },
+        "npc": [
+          [
+            "kryon",
+            "npc-10",
+            4
+          ]
+        ],
+        "type": "supply"
+      },
+      {
+        "architecture": "elyth",
+        "body": "planet.10.moon.1",
+        "goods": {
+          "aluminium": [
+            1186,
+            13676
+          ],
+          "argon": [
+            0,
+            8104
+          ],
+          "asterite": [
+            0,
+            16000
+          ],
+          "cobalt": [
+            284,
+            10669
+          ],
+          "copper": [
+            2908,
+            11957
+          ],
+          "etherion": [
+            0,
+            14467
+          ],
+          "gold": [
+            0,
+            11288
+          ],
+          "helium": [
+            0,
+            13620
+          ],
+          "hydrogen": [
+            0,
+            8625
+          ],
+          "iridium": [
+            0,
+            15712
+          ],
+          "iron": [
+            0,
+            6861
+          ],
+          "krysalite": [
+            0,
+            18620
+          ],
+          "lithium": [
+            0,
+            6195
+          ],
+          "methane": [
+            1886,
+            13903
+          ],
+          "neon": [
+            0,
+            8026
+          ],
+          "nickel": [
+            1272,
+            12489
+          ],
+          "nihilium": [
+            0,
+            17267
+          ],
+          "nitrogen": [
+            0,
+            14200
+          ],
+          "oxygen": [
+            0,
+            9609
+          ],
+          "platinum": [
+            0,
+            10631
+          ],
+          "silicon": [
+            1565,
+            11175
+          ],
+          "silver": [
+            0,
+            9006
+          ],
+          "titanium": [
+            1486,
+            10014
+          ],
+          "umbracite": [
+            0,
+            19117
+          ],
+          "xenon": [
+            0,
+            8582
+          ]
+        },
+        "npc": [
+          [
+            "varkhan",
+            "npc-09",
+            5
+          ]
+        ],
+        "type": "market"
+      },
+      {
+        "architecture": "varkhan",
+        "body": "planet.5.moon.5",
+        "category": 3,
+        "npc": [
+          [
+            "varkhan",
+            "npc-03",
+            1
+          ]
+        ],
+        "repair": 10488,
+        "requested": 14,
+        "ship_coefficients": {
+          "AQ-01": 9950,
+          "AQ-02": 8617,
+          "AQ-03": 10848,
+          "AQ-04": 10118,
+          "AQ-05": 10518,
+          "AQ-06": 10460,
+          "EL-01": 11469,
+          "EL-02": 11621,
+          "EL-03": 9294,
+          "EL-04": 9503,
+          "EL-05": 8741,
+          "EL-06": 11246,
+          "HU-01": 10746,
+          "HU-02": 9398,
+          "HU-03": 10656,
+          "HU-04": 9524,
+          "HU-05": 10881,
+          "HU-06": 10343,
+          "KY-01": 11498,
+          "KY-02": 9959,
+          "KY-03": 9355,
+          "KY-04": 8140,
+          "KY-05": 8243,
+          "KY-06": 10485,
+          "NX-01": 11592,
+          "NX-02": 9050,
+          "NX-03": 9688,
+          "NX-04": 11993,
+          "NX-05": 9606,
+          "NX-06": 8743,
+          "VK-01": 9326,
+          "VK-02": 11957,
+          "VK-03": 10876,
+          "VK-04": 11574,
+          "VK-05": 10203,
+          "VK-06": 9945
+        },
+        "type": "workshop"
+      },
+      {
+        "architecture": "nexari",
+        "body": "planet.7.moon.3",
+        "npc": [
+          [
+            "nexari",
+            "npc-04",
+            4
+          ],
+          [
+            "aqualis",
+            "npc-02",
+            5
+          ]
+        ],
+        "type": "mission"
+      },
+      {
+        "architecture": "humans",
+        "body": "planet.1",
+        "goods": {
+          "AQ-01": [
+            0,
+            11792
+          ],
+          "AQ-02": [
+            0,
+            10982
+          ],
+          "AQ-03": [
+            0,
+            11672
+          ],
+          "AQ-04": [
+            0,
+            11646
+          ],
+          "AQ-05": [
+            0,
+            11349
+          ],
+          "AQ-06": [
+            0,
+            11186
+          ],
+          "EL-01": [
+            0,
+            9811
+          ],
+          "EL-02": [
+            0,
+            11283
+          ],
+          "EL-03": [
+            0,
+            8135
+          ],
+          "EL-04": [
+            0,
+            8270
+          ],
+          "EL-05": [
+            0,
+            8801
+          ],
+          "EL-06": [
+            3,
+            11919
+          ],
+          "HU-01": [
+            0,
+            8167
+          ],
+          "HU-02": [
+            0,
+            8187
+          ],
+          "HU-03": [
+            0,
+            8295
+          ],
+          "HU-04": [
+            0,
+            8652
+          ],
+          "HU-05": [
+            3,
+            11420
+          ],
+          "HU-06": [
+            3,
+            10762
+          ],
+          "KY-01": [
+            0,
+            10836
+          ],
+          "KY-02": [
+            1,
+            11843
+          ],
+          "KY-03": [
+            0,
+            10939
+          ],
+          "KY-04": [
+            0,
+            10784
+          ],
+          "KY-05": [
+            0,
+            11084
+          ],
+          "KY-06": [
+            0,
+            9168
+          ],
+          "NX-01": [
+            0,
+            11035
+          ],
+          "NX-02": [
+            0,
+            8750
+          ],
+          "NX-03": [
+            0,
+            9972
+          ],
+          "NX-04": [
+            2,
+            9984
+          ],
+          "NX-05": [
+            0,
+            8115
+          ],
+          "NX-06": [
+            0,
+            10680
+          ],
+          "VK-01": [
+            0,
+            11271
+          ],
+          "VK-02": [
+            0,
+            11759
+          ],
+          "VK-03": [
+            0,
+            8997
+          ],
+          "VK-04": [
+            0,
+            9414
+          ],
+          "VK-05": [
+            0,
+            10760
+          ],
+          "VK-06": [
+            0,
+            9404
+          ]
+        },
+        "npc": [
+          [
+            "elyth",
+            "npc-05",
+            1
+          ]
+        ],
+        "type": "shipyard"
+      }
+    ],
+    "profile": 4,
+    "race": null,
+    "scopes": 1415,
+    "stars": [
+      [
+        "G",
+        618809,
+        5647
+      ]
+    ],
+    "type": "sanctuary",
+    "x": 849,
+    "y": -125
+  }
+}

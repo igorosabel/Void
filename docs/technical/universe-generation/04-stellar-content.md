@@ -152,3 +152,7 @@ Rmax=max(r_planeta+radio de su luna más exterior o 0), cero si no hay planetas.
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [Natales](06e-homeworlds.md): seis sistemas y 92 cuerpos manuales, mismos períodos y época, excepciones físicas a rangos procedurales documentadas. La posición de entrada se recalcula de extensión máxima incluyendo lunas. T09 pendiente.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+[RNG y cuantización](validation/rng/README.md): radios orbitales planetarios 0,001 UA, lunares 0,000001 UA, fase microrrad y períodos ms, límites y redondeos exactos; mantener natales manuales. [Simulación](validation/procedural/README.md) reproduce referencias. No prueba PHP de producción.

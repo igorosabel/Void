@@ -1,0 +1,667 @@
+{
+  "band_content_sha256": [
+    "e194abbaeba795e0dea34ad2ed23b4f66677b89deb1c8d05f81b8166e3c7b10a",
+    "bde8b5e79470c1f81a2279f1db56436407749fc29795ab8fe619fd815be81f44",
+    "6188cb5509f3c5fe872c46f05ede1a4ea4a1abaa3f7d60f8aaee6981728dd6f9",
+    "181997669dc82b757ade09221dd8672384be88f0d5b19a0f0f1a5e41e69b63f7"
+  ],
+  "coordinate_sampling_seed": 582026,
+  "counts": {
+    "abundance": {
+      "abundant": 82456,
+      "normal": 165068,
+      "scarce": 82688,
+      "very_abundant": 41128,
+      "very_scarce": 41214
+    },
+    "atmospheric_gas": {
+      "argon": 35312,
+      "etherion": 22468,
+      "helium": 25826,
+      "hydrogen": 29984,
+      "methane": 38399,
+      "neon": 20353,
+      "nihilium": 2211,
+      "nitrogen": 46117,
+      "oxygen": 22552,
+      "xenon": 19570
+    },
+    "band_0": {
+      "nul": 46,
+      "ordinary": 1806,
+      "sanctuary": 148
+    },
+    "band_1": {
+      "nul": 87,
+      "ordinary": 1711,
+      "sanctuary": 202
+    },
+    "band_2": {
+      "nul": 211,
+      "ordinary": 1598,
+      "sanctuary": 191
+    },
+    "band_3": {
+      "nul": 383,
+      "ordinary": 1433,
+      "sanctuary": 184
+    },
+    "body_count": {
+      "0": 256,
+      "1": 152,
+      "10": 462,
+      "11": 499,
+      "12": 415,
+      "13": 420,
+      "14": 418,
+      "15": 360,
+      "16": 390,
+      "17": 350,
+      "18": 292,
+      "19": 261,
+      "2": 171,
+      "20": 231,
+      "21": 163,
+      "22": 167,
+      "23": 134,
+      "24": 120,
+      "25": 91,
+      "26": 82,
+      "27": 68,
+      "28": 44,
+      "29": 37,
+      "3": 203,
+      "30": 28,
+      "31": 8,
+      "32": 19,
+      "33": 14,
+      "34": 5,
+      "35": 4,
+      "36": 2,
+      "37": 4,
+      "38": 1,
+      "39": 2,
+      "4": 265,
+      "5": 300,
+      "6": 331,
+      "7": 395,
+      "8": 394,
+      "9": 442
+    },
+    "body_desert": {
+      "atmospheres": 6680,
+      "atmospheric_components": 17763,
+      "capacity": 213086172,
+      "count": 9518,
+      "gases": 6424,
+      "minerals": 32046,
+      "rings": 97,
+      "sterile": 395
+    },
+    "body_frozen": {
+      "atmospheres": 16792,
+      "atmospheric_components": 56533,
+      "capacity": 526687707,
+      "count": 30431,
+      "gases": 23923,
+      "minerals": 72025,
+      "rings": 222,
+      "sterile": 1541
+    },
+    "body_gas_giant": {
+      "atmospheres": 5723,
+      "atmospheric_components": 43464,
+      "capacity": 251760274,
+      "count": 5723,
+      "gases": 33778,
+      "minerals": 0,
+      "rings": 2265,
+      "sterile": 60
+    },
+    "body_ice_giant": {
+      "atmospheres": 4897,
+      "atmospheric_components": 29919,
+      "capacity": 156848463,
+      "count": 4897,
+      "gases": 19275,
+      "minerals": 0,
+      "rings": 1488,
+      "sterile": 100
+    },
+    "body_jungle": {
+      "atmospheres": 2195,
+      "atmospheric_components": 10501,
+      "capacity": 77146276,
+      "count": 2195,
+      "gases": 7662,
+      "minerals": 6494,
+      "rings": 24,
+      "sterile": 26
+    },
+    "body_ocean": {
+      "atmospheres": 4369,
+      "atmospheric_components": 20772,
+      "capacity": 130784894,
+      "count": 4369,
+      "gases": 14966,
+      "minerals": 8551,
+      "rings": 43,
+      "sterile": 83
+    },
+    "body_radioactive": {
+      "atmospheres": 2865,
+      "atmospheric_components": 11177,
+      "capacity": 103254799,
+      "count": 4405,
+      "gases": 4243,
+      "minerals": 14966,
+      "rings": 53,
+      "sterile": 132
+    },
+    "body_rocky": {
+      "atmospheres": 4610,
+      "atmospheric_components": 9243,
+      "capacity": 418024687,
+      "count": 23148,
+      "gases": 2184,
+      "minerals": 76923,
+      "rings": 201,
+      "sterile": 1145
+    },
+    "body_swamp": {
+      "atmospheres": 1642,
+      "atmospheric_components": 7783,
+      "capacity": 47138919,
+      "count": 1642,
+      "gases": 5599,
+      "minerals": 3213,
+      "rings": 18,
+      "sterile": 38
+    },
+    "body_terrestrial": {
+      "atmospheres": 2996,
+      "atmospheric_components": 13472,
+      "capacity": 123238617,
+      "count": 2996,
+      "gases": 8881,
+      "minerals": 13404,
+      "rings": 45,
+      "sterile": 31
+    },
+    "body_toxic": {
+      "atmospheres": 4700,
+      "atmospheric_components": 24777,
+      "capacity": 137700021,
+      "count": 4700,
+      "gases": 15978,
+      "minerals": 11313,
+      "rings": 60,
+      "sterile": 144
+    },
+    "body_volcanic": {
+      "atmospheres": 4757,
+      "atmospheric_components": 17388,
+      "capacity": 170727732,
+      "count": 4757,
+      "gases": 9482,
+      "minerals": 21224,
+      "rings": 60,
+      "sterile": 29
+    },
+    "capacity_resource": {
+      "aluminium": 92224141,
+      "argon": 39963000,
+      "asterite": 229194,
+      "cobalt": 22337250,
+      "copper": 315463750,
+      "etherion": 676794,
+      "gold": 2823950,
+      "helium": 32897500,
+      "hydrogen": 260550625,
+      "iridium": 3554397,
+      "iron": 346508750,
+      "krysalite": 216879,
+      "lithium": 26312250,
+      "methane": 147127053,
+      "neon": 5333866,
+      "nickel": 133659124,
+      "nihilium": 75401,
+      "nitrogen": 344558750,
+      "oxygen": 86666027,
+      "platinum": 3074919,
+      "silicon": 345129375,
+      "silver": 21259125,
+      "titanium": 121032002,
+      "umbracite": 11897,
+      "xenon": 4712542
+    },
+    "difficulty": {
+      "1": 261,
+      "2": 213,
+      "3": 128,
+      "4": 80,
+      "5": 45
+    },
+    "dominant_desert": {
+      "argon": 2042,
+      "methane": 629,
+      "nitrogen": 4009
+    },
+    "dominant_frozen": {
+      "hydrogen": 2521,
+      "methane": 7605,
+      "nitrogen": 6666
+    },
+    "dominant_gas_giant": {
+      "helium": 587,
+      "hydrogen": 5136
+    },
+    "dominant_ice_giant": {
+      "helium": 524,
+      "hydrogen": 2865,
+      "methane": 1508
+    },
+    "dominant_jungle": {
+      "nitrogen": 1628,
+      "oxygen": 567
+    },
+    "dominant_ocean": {
+      "nitrogen": 3499,
+      "oxygen": 870
+    },
+    "dominant_radioactive": {
+      "argon": 1155,
+      "helium": 965,
+      "nitrogen": 745
+    },
+    "dominant_rocky": {
+      "argon": 2298,
+      "helium": 929,
+      "nitrogen": 1383
+    },
+    "dominant_swamp": {
+      "methane": 659,
+      "nitrogen": 815,
+      "oxygen": 168
+    },
+    "dominant_terrestrial": {
+      "nitrogen": 2690,
+      "oxygen": 306
+    },
+    "dominant_toxic": {
+      "hydrogen": 693,
+      "methane": 2814,
+      "nitrogen": 1193
+    },
+    "dominant_volcanic": {
+      "argon": 1475,
+      "hydrogen": 1360,
+      "nitrogen": 1922
+    },
+    "expected_race": {
+      "aqualis": 1095.5380230495032,
+      "elyth": 1085.2048810905846,
+      "humans": 1078.8059989266271,
+      "kryon": 1117.6921376527753,
+      "nexari": 1084.2737409087704,
+      "varkhan": 1086.4852183717394
+    },
+    "installation_count": {
+      "0": 3460,
+      "1": 1369,
+      "2": 996,
+      "3": 798,
+      "4": 523,
+      "5": 854
+    },
+    "installation_type": {
+      "market": 2920,
+      "mission": 2186,
+      "shipyard": 1802,
+      "supply": 2748,
+      "workshop": 2461
+    },
+    "market_counts": {
+      "1": 348,
+      "2": 361,
+      "3": 346,
+      "4": 374,
+      "5": 389,
+      "6": 358,
+      "7": 376,
+      "8": 368
+    },
+    "market_rarity": {
+      "common": 5967,
+      "exceptional": 281,
+      "rare": 2013,
+      "uncommon": 3968,
+      "very_rare": 1044
+    },
+    "market_stock": {
+      "catalogues": 2920,
+      "coefficient_rows": 73000,
+      "products": 13273,
+      "total": 20986941
+    },
+    "mission": {
+      "centres": 2186,
+      "informants": 1067
+    },
+    "moon_direction": {
+      "opposite": 6197,
+      "same": 54101
+    },
+    "moon_type": {
+      "desert": 5763,
+      "frozen": 23114,
+      "jungle": 1301,
+      "ocean": 2653,
+      "radioactive": 2655,
+      "rocky": 16223,
+      "swamp": 959,
+      "terrestrial": 1824,
+      "toxic": 2845,
+      "volcanic": 2961
+    },
+    "moons_giant": {
+      "0": 1552,
+      "1": 2091,
+      "2": 2131,
+      "3": 2140,
+      "4": 1586,
+      "5": 1120
+    },
+    "moons_solid": {
+      "0": 11124,
+      "1": 7064,
+      "2": 4152,
+      "3": 2717,
+      "4": 1968,
+      "5": 838
+    },
+    "npc_personality": {
+      "0": 2229,
+      "1": 2134,
+      "2": 2232,
+      "3": 2182,
+      "4": 2195,
+      "5": 2212
+    },
+    "npc_race": {
+      "aqualis": 2320,
+      "elyth": 2120,
+      "humans": 2089,
+      "kryon": 2168,
+      "nexari": 2289,
+      "varkhan": 2198
+    },
+    "nul_exclusives": {
+      "either": 455,
+      "nihilium": 411,
+      "umbracite": 121
+    },
+    "planet_count": {
+      "0": 256,
+      "1": 402,
+      "10": 163,
+      "2": 632,
+      "3": 970,
+      "4": 1273,
+      "5": 1457,
+      "6": 1179,
+      "7": 804,
+      "8": 578,
+      "9": 286
+    },
+    "planet_type": {
+      "desert": 3755,
+      "frozen": 7317,
+      "gas_giant": 5723,
+      "ice_giant": 4897,
+      "jungle": 894,
+      "ocean": 1716,
+      "radioactive": 1750,
+      "rocky": 6925,
+      "swamp": 683,
+      "terrestrial": 1172,
+      "toxic": 1855,
+      "volcanic": 1796
+    },
+    "profiles": {
+      "0": 212,
+      "1": 303,
+      "2": 415,
+      "3": 1195,
+      "4": 1434,
+      "5": 4332,
+      "6": 109
+    },
+    "race": {
+      "None": 725,
+      "aqualis": 1101,
+      "elyth": 1042,
+      "humans": 1081,
+      "kryon": 1110,
+      "nexari": 1117,
+      "nul": 727,
+      "varkhan": 1097
+    },
+    "rarity": {
+      "common": 169972,
+      "exceptional": 11620,
+      "rare": 71818,
+      "uncommon": 120706,
+      "very_rare": 38438
+    },
+    "resource": {
+      "aluminium": 20863,
+      "argon": 18230,
+      "asterite": 2606,
+      "cobalt": 12760,
+      "copper": 35881,
+      "etherion": 5737,
+      "gold": 6414,
+      "helium": 13623,
+      "hydrogen": 22207,
+      "iridium": 8102,
+      "iron": 39509,
+      "krysalite": 2505,
+      "lithium": 14942,
+      "methane": 26418,
+      "neon": 9021,
+      "nickel": 30392,
+      "nihilium": 634,
+      "nitrogen": 33071,
+      "oxygen": 15479,
+      "platinum": 6926,
+      "silicon": 39304,
+      "silver": 12263,
+      "titanium": 27554,
+      "umbracite": 138,
+      "xenon": 7975
+    },
+    "resource_kind": {
+      "gas": 152395,
+      "mineral": 260159
+    },
+    "shipyard_counts": {
+      "1": 274,
+      "2": 319,
+      "3": 311,
+      "4": 295,
+      "5": 282,
+      "6": 321
+    },
+    "shipyard_local": {
+      "local": 3797,
+      "models": 5457
+    },
+    "shipyard_stock": {
+      "catalogues": 1802,
+      "coefficient_rows": 64872,
+      "products": 6361,
+      "total": 12686
+    },
+    "star_count": {
+      "1": 6040,
+      "2": 1567,
+      "3": 393
+    },
+    "star_type": {
+      "A": 494,
+      "B": 316,
+      "F": 811,
+      "G": 1705,
+      "K": 2322,
+      "M": 3871,
+      "O": 109,
+      "black_hole": 104,
+      "neutron": 109,
+      "red_giant": 311,
+      "white_dwarf": 201
+    },
+    "supply_counts": {
+      "2": 2748
+    },
+    "supply_stock": {
+      "catalogues": 2748,
+      "coefficient_rows": 5496,
+      "products": 5496,
+      "total": 51111939
+    },
+    "system_type_nul": {
+      "bodies": 9377,
+      "deposits": 39105,
+      "eligible": 0,
+      "expected_eligible": 0,
+      "expected_with_installations": 0,
+      "installations": 0,
+      "solid": 8355,
+      "systems": 727,
+      "with_installations": 0,
+      "with_resources": 709
+    },
+    "system_type_ordinary": {
+      "bodies": 80712,
+      "deposits": 337454,
+      "eligible": 7098,
+      "expected_eligible": 7205.700000000003,
+      "expected_with_installations": 4061.744059994903,
+      "installations": 10544,
+      "solid": 72057,
+      "systems": 6548,
+      "with_installations": 4036,
+      "with_resources": 6331
+    },
+    "system_type_sanctuary": {
+      "bodies": 8692,
+      "deposits": 35995,
+      "eligible": 1120,
+      "expected_eligible": 1162.35,
+      "expected_with_installations": 533.5878358882845,
+      "installations": 1573,
+      "solid": 7749,
+      "systems": 725,
+      "with_installations": 504,
+      "with_resources": 700
+    },
+    "systems_resource": {
+      "aluminium": 6874,
+      "argon": 6677,
+      "asterite": 2132,
+      "cobalt": 5920,
+      "copper": 7442,
+      "etherion": 3856,
+      "gold": 4201,
+      "helium": 6008,
+      "hydrogen": 6878,
+      "iridium": 4803,
+      "iron": 7504,
+      "krysalite": 2107,
+      "lithium": 6217,
+      "methane": 7104,
+      "neon": 5091,
+      "nickel": 7273,
+      "nihilium": 411,
+      "nitrogen": 7402,
+      "oxygen": 6380,
+      "platinum": 4392,
+      "silicon": 7512,
+      "silver": 5900,
+      "titanium": 7235,
+      "umbracite": 121,
+      "xenon": 4747
+    },
+    "totals": {
+      "atmospheres": 62226,
+      "bodies": 98781,
+      "capacity": 2356398561,
+      "deposits": 412554,
+      "empty_systems": 256,
+      "installations": 12117,
+      "moons": 60298,
+      "no_installations": 3460,
+      "npc": 13184,
+      "planets": 38483,
+      "scopes": 3839258,
+      "solid": 88161,
+      "stars": 10353,
+      "sterile": 3724,
+      "systems": 8000,
+      "systems_with_resources": 7740
+    },
+    "type": {
+      "nul": 727,
+      "ordinary": 6548,
+      "sanctuary": 725
+    },
+    "workshop_category": {
+      "1": 1229,
+      "2": 615,
+      "3": 358,
+      "4": 208,
+      "5": 51
+    },
+    "workshop_requested": {
+      "1": 6779,
+      "2": 5159,
+      "3": 4208,
+      "4": 3128,
+      "5": 924
+    }
+  },
+  "examples": {
+    "nul": {
+      "bodies": 39,
+      "coordinates": [
+        167,
+        -343
+      ],
+      "scopes": 1247
+    },
+    "ordinary": {
+      "bodies": 39,
+      "coordinates": [
+        -80,
+        97
+      ],
+      "scopes": 1503
+    },
+    "sanctuary": {
+      "bodies": 37,
+      "coordinates": [
+        849,
+        -125
+      ],
+      "scopes": 1415
+    }
+  },
+  "protected_neighbor_classifications": {
+    "ordinary": 1652,
+    "sanctuary": 148
+  },
+  "public_test_master": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "sample_per_band": 2000,
+  "scope": "content reference, excludes final workshop component catalogue and NPC names/biographies; not topology simulation or production certification"
+}

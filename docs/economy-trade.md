@@ -192,3 +192,7 @@ Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones ef
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [T05.6D](technical/universe-generation/06d-abundance-distribution.md) fija sorteos comerciales; [E](technical/universe-generation/06e-homeworlds.md) fija catálogos natales, coeficientes y cantidades. 13000 unidades base por mercado, 6 modelos propios ×3; no se modifican precios efectivos ni modificadores. Equilibrio/recuperación pendientes.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+[T05.7](technical/universe-generation/07-materialization.md): premio global uniforme reproducible, misma transacción de llegada/exploración, correlación única; [T05.8](technical/universe-generation/08-validation.md) conserva coeficientes/recursos natales y analiza rentabilidad, asistencia/reconciliación y suministro emergencia. No garantizar recuperación universal ni cambiar tarifas.

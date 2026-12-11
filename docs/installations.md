@@ -139,3 +139,7 @@ Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [Natales](technical/universe-generation/06e-homeworlds.md): seis servicios en cada origen y dos adicionales (abastecimiento lunar y taller II), 48 instalaciones, un bazar compartido con seis accesos. Mantener prohibición de bases privadas en natales. Recuperación cuantitativa pendiente.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+[T05.8](technical/universe-generation/08-validation.md): 2748 centros de abastecimiento en muestra de 7273 sistemas no Nul; no garantiza ruta real. Déficits mínimos de suministro de emergencia calculados por servidor, no selección libre; T06 precisa elegibilidad, repetibilidad y retorno. No modificar reservas/servicios ni prohibición de bases en natales.

@@ -281,3 +281,7 @@ Pruebas matemáticas del paquete en [validación](universe-generation/checkpoint
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 Conservar 119 IDs previos. RES-01: abundancias 10/20/40/20/10, esperanza previa a floor 1,025; esterilidad por categoría 1–5%. ECO/INS: stock floor(referencia×multiplicador uniforme 0,5000–2,0000), coeficientes cuatro decimales; catálogos manuales natales. UNI-07/08: períodos y entrada de los seis sistemas recalculados. [D](universe-generation/06d-abundance-distribution.md) · [E](universe-generation/06e-homeworlds.md). No nuevos IDs.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+UNI/NAV: [topología](universe-generation/validation/topology/README.md) y [RNG/precisión](universe-generation/validation/rng/README.md) fijan reconstrucción, cuantización y pesos. ECO-13: sorteo entero uniforme inclusivo por ámbito, fecha efectiva/ID, correlación única; NAV-10 ciclo efectivo UTC; ECO-15 déficit mínimo y cap500, garantía pendiente. [T05.7](universe-generation/07-materialization.md) · [T05.8](universe-generation/08-validation.md). Conservar 119 IDs; no convertir hipótesis de cantidad/consumo en parámetros definitivos.

@@ -179,3 +179,7 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [Natales](technical/universe-generation/06e-homeworlds.md): posiciones de entrada y radios/períodos explícitos, época común. Validar viabilidad de distancias, duración, combustible y recuperación con nave inicial en T05.8; no afirmar demostrada.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+[T05.7](technical/universe-generation/07-materialization.md): viaje no materializa hasta llegada final, autoría efectiva por fecha/ID, ciclos y reintentos. [T05.8](technical/universe-generation/08-validation.md): objetivos de autonomía natal ida/vuelta y conexión30 al ida/vuelta; verificar retorno desde entrada, no fijar depósitos/consumo. Condiciones rescate ordinario y recuperación pendientes T06.

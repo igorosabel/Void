@@ -78,3 +78,7 @@ AtmosphereGenerator, BodyResourceGenerator, ResourceCompatibilityResolver, Resou
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 Complementos [D](06d-abundance-distribution.md) y [E](06e-homeworlds.md) resuelven los parámetros de abundancia, esterilidad, sorteos comerciales y contenido natal pendientes. 48 NPC en total, 36 exclusivos +12 adicionales manuales. Validación estática sin simulación.
+
+## Precisión técnica T05.7–8 (v0.16.0)
+
+[T05.7](07-materialization.md) y [T05.8](08-validation.md) consolidan materialización, simulación y equilibrio. Máximo cinco instalaciones procedurales por sistema, selección sin duplicados de tipo, cuerpos sólidos sorteados antes del límite según referencia aprobada. Catálogo definitivo de componentes y nombres/biografías NPC pendientes; fixtures sintéticas no son catálogo. Mantener natales explícitos.

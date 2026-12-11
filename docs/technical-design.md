@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.15.0 · 11 de diciembre de 2026  
-**Estado:** T01–T04 aprobados (4/15 bloques, 26,7 %); T03 cerrado (12/12; 208 tablas); T04 cerrado (7/7); T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente T05.7 — Materialización, persistencia e integración. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0.  
+**Versión técnica:** 0.16.0 · 11 de diciembre de 2026  
+**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de acciones, tiempo y concurrencia. T05.7 y T05.8A–E consolidadas; referencias reproducibles, no certificación del motor. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -89,6 +89,10 @@ Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 vigentes tras T05.2, véa
 
 T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente T05.7 — Materialización, persistencia e integración. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 6 sistemas natales, 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC. [Abundancias](technical/universe-generation/06d-abundance-distribution.md) · [Natales](technical/universe-generation/06e-homeworlds.md). Datos declarativos validados; no pruebas del motor, DDL ni certificación de equilibrio.
 
+## 5 septies. Checkpoint T05.7–8
+
+T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de acciones, tiempo y concurrencia. T05.7 y T05.8A–E consolidadas; referencias reproducibles, no certificación del motor. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 153 nodos y conexiones comprometidas; seis sistemas natales materializados, 147 posiciones reservadas; 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC. Pendientes trasladados: catálogo final, serialización canónica y ámbitos RNG restantes, búsqueda topológica opcional de producción, orden causal/locks/fencing/reset, cuantificación de recuperación y equipamiento, validación de equilibrio, PHP objetivo y MariaDB, visual T09, seguridad y pruebas. Bloque16 funcional parcial conservado. No implementación hasta T15.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -97,8 +101,8 @@ T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente 
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
 | T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 208 tablas vigentes tras T05.2 |
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
-| T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | En curso: T05.1–T05.5, T05.6 arquitectura y A–E aprobadas; T05.7 siguiente; lagunas v0.13.0 pendientes |
-| T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
+| T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
+| T06 | Motor de acciones, tiempo y concurrencia | Siguiente |
 | T07 | Comunicación en tiempo real | Pendiente |
 | T08 | Arquitectura del frontend | Pendiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
@@ -113,7 +117,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T05.7 — Materialización, persistencia e integración. Consultar [checkpoint T05](technical/universe-generation.md), GDD, universo, cuerpos celestes, diccionario y reglas UNI/NAV. Conservar T05.1–T05.3 aprobadas y cerrar las lagunas de recuperación antes de implementar. No asumir demostrada la garantía de expansión. Mantener pendientes de contenido y equilibrio. [T04.7 cerrado](technical/openapi-angular-clients.md); 370 endpoints de diseño, sin OpenAPI ejecutable completo. No generar código antes de T15. Pendientes: bloque16 funcional parcial, equilibrio exacto, transiciones de capacidad/casco/escudo/combustible, orden causal/locks, reclamaciones, barrera de modo, recuperación de tareas y estadísticas T06; WS T07, seguridad/retención T11, observabilidad/rendimiento T12/T14 y pruebas T13. Mantener separación inspección/intervención y evidencia protegida.
+T06 — Motor de acciones, tiempo y concurrencia. Consultar [T05 cerrado](technical/universe-generation.md), [materialización](technical/universe-generation/07-materialization.md), [validación](technical/universe-generation/08-validation.md), GDD, contratos T04 y reglas UNI/NAV/RES/ECO/COM. Pendientes trasladados: catálogo final, serialización canónica y ámbitos RNG restantes, búsqueda topológica opcional de producción, orden causal/locks/fencing/reset, cuantificación de recuperación y equipamiento, validación de equilibrio, PHP objetivo y MariaDB, visual T09, seguridad y pruebas. Bloque16 funcional parcial conservado. No implementación hasta T15.
 
 ## 8. Historial técnico
 
@@ -134,3 +138,4 @@ T05.7 — Materialización, persistencia e integración. Consultar [checkpoint T
 | 0.13.0 | 2026-12-11 | Reconstrucción parcial del checkpoint T05.1–T05.3. Nomenclatura S#X#Y, seis natales, circuito y corredores, semilla/RNG versionados; nueva tabla universe_expansion_corridors (8 campos). 208 tablas, 2122 columnas, 370 endpoints. Siguiente T05.4. No código ni DDL ejecutado. |
 | 0.14.0 | 2026-12-11 | T05.4–T05.6C aprobadas; contenido físico/orbital, afiliación, recursos, instalaciones, NPC y atmósferas. 208 tablas, 2122 columnas, 370 endpoints; 119 IDs previos conservados. T05.6D siguiente. Lagunas v0.13.0 pendientes. Sin implementación ni DDL. |
 | 0.15.0 | 2026-12-11 | T05.6D–E aprobadas, seis sistemas natales consolidados y validación estática. 208 tablas, 2122 columnas, 370 endpoints; 119 IDs conservados. T05.7 siguiente. Pendientes topología/RNG y balance; no implementación. |
+| 0.16.0 | 2026-12-11 | T05 cerrado como diseño; T05.7 y T05.8A–E consolidadas. Referencias de topología, RNG, simulación y balance reproducidas. T06 siguiente. Sin cambios de esquema ni implementación. |
