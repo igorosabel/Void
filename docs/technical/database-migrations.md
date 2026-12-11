@@ -51,3 +51,7 @@ Crear game_rule_drafts tras admin_accounts, game_rule_versions y universe_genera
 ## Ampliación aprobada v0.11.0
 
 Dos columnas de diseño, sin nuevas tablas: account_sessions.scope VARCHAR(24) NOT NULL (normal inicial, CHECK normal|sanctions_only); player_sanctions.revision BIGINT NOT NULL (inicial1). Comentarios castellano según diccionario. Migración física, defaults definitivos y tests MariaDB/ORM pendientes; no DDL ejecutado. Recuento 207 tablas/2114 columnas.
+
+## Ampliación v0.13.0 (recuperación)
+
+Incorporar universe_expansion_corridors tras universe_nodes; ocho campos y seis filas según [diccionario](data-model/03-universe.md). No generar DDL ni seeds hasta cerrar restricciones y geometría exacta de [T05](universe-generation.md). 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Mantener convenciones SQL y pruebas de migración.

@@ -310,6 +310,23 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 - UNIQUE(player_id,body_id); FK players/celestial_bodies/operations. Solo al completar o inicialización natal. Cancelación no concede conocimiento ni premio.
 
+### `universe_expansion_corridors`
+
+**Comentario SQL de tabla (redacción documental reconstruida):** Corredores de expansión protegidos y su frontera persistente.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL (redacción propuesta) |
+|---|---|---|---|
+| `id` | INT UNSIGNED | PK | Identificador del corredor |
+| `code` | VARCHAR(32) | — | Código estable del corredor |
+| `home_node_id` | BIGINT | — | Nodo natal de origen |
+| `direction` | VARCHAR(8) | — | Dirección cardinal hacia el exterior |
+| `frontier_node_id` | BIGINT | — | Nodo de frontera actual |
+| `revision` | BIGINT | — | Revisión del corredor |
+| `created_at` | DATETIME(3) | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3) | — | Fecha UTC de modificación |
+
+Ocho campos recuperados. Aplican las convenciones NOT NULL, PK, timestamps y comentarios del índice T03. Los textos de comentarios son una redacción nueva, no el original recuperado. Las FK candidatas de ambos identificadores de nodo a `universe_nodes.id`, unicidad de `code`, límites y restricciones físicas exactas deberán contrastarse antes del DDL: no se presentan como acuerdos recuperados. Seis filas: `sol_outward` (south), `axiom_outward` (south), `kharos_outward` (east), `thalassa_outward` (north), `aetheris_outward` (north), `litharis_outward` (west). Véase [T05.2](../universe-generation.md#t052--circuito-natal-y-corredores-protegidos).
+
 ## Reglas y decisiones del dominio
 
 ### Red y generación
@@ -322,7 +339,7 @@ Objetos centrales: 1/2/3 con 75/20/5 %. Pesos: O 1, B 3, A 5, F 8, G 16, K 22, M
 
 ### Nombres y órbitas
 
-Nombre automático `S-132#-87` (reservar patrón); cuerpos `S-132#-87 I`, `II`, `II-a`…; nombres sistema únicos globales, cuerpos únicos en sistema; máximo 100, NFC, sin distinguir caso, con acentos. Renombrado gratuito solo descubridor del sistema (incluidos cuerpos), admin justificado y auditado; nombres natales protegidos; no renombrado en cascada. Actualizar denominación vigente de objetos suficientemente conocidos sin revelar nuevos datos.
+Nombre automático `S#132#-87` (reservar patrón); cuerpos `S#132#-87 I`, `II`, `II-a`…; nombres sistema únicos globales, cuerpos únicos en sistema; máximo 100, NFC, sin distinguir caso, con acentos. Renombrado gratuito solo descubridor del sistema (incluidos cuerpos), admin justificado y auditado; nombres natales protegidos; no renombrado en cascada. Actualizar denominación vigente de objetos suficientemente conocidos sin revelar nuevos datos.
 
 Órbitas circulares 2D: theta(t)=fase+sentido×2π×(t−época)/período; x=r cos(theta), y=r sin(theta). Luna suma coordenadas del padre. Calcular bajo demanda, no persistir posición actual. Cambiar período consolida fase actual y nueva época para evitar saltos; viajes iniciados no varían. Apariencia SVG reconstruida en cliente con semilla, versión, parámetros persistentes, no guardar SVG completos; renombrar no altera apariencia. T09 define JSON gráfico.
 
@@ -334,4 +351,8 @@ T04.5.2: escáner gratuito instantáneo desde punto de entrada, planeta o luna, 
 
 ## Inventario de tablas
 
-**14 tablas**: `universe_nodes`, `star_systems`, `system_connections`, `race_homeworlds`, `stellar_types`, `stellar_type_translations`, `stellar_objects`, `celestial_body_types`, `celestial_body_type_translations`, `celestial_bodies`, `body_atmospheric_components`, `player_system_knowledge`, `player_connection_knowledge`, `player_body_explorations`.
+**15 tablas**: `universe_nodes`, `star_systems`, `system_connections`, `race_homeworlds`, `stellar_types`, `stellar_type_translations`, `stellar_objects`, `celestial_body_types`, `celestial_body_type_translations`, `celestial_bodies`, `body_atmospheric_components`, `player_system_knowledge`, `player_connection_knowledge`, `player_body_explorations`, `universe_expansion_corridors`.
+
+## Integración T05.1–T05.3 (v0.13.0, recuperación)
+
+[Especificación T05](../universe-generation.md) sustituye los pendientes de coordenadas natales y fija regiones de 32×32, restricciones cuadradas y la nomenclatura S#X#Y. Seis corredores protegidos, 153 nodos/153 conexiones iniciales, versión asignada al reservar. La geometría concreta del circuito, algoritmo completo y restricciones físicas quedan pendientes de recuperación. No DDL ejecutado.

@@ -17,7 +17,7 @@
 | player_combat_statistics / combats | códigos pvp/nul | PvE es denominación visible, no código alternativo. |
 | player_ships | sin nueva columna | Usar shield_reference_value/at, shield_regeneration_at y estado de participante durante combate; sincronizar en transacción. Regeneración según COM. |
 
-Ubicación compartida: nombre público y código original derivado de coordenadas S-{X}#{Y}; no nueva columna ni cambio de visibilidad cartográfica. Véase SOC-08 y social.md.
+Ubicación compartida: nombre público y código original derivado de coordenadas S#{X}#{Y}; no nueva columna ni cambio de visibilidad cartográfica. Véase SOC-08 y social.md.
 
 ## 2. Relaciones interdominio completadas en partes 11–12
 
@@ -134,3 +134,7 @@ PK/timestamps/comentarios en 13 campos del borrador, status cerrado draft/publis
 ## Checkpoint v0.11.0
 
 account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida no autoriza WS/juego ni eleva automáticamente. player_sanctions.revision BIGINT NOT NULL inicial1, levantar/cumplir bajo bloqueo; vigencia temporal derivada. Resolución+sanción/aviso atómicos, evidencia auditada antes de acceso. Corrección con referencias y efectos únicos, no compensación doble entre claves, reservas legítimas intactas. Métricas coherentes con cobertura/versiones, no dato faltante=0. Barrera de modo, invalidación conexiones, cancelación trade, reclamaciones y reintentos de tareas por ciclo requieren protocolo T06/T07; no asumir nuevas columnas hasta diseñarlo. 207 tablas/2114 columnas, 119 reglas. Pruebas físicas pendientes.
+
+## Checkpoint v0.13.0 (recuperación)
+
+208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. [universe_expansion_corridors](data-model/03-universe.md): ocho campos, seis filas, identificadores de origen/frontera y revisión. Invariante grado_comprometido + grado_protegido <= 3; reservas cuentan en el grado y separación. Serializar cambios topológicos; FK/UNIQUE y bloqueo físico exactos pendientes de contraste y validación. Véase [T05](universe-generation.md).

@@ -506,3 +506,7 @@ Las entradas siguientes documentan el estado de cada versión en su fecha, no la
 ## Precisiones posteriores del diseño técnico (T04.5 completo)
 
 Sin cambiar la versión funcional ni declarar recuperado el bloque16 parcial: [catálogo de la API de juego](technical/game-api.md), 207 endpoints aprobados, TDD v0.9.0. [NPC/misiones](technical/game-api/07-npcs-missions.md), [progresión](technical/game-api/08-progression.md) y [social](technical/game-api/09-social-communications.md) consolidan las precisiones aprobadas en esos apartados. Las decisiones más recientes completan las anteriores; no sustituir reglas de juego ni semillas por ejemplos técnicos. Siguiente T04.6.
+
+## Referencia técnica TDD v0.13.0 — 11/12/2026
+
+Se adopta la nomenclatura S#X#Y (ejemplo S#-32#14) y se remite a [T05](technical/universe-generation.md) para coordenadas natales y topología. Checkpoint técnico recuperado parcialmente. No se modifica la versión funcional ni se consideran resueltos los pendientes funcionales previos.

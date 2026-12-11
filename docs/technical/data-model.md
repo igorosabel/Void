@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.12.0 · 11 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12, 100 %); 207 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T05 — Motor del universo y generación procedural (T04 completo).  
+**Versión técnica:** TDD 0.13.0 (reconstrucción parcial) · 11 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
+**Siguiente:** T05.4 — Estrellas, planetas, lunas y órbitas (T05.1–T05.3 aprobadas; consolidación parcial).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -13,7 +13,7 @@
 |---|---|---:|---|
 | 1 | Fundamentos y convenciones (este documento) | 0 | Aprobada |
 | 2 | [Cuentas, personajes y civilizaciones](data-model/02-identity.md) | 14 | Aprobada |
-| 3 | [Universo y exploración](data-model/03-universe.md) | 14 | Aprobada |
+| 3 | [Universo y exploración](data-model/03-universe.md) | 15 | Aprobada; una ampliación T05.2 |
 | 4 | [Naves y equipamiento](data-model/04-ships.md) | 24 | Aprobada |
 | 5 | [Recursos e inventarios](data-model/05-inventory.md) | 20 | Aprobada |
 | 6 | [Economía y comercio](data-model/06-economy.md) | 17 | Aprobada |
@@ -23,7 +23,7 @@
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
 | 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
 | 12 | [Administración e integración final](data-model/12-administration.md) | 20 | Aprobada |
-| **Total definido** | | **207** | **12/12** |
+| **Total definido** | | **208** | **12/12** |
 
 Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
@@ -129,7 +129,7 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | Parte | Tablas | Columnas documentadas |
 |---|---:|---:|
 | 2 | 14 | 129 |
-| 3 | 14 | 144 |
+| 3 | 15 | 152 |
 | 4 | 24 | 184 |
 | 5 | 20 | 175 |
 | 6 | 17 | 167 |
@@ -139,7 +139,7 @@ Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho 
 | 10 | 37 | 410 |
 | 11 | 13 | 134 |
 | 12 | 20 | 240 |
-| **Total** | **207** | **2114** |
+| **Total** | **208** | **2122** |
 
 Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de tabla y columna, nombres únicos. 119 reglas identificadas en el catálogo, no tests ejecutados.
 
@@ -162,3 +162,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## 13. Checkpoint T04.6.5–8 (v0.11.0)
 
 162 admin +208 juego =370 endpoints; 207 tablas y 2114 columnas. + account_sessions.scope VARCHAR(24) NOT NULL (normal|sanctions_only), player_sanctions.revision BIGINT NOT NULL inicial1; +ADM-09–12 (119 IDs). Sin nuevas tablas. Revisión de vigencia/compensación/progreso; ver [API administrativa](admin-api.md). No dar por resueltas las necesidades de barrera de modo, reclamaciones, deduplicación, cortes estadísticos e instrumentación: T06/T07/T12/T14 pueden requerir cambios explícitos. No DDL ejecutado.
+
+## 14. Checkpoint T05.1–T05.3 (v0.13.0, recuperación)
+
+208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Una nueva tabla de ocho campos: [universe_expansion_corridors](data-model/03-universe.md). No se añaden columnas de región a universe_nodes. Consultar [T05](universe-generation.md); restricciones físicas exactas pendientes de contraste. No DDL ejecutado.

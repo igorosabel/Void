@@ -75,7 +75,7 @@ Por cada conexión adicional: 85 % de destino nuevo y 15 % de destino existente.
 
 **Confirmado:**
 
-- Los nuevos sistemas reciben automáticamente un nombre a partir de sus coordenadas, con el patrón `S-{X}#{Y}`. Ejemplo: `S-132#-87` para X=132, Y=-87. No se usará IA para generar nombres. Los sistemas natales conservan sus nombres propios.
+- Los nuevos sistemas reciben automáticamente un nombre a partir de sus coordenadas, con el patrón `S#{X}#{Y}`. Ejemplo: `S#132#-87` para X=132, Y=-87. No se usará IA para generar nombres. Los sistemas natales conservan sus nombres propios.
 - Los nombres de los sistemas son únicos en todo el universo.
 - El primer descubridor se registra permanentemente, recibe una recompensa en créditos de cuantía variable y puede cambiar el nombre del sistema en cualquier momento, respetando la unicidad.
 - El descubrimiento no otorga propiedad territorial, derechos exclusivos sobre recursos ni cambio de pertenencia racial. Las mismas reglas de nombre inicial, autoría, recompensa variable y renombrado se aplican a sistemas ordinarios, santuarios y Nul descubiertos proceduralmente.
@@ -136,3 +136,7 @@ La presencia de jugadores conectados se muestra solo en la ubicación real actua
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta mapa 2D personal a escala espacial uniforme, tres estados (señal, cartografiado, visitado), color de afiliación conocida, seguridad separada, buscador/filtros/listado, escáner y rutas guardadas manuales. No radar ni fronteras rígidas dibujadas; no ampliar conocimiento por UI.
+
+## Precisión técnica T05.1–T05.3 (11/12/2026)
+
+La nomenclatura vigente es S#X#Y (ejemplo S#-32#14). Las coordenadas natales, circuito reservado, corredores, regiones y RNG se concretan en [T05](technical/universe-generation.md), checkpoint reconstruido parcialmente. No altera los pesos nominales funcionales ni la visibilidad de reservas. Pendiente completar el algoritmo exacto antes de implementar.
