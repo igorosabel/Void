@@ -455,3 +455,7 @@ Viaje interno: recalcular al iniciar, respetar máximos explícitos de combustib
 ## Integración T04.6.6–8
 
 Reintento administrativo solo requires_review, un intento explícito con reclamación exclusiva, preservar contrato/sorteos/efectos confirmados e historial; no reset de contador. failed no agotamiento automático; precisión causal y recuperación T06. Cancelación administrativa ordinaria misma elegibilidad temporal que jugador, sin presencia; aborto técnico solo estrategia segura. Modo readonly/maintenance impide nuevas contrataciones, contratos vigentes conservados, resolver bajo orden causal al recuperar; barrera y limpieza T06/T07. [Operaciones](../admin-api/06-operations-incidents-corrections.md) · [Sistema](../admin-api/08-maintenance-system-audit.md).
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06](../action-engine.md) es la especificación vigente de las precisiones técnicas. Seis estados sin nuevos campos; invariantes de claim/next_run_at/ocupación en [T06.2](../action-engine/02-operation-lifecycle.md). retry_count por paso actual (cinco adicionales), historial completo y catálogo de outcomes, lease30s/renovación10s, replay HTTP siete días en [T06.5](../action-engine/05-claims-idempotency.md). next_run_at es disponibilidad técnica, no sustituye fecha efectiva tras backoff; derivación exacta multipaso y recuperación de intentos pendientes. Barrera destino/cuerpo y orden efectivo en [T06.4](../action-engine/04-transactions-causality.md). Sin cambios físicos; comentarios y restricciones detalladas a validar antes de DDL.

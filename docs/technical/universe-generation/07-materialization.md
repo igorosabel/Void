@@ -35,3 +35,7 @@ Ciclo diario UTC: fecha(t−3h) a partir de llegada efectiva; nuevo sistema comi
 `UniverseGenerator` planifica; `StellarSystemGenerator` genera contenido; `SystemContentValidator` valida; `UniverseTopologyService` y `SystemMaterializationService` persisten; `ExplorationService`, `DiscoveryService`, `NavigationService`, `WalletService`, `KnownUniverseQuery`, `InterstellarTravelResolver` coordinan reglas y proyecciones. Mantener servicios y modelos OFW organizables en subcarpetas; dominio puro separado de persistencia, tarea administrativa, convenciones/autoload según T04. No imponer nuevas rutas, tablas, columnas ni endpoints. No implementar antes de T15.
 
 Pruebas futuras: doble inicialización, escaneo simultáneo/repetido, llegada simultánea e inversión de orden, fallo antes/después de commit, cambio versión durante viaje, desconexión, salto múltiple por Nul, primera exploración simultánea, reset concurrente, privacidad. Ejecutar integración sobre MariaDB real, no solo mocks.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.4](../action-engine/04-transactions-causality.md): contratación de llegada toma lock del nodo destino antes de fijar inicio, resolución toma mismo lock y comprueba anteriores no terminales por scheduled_end_at/operation_id incluso si en revisión o backoff. Análogo para cuerpos. No resolver otro jugador recursivamente bajo locks actuales; reconciliar y revalidar. GET_LOCK topológico sólo para modificar red, no materializar nodo reservado. Contrato técnico aprobado, no prueba MariaDB. Referencias de validación T05 inmutables.

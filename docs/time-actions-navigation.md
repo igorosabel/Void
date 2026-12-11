@@ -183,3 +183,7 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Precisión técnica T05.7–8 (v0.16.0)
 
 [T05.7](technical/universe-generation/07-materialization.md): viaje no materializa hasta llegada final, autoría efectiva por fecha/ID, ciclos y reintentos. [T05.8](technical/universe-generation/08-validation.md): objetivos de autonomía natal ida/vuelta y conexión30 al ida/vuelta; verificar retorno desde entrada, no fijar depósitos/consumo. Condiciones rescate ordinario y recuperación pendientes T06.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.1](technical/action-engine/01-clock.md): DATETIME(3), UTC ms, ceil de duración y mínimo técnico 1000ms para acciones temporales, no instantáneas; al vencimiento se pierde cancelabilidad. [T06.2](technical/action-engine/02-operation-lifecycle.md): seis estados, ocupación, offline, cancelación sin resultado parcial, revisión conserva compromisos y rescate por derrota atómico. Rescate ordinario pendiente. [T06.4](technical/action-engine/04-transactions-causality.md): finalización ordinaria prevalece sobre ataque simultáneo, autoría efectiva por fecha/ID, barrera de admisión y resolución; reglas específicas combate/reset pendientes. No alterar prestaciones de equipamiento.

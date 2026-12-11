@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.16.0 · 11 de diciembre de 2026  
-**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de acciones, tiempo y concurrencia. T05.7 y T05.8A–E consolidadas; referencias reproducibles, no certificación del motor. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.17.0 · 11 de diciembre de 2026  
+**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); siguiente T06.6 — Reservas de recursos, inventario y créditos. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -93,6 +93,10 @@ T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente 
 
 T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de acciones, tiempo y concurrencia. T05.7 y T05.8A–E consolidadas; referencias reproducibles, no certificación del motor. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 153 nodos y conexiones comprometidas; seis sistemas natales materializados, 147 posiciones reservadas; 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC. Pendientes trasladados: catálogo final, serialización canónica y ámbitos RNG restantes, búsqueda topológica opcional de producción, orden causal/locks/fencing/reset, cuantificación de recuperación y equipamiento, validación de equilibrio, PHP objetivo y MariaDB, visual T09, seguridad y pruebas. Bloque16 funcional parcial conservado. No implementación hasta T15.
 
+## 5 octies. Checkpoint T06.1–5
+
+T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); siguiente T06.6 — Reservas de recursos, inventario y créditos. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema, API ni fórmulas identificadas; sin implementación. Reloj UTC y precisión ms, seis estados de operación, worker adaptativo y reparto 6/3/1, READ COMMITTED, jerarquía de bloqueos y barreras causales, lease 30s y cinco reintentos por paso, idempotencia HTTP de siete días y unicidad de negocio. Valores configurables, no pruebas de concurrencia ejecutadas. [T06](technical/action-engine.md). Pendientes: T06.6 reservas y recuperación; T06.7 combate, Nul y fechas efectivas multipaso; T06.8 reset/vencimientos; T06.9 mantenimiento/recuperación; T06.10 validación, registro exhaustivo de locks/dependencias/correlaciones, contrato RNG de acontecimientos; T07/T11/T12/T13/T14 integración, seguridad, rendimiento y pruebas. Se mantienen pendientes T05 y consolidación funcional v0.33.0 parcial. No implementación hasta T15.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -102,7 +106,7 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de accio
 | T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 208 tablas vigentes tras T05.2 |
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
-| T06 | Motor de acciones, tiempo y concurrencia | Siguiente |
+| T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | En curso: T06.1–5 aprobados (5/10); siguiente T06.6 |
 | T07 | Comunicación en tiempo real | Pendiente |
 | T08 | Arquitectura del frontend | Pendiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
@@ -117,7 +121,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T06 — Motor de acciones, tiempo y concurrencia. Consultar [T05 cerrado](technical/universe-generation.md), [materialización](technical/universe-generation/07-materialization.md), [validación](technical/universe-generation/08-validation.md), GDD, contratos T04 y reglas UNI/NAV/RES/ECO/COM. Pendientes trasladados: catálogo final, serialización canónica y ámbitos RNG restantes, búsqueda topológica opcional de producción, orden causal/locks/fencing/reset, cuantificación de recuperación y equipamiento, validación de equilibrio, PHP objetivo y MariaDB, visual T09, seguridad y pruebas. Bloque16 funcional parcial conservado. No implementación hasta T15.
+T06.6 — Reservas de recursos, inventario y créditos. Consultar [T06.1–5](technical/action-engine.md), contratos T03/T04, recursos, inventario, economía y navegación. Pendientes: T06.6 reservas y recuperación; T06.7 combate, Nul y fechas efectivas multipaso; T06.8 reset/vencimientos; T06.9 mantenimiento/recuperación; T06.10 validación, registro exhaustivo de locks/dependencias/correlaciones, contrato RNG de acontecimientos; T07/T11/T12/T13/T14 integración, seguridad, rendimiento y pruebas. Se mantienen pendientes T05 y consolidación funcional v0.33.0 parcial. No implementación hasta T15.
 
 ## 8. Historial técnico
 
@@ -139,3 +143,4 @@ T06 — Motor de acciones, tiempo y concurrencia. Consultar [T05 cerrado](techni
 | 0.14.0 | 2026-12-11 | T05.4–T05.6C aprobadas; contenido físico/orbital, afiliación, recursos, instalaciones, NPC y atmósferas. 208 tablas, 2122 columnas, 370 endpoints; 119 IDs previos conservados. T05.6D siguiente. Lagunas v0.13.0 pendientes. Sin implementación ni DDL. |
 | 0.15.0 | 2026-12-11 | T05.6D–E aprobadas, seis sistemas natales consolidados y validación estática. 208 tablas, 2122 columnas, 370 endpoints; 119 IDs conservados. T05.7 siguiente. Pendientes topología/RNG y balance; no implementación. |
 | 0.16.0 | 2026-12-11 | T05 cerrado como diseño; T05.7 y T05.8A–E consolidadas. Referencias de topología, RNG, simulación y balance reproducidas. T06 siguiente. Sin cambios de esquema ni implementación. |
+| 0.17.0 | 2026-12-11 | T06.1–5 aprobados y consolidados; reloj, ciclo de vida, worker, transacciones/causalidad y reclamaciones/idempotencia. Siguiente T06.6. Sin cambios de esquema ni implementación. |

@@ -59,3 +59,7 @@ Excepciones candidatas BusinessRuleException, ValidationException, Authorization
 ## Pruebas y pendientes
 
 Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollback conjunto y mismo PDO, colaboradores sin commit independiente, fallo último paso de compra, dos incrementos concurrentes, servicios reutilizados sin contaminación, reloj simulado, RNG determinista, cantidad reservada invariable, petición repetida sin duplicado, REST+worker carrera con una resolución, rollback sin Outbox. Pruebas reales MariaDB y WS donde proceda; no ejecutadas durante diseño. 206 tablas existentes suficientes para propuesta, no nuevas tablas. No código ni commits. S08/S09 y detalle mapeo plural se consolidan en ofw-suggestions.md.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.1–5](action-engine.md) consolida ClockInterface, coordinadores, registro de resolutores, separación claim/resolución, WorkItem, polling adaptativo y prioridades. TransactionManager/Context y LockPlan, LockManager y CausalReconciliationService orientativos. READ COMMITTED, mismo PDO ORM/SQL, rollback completo y verificación de COMMIT incierto. Reintentos por paso y reglas HTTP en [T06.5](action-engine/05-claims-idempotency.md). No nuevas dependencias ni código.

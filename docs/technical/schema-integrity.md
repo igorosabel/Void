@@ -138,3 +138,7 @@ account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida 
 ## Checkpoint v0.13.0 (recuperación)
 
 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. [universe_expansion_corridors](data-model/03-universe.md): ocho campos, seis filas, identificadores de origen/frontera y revisión. Invariante grado_comprometido + grado_protegido <= 3; reservas cuentan en el grado y separación. Serializar cambios topológicos; FK/UNIQUE y bloqueo físico exactos pendientes de contraste y validación. Véase [T05](universe-generation.md).
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.4](action-engine/04-transactions-causality.md) fija READ COMMITTED por conexión, lock de entidad padre, jerarquía inicial y LockPlan; exclusión topológica GET_LOCK previa a transacción, barrera global compartida/exclusiva, reintento completo y causalidad por ámbito. [T06.5](action-engine/05-claims-idempotency.md): fencing, identidad HTTP y unicidad permanente complementarias. Registro exhaustivo por tabla, índices EXPLAIN, límites y pruebas concurrentes pendientes; sin cambios de DDL.

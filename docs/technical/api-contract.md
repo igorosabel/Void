@@ -166,3 +166,7 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 ## Cierre T04.7 (v0.12.0)
 
 [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md): contratos separados, fuente de verdad ApiVoid/public/openapi, generación por URL o archivo temporal fijado por commit/hash, no copias JSON en frontends. 1.4.0 preserva errores HTTP originales mediante opción; interpretar errores fuera de generado y exponer Retry-After por CORS cuando proceda. El menor 2xx explícito determina el tipo generado: no combinar representaciones incompatibles sin adaptación. Los 370 endpoints son catálogo aprobado, no OpenAPI ejecutable. T11 seguridad, T07 WS separado, T13 pruebas; T05 siguiente.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.5](action-engine/05-claims-idempotency.md) precisa normalización tipada, UUID v4 por intención, SHA256 de acción/versión API/path/revisión/parámetros (excluir versión activa de reglas), unicidad por actor, replay autorizado antes de precondiciones mutables, efectos y resultado en mismo commit; espera acotada o conflicto temporal si en curso. Siete días desde confirmación; no retry automático de intención caducada incierta. Canonicalización exacta/detección de claves duplicadas y seguridad pendientes de prueba. [T06.1](action-engine/01-clock.md): UTC ms, tiempo efectivo/real, finalizando derivado. [T06.4](action-engine/04-transactions-causality.md): reconciliación REST hasta diez antecedentes y 500ms de presupuesto, no SLA ni cola.

@@ -509,3 +509,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05](../universe-generation.md) amplía snapshot canónico inmutable con perfiles físicos/orbitales, afiliación, recursos, instalaciones/NPC/catálogos y matrices atmosféricas. Mantener históricos necesarios para reproducir nodos reservados. No nuevos campos ni cambios retroactivos.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.3](../action-engine/03-game-worker.md): heartbeat15s/caducidad60s, UUID por instancia; atraso no prueba caída ni lease. [T06.5](../action-engine/05-claims-idempotency.md): identidad de task por código/ciclo, fencing por lote, recuperación por entidad/ciclo sin repetir efectos; protocolos particulares T06.8–9. Reintento administrativo no reinicia presupuesto del paso. [T06.4](../action-engine/04-transactions-causality.md): barrera compartida/exclusiva system_runtime_state ID1; mantenimiento concreto pendiente.

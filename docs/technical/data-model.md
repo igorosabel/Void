@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.16.0 · 11 de diciembre de 2026  
+**Versión técnica:** TDD 0.17.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
-**Siguiente:** T06 — Motor de acciones, tiempo y concurrencia (T05 cerrado como diseño).  
+**Siguiente:** T06.6 — Reservas de recursos, inventario y créditos (T06.1–5 aprobados).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -178,3 +178,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## Precisión técnica T05.7–8 (v0.16.0)
 
 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 153 nodos y conexiones comprometidas; seis sistemas natales materializados, 147 posiciones reservadas; 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC. Sin nuevas tablas/columnas/endpoints/IDs. Índices de destino y operación candidatos para T06/T12, no aprobados como DDL. [Materialización](universe-generation/07-materialization.md).
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema, API ni fórmulas identificadas; sin implementación. [T06](action-engine.md) precisa semántica de operations, attempts, idempotency_requests, scheduled_task_runs y barreras; índices y registro completo de locks candidatos, no DDL aprobado.

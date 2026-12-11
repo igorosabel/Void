@@ -309,3 +309,7 @@ T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión fun
 ## Integración de cierre T03
 
 [Social y comunicaciones](data-model/11-social-communications.md), [administración](data-model/12-administration.md) e [integridad](schema-integrity.md). Presencia por instancia conjunta, agregado y transiciones; Outbox eventos/destinos, consumidor inicialmente integrado en daemon WS vía addEventSource(), PDO síncrono sujeto a medición; notificaciones persistentes separadas de mensajes/eventos. Versionado de reglas y generación, estado singleton, auditoría, correcciones y supervisión. No nuevos procesos permanentes ni dependencias.
+
+## Precisión técnica T06.1–5 (v0.17.0)
+
+[T06.1–5](action-engine.md) precisa un único Game Worker secuencial inicial, polling adaptativo 5000ms desarrollo/1000ms producción provisional, lotes 100 o presupuesto1000ms, reparto 6/3/1, heartbeat15s/60s y recuperación5min. MariaDB común y servicios compartidos; sin Redis, señales ni colas externas. T06.9 mantiene pendiente política exacta de mantenimiento. Parámetros no benchmarks.
