@@ -403,3 +403,7 @@ Saldos/stock no negativos; reservas<=saldo; movimiento para todo cambio, sumas e
 ## Integración T04.6.4 (v0.10.0)
 
 17 tablas, 167 columnas. `bazaar_listings.commission_rate` DECIMAL(9,6) NOT NULL inmutable, porcentaje fijado al publicar lote, inicial2%; `bazaar_sales.commission_rate` copia valor aplicado. Cambiar regla global solo afecta nuevos lotes, no pujas ni ventas de lotes anteriores. ECO-08 usa tasa del lote. Stock/productos conservan ciclo diario; precios nuevos aplican a nuevas cotizaciones/operaciones. Revalidar alta si cambia versión/tasa entre preview y confirmación. Sin DDL ejecutado.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](../action-engine/06-reservations.md): sustitución atómica de reserva de puja, compra con reserva propia, límite bazar 10 y conversiones de plaza, liquidación neta del intercambio e invalidación de aceptaciones. [T06.7C](../action-engine/07c-combat-outcomes.md): pérdidas por saldo disponible tras resolver interrupciones, transferencia PvP, destrucción derrota Nul, emisión victoria floor. No cambiar reglas de admisión de pujas. Colusión pendiente T11.

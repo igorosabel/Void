@@ -162,3 +162,7 @@ Véase [social.md](social.md). Amistad o bloqueo social no alteran las reglas de
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta cabina normal/alerta/combate, monitor táctico común, efectos visuales de eventos servidor, turnos e historial, confirmación PvP, huida y cuatro protocolos, informes y rescate. Sin cambios de reglas, ni sonido en v1 (reservado a v2).
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.7A](technical/action-engine/07a-combat-start.md), [T06.7B](technical/action-engine/07b-combat-turns.md) y [T06.7C](technical/action-engine/07c-combat-outcomes.md) precisan admisión, snapshots, iniciativa, ventana diplomática de 24h por autorizado, daños a seis decimales, precedencias, huidas, presencia Nul, muestreo uniforme, pérdidas y rescate. Conservan reglas y catálogo funcional. [Referencias matemáticas](technical/action-engine/validation/README.md), no prueba de producción.

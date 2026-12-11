@@ -63,3 +63,7 @@ Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollba
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.1–5](action-engine.md) consolida ClockInterface, coordinadores, registro de resolutores, separación claim/resolución, WorkItem, polling adaptativo y prioridades. TransactionManager/Context y LockPlan, LockManager y CausalReconciliationService orientativos. READ COMMITTED, mismo PDO ORM/SQL, rollback completo y verificación de COMMIT incierto. Reintentos por paso y reglas HTTP en [T06.5](action-engine/05-claims-idempotency.md). No nuevas dependencias ni código.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](action-engine/06-reservations.md) define servicios especializados de reservas y coordinación por TransactionContext/LockPlan. [T06.7A–C](action-engine.md) separa CombatEngine puro, admisión, snapshot, protección, reputación, encuentros y query; mismos resolutores REST/worker/admin. Nombres orientativos. Proyecciones privadas, RNG histórico pendiente. No código ni nuevas dependencias.

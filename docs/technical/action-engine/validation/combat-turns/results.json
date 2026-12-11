@@ -1,0 +1,43 @@
+{
+  "status": "ok",
+  "named_checks": 30,
+  "checks": [
+    "rapid_partial_shield",
+    "exact_shield_absorption",
+    "heavy_no_shield",
+    "minimum_hull_damage",
+    "minimum_capped_by_hull",
+    "zero_attack",
+    "half_up_micro",
+    "duration_bounds",
+    "fuel_ceiling",
+    "defeat_no_counterattack",
+    "timeout_40_turns",
+    "initial_auto_flee",
+    "insufficient_fuel_attacks",
+    "cancel_suppresses_auto",
+    "manual_restart_after_cancel",
+    "manual_restart_consumes_once",
+    "mutual_flee",
+    "earlier_flee_interrupts_other",
+    "lethal_impact_precedes_flee",
+    "nonlethal_impact_precedes_flee",
+    "flee_at_limit",
+    "incomplete_flee_at_limit",
+    "cancel_at_completion_rejected",
+    "manual_command_at_turn_after_attack",
+    "nul_never_flees",
+    "auto_shield_threshold_after_impact",
+    "auto_hull_threshold_after_impact",
+    "own_turn_at_flee_completion_skipped",
+    "cancel_at_own_turn_no_extra_attack",
+    "catchup_matches_on_time"
+  ],
+  "damage_grid_cases": 1680,
+  "limitations": [
+    "In-memory reference model, not PHP or MariaDB",
+    "Hypothetical fuel and ship values",
+    "No PvP/Nul economic consequences, presence, leases or database concurrency",
+    "Initiative slot supplied explicitly; production RNG contract pending"
+  ]
+}

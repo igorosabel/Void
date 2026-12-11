@@ -1,7 +1,7 @@
 # T06 — Motor de acciones, tiempo y concurrencia
 
-**Checkpoint:** TDD v0.17.0 · 11 de diciembre de 2026.
-**Estado:** T06.1–5 aprobados y consolidados (5/10); siguiente T06.6. T01–T05 cerrados como diseño (5/15 bloques completos).
+**Checkpoint:** TDD v0.18.0 · 11 de diciembre de 2026.
+**Estado:** T06.1–7 aprobados y consolidados (7/10); siguiente T06.8. T01–T05 cerrados como diseño (5/15 bloques completos).
 **Alcance:** diseño; sin implementación, DDL, migraciones, cambios de catálogo ni pruebas de concurrencia ejecutadas.
 
 [Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [Arquitectura](architecture.md) · [Servicios](backend-services.md) · [Modelo](data-model/07-operations.md) · [API](api-contract.md) · [T05](universe-generation.md)
@@ -13,9 +13,9 @@
 | T06.3 Worker y prioridades | [Aprobado](action-engine/03-game-worker.md) |
 | T06.4 Transacciones y causalidad | [Aprobado](action-engine/04-transactions-causality.md) |
 | T06.5 Reclamaciones, reintentos e idempotencia | [Aprobado](action-engine/05-claims-idempotency.md) |
-| T06.6 Reservas de recursos, inventario y créditos | Siguiente |
-| T06.7 Combate, interrupciones y encuentros Nul | Pendiente |
-| T06.8 Reposiciones, vencimientos y tareas periódicas | Pendiente |
+| T06.6 Reservas de recursos, inventario y créditos | [Aprobado](action-engine/06-reservations.md) |
+| T06.7 Combate, interrupciones y encuentros Nul | Aprobado: [A](action-engine/07a-combat-start.md) · [B](action-engine/07b-combat-turns.md) · [C](action-engine/07c-combat-outcomes.md) |
+| T06.8 Reposiciones, vencimientos y tareas periódicas | Siguiente |
 | T06.9 Mantenimiento, recuperación e integración administrativa | Pendiente |
 | T06.10 Validación conjunta y cierre | Pendiente |
 
@@ -49,12 +49,16 @@ Nombres de parámetros orientativos; valores iniciales aprobados, configurables 
 
 ## Pendientes que no deben confundirse con decisiones cerradas
 
-- T06.6: contratos completos de reserva/consumo/liberación; orden de locks específico, capacidad/espacio, créditos, mercancías, combustible, intercambios, reposición y conciliación. Rescate ordinario y recuperación cuantitativa pendientes.
-- T06.7: pasos de combate y sus fechas efectivas, desempates específicos, acontecimientos derivados, interrupciones, Nul y trabajo no registrado en operations. No reconstruir una fecha efectiva a partir de next_run_at cuando sea un reintento.
+- T06.6 aprobado: pendientes unicidad física/FK/índices, privacidad de reservas y pruebas concurrentes, rescate ordinario/recuperación cuantitativa; depósitos administrativos T06.9.
+- T06.7A–C aprobado: pendientes presencia T07, recuperación de fecha efectiva Nul y trabajo no registrado en operations, catálogo definitivo, pruebas MariaDB, balance y RNG privado T06.10/T11.
 - T06.8: reset 03 UTC por entidad y ciclo, ciclos omitidos, tareas idempotentes, vencimientos fuera de operations, gestión persistente de sus errores y concurrencia entre ciclos. T06.9: mantenimiento, recuperación de incidencias y anomalías de reloj, seguridad de abortos, supervisión y backoff de infraestructura.
 - T06.10/T11: contrato binario y versionado/rotación de RNG privado de acontecimientos; detección de claves JSON duplicadas, canonicalización exacta y validación de identidad y autorizaciones. T07/T08: sincronización, revisiones visibles, deduplicación y latencia cliente.
 - Antes de implementación: registro exhaustivo de bloqueos por tabla, dependencias causales y claves permanentes por dominio; comprobar que cada fecha de acontecimiento sigue recuperable tras fallo/retry/review, y que los intentos administrativos y diferidos conservan el presupuesto correcto incluso al caducar. Resolver cualquier ampliación explícitamente. Índices candidatos, no DDL aprobado.
 - T12/T13/T14: EXPLAIN, costes de materialización, latencias, pruebas con PDO/OFW y MariaDB real, caída antes/durante/después de COMMIT, supervisión y recuperación. Sin garantía de ausencia de deadlocks o tiempo máximo de resolución. Pruebas conceptuales y simuladores previos no equivalen a benchmarks.
 - T05 conserva sus referencias y pendientes (catálogo final, RNG procedural, topología opcional, visual, equilibrio, autonomía y recuperación). GDD v0.32.1 + cierre v0.33.0 parcial, sin reconstruir datos faltantes. No iniciar implementación hasta T15.
 
-**Modelo sin cambios:** 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Los cinco apartados restantes deberán aprobarse antes de cerrar T06.
+**Modelo sin cambios:** 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Los tres apartados restantes deberán aprobarse antes de cerrar T06.
+
+## Referencias de combate v0.18.0
+
+Reservas especializadas y compromisos atómicos; combate PvP/PvE común, admisión, snapshots, turnos, precisión, huidas, ciclos Nul, pérdidas, botín y rescate. Dos referencias Python reproducidas byte a byte; no validación de producción. [Validador conjunto](action-engine/validation/README.md). Los paquetes históricos se conservan sin cambios. No modifica referencias T05.

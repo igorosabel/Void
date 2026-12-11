@@ -471,3 +471,7 @@ Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_a
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.6](../universe-generation/06-playable-content.md) y [B](../universe-generation/06b-resource-compatibilities.md): 300 combinaciones explícitas, pesos 0/1/2/4, allowed coherente; tamaño <2500/2500–10000/>10000 km, capacidad floor una vez. Mantener campos existentes y versión histórica. Abundancia y esterilidad D.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](../action-engine/06-reservations.md) fija reservas terminales, capacidad O+R, extracción reserva doble, historial entry_order y FK viva SET NULL tras resolver, comercio neto y excedentes administrativos. [T06.7C](../action-engine/07c-combat-outcomes.md) fija sorteo 50% unidades y reparto INV-03. No revelar resultado de extracción indirectamente; T07/T09. Unicidad/índices/FK por validar; sin DDL.

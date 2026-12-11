@@ -514,3 +514,7 @@ Pendientes: catálogo exacto de equilibrio, fórmula de estructura versionada, i
 ## Inventario de tablas
 
 **24 tablas**: `ship_classes`, `ship_class_translations`, `ship_models`, `ship_model_translations`, `ship_model_stats`, `component_types`, `component_type_translations`, `component_models`, `component_model_translations`, `component_propulsion_stats`, `component_capacity_stats`, `component_extraction_stats`, `component_weapon_stats`, `component_shield_stats`, `component_armor_stats`, `starter_components`, `player_ships`, `player_ship_components`, `player_active_ships`, `player_ship_combat_settings`, `hangar_levels`, `hangar_level_requirements`, `player_hangars`, `player_hangar_upgrades`.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](../action-engine/06-reservations.md): combustible entero en bodega, seis decimales en depósito, viajes consumo al iniciar, huida reserva propia; cambio voluntario de capacidad debe respetar ocupación y reservas. Cambios administrativos de depósitos pendientes T06.9. [T06.7A–C](../action-engine.md): snapshot combate, regeneración y restauración casco por rescate; catálogo final pendiente.

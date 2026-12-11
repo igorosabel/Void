@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.17.0 · 11 de diciembre de 2026  
-**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); siguiente T06.6 — Reservas de recursos, inventario y créditos. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.18.0 · 11 de diciembre de 2026  
+**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–7 aprobados (7/10); siguiente T06.8 — Reposiciones, vencimientos y tareas periódicas. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -97,6 +97,10 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de accio
 
 T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); siguiente T06.6 — Reservas de recursos, inventario y créditos. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema, API ni fórmulas identificadas; sin implementación. Reloj UTC y precisión ms, seis estados de operación, worker adaptativo y reparto 6/3/1, READ COMMITTED, jerarquía de bloqueos y barreras causales, lease 30s y cinco reintentos por paso, idempotencia HTTP de siete días y unicidad de negocio. Valores configurables, no pruebas de concurrencia ejecutadas. [T06](technical/action-engine.md). Pendientes: T06.6 reservas y recuperación; T06.7 combate, Nul y fechas efectivas multipaso; T06.8 reset/vencimientos; T06.9 mantenimiento/recuperación; T06.10 validación, registro exhaustivo de locks/dependencias/correlaciones, contrato RNG de acontecimientos; T07/T11/T12/T13/T14 integración, seguridad, rendimiento y pruebas. Se mantienen pendientes T05 y consolidación funcional v0.33.0 parcial. No implementación hasta T15.
 
+## 5 nonies. Checkpoint T06.6–7C
+
+T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–7 aprobados (7/10); siguiente T06.8 — Reposiciones, vencimientos y tareas periódicas. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema ni implementación. Reservas especializadas y compromisos atómicos; combate PvP/PvE común, admisión, snapshots, turnos, precisión, huidas, ciclos Nul, pérdidas, botín y rescate. Dos referencias Python reproducidas byte a byte; no validación de producción. [T06](technical/action-engine.md). Pendientes: T06.8 reset/vencimientos y recuperación de ciclos; T06.9 mantenimiento/recuperación y cambios de depósitos; T06.10 RNG privado, registro de locks/dependencias/correlaciones, recuperación de fechas y validación conjunta; T07 presencia/proyecciones/sincronización, T11 seguridad/colusión, T12 rendimiento, T13 integración MariaDB y T14 operación. Rescate ordinario, catálogo final, autonomía y equilibrio pendientes. T05 y consolidación funcional v0.33.0 parcial conservados. No implementación hasta T15.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -106,7 +110,7 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); sigu
 | T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 208 tablas vigentes tras T05.2 |
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
-| T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | En curso: T06.1–5 aprobados (5/10); siguiente T06.6 |
+| T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | En curso: T06.1–7 aprobados (7/10); siguiente T06.8 |
 | T07 | Comunicación en tiempo real | Pendiente |
 | T08 | Arquitectura del frontend | Pendiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
@@ -121,7 +125,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T06.6 — Reservas de recursos, inventario y créditos. Consultar [T06.1–5](technical/action-engine.md), contratos T03/T04, recursos, inventario, economía y navegación. Pendientes: T06.6 reservas y recuperación; T06.7 combate, Nul y fechas efectivas multipaso; T06.8 reset/vencimientos; T06.9 mantenimiento/recuperación; T06.10 validación, registro exhaustivo de locks/dependencias/correlaciones, contrato RNG de acontecimientos; T07/T11/T12/T13/T14 integración, seguridad, rendimiento y pruebas. Se mantienen pendientes T05 y consolidación funcional v0.33.0 parcial. No implementación hasta T15.
+T06.8 — Reposiciones, vencimientos y tareas periódicas. Consultar [T06.1–7](technical/action-engine.md). Pendientes: T06.8 reset/vencimientos y recuperación de ciclos; T06.9 mantenimiento/recuperación y cambios de depósitos; T06.10 RNG privado, registro de locks/dependencias/correlaciones, recuperación de fechas y validación conjunta; T07 presencia/proyecciones/sincronización, T11 seguridad/colusión, T12 rendimiento, T13 integración MariaDB y T14 operación. Rescate ordinario, catálogo final, autonomía y equilibrio pendientes. T05 y consolidación funcional v0.33.0 parcial conservados. No implementación hasta T15.
 
 ## 8. Historial técnico
 
@@ -144,3 +148,4 @@ T06.6 — Reservas de recursos, inventario y créditos. Consultar [T06.1–5](te
 | 0.15.0 | 2026-12-11 | T05.6D–E aprobadas, seis sistemas natales consolidados y validación estática. 208 tablas, 2122 columnas, 370 endpoints; 119 IDs conservados. T05.7 siguiente. Pendientes topología/RNG y balance; no implementación. |
 | 0.16.0 | 2026-12-11 | T05 cerrado como diseño; T05.7 y T05.8A–E consolidadas. Referencias de topología, RNG, simulación y balance reproducidas. T06 siguiente. Sin cambios de esquema ni implementación. |
 | 0.17.0 | 2026-12-11 | T06.1–5 aprobados y consolidados; reloj, ciclo de vida, worker, transacciones/causalidad y reclamaciones/idempotencia. Siguiente T06.6. Sin cambios de esquema ni implementación. |
+| 0.18.0 | 2026-12-11 | T06.6 y T06.7A–C aprobados y consolidados; reservas, combate y dos referencias reproducibles. Siguiente T06.8. Sin cambios de esquema ni implementación. |

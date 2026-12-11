@@ -459,3 +459,7 @@ Reintento administrativo solo requires_review, un intento explícito con reclama
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06](../action-engine.md) es la especificación vigente de las precisiones técnicas. Seis estados sin nuevos campos; invariantes de claim/next_run_at/ocupación en [T06.2](../action-engine/02-operation-lifecycle.md). retry_count por paso actual (cinco adicionales), historial completo y catálogo de outcomes, lease30s/renovación10s, replay HTTP siete días en [T06.5](../action-engine/05-claims-idempotency.md). next_run_at es disponibilidad técnica, no sustituye fecha efectiva tras backoff; derivación exacta multipaso y recuperación de intentos pendientes. Barrera destino/cuerpo y orden efectivo en [T06.4](../action-engine/04-transactions-causality.md). Sin cambios físicos; comentarios y restricciones detalladas a validar antes de DDL.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](../action-engine/06-reservations.md): reservas no caducan por lease/revisión; terminal sin compromisos activos propios. [T06.7B](../action-engine/07b-combat-turns.md): calendario inmutable, fecha efectiva del siguiente paso=min(turno, huidas, límite), next_run_at técnico, agrupar mismo instante. [T06.7C](../action-engine/07c-combat-outcomes.md): resultado terminal y rescate atómicos, ciclos Nul sin operaciones ficticias, excepción presencia antes de contratación; rescate ordinario pendiente.

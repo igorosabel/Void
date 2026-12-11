@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.17.0 · 11 de diciembre de 2026  
+**Versión técnica:** TDD 0.18.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
-**Siguiente:** T06.6 — Reservas de recursos, inventario y créditos (T06.1–5 aprobados).  
+**Siguiente:** T06.8 — Reposiciones, vencimientos y tareas periódicas (T06.1–7 aprobados).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -182,3 +182,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema, API ni fórmulas identificadas; sin implementación. [T06](action-engine.md) precisa semántica de operations, attempts, idempotency_requests, scheduled_task_runs y barreras; índices y registro completo de locks candidatos, no DDL aprobado.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema ni implementación. [T06](action-engine.md): seis reservas y combate, invariantes, fechas y resultados; sin DDL, pendientes índices y validación física.

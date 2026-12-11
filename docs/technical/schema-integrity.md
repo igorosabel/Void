@@ -142,3 +142,7 @@ account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida 
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.4](action-engine/04-transactions-causality.md) fija READ COMMITTED por conexión, lock de entidad padre, jerarquía inicial y LockPlan; exclusión topológica GET_LOCK previa a transacción, barrera global compartida/exclusiva, reintento completo y causalidad por ámbito. [T06.5](action-engine/05-claims-idempotency.md): fencing, identidad HTTP y unicidad permanente complementarias. Registro exhaustivo por tabla, índices EXPLAIN, límites y pruebas concurrentes pendientes; sin cambios de DDL.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](action-engine/06-reservations.md) detalla seis reservas, unicidad condicional, terminales y no liberación automática, integridad cuantitativa, exceso administrativo y locks padre; [T06.7A–C](action-engine.md) garantiza un combate por jugador, resultado único, conservación de botín, sustitución atómica por rescate. Registro exhaustivo de locks, FK/índices condicionales y pruebas MariaDB pendientes.

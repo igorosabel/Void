@@ -356,3 +356,7 @@ Solo planeta natal propio, directamente a depósitos, instantáneo, sin stock ni
 ## Integración T04.5.5
 
 [14 endpoints](../game-api/05-installations-bases.md). Sin entrada/salida persistente de instalación; nombre derivado del cuerpo y sincronización de dependencia. Bases colección privada, renombrado remoto incluso durante obra sin restaurar nombre anterior; desmantelamiento preview/confirmación, vacío sin reservas y cierre histórico. Obra inicial reserva plaza, ampliación no; conservar compromisos y exceso ante rebalanceo. No nuevas columnas.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.6](../action-engine/06-reservations.md): construcción reserva plaza/material/crédito; ampliación sólo materiales almacén propio y créditos, sin plaza nueva, capacidad aumenta al terminar. Cancelación por ataque libera compromisos, no daña base. Excesos administrativos conservan bienes y compromisos; no nuevas entradas incompatibles.

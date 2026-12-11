@@ -360,3 +360,7 @@ T04.5.2: escáner gratuito instantáneo desde punto de entrada, planeta o luna, 
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.4/A](../universe-generation/04-stellar-content.md), [T05.5](../universe-generation/05-affiliation.md), [T05.6C](../universe-generation/06c-atmospheres.md) concretan campos existentes. Radiación/toxicidad índices 0–100, toxicidad NULL sin atmósfera, presión 0 o 1 de referencia gigantes; concentración exacta DECIMAL(7,4). Tipo/raza/dificultad invariantes, protección natal desde conexiones. No añadir columnas.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+[T06.7C](../action-engine/07c-combat-outcomes.md): encuentro individual, alerta/reparación, tránsito espera, reentrada/reconexión antes de contratación reinicia; ataque elegible usa instante efectivo salvo desconexión anterior a contratación. No materializar enemigo compartido ni cambiar dificultad. [T06.6](../action-engine/06-reservations.md): reset preserva reservas, orden causal detallado pendiente T06.8.

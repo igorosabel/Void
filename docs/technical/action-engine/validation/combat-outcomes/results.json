@@ -1,0 +1,190 @@
+{
+  "checks": [
+    "loss limited by free balance",
+    "fully reserved balance",
+    "floor credit amount",
+    "large integer intermediate",
+    "empty cargo",
+    "one item lower",
+    "one item upper",
+    "exhaustive multivariate hypergeometric",
+    "zero-count entry",
+    "ordered partial and indivisible recovery",
+    "conservation",
+    "full cargo",
+    "capacity includes other commitments",
+    "principal before additional",
+    "sample means close to half",
+    "odd rounding equiprobable",
+    "level 1 extra probability",
+    "level 1 exclusive probability",
+    "level 2 extra probability",
+    "level 2 exclusive probability",
+    "level 3 extra probability",
+    "level 3 exclusive probability",
+    "level 4 extra probability",
+    "level 4 exclusive probability",
+    "level 5 extra probability",
+    "level 5 exclusive probability"
+  ],
+  "example_free": 0,
+  "example_recovery": [
+    {
+      "destroyed": 0,
+      "good": "iron",
+      "offered": 25,
+      "recovered": 25
+    },
+    {
+      "destroyed": 0,
+      "good": "gold",
+      "offered": 6,
+      "recovered": 6
+    },
+    {
+      "destroyed": 1,
+      "good": "armor",
+      "offered": 1,
+      "recovered": 0
+    },
+    {
+      "destroyed": 11,
+      "good": "oxygen",
+      "offered": 15,
+      "recovered": 4
+    }
+  ],
+  "exhaustive_draws": 20,
+  "grouped_means": [
+    39.9948,
+    7.501116666666666,
+    2.5040833333333334
+  ],
+  "grouped_small_category_distribution": {
+    "0": 1632,
+    "1": 9253,
+    "2": 19005,
+    "3": 19141,
+    "4": 9286,
+    "5": 1683
+  },
+  "grouped_trials": 60000,
+  "loot_stats": [
+    {
+      "exclusive": 0,
+      "exclusive_recovered_capacity_30": 0,
+      "extra": 12400,
+      "level": 1,
+      "mean_credits": 3000.788,
+      "mean_recovered_capacity_30": 27.80244,
+      "mean_units": 31.12586,
+      "resource_lots": {
+        "aluminium": 10040,
+        "argon": 2423,
+        "cobalt": 2497,
+        "helium": 2484,
+        "lithium": 2424,
+        "methane": 9951,
+        "nickel": 10060,
+        "oxygen": 10132,
+        "silver": 2572,
+        "titanium": 9817
+      },
+      "trials": 50000
+    },
+    {
+      "exclusive": 0,
+      "exclusive_recovered_capacity_30": 0,
+      "extra": 12579,
+      "level": 2,
+      "mean_credits": 7519.89,
+      "mean_recovered_capacity_30": 18.74238,
+      "mean_units": 18.74238,
+      "resource_lots": {
+        "argon": 10149,
+        "cobalt": 10000,
+        "gold": 2481,
+        "helium": 10009,
+        "iridium": 2525,
+        "lithium": 9975,
+        "neon": 2578,
+        "platinum": 2481,
+        "silver": 9867,
+        "xenon": 2514
+      },
+      "trials": 50000
+    },
+    {
+      "exclusive": 2988,
+      "exclusive_recovered_capacity_30": 2988,
+      "extra": 7395,
+      "level": 3,
+      "mean_credits": 14970.78,
+      "mean_recovered_capacity_30": 11.74072,
+      "mean_units": 11.74072,
+      "resource_lots": {
+        "asterita": 1482,
+        "eterion": 1469,
+        "gold": 9981,
+        "iridium": 10092,
+        "krysalita": 1456,
+        "neon": 9837,
+        "nihilium": 1459,
+        "platinum": 10075,
+        "umbracita": 1529,
+        "xenon": 10015
+      },
+      "trials": 50000
+    },
+    {
+      "exclusive": 7002,
+      "exclusive_recovered_capacity_30": 7002,
+      "extra": 17393,
+      "level": 4,
+      "mean_credits": 30018.5,
+      "mean_recovered_capacity_30": 21.0595,
+      "mean_units": 21.0595,
+      "resource_lots": {
+        "asterita": 3423,
+        "eterion": 3464,
+        "gold": 10058,
+        "iridium": 9977,
+        "krysalita": 3504,
+        "neon": 10130,
+        "nihilium": 3560,
+        "platinum": 10017,
+        "umbracita": 3442,
+        "xenon": 9818
+      },
+      "trials": 50000
+    },
+    {
+      "exclusive": 20015,
+      "exclusive_recovered_capacity_30": 6257,
+      "extra": 50000,
+      "level": 5,
+      "mean_credits": 59932.28,
+      "mean_recovered_capacity_30": 29.93694,
+      "mean_units": 36.98392,
+      "resource_lots": {
+        "asterita": 9965,
+        "eterion": 10137,
+        "gold": 9927,
+        "iridium": 10116,
+        "krysalita": 9883,
+        "neon": 9865,
+        "nihilium": 10003,
+        "platinum": 10100,
+        "umbracita": 10012,
+        "xenon": 9992
+      },
+      "trials": 50000
+    }
+  ],
+  "odd_rounding": {
+    "3": 30016,
+    "4": 29984
+  },
+  "odd_trials": 60000,
+  "seed": 20261211
+}

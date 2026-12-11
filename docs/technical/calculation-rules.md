@@ -289,3 +289,7 @@ UNI/NAV: [topología](universe-generation/validation/topology/README.md) y [RNG/
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.1](action-engine/01-clock.md): duración ms=ceil(segundos×1000), mínimo técnico1000ms en acciones temporales, límites específicos más restrictivos; fecha UTC truncada a ms, vencimiento inclusivo; ciclo UTC fecha(t−3h). [T06.4](action-engine/04-transactions-causality.md): reset precede extracción en empate, finalizar precede cancelación/ataque ordinario en empate. [T06.5](action-engine/05-claims-idempotency.md): backoff técnico 1/2/4/8/16s, cap60, cinco adicionales por paso; RNG privado de acontecimientos pendiente de contrato. No añadir nuevos identificadores ni modificar prestaciones.
+
+## Precisión técnica T06.6–7C (v0.18.0)
+
+COM-01–06: [T06.7B](action-engine/07b-combat-turns.md) y [T06.7A](action-engine/07a-combat-start.md) fijan cuantización iniciativa 9 decimales y daños 6 (mitad arriba, sin redondeo intermedio), huida ceil ms y combustible ceil microunidades, turno a t0+3000*k, precedencia impacto/derrota/huida/límite/auto/manual. COM-07 ventana móvil24h, límite por ganancia autorizada. COM-08–12 e INV-03: [T06.7C](action-engine/07c-combat-outcomes.md) fija floor recompensa monetaria y selección agrupada exacta sin reemplazo, reparto por orden, principal Nul antes de adicional. [T06.6](action-engine/06-reservations.md) precisa capacidad neta/reservas y cantidad de extracción. No nuevos IDs de fórmula. Catálogo final pendiente.
