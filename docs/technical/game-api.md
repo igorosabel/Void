@@ -37,7 +37,7 @@ Las rutas de acceso correctivo, conexión y alta tienen excepciones explícitas.
 - 206 tablas conservadas; 2097 columnas (nuevas en T04.5: `account_tokens.target_email`, `player_preferences.revision`, `direct_trades.state_revision`, `player_preferences.featured_mission_id`, `player_statistics.interstellar_travels`). 115 reglas de cálculo: conservar IDs existentes; completar MIS-05/07/08, PRO, MSG y NOT-01 sin duplicar fórmulas. NAV-02 incluye máximos confirmados. No DDL ni tests de ejecución.
 - Rutas de operación comunes son reutilizadas por extracción, reparación, construcción, rescate y combate; no añadir endpoints de finalización voluntaria. No duplicar compra/venta con gestión patrimonial; comercio en 5.4. Bases reutilizan inventarios en 5.5.
 - No revelar recursos desconocidos, cantidades reservadas de extracción ni secretos de generación; evitar inferencias por errores, filtros, disponibilidad, totales, previews y WebSocket. La representación de catálogo no equivale a conocimiento de oferta comercial.
-- Catálogo administrativo separado: [T04.6 completo](admin-api.md), siguiente T04.7. Consultar administration-balance.md, block-16-continuity.md y diccionario 12; administración no es CRUD indiscriminado de tablas. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, T04.7 OpenAPI/clientes. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
+- Catálogo administrativo separado: [T04.6 completo](admin-api.md); [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md) cerrado. Consultar administration-balance.md, block-16-continuity.md y diccionario 12; administración no es CRUD indiscriminado de tablas. Continuar con pausas documentales. No iniciar código hasta plan T15. T06 resuelve concurrencia/orden causal, T07 transporte y sincronización, T11 autenticación/seguridad, T12 rendimiento, OpenAPI ejecutable durante implementación conforme a T04.7. Mantener pendientes de bloque 16, no inferir estadísticas desde ejemplos.
 
 ## Aclaraciones de consolidación
 
@@ -56,3 +56,7 @@ Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar a
 ## Integración administrativa v0.11.0
 
 208 endpoints: + GET /auth/sanctions (T04.6.5), permitido con ámbito normal o sanctions_only; este último solo session/sanctions/logout, no WS/juego y no elevación automática. Exclusión de rankings por suspensión o rename_required; retorno siguiente ciclo. Correcciones no generan progreso artificial. Readonly cancela negociación directa pendiente, permite consulta y excepción correctiva identidad; mantenimiento conserva sesión válida pero invalida conexiones, no nuevos ataques, contratos continúan. Ver [moderación](admin-api/05-moderation.md) y [mantenimiento](admin-api/08-maintenance-system-audit.md). Total vigente 207 tablas/2114 columnas/119 fórmulas; recuentos anteriores históricos. Detalles T06/T07/T11 y contratos T04.7.
+
+## Cierre T04.7 (v0.12.0)
+
+208 endpoints sin cambios. Contrato Game OpenAPI 3.0.3 en ApiVoid/public/openapi/openapi-game.json, generación con swagger-to-angular 1.4.0 --name game-api --preserve-http-errors. Sin copia JSON en Void. [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). T05 siguiente.

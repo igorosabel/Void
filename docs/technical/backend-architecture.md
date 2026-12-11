@@ -125,7 +125,7 @@ Dependencias: Component → DTO, Service, HTTP; Task → Service e infraestructu
 
 `tests/Unit/<Dominio>` motores/políticas, `tests/Integration/{Database,Service,API,Concurrency,Realtime}`, `tests/Fixtures` auxiliares PHP, `tests/Support`, bootstrap.php. No duplicar fixtures SQL/JSON en PHP. PHPDoc y tests con referencia a fórmula cuando corresponda. Integración real MariaDB/WS, no sustituir por SQLite. T13 detalla plan.
 
-GDD/TDD general en Void; ApiVoid docs propias: README, development, database, tasks, testing, openapi/, realtime/, decisions/ (candidatos). Enlazar documentos normativos, no duplicar fórmulas. Código, contrato y pruebas mantendrán trazabilidad. El usuario realiza commits y publicaciones.
+GDD/TDD general en Void; ApiVoid docs propias: README, development, database, tasks, testing, realtime/, decisions/ (candidatos). Las especificaciones REST únicas se mantienen en public/openapi/ (OpenAPI 3.0.3 JSON), según [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). Enlazar documentos normativos, no duplicar fórmulas. Código, contrato y pruebas mantendrán trazabilidad. El usuario realiza commits y publicaciones.
 
 ## Fuentes y pendientes
 

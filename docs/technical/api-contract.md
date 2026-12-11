@@ -72,7 +72,7 @@ Estados pending, processing, completed, failed, cancelled, requires_review (sem�
 
 ## Paginación y consultas
 
-Cursor preferente para mensajes, registro de a bordo, notificaciones, bazar dinámico; página/total/filtros para tablas admin cuando interesa saltar páginas; colección completa pequeña (civilizaciones, equipamiento). Por defecto 30, máximo general 100, buscador jugador 20, primera carga mensajes y registro 30. Límites específicos prevalecen. No contar total si innecesario. Filtros/ordenación explícitos, no nombres SQL arbitrarios. Cursor opaco, vinculado a orden y filtros, validar contenido y actor; no credencial de acceso. Orden total con desempate estable según endpoint; mensajes por sequence, historial fecha/id. No garantiza snapshot inmutable si cambian claves de orden; definir consistencia por colección. Ejemplo primera #105,#104,#103; llega #106; offset 3 devuelve #103 repetido; cursor anterior a #103 devuelve #102,#101. Respuesta `data` lista y `meta.pagination:{"limit":2,"hasMore":true,"nextCursor":"..."}`. Esquema concreto para página y cursor en T04.5–7, no fijar formato criptográfico del cursor aún.
+Cursor preferente para mensajes, registro de a bordo, notificaciones, bazar dinámico; página/total/filtros para tablas admin cuando interesa saltar páginas; colección completa pequeña (civilizaciones, equipamiento). Por defecto 30, máximo general 100, buscador jugador 20, primera carga mensajes y registro 30. Límites específicos prevalecen. No contar total si innecesario. Filtros/ordenación explícitos, no nombres SQL arbitrarios. Cursor opaco, vinculado a orden y filtros, validar contenido y actor; no credencial de acceso. Orden total con desempate estable según endpoint; mensajes por sequence, historial fecha/id. No garantiza snapshot inmutable si cambian claves de orden; definir consistencia por colección. Ejemplo primera #105,#104,#103; llega #106; offset 3 devuelve #103 repetido; cursor anterior a #103 devuelve #102,#101. Respuesta `data` lista y `meta.pagination:{"limit":2,"hasMore":true,"nextCursor":"..."}`. Esquema común aprobado en T04.7: cursor limit/hasMore/nextCursor nullable, página page/pageSize/totalItems (string exacto)/hasMore; meta.pagination. No fijar formato criptográfico del cursor aún.
 
 ## Revisiones y previsualizaciones
 
@@ -120,7 +120,7 @@ Revalidar identidad/autorización actual antes de replay; consultar clave antes 
 
 ## OpenAPI
 
-Dos contratos versionados desde primer endpoint: openapi-game.json y openapi-admin.json (nombres candidatos) en ApiVoid/docs/openapi, separados por ámbito, juego incluye autenticación jugador/público según contrato; generar clientes TS mediante @osumi/swagger-to-angular; no editar generados; inicialmente manual, futuro OFW generateOpenAPI cuando validado. WS contrato propio T07. Esquemas reutilizables, no any genérico. Ejemplos de esquemas (no spec completa):
+Dos contratos versionados desde primer endpoint: openapi-game.json y openapi-admin.json en ApiVoid/public/openapi, OpenAPI 3.0.3 JSON autocontenidos, separados por ámbito, juego incluye autenticación jugador/público según contrato; generar clientes TS mediante @osumi/swagger-to-angular 1.4.0 con --name y --preserve-http-errors; no editar generados ni duplicar JSON en frontends; inicialmente manual, futuro OFW generateOpenAPI cuando validado. WS contrato propio T07, posible librería independiente. [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). Esquemas reutilizables, no any genérico. Ejemplos de esquemas (no spec completa):
 
 ```yaml
 components:
@@ -145,7 +145,7 @@ components:
       example: '25000'
 ```
 
-Patrones ejemplos de salida no validan por sí solos máximo BIGINT ni precisión total DECIMAL; server valida rango exacto. Entrada hasta escala según campo, UTC ms explícito además de format date-time. Versionado de OpenAPI, nullable/oneOf, operationId y generación/validación CI se concretan T04.7, no asumir compatibilidad de ejemplos hasta probar generador.
+Patrones ejemplos de salida no validan por sí solos máximo BIGINT ni precisión total DECIMAL; server valida rango exacto. Entrada hasta escala según campo, UTC ms explícito además de format date-time. Versionado de OpenAPI, nullable/oneOf, operationId y generación/validación CI cerrados como diseño en T04.7; no asumir compatibilidad de ejemplos hasta probar contratos reales.
 
 ## Pruebas y decisiones pendientes
 
@@ -157,8 +157,12 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 
 ## Integración T04.6.1–4
 
-[Contratos administrativos](admin-api.md), 162 rutas aprobadas. Separar DTO de diagnóstico de juego, incluir observedAt/revisiones y distinguir desconocido de cero. Consultas sensibles auditadas, sin reconciliar. Catálogos por adaptadores cerrados, oneOf tipado por familia/acción, no tabla/columna SQL arbitraria. Borrador/rebase/publicación con revisión y ambas versiones base, token validación ligado al actor/candidato, advertencias aceptadas y revalidación, idempotencia en publicación. Autenticación sensible fuera de replay genérico. Formato definitivo de tokens, estados HTTP no fijados, paginación y esquemas T04.7/T11.
+[Contratos administrativos](admin-api.md), 162 rutas aprobadas. Separar DTO de diagnóstico de juego, incluir observedAt/revisiones y distinguir desconocido de cero. Consultas sensibles auditadas, sin reconciliar. Catálogos por adaptadores cerrados, oneOf tipado por familia/acción, no tabla/columna SQL arbitraria. Borrador/rebase/publicación con revisión y ambas versiones base, token validación ligado al actor/candidato, advertencias aceptadas y revalidación, idempotencia en publicación. Autenticación sensible fuera de replay genérico. Formato definitivo de tokens T11, estados HTTP y esquemas concretos pendientes de implementación conforme a T04.7; paginación común aprobada.
 
 ## Integración v0.11.0
 
-370 rutas (208 juego, 162 admin). SessionState incluye scope normal|sanctions_only, siguiente suspended; lista cerrada session/sanctions/logout, no elevación ni idempotencia genérica de secretos. Evidencia POST protegido con auditoría previa y sin replay del contenido. Correcciones/conciliación tipadas, tokens vinculados a condiciones y actor, revalidación; reintento de tarea 202 aceptación no finalización. Métricas DECIMAL(38,9) string, cobertura y muestra, no sustituir ausencias por cero. Estado salud degradado puede devolver 200 diagnóstico. Candidatos de rutas/status/esquemas completar T04.7.
+370 rutas (208 juego, 162 admin). SessionState incluye scope normal|sanctions_only, siguiente suspended; lista cerrada session/sanctions/logout, no elevación ni idempotencia genérica de secretos. Evidencia POST protegido con auditoría previa y sin replay del contenido. Correcciones/conciliación tipadas, tokens vinculados a condiciones y actor, revalidación; reintento de tarea 202 aceptación no finalización. Métricas DECIMAL(38,9) string, cobertura y muestra, no sustituir ausencias por cero. Estado salud degradado puede devolver 200 diagnóstico. Candidatos de rutas/status/esquemas concretar durante implementación conforme a T04.7.
+
+## Cierre T04.7 (v0.12.0)
+
+[T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md): contratos separados, fuente de verdad ApiVoid/public/openapi, generación por URL o archivo temporal fijado por commit/hash, no copias JSON en frontends. 1.4.0 preserva errores HTTP originales mediante opción; interpretar errores fuera de generado y exponer Retry-After por CORS cuando proceda. El menor 2xx explícito determina el tipo generado: no combinar representaciones incompatibles sin adaptación. Los 370 endpoints son catálogo aprobado, no OpenAPI ejecutable. T11 seguridad, T07 WS separado, T13 pruebas; T05 siguiente.

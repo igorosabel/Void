@@ -55,7 +55,7 @@ No PrimeNG, Material, Bootstrap, Tailwind ni librerías de diseño de terceros. 
 
 Servicios de estado por dominio (sesión, jugador, universo, nave, inventario, economía, combate, misiones, social, notificaciones) mediante signals de solo lectura y computed. RxJS para HTTP, cancelación y flujos cuando aporte valor; no NgRx/Redux ni store monolítico. Un servicio HTTP, un realtime por instancia; WebSocket estándar nativo, no Socket.IO. No confiar en estados locales para autorizar ni completar operaciones. Dedupe/revisiones y reconciliación REST. Fallo REST o WS implica desconexión del juego, no modo degradado; rechazos de negocio no son pérdida de conexión.
 
-OpenAPI versionado desde el primer endpoint de ApiVoid. `@osumi/swagger-to-angular` genera clientes de juego/admin y tipos; separar contratos y permisos, no editar generados manualmente; personalizaciones externas o mejora genérica del generador. Inicialmente contrato manual; futuro `generateOpenAPI` de OFW 10.2 cuando esté disponible y validado. Definir flujo y validación de divergencias en T04. Contrato WS propio tipado en T07.
+OpenAPI 3.0.3 JSON versionado desde el primer endpoint de ApiVoid, dos especificaciones en public/openapi/. `@osumi/swagger-to-angular@1.4.0` fijado genera clientes de juego/admin y tipos con --name y --preserve-http-errors; no duplicar JSON en frontends ni editar generados. Inicialmente contrato manual; futuro `generateOpenAPI` de OFW 10.2 cuando esté disponible y validado. Flujo y comprobaciones de divergencia: [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). Contrato WS propio tipado en T07 y posible librería independiente.
 
 ### 2.3. Gráficos, tiempo y dispositivos
 
@@ -141,3 +141,7 @@ Cierre T03: [integridad](schema-integrity.md), [migraciones](database-migrations
 ## Actualización transversal T04.1–4 (TDD 0.6.0)
 
 Contrato JSON camelCase (propiedades DTO públicas igual, resto PHP snake_case), TINYINT(1) 0/1 con CHECK para booleanos SQL y OField::BOOL/PHP bool/JSON boolean, prefijos /api/v1, 24 dominios, inyección en constructor según usuario, transacción común ORM/SQL pendiente de prueba, DTO estricto, errores y paginación, idempotencia 7 días configurable. Consultar [arquitectura backend](backend-architecture.md), [servicios](backend-services.md), [HTTP](http-pipeline.md), [contrato](api-contract.md). Siguiente T04.5. Las 14 sugerencias OFW son backlog independiente. No se han ejecutado pruebas de integración ni iniciado código.
+
+## Actualización T04.7 (v0.12.0)
+
+T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, código y tests de compatibilidad revisados estáticamente, Angular 22 por defecto, Node >=24 compatible con Node 26 previsto. No se ha compilado ApiVoid ni sus clientes. Mantener limitación del menor 2xx y fixtures reales; detalles en [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md).

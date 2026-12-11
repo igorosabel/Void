@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.11.0 · 11 de diciembre de 2026  
+**Versión técnica:** TDD 0.12.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 207 tablas definidas. T03 cerrado como diseño.  
-**Siguiente:** T04.7 — OpenAPI y clientes Angular (T04.6 completo).  
+**Siguiente:** T05 — Motor del universo y generación procedural (T04 completo).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -120,7 +120,7 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 ## 7. Reanudación
 
-**T04.7 — OpenAPI y clientes Angular.** [T04.6 completo](admin-api.md) (162 endpoints), [T04.5 completo](game-api.md) (208 endpoints). Revisar contratos comunes, tipos exactos, DTO, errores, esquemas y generación separada. T06 concurrencia y motor, T07 eventos, T11 seguridad; no iniciar código antes del plan de implementación.
+**T05 — Motor del universo y generación procedural.** [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md) cerrado, [T04.6 completo](admin-api.md) (162 endpoints), [T04.5 completo](game-api.md) (208 endpoints). Revisar diccionario 03 y reglas UNI/NAV, topología, versiones, restricciones y expansión garantizada; no inventar coordenadas o valores pendientes. T06 concurrencia y motor, T07 eventos, T11 seguridad; no iniciar código antes del plan de implementación.
 
 ## 8. Auditoría documental
 

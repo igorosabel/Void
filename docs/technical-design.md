@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.11.0 · 11 de diciembre de 2026  
-**Estado:** T01–T03 aprobados (3/15 bloques); T03 cerrado (12/12; 207 tablas). T04 en curso: 6/7 partes aprobadas; T04.5 cerrado (208 endpoints); T04.6 cerrado (162 endpoints, 8/8); siguiente T04.7 — OpenAPI y generación de clientes Angular.  
+**Versión técnica:** 0.12.0 · 11 de diciembre de 2026  
+**Estado:** T01–T04 aprobados (4/15 bloques, 26,7 %); T03 cerrado (12/12; 207 tablas). T04 cerrado (7/7); T04.5 cerrado (208 endpoints); T04.6 cerrado (162 endpoints, 8/8); T04.7 aprobado; siguiente T05 — Motor del universo y generación procedural.  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -51,7 +51,7 @@ Detalle normativo de T01: [technical/architecture.md](technical/architecture.md)
 - PHP 8.6, OFW 9.12.1 → 10, plugin WebSocket ^2.0, PHPUnit ^13.4, Composer 2; MariaDB 12.3.3 (PDO/pdo_mysql, InnoDB, utf8mb4, UTC). Versiones iniciales, actualizar deliberadamente y validar.
 - Angular 22, TypeScript 6, Node 26 (26.15.0 instalado), npm, SCSS y CSS custom properties, standalone, zoneless, signals y RxJS. Tipado explícito incluso inferible y ESLint desde inicio; código inglés. Sin librerías de diseño externas; CDK auxiliar si aporta valor.
 - `@osumi/void-ui`, prefijos `vui-`, `Vui`, `--vui-`, MIT, publicación npm incremental desde 0.1.0; biblioteca genérica y showcase independiente, no requisito de llegar a 1.0.0. Ambos frontends consumidores. PWA solo juego inicialmente.
-- ngx-translate en ambos frontends con cambio de idioma en ejecución; JSON de UI, contenidos traducibles en DB, castellano inicial. OpenAPI desde primer endpoint y swagger-to-angular; futuro generador OFW cuando esté validado. WS contrato propio.
+- ngx-translate en ambos frontends con cambio de idioma en ejecución; JSON de UI, contenidos traducibles en DB, castellano inicial. OpenAPI 3.0.3 desde primer endpoint, JSON separados en ApiVoid/public/openapi, swagger-to-angular 1.4.0 fijado; futuro generador OFW cuando esté validado. WS contrato y posible librería independiente en T07.
 - Esquema relacional con FK y restricciones, IDs numéricos (BIGINT serializado string), aritmética exacta económica, DATETIME(3) UTC candidato sujeto a prueba ORM. Migraciones SQL, seeds JSON, fixtures independientes; archivos gráficos persistentes fuera de rutas reemplazables, referencias en DB y URLs versionadas.
 - PHPUnit, Vitest, Playwright, integración MariaDB real, reloj/RNG controlados, simulaciones reproducibles y carga según necesidad. Lockfiles, CI por repo, versionado independiente, ramas simples y checklist de cierre de hito.
 
@@ -63,7 +63,7 @@ Detalle normativo de T02: [technical/technologies.md](technical/technologies.md)
 
 Partes 1–12 aprobadas: 207 tablas vigentes (14+14+24+20+17+18+15+15+37+13+20), incluida game_rule_drafts aprobada en T04.6.4. Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
 
-## 5 ter. Checkpoint T04 — API y estructura del backend (6/7)
+## 5 ter. Cierre T04 — API y estructura del backend (7/7)
 
 | Parte | Documento | Estado |
 |---|---|---|
@@ -73,9 +73,9 @@ Partes 1–12 aprobadas: 207 tablas vigentes (14+14+24+20+17+18+15+15+37+13+20),
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
 | 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 208 endpoints |
 | 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 162 endpoints |
-| 7 | OpenAPI, clientes e integración final | Pendiente |
+| 7 | [OpenAPI, clientes e integración final](technical/openapi-angular-clients.md) | Aprobada |
 
-24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial, clientes separados con swagger-to-angular. 207 tablas; 2114 columnas y 119 reglas (v0.11.0 añade account_sessions.scope, player_sanctions.revision y ADM-09–12; ECO-08 conserva ID y tasa fijada por lote); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
+24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial 3.0.3 JSON, clientes separados con swagger-to-angular 1.4.0 y --name/--preserve-http-errors; especificaciones únicas en ApiVoid/public/openapi, sin copias en frontends. Reproducir desde commit exacto y SHA-256, código generado versionado sin edición manual. WS separado. 207 tablas; 2114 columnas y 119 reglas (v0.11.0 añade account_sessions.scope, player_sanctions.revision y ADM-09–12; ECO-08 conserva ID y tasa fijada por lote); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
 
 ## 6. Bloques técnicos
 
@@ -84,7 +84,7 @@ Partes 1–12 aprobadas: 207 tablas vigentes (14+14+24+20+17+18+15+15+37+13+20),
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
 | T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 207 tablas vigentes |
-| T04 | Arquitectura del backend y API | En curso: 6/7 aprobadas (85,7 %); T04.5 9/9, T04.6 8/8 |
+| T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | Motor del universo y generación procedural | Pendiente |
 | T06 | Motor de acciones, tiempo y concurrencia | Pendiente |
 | T07 | Comunicación en tiempo real | Pendiente |
@@ -97,11 +97,11 @@ Partes 1–12 aprobadas: 207 tablas vigentes (14+14+24+20+17+18+15+15+37+13+20),
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
-El progreso por bloques (3/15, 20 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
+El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T04.7 — OpenAPI, clientes Angular e integración final. Consultar [API administrativa](technical/admin-api.md) (162 rutas), [API de juego](technical/game-api.md) (208 rutas), contrato común y HTTP. Diseñar contratos independientes, esquemas/DTO/tipos exactos, errores, seguridad y generación con @osumi/swagger-to-angular; verificar rutas, nombres y status candidatos, no generar código antes de T15. Después T05 generación procedural. Pendientes: bloque16 funcional parcial, equilibrio exacto, transiciones de capacidad/casco/escudo/combustible, orden causal/locks, reclamaciones, barrera de modo, recuperación de tareas y estadísticas T06; WS T07, seguridad/retención T11, observabilidad/rendimiento T12/T14 y pruebas T13. Mantener separación inspección/intervención y evidencia protegida.
+T05 — Motor del universo y generación procedural. Consultar GDD, documentos funcionales de universo, navegación, exploración y generación, diccionario de universo y reglas UNI/NAV. Diseñar topología, reserva/materialización, generación determinista, restricciones geométricas, expansión garantizada, concurrencia con T06, contenido y versionado, pruebas y simulaciones; no asumir demostrada la garantía de expansión ni inventar coordenadas natales definitivas. [T04.7 cerrado](technical/openapi-angular-clients.md); 370 endpoints de diseño, sin OpenAPI ejecutable completo. No generar código antes de T15. Pendientes: bloque16 funcional parcial, equilibrio exacto, transiciones de capacidad/casco/escudo/combustible, orden causal/locks, reclamaciones, barrera de modo, recuperación de tareas y estadísticas T06; WS T07, seguridad/retención T11, observabilidad/rendimiento T12/T14 y pruebas T13. Mantener separación inspección/intervención y evidencia protegida.
 
 ## 8. Historial técnico
 
@@ -118,3 +118,4 @@ T04.7 — OpenAPI, clientes Angular e integración final. Consultar [API adminis
 | 0.9.0 | 2026-12-10 | T04.5.7–9 aprobadas: 54 endpoints nuevos, 207 acumulados, catálogo juego completo; 206 tablas/2097 columnas, 115 reglas. featured_mission_id, interstellar_travels; nombre público mínimo6 tras trim, sin emojis y espacios interiores. Siguiente T04.6 VoidAdmin. Sin código ni DDL ejecutado. |
 | 0.10.0 | 2026-12-10 | T04.6.1–4 aprobadas (22+30+24+17=93 admin, 300 totales). 207 tablas/2112 columnas, 115 reglas. admin_tokens.target_email, game_rule_drafts, bazaar_listings.commission_rate; publicación atómica, consultas observacionales auditadas, laboratorio aislado. Siguiente T04.6.5. Sin código ni DDL ejecutado. |
 | 0.11.0 | 2026-12-11 | T04.6.5–8 aprobadas (10+24+14+21=69 admin nuevos); 162 admin y 208 juego (370 totales). 207 tablas/2114 columnas/119 reglas. account_sessions.scope, player_sanctions.revision; moderación, correcciones, estadísticas, mantenimiento y auditoría. T04.6 cerrado, siguiente T04.7. Sin código ni DDL ejecutado. |
+| 0.12.0 | 2026-12-11 | T04.7 aprobado, cierre T04 (7/7), T01–T04 4/15. OpenAPI 3.0.3 JSON en public de ApiVoid; clientes separados con swagger-to-angular 1.4.0, mejoras STA-01/02 implementadas y auditorías V01–03 revisadas; sin copias JSON en frontends; WS separado. 370 endpoints, 207 tablas, 2114 columnas, 119 reglas, 14 sugerencias OFW. Siguiente T05. Sin código ni DDL ejecutado. |
