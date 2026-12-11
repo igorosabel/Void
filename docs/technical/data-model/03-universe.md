@@ -364,3 +364,7 @@ T04.5.2: escáner gratuito instantáneo desde punto de entrada, planeta o luna, 
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.7C](../action-engine/07c-combat-outcomes.md): encuentro individual, alerta/reparación, tránsito espera, reentrada/reconexión antes de contratación reinicia; ataque elegible usa instante efectivo salvo desconexión anterior a contratación. No materializar enemigo compartido ni cambiar dificultad. [T06.6](../action-engine/06-reservations.md): reset preserva reservas, orden causal detallado pendiente T06.8.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.8](../action-engine/08-daily-cycles.md): materialización con ciclo efectivo de creación, reconciliar antes de nuevas interacciones; no reponer retroactivamente sobre eventos anteriores pendientes, no reinicializar.

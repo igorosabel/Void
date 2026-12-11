@@ -1,0 +1,325 @@
+{
+  "fixture_key_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f",
+  "identity": [
+    "http",
+    "player",
+    "42",
+    "extraction.start",
+    "550e8400-e29b-41d4-a716-446655440000"
+  ],
+  "model_checks": [
+    "failure_0",
+    "failure_1",
+    "failure_2",
+    "failure_3",
+    "failure_4",
+    "failure_5",
+    "admin_no_extra_budget",
+    "admin_deferred_returns_review",
+    "next_step_resets_budget",
+    "stale_token_rejected",
+    "defer_preserves_budget",
+    "one_commit",
+    "reset_boundary_-1",
+    "reset_replay_-1",
+    "reset_boundary_0",
+    "reset_replay_0",
+    "reset_boundary_1",
+    "reset_replay_1",
+    "all_reserve_cases",
+    "old_epoch_cannot_revive",
+    "earliest_epoch_boundary",
+    "cycle_before",
+    "cycle_at"
+  ],
+  "reservation_combinations": 4096,
+  "seed_hex": "1b9e802da90978fa911ff076cede1f93729930b327e34fbf59998f39ae5afcb1",
+  "vectors": [
+    {
+      "bound": "21",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "0"
+        },
+        {
+          "counter_after": 2,
+          "counter_before": 1,
+          "value": "19"
+        },
+        {
+          "counter_after": 3,
+          "counter_before": 2,
+          "value": "9"
+        },
+        {
+          "counter_after": 4,
+          "counter_before": 3,
+          "value": "3"
+        },
+        {
+          "counter_after": 5,
+          "counter_before": 4,
+          "value": "8"
+        },
+        {
+          "counter_after": 6,
+          "counter_before": 5,
+          "value": "5"
+        },
+        {
+          "counter_after": 7,
+          "counter_before": 6,
+          "value": "11"
+        },
+        {
+          "counter_after": 8,
+          "counter_before": 7,
+          "value": "1"
+        }
+      ],
+      "first_words": [
+        "7039756481609104680",
+        "977203420166437525",
+        "1880069416564879689",
+        "7550213721630333099",
+        "7356281679008856182",
+        "4635142421010061406",
+        "1121543106232077596",
+        "6619073272528772455"
+      ],
+      "scope": "extraction.quantity"
+    },
+    {
+      "bound": "100",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "37"
+        },
+        {
+          "counter_after": 2,
+          "counter_before": 1,
+          "value": "25"
+        },
+        {
+          "counter_after": 3,
+          "counter_before": 2,
+          "value": "9"
+        },
+        {
+          "counter_after": 4,
+          "counter_before": 3,
+          "value": "22"
+        },
+        {
+          "counter_after": 5,
+          "counter_before": 4,
+          "value": "49"
+        },
+        {
+          "counter_after": 6,
+          "counter_before": 5,
+          "value": "88"
+        },
+        {
+          "counter_after": 7,
+          "counter_before": 6,
+          "value": "16"
+        },
+        {
+          "counter_after": 8,
+          "counter_before": 7,
+          "value": "94"
+        }
+      ],
+      "first_words": [
+        "7693956916440184937",
+        "8370243374856657125",
+        "1016499441198253709",
+        "6892559058066400922",
+        "1062207207788150149",
+        "6668480052110568688",
+        "1893059213795315116",
+        "1396763243315416094"
+      ],
+      "scope": "extraction.lore.chance"
+    },
+    {
+      "bound": "21",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "11"
+        },
+        {
+          "counter_after": 2,
+          "counter_before": 1,
+          "value": "14"
+        },
+        {
+          "counter_after": 3,
+          "counter_before": 2,
+          "value": "9"
+        },
+        {
+          "counter_after": 4,
+          "counter_before": 3,
+          "value": "14"
+        },
+        {
+          "counter_after": 5,
+          "counter_before": 4,
+          "value": "2"
+        },
+        {
+          "counter_after": 6,
+          "counter_before": 5,
+          "value": "8"
+        },
+        {
+          "counter_after": 7,
+          "counter_before": 6,
+          "value": "17"
+        },
+        {
+          "counter_after": 8,
+          "counter_before": 7,
+          "value": "17"
+        }
+      ],
+      "first_words": [
+        "8174696843126002529",
+        "7794156913351424714",
+        "8509610874752054013",
+        "828578242630997054",
+        "3849633098371690163",
+        "7491441425350887572",
+        "6258420883472695766",
+        "6577283411331451913"
+      ],
+      "scope": "combat.loot.1.quantity"
+    },
+    {
+      "bound": "4611686018427387905",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "2452364081100742501"
+        },
+        {
+          "counter_after": 4,
+          "counter_before": 1,
+          "value": "3634277199492759879"
+        },
+        {
+          "counter_after": 6,
+          "counter_before": 4,
+          "value": "3009356930022227637"
+        },
+        {
+          "counter_after": 7,
+          "counter_before": 6,
+          "value": "2599994683795264762"
+        },
+        {
+          "counter_after": 8,
+          "counter_before": 7,
+          "value": "13369859670264267"
+        },
+        {
+          "counter_after": 12,
+          "counter_before": 8,
+          "value": "4121776447075885491"
+        },
+        {
+          "counter_after": 17,
+          "counter_before": 12,
+          "value": "1501668892992806270"
+        },
+        {
+          "counter_after": 18,
+          "counter_before": 17,
+          "value": "2488130218488862391"
+        }
+      ],
+      "first_words": [
+        "7064050099528130406",
+        "2515643285096848851",
+        "1530627573043696290",
+        "8245963217920147784",
+        "3844488457835942151",
+        "7621042948449615542",
+        "7211680702222652667",
+        "4625055878097652172",
+        "1063002490113608626",
+        "2630686014085085814",
+        "2758526951431068810",
+        "8733462465503273396",
+        "3496821196860337816",
+        "3705985442076988617",
+        "3409534261490766950",
+        "4056273170182080710",
+        "6113354911420194175",
+        "7099816236916250296"
+      ],
+      "scope": "test.bound.large"
+    },
+    {
+      "bound": "1",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "0"
+        },
+        {
+          "counter_after": 2,
+          "counter_before": 1,
+          "value": "0"
+        },
+        {
+          "counter_after": 3,
+          "counter_before": 2,
+          "value": "0"
+        }
+      ],
+      "first_words": [
+        "7607153319774204818",
+        "6356309289630411847",
+        "6074590664796977504"
+      ],
+      "scope": "test.bound.one"
+    },
+    {
+      "bound": "9223372036854775807",
+      "draws": [
+        {
+          "counter_after": 1,
+          "counter_before": 0,
+          "value": "4163832465546377178"
+        },
+        {
+          "counter_after": 2,
+          "counter_before": 1,
+          "value": "6277003312693739472"
+        },
+        {
+          "counter_after": 3,
+          "counter_before": 2,
+          "value": "1766820989404002905"
+        }
+      ],
+      "first_words": [
+        "4163832465546377178",
+        "6277003312693739472",
+        "1766820989404002905"
+      ],
+      "scope": "test.bound.max"
+    }
+  ]
+}

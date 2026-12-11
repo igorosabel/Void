@@ -24,12 +24,15 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `rest_valid_until` | DATETIME(3), NULL | — | Vencimiento de conectividad REST |
 | `closed_at` | DATETIME(3), NULL | — | Cierre de conexión UTC |
 | `close_reason` | VARCHAR(40), NULL | — | Motivo técnico de cierre |
+| `gameplay_epoch` | BIGINT, NOT NULL | — | Generación global de validez jugable de la entidad |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
 - UNIQUE(connection_uuid); FK players/account_sessions/service_instances(instance_uuid). Validar propiedad de sesión y vínculo criptográfico a misma instancia; UUID no es credencial. Índices por jugador, sesión, instancia y vencimientos; expiración y revocación verificadas al actuar.
+
+- T06 (v0.19.0): Generación global distinta de connection_epoch personal y revision; presencia jugable sólo en normal y generación vigente. Transiciones históricas auditadas; T07 concreta protocolo.
 
 ### `player_presence`
 
@@ -44,12 +47,15 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `disconnected_at` | DATETIME(3), NULL | — | Última desconexión efectiva |
 | `connection_epoch` | BIGINT, NOT NULL | — | Generación creciente de conectividad |
 | `revision` | BIGINT, NOT NULL | — | Revisión creciente de presencia |
+| `gameplay_epoch` | BIGINT, NOT NULL | — | Generación global de validez jugable de la entidad |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
 - PK/FK players; no autoincremental. Proyección transaccional, no sustituye sesión ni comprobación de cuenta/sanción/instancia. Reconciliar vencimiento previo incluso si reconexión llega antes del worker; transición única, no escanear jugadores inactivos.
+
+- T06 (v0.19.0): Generación global distinta de connection_epoch personal y revision; presencia jugable sólo en normal y generación vigente. Transiciones históricas auditadas; T07 concreta protocolo.
 
 ### `player_friendships`
 
@@ -309,7 +315,7 @@ Pérdida REST con WS activo; cierres múltiples y revocación; reconexión despu
 
 ## Inventario de tablas
 
-**13 tablas, 134 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
+**13 tablas, 136 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
 
 ## Precisiones aprobadas T04.5.9
 

@@ -919,3 +919,7 @@ Ver [NPC y misiones](../game-api/07-npcs-missions.md) y [progresión](../game-ap
 ## Integración T04.6.5–7
 
 Suspensión y cambio de nombre requerido ocultan ranking vigente mediante hidden_at y consulta autorizada, sin alterar preferencia/contadores; reincorporación próximo ciclo. Advertencia/social no excluyen. Compensaciones administrativas no cuentan como actividad legítima ni hito artificial; reconstruir estadísticas con evidencia suficiente, logros rectificables solo error/fraude, restauración usa fila única y auditoría; limpiar destacado si revocado. Métricas internas agregadas independientes de contadores individuales. [Moderación](../admin-api/05-moderation.md) · [Correcciones](../admin-api/06-operations-incidents-corrections.md) · [Estadísticas](../admin-api/07-statistics-balance-analysis.md).
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.8](../action-engine/08-daily-cycles.md): catálogo perezoso por jugador/instalación/ciclo, vencimiento estricto misión incluso lista para entregar, carga especial también nave inactiva, reconciliación por ciclo contratado, ranking conjunto snapshot real y sin snapshots ficticios omitidos.

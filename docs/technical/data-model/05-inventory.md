@@ -475,3 +475,7 @@ Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_a
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.6](../action-engine/06-reservations.md) fija reservas terminales, capacidad O+R, extracción reserva doble, historial entry_order y FK viva SET NULL tras resolver, comercio neto y excedentes administrativos. [T06.7C](../action-engine/07c-combat-outcomes.md) fija sorteo 50% unidades y reparto INV-03. No revelar resultado de extracción indirectamente; T07/T09. Unicidad/índices/FK por validar; sin DDL.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.8–9](../action-engine.md): reset natural conserva reservas y resuelve antecedentes, tarea y bajo demanda comparten lock; capacidad administrativa conserva compromisos. No modificar FK físicas sin pruebas.

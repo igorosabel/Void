@@ -290,12 +290,16 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `mode_reason` | TEXT, NULL | — | Motivo interno |
 | `public_message` | TEXT, NULL | — | Mensaje informativo para jugadores |
 | `revision` | BIGINT, NOT NULL | — | Revisión creciente |
+| `gameplay_epoch` | BIGINT, NOT NULL | — | Generación global de validez jugable de la entidad |
+| `resolution_suspended` | TINYINT(1), NOT NULL | — | Suspensión técnica independiente de resolución y admisión sensibles |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
 - PK fija no autoincremental CHECK id=1; FK versiones/admin_accounts. normal/readonly/maintenance; fila única instalada; cambios auditados. No detener tiempo global, proteger frente a nuevos ataques cuando no puedan conectarse, reconciliar al recuperar.
+
+- T06 (v0.19.0): gameplay_epoch positivo creciente sólo transición modo; auditoría histórica; resolution_suspended inicial false, CLI autorizado y auditado. Bloqueos compartidos/exclusivos T06.
 
 ### `admin_announcements`
 
@@ -444,6 +448,34 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 - FK game_metric_snapshots; UNIQUE(snapshot_id,metric_code,dimension_key); catálogo tipado PHP, no SQL arbitrario desde admin. No promediar percentiles para obtener percentil global; muestras suficientes. Cantidades exactas y unidades.
 
+### `event_resolution_runs`
+
+**Comentario SQL de tabla:** Control persistente de resolución de vencimientos y acontecimientos ajenos a operations.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador permanente del registro |
+| `event_key` | VARCHAR(128), NOT NULL | UNIQUE | Identidad lógica única del acontecimiento |
+| `work_type` | VARCHAR(40), NOT NULL | — | Código cerrado del tipo de trabajo |
+| `entity_reference` | VARCHAR(128), NOT NULL | — | Referencia lógica tipada de la entidad origen |
+| `effective_at` | DATETIME(3), NOT NULL | — | Fecha UTC efectiva del acontecimiento |
+| `status` | VARCHAR(24), NOT NULL | — | Estado técnico de resolución |
+| `next_run_at` | DATETIME(3), NULL | — | Próxima disponibilidad técnica UTC |
+| `retry_count` | INT UNSIGNED, NOT NULL | — | Reintentos automáticos del acontecimiento |
+| `attempt_count` | INT UNSIGNED, NOT NULL | — | Reclamaciones acumuladas del acontecimiento |
+| `attempt_mode` | VARCHAR(16), NOT NULL | — | Modo automático o administrativo del intento |
+| `claim_token` | CHAR(64), NULL | — | Token privado de reclamación vigente |
+| `claimed_by` | VARCHAR(100), NULL | — | Instancia ejecutora de la reclamación |
+| `claim_expires_at` | DATETIME(3), NULL | — | Vencimiento UTC de la reclamación |
+| `last_error_code` | VARCHAR(64), NULL | — | Código saneado del último error |
+| `incident_id` | BIGINT, NULL | FK | Incidencia administrativa asociada |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+**Restricciones y ciclo de vida:**
+
+- FK incident_id → system_incidents.id; referencia lógica validada por registro cerrado, no nombre arbitrario de tabla. UNIQUE(event_key); identidad exacta y collation/longitud por validar. Estados pending/processing/completed/superseded/requires_review, attempt_mode automatic/administrative. Lease y fencing T06.5; índices candidatos (status,next_run_at,id), (status,claim_expires_at), incident_id. Limpiar claim al salir de processing; next_run_at NULL en terminal/review. No temporizadores futuros ni duplicación de datos de negocio. Crear al preparar vencimiento, revalidar origen; efectos y resultado técnico atómicos. Cinco reintentos adicionales, admin único, dependencia no consume presupuesto; no exponer token. [T06.9](../action-engine/09-maintenance-recovery.md) y [T06.10](../action-engine/10-validation-closure.md).
+
 ### `schema_migrations`
 
 **Comentario SQL de tabla:** Control de migraciones SQL de aplicación ejecutadas.
@@ -492,7 +524,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 
 ## Inventario de tablas
 
-**20 tablas, 240 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `game_rule_drafts`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`.
+**21 tablas, 259 columnas.** `admin_accounts`, `admin_sessions`, `admin_tokens`, `player_sanctions`, `admin_audit_events`, `admin_audit_changes`, `admin_corrections`, `admin_correction_effects`, `game_rule_versions`, `game_rule_values`, `universe_generation_versions`, `game_rule_drafts`, `system_runtime_state`, `admin_announcements`, `service_instances`, `scheduled_task_runs`, `system_incidents`, `game_metric_snapshots`, `game_metric_values`, `schema_migrations`, `event_resolution_runs`.
 
 ## Integración T04.6.1–4
 
@@ -513,3 +545,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.3](../action-engine/03-game-worker.md): heartbeat15s/caducidad60s, UUID por instancia; atraso no prueba caída ni lease. [T06.5](../action-engine/05-claims-idempotency.md): identidad de task por código/ciclo, fencing por lote, recuperación por entidad/ciclo sin repetir efectos; protocolos particulares T06.8–9. Reintento administrativo no reinicia presupuesto del paso. [T06.4](../action-engine/04-transactions-causality.md): barrera compartida/exclusiva system_runtime_state ID1; mantenimiento concreto pendiente.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06](../action-engine.md): scheduled_task_runs pending/processing/completed/requires_review/skipped, retry manual persistido en result_data tipado, fencing por lote, ciclos cubiertos no ficticios; incident dedup bajo exclusión breve; conservar historial de transiciones de gameplay_epoch mientras existan referencias. 21 tablas y 259 columnas en esta parte.

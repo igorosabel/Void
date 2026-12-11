@@ -34,6 +34,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `cancellation_reason` | VARCHAR(48), NULL | — | Código del motivo de cancelación |
 | `last_error_code` | VARCHAR(64), NULL | — | Código del último fallo técnico |
 | `revision` | BIGINT, NOT NULL | — | Revisión creciente del estado de la operación |
+| `rng_seed` | CHAR(64), NOT NULL | — | Semilla privada inmutable del RNG de acontecimientos en hexadecimal |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
@@ -42,6 +43,8 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 - FK rules_version → game_rule_versions.id.
 
 - Estados pending, processing, completed, failed, cancelled, requires_review. Índices candidatos (status,next_run_at,priority,id), (status,claim_expires_at); EXPLAIN posterior. Tipo/estado cerrado enum+CHECK; próxima ejecución NULL si no procede. Versionado de reglas/snapshots relevantes. 5 reintentos máximos, agotados revisión; no liberar compromisos sin resolución controlada.
+
+- T06 (v0.19.0): RNG v1 T06.10, no exponer. Identidad de contratación estable antes de commit, no ID transitorio. Reintento administrativo distinguido por executor_type del intento vigente; fecha efectiva no es next_run_at técnico.
 
 ### `operation_participants`
 

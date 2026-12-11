@@ -67,3 +67,7 @@ Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollba
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.6](action-engine/06-reservations.md) define servicios especializados de reservas y coordinación por TransactionContext/LockPlan. [T06.7A–C](action-engine.md) separa CombatEngine puro, admisión, snapshot, protección, reputación, encuentros y query; mismos resolutores REST/worker/admin. Nombres orientativos. Proyecciones privadas, RNG histórico pendiente. No código ni nuevas dependencias.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.8–10](action-engine.md): DailyCycleService, ScheduledTaskService, ResourceResetService, MarketResetService, MissionExpirationService, MissionDailyCatalogService, BazaarExpirationService, DirectTradeExpirationService, LeaderboardService; nombres orientativos, compartir resolutores entre task/REST/worker, EventResolutionService con registro cerrado y lease; RNG privado v1 independiente del procedural. Sin nuevos paquetes ni código.

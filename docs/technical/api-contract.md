@@ -170,3 +170,7 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.5](action-engine/05-claims-idempotency.md) precisa normalización tipada, UUID v4 por intención, SHA256 de acción/versión API/path/revisión/parámetros (excluir versión activa de reglas), unicidad por actor, replay autorizado antes de precondiciones mutables, efectos y resultado en mismo commit; espera acotada o conflicto temporal si en curso. Siete días desde confirmación; no retry automático de intención caducada incierta. Canonicalización exacta/detección de claves duplicadas y seguridad pendientes de prueba. [T06.1](action-engine/01-clock.md): UTC ms, tiempo efectivo/real, finalizando derivado. [T06.4](action-engine/04-transactions-causality.md): reconciliación REST hasta diez antecedentes y 500ms de presupuesto, no SLA ni cola.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.9–10](action-engine.md): retry-work administrativo I/R, datos técnicos mínimos sin token ni rng_seed, contrato exacto del RNG en referencia. Idempotencia HTTP permanece 7d; canonicalización/JSON duplicado y replay de intenciones con rotación pendientes de implementación.

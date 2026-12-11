@@ -313,3 +313,7 @@ T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión fun
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.1–5](action-engine.md) precisa un único Game Worker secuencial inicial, polling adaptativo 5000ms desarrollo/1000ms producción provisional, lotes 100 o presupuesto1000ms, reparto 6/3/1, heartbeat15s/60s y recuperación5min. MariaDB común y servicios compartidos; sin Redis, señales ni colas externas. T06.9 mantiene pendiente política exacta de mantenimiento. Parámetros no benchmarks.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06 cerrado](action-engine.md): barrera global, gameplay_epoch, resolution_suspended, recuperación temporal sin pausar reloj, tasks por ciclo y event_resolution_runs; supervisión y backoff de infraestructura. Siguiente T07: presencia REST+WS y eventos. No implementación ni pruebas de carga.

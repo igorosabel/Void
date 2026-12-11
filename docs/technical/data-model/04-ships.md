@@ -518,3 +518,7 @@ Pendientes: catálogo exacto de equilibrio, fórmula de estructura versionada, i
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.6](../action-engine/06-reservations.md): combustible entero en bodega, seis decimales en depósito, viajes consumo al iniciar, huida reserva propia; cambio voluntario de capacidad debe respetar ocupación y reservas. Cambios administrativos de depósitos pendientes T06.9. [T06.7A–C](../action-engine.md): snapshot combate, regeneración y restauración casco por rescate; catálogo final pendiente.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.9](../action-engine/09-maintenance-recovery.md): escudo por tramos de reglas, aumento máximos sin reparación/combustible gratuitos; reducción casco/depósito bloqueada si transición insegura; snapshot combate inmutable.

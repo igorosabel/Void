@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.18.0 · 11 de diciembre de 2026  
-**Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–7 aprobados (7/10); siguiente T06.8 — Reposiciones, vencimientos y tareas periódicas. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.19.0 · 11 de diciembre de 2026  
+**Estado:** T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); siguiente T07 — Comunicación en tiempo real. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -72,7 +72,7 @@ Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 vigentes tras T05.2, véa
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
 | 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 208 endpoints |
-| 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 162 endpoints |
+| 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 163 endpoints tras T06 |
 | 7 | [OpenAPI, clientes e integración final](technical/openapi-angular-clients.md) | Aprobada |
 
 24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial 3.0.3 JSON, clientes separados con swagger-to-angular 1.4.0 y --name/--preserve-http-errors; especificaciones únicas en ApiVoid/public/openapi, sin copias en frontends. Reproducir desde commit exacto y SHA-256, código generado versionado sin edición manual. WS separado. 207 tablas; 2114 columnas y 119 reglas (v0.11.0 añade account_sessions.scope, player_sanctions.revision y ADM-09–12; ECO-08 conserva ID y tasa fijada por lote); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
@@ -101,17 +101,21 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–5 aprobados (5/10); sigu
 
 T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–7 aprobados (7/10); siguiente T06.8 — Reposiciones, vencimientos y tareas periódicas. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema ni implementación. Reservas especializadas y compromisos atómicos; combate PvP/PvE común, admisión, snapshots, turnos, precisión, huidas, ciclos Nul, pérdidas, botín y rescate. Dos referencias Python reproducidas byte a byte; no validación de producción. [T06](technical/action-engine.md). Pendientes: T06.8 reset/vencimientos y recuperación de ciclos; T06.9 mantenimiento/recuperación y cambios de depósitos; T06.10 RNG privado, registro de locks/dependencias/correlaciones, recuperación de fechas y validación conjunta; T07 presencia/proyecciones/sincronización, T11 seguridad/colusión, T12 rendimiento, T13 integración MariaDB y T14 operación. Rescate ordinario, catálogo final, autonomía y equilibrio pendientes. T05 y consolidación funcional v0.33.0 parcial conservados. No implementación hasta T15.
 
+## 5 decies. Cierre T06 (v0.19.0)
+
+T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); siguiente T07 — Comunicación en tiempo real. 209 tablas, 2146 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo. Reposiciones y vencimientos, barrera de modo, publicación versionada, recuperación de eventos, RNG privado v1 y referencias reproducibles. +1 tabla event_resolution_runs (17 columnas), +7 columnas existentes y +1 endpoint administrativo. Sin implementación ni DDL. [T06](technical/action-engine.md). Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
 |---|---|---|
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
-| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 208 tablas vigentes tras T05.2 |
+| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 209 tablas vigentes tras T06 |
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
-| T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | En curso: T06.1–7 aprobados (7/10); siguiente T06.8 |
-| T07 | Comunicación en tiempo real | Pendiente |
+| T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
+| T07 | Comunicación en tiempo real | Siguiente |
 | T08 | Arquitectura del frontend | Pendiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
 | T10 | Aplicación de administración | Pendiente |
@@ -125,7 +129,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T06.8 — Reposiciones, vencimientos y tareas periódicas. Consultar [T06.1–7](technical/action-engine.md). Pendientes: T06.8 reset/vencimientos y recuperación de ciclos; T06.9 mantenimiento/recuperación y cambios de depósitos; T06.10 RNG privado, registro de locks/dependencias/correlaciones, recuperación de fechas y validación conjunta; T07 presencia/proyecciones/sincronización, T11 seguridad/colusión, T12 rendimiento, T13 integración MariaDB y T14 operación. Rescate ordinario, catálogo final, autonomía y equilibrio pendientes. T05 y consolidación funcional v0.33.0 parcial conservados. No implementación hasta T15.
+T07 — Comunicación en tiempo real. Consultar [T06 cerrado](technical/action-engine.md). Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.
 
 ## 8. Historial técnico
 
@@ -149,3 +153,4 @@ T06.8 — Reposiciones, vencimientos y tareas periódicas. Consultar [T06.1–7]
 | 0.16.0 | 2026-12-11 | T05 cerrado como diseño; T05.7 y T05.8A–E consolidadas. Referencias de topología, RNG, simulación y balance reproducidas. T06 siguiente. Sin cambios de esquema ni implementación. |
 | 0.17.0 | 2026-12-11 | T06.1–5 aprobados y consolidados; reloj, ciclo de vida, worker, transacciones/causalidad y reclamaciones/idempotencia. Siguiente T06.6. Sin cambios de esquema ni implementación. |
 | 0.18.0 | 2026-12-11 | T06.6 y T06.7A–C aprobados y consolidados; reservas, combate y dos referencias reproducibles. Siguiente T06.8. Sin cambios de esquema ni implementación. |
+| 0.19.0 | 2026-12-11 | T06.8–10 aprobados; T06 cerrado 10/10, siguiente T07. 209 tablas, 2146 columnas, 371 endpoints, 119 cálculos. Referencia temporal Python/PHP, sin implementación ni DDL. |

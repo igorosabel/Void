@@ -1,6 +1,6 @@
 # T04.6.6 — Operaciones, incidencias y correcciones controladas
 
-**Aprobado · TDD v0.11.0 · 11 de diciembre de 2026.** 24 endpoints, no implementación. [Índice](../admin-api.md) · [Operaciones](../data-model/07-operations.md) · [Administración](../data-model/12-administration.md) · [Cálculos](../calculation-rules.md).
+**Aprobado · TDD v0.11.0 · 11 de diciembre de 2026.** 25 endpoints tras T06, no implementación. [Índice](../admin-api.md) · [Operaciones](../data-model/07-operations.md) · [Administración](../data-model/12-administration.md) · [Cálculos](../calculation-rules.md).
 
 ## Catálogo y acceso
 
@@ -19,6 +19,7 @@ Inspeccionar sin modificar, recuperar efecto legítimo pendiente, compensar efec
 | POST | `/admin/incidents` | CreateSystemIncidentComponent | AWRITE I |
 | POST | `/admin/incidents/:incidentId/acknowledge` | AcknowledgeSystemIncidentComponent | AWRITE I/R |
 | POST | `/admin/incidents/:incidentId/resolve` | ResolveSystemIncidentComponent | AWRITE I/R |
+| POST | `/admin/incidents/:incidentId/retry-work` | RetryIncidentWorkComponent | AWRITE I/R |
 | GET | `/admin/economy/movements/:kind` | GetAdminEconomyMovementsComponent | ADMIN |
 | GET | `/admin/economy/movements/:kind/:movementId` | GetAdminEconomyMovementComponent | ADMIN |
 | GET | `/admin/economy/npc-transactions` | GetAdminNpcTransactionsComponent | ADMIN |
@@ -86,3 +87,7 @@ Pruebas: observación sin resolución, lease concurrente, preservar sorteo, pér
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.2](../action-engine/02-operation-lifecycle.md) y [T06.5](../action-engine/05-claims-idempotency.md): requires_review conserva compromisos y ocupación; cinco reintentos automáticos adicionales por paso, historial acumulado; intento administrativo único, no reset del presupuesto, vuelve a revisión si falla. Aborto técnico sólo estrategia segura de dominio. Fencing y retry auditado; mostrar dependencias causales y errores saneados, nunca token. Recuperación histórica y casos específicos pendientes T06.9/T13.
+
+## Precisión T06.9–10 (v0.19.0)
+
+POST /api/v1/admin/incidents/:incidentId/retry-work: recuperación de una ejecución event_resolution_runs asociada, requiere identidad de ejecución, contador esperado, motivo, autorización, revisión aplicable e Idempotency-Key. Sólo revisión recuperable; un intento administrativo, conservar presupuesto, fencing, mismo vencimiento y resolutor; si falla o se aplaza por dependencia retorna requires_review. DTO exacto y status a concretar conforme T04.7; sin ejecución arbitraria. Ficha incidencia muestra trabajo asociado y errores saneados, nunca claim_token o rng_seed. Total parte25. [T06.9–10](../action-engine.md).

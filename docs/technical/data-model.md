@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.18.0 · 11 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
-**Siguiente:** T06.8 — Reposiciones, vencimientos y tareas periódicas (T06.1–7 aprobados).  
+**Versión técnica:** TDD 0.19.0 · 11 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12, 100 %); 209 tablas definidas tras T06. T03 cerrado como diseño.  
+**Siguiente:** T07 — Comunicación en tiempo real (T06 cerrado).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -22,8 +22,8 @@
 | 9 | [Instalaciones y construcción](data-model/09-installations.md) | 15 | Aprobada |
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
 | 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
-| 12 | [Administración e integración final](data-model/12-administration.md) | 20 | Aprobada |
-| **Total definido** | | **208** | **12/12** |
+| 12 | [Administración e integración final](data-model/12-administration.md) | 21 | Aprobada; ampliación T06 |
+| **Total definido** | | **209** | **12/12** |
 
 Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
@@ -186,3 +186,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. Sin cambios de esquema ni implementación. [T06](action-engine.md): seis reservas y combate, invariantes, fechas y resultados; sin DDL, pendientes índices y validación física.
+
+## Cierre T06 (v0.19.0)
+
+209 tablas, 2146 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo. Reposiciones y vencimientos, barrera de modo, publicación versionada, recuperación de eventos, RNG privado v1 y referencias reproducibles. +1 tabla event_resolution_runs (17 columnas), +7 columnas existentes y +1 endpoint administrativo. Sin implementación ni DDL. Diccionarios 06,07,11,12 actualizados. Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.

@@ -124,3 +124,7 @@ Pruebas: validar OpenAPI 3.0.3 con herramienta elegida en implementación; refs 
 ## 10. Cierre y continuidad
 
 OFW `generateOpenAPI`/OMetadata previstos para 10.2: mantener JSON manual como fuente de verdad inicial; evaluar equivalencia de futuro generador con pruebas y migrar a única fuente cuando validado, no mantener dos fuentes indefinidamente. T04 7/7, T01–T04 4/15 (26,7 % por bloques); 207 tablas, 2114 columnas, 119 reglas de cálculo, 370 endpoints y 14 sugerencias OFW sin cambios. T05 siguiente: motor de universo y generación procedural. No escribir código de producción ni generar migraciones hasta aprobar T15. Pendientes: detalles de esquemas y status de cada endpoint durante implementación, autenticación/retención T11, modo y causalidad T06, WS T07, arquitectura frontend T08, rendimiento/telemetría T12/T14 y pruebas T13, recuperación de tablas de equilibrio bloque16. No inventar datos funcionales faltantes.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+Checkpoint T06 v0.19.0: 208 juego +163 admin =371 REST. Incorporar POST /admin/incidents/:incidentId/retry-work al futuro contrato administrativo, mantener rutas base y generación desde ApiVoid/public/openapi. Sin OpenAPI ejecutable generado.

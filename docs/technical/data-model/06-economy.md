@@ -210,12 +210,16 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `completed_at` | DATETIME(3), NULL | — | Fecha UTC de ejecución efectiva |
 | `cancelled_at` | DATETIME(3), NULL | — | Fecha UTC de cancelación |
 | `cancellation_reason` | VARCHAR(48), NULL | — | Motivo de cancelación o rechazo |
+| `gameplay_epoch` | BIGINT, NOT NULL | — | Generación global de validez jugable de la entidad |
+| `expires_at` | DATETIME(3), NOT NULL | — | Fecha UTC vigente de caducidad por inactividad |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
 
 **Restricciones y ciclo de vida:**
 
 - FK players/credit_movements/inventory_movements. requested, negotiating, completed, cancelled, expired. Una negociación activa por personaje; caducidad por inactividad de 5 min configurable. Bloqueo transaccional del personaje para exclusividad.
+
+- T06 (v0.19.0): Actualizar expiración sólo por interacción legítima; índices candidatos (status,expires_at,id), gameplay_epoch. Invalidación por transición global o vencimiento anterior; no prolongar por consultas/replays. Ver T06.8–10.
 
 ### `direct_trade_participants`
 

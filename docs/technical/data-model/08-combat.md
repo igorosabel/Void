@@ -421,3 +421,7 @@ Agresor PvP al inicio: −10 raza atacada, −5 aliada, +5 enemiga, resto 0, inc
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.7A–C](../action-engine.md) fija slots, snapshot, iniciativa, reputación autorizada, calendario/precedencia y agrupación atómica de acontecimientos del mismo ms, estados/motivos de huida, ciclo Nul con excepción de desconexión antes de contratación, pérdida/recompensa/selección y rescate. next_run_at es disponibilidad técnica, fecha efectiva derivada. Protección no se acorta. [Referencias](../action-engine/validation/README.md). No campos nuevos; recuperar fechas y validar constraints/locks/RNG/presencia antes de implementar.
+
+## Precisión técnica T06.8–10 (v0.19.0)
+
+[T06.9–10](../action-engine.md): no nuevos Nul en modos restrictivos; retorno presencia jugable nueva alerta salvo combate activo; event_resolution_runs por ciclo y revalidación; RNG semilla operación privada; no modificar referencias combate.
