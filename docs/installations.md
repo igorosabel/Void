@@ -131,3 +131,7 @@ Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta terminal Locales/Conocidas/Hangar/Base, NPC y servicios reutilizables, gestión de naves, almacén y ampliaciones. [Plan gráfico](interface-art.md): 18 cabeceras apaisadas adicionales aprobadas y publicadas en v0.32.1 para talleres, hangares y bases, una por raza/tipo, sin sustituir imágenes cuadradas ni multiplicar por nivel. Ninguna nueva instalación ni operación remota.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.6](technical/universe-generation/06-playable-content.md) concreta barajado Fisher-Yates, límites y selección sin reemplazo, arquitectura/NPC y catálogos base; conserva probabilidades y reglas funcionales. No nuevos servicios ni reset de identidad.

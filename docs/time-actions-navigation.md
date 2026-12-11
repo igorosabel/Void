@@ -171,3 +171,7 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Integración de interfaz (bloque 15)
 
 [Interfaz y experiencia](interface-ux.md) concreta terminales Universo/Sistema, estados del mapa, controles y listados alternativos, rutas, confirmaciones, ficha de cuerpo y extracción, barras y alertas globales. La escala visual no fija distancias; los radios orbitales persistentes permiten variación no homogénea. No nuevas mecánicas ni cambios de temporizadores; punto de entrada y rescate ordinario pendientes; alcance del escáner cerrado en T04.5.2. Para confirmar un viaje interno, el servidor recalcula al iniciar y respeta los máximos explícitos de consumo y duración aceptados; no tolerancias ocultas. Véase [contratos](technical/game-api/02-universe-navigation.md).
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.4/A](technical/universe-generation/04-stellar-content.md) fija órbitas circulares, períodos, época UTC 2026-01-01, fase/sentido y punto de entrada fijo exterior. No cambia NAV-02 ni duración contratada; verificar velocidades y combustible en T05.8.

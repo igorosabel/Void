@@ -510,3 +510,7 @@ Sin cambiar la versión funcional ni declarar recuperado el bloque16 parcial: [c
 ## Referencia técnica TDD v0.13.0 — 11/12/2026
 
 Se adopta la nomenclatura S#X#Y (ejemplo S#-32#14) y se remite a [T05](technical/universe-generation.md) para coordenadas natales y topología. Checkpoint técnico recuperado parcialmente. No se modifica la versión funcional ni se consideran resueltos los pendientes funcionales previos.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[TDD v0.14.0](technical-design.md) y [T05](technical/universe-generation.md): precisiones técnicas aprobadas sobre contenido físico, afiliación, recursos/instalaciones/NPC, compatibilidades y atmósferas. No cambia la versión funcional; no elimina lagunas del bloque 16 ni de T05.1–T05.3.

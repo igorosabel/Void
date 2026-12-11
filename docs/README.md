@@ -1,6 +1,6 @@
 # Void Universe — Documentación de diseño
 
-**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.13.0 (reconstrucción parcial) · 11 de diciembre de 2026.
+**Versión funcional:** GDD 0.32.1 + cierre v0.33.0 parcial. **Versión técnica:** TDD 0.14.0 · 11 de diciembre de 2026.
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 
@@ -54,7 +54,7 @@
 
 ## Diseño técnico
 
-[Technical Design Document (TDD) v0.13.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW 10](technical/ofw-suggestions.md). [T04.1 Arquitectura backend](technical/backend-architecture.md) · [T04.2 Servicios](technical/backend-services.md) · [T04.3 HTTP](technical/http-pipeline.md) · [T04.4 Contrato](technical/api-contract.md). T01–T04 aprobados (4/15); T04 cerrado (7/7); [T04.5 Catálogo del juego](technical/game-api.md), partes 5.1–9 aprobadas (208 endpoints, 9/9). [T04.6 Catálogo de VoidAdmin](technical/admin-api.md), partes 6.1–8 aprobadas (162 endpoints, 8/8). Total 370 endpoints, 208 tablas, 2122 columnas y 119 IDs de cálculo previos. [T04.7 OpenAPI y clientes Angular](technical/openapi-angular-clients.md) aprobado; [T05 — Motor del universo y generación procedural](technical/universe-generation.md): T05.1–T05.3 aprobadas; consolidación v0.13.0 parcial por recuperación del chat; siguiente T05.4 — Estrellas, planetas, lunas y órbitas. Desarrollo privado hasta publicar v1; sin código iniciado.
+[Technical Design Document (TDD) v0.14.0](technical-design.md) · [T01 — Arquitectura general](technical/architecture.md) · [T02 — Tecnologías, versiones y dependencias](technical/technologies.md) · [T03 — Modelo de datos y persistencia](technical/data-model.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md) · [Plugin WebSocket 2.0.0](technical/websocket-v2.0.0.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW 10](technical/ofw-suggestions.md). [T04.1 Arquitectura backend](technical/backend-architecture.md) · [T04.2 Servicios](technical/backend-services.md) · [T04.3 HTTP](technical/http-pipeline.md) · [T04.4 Contrato](technical/api-contract.md). T01–T04 aprobados (4/15); T04 cerrado (7/7); [T04.5 Catálogo del juego](technical/game-api.md), partes 5.1–9 aprobadas (208 endpoints, 9/9). [T04.6 Catálogo de VoidAdmin](technical/admin-api.md), partes 6.1–8 aprobadas (162 endpoints, 8/8). Total 370 endpoints, 208 tablas, 2122 columnas y 119 IDs de cálculo previos. [T04.7 OpenAPI y clientes Angular](technical/openapi-angular-clients.md) aprobado; [T05 — Motor del universo y generación procedural](technical/universe-generation.md): T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. Desarrollo privado hasta publicar v1; sin código iniciado.
 
 ## Civilizaciones
 

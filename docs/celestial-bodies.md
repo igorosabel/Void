@@ -210,3 +210,7 @@ Mostrar nombre público vigente del primer explorador global y fecha de descubri
 ## Integración de interfaz (bloque 15)
 
 Cada planeta y luna dispone de radio orbital propio persistente en UA, diferente de radio físico en km; modelo de movimiento conforme a [navegación](time-actions-navigation.md). En [interfaz](interface-ux.md) se aprueba escala relativa comprimida con separaciones no homogéneas, conservando orden, diferencias entre radios y legibilidad; agrupaciones próximas y órbitas externas más separadas son ejemplos, no nuevas condiciones astronómicas. Generador SVG reproducible, tres niveles y listados alternativos. No revelar número de recursos/instalaciones de cuerpos desconocidos. No se fija esquema técnico ni catálogo natal nuevo.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.4/A](technical/universe-generation/04-stellar-content.md) concreta propiedades, distribución orbital, tamaño, gravedad, índices ambientales, anillos y condicionantes lunares; [T05.6C](technical/universe-generation/06c-atmospheres.md) fija composición y presión. Estas precisiones sustituyen los pendientes correspondientes del diseño conceptual. Natales manuales T05.6E, no cambiar inventario funcional.

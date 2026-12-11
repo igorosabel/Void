@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.13.0 (reconstrucción parcial) · 11 de diciembre de 2026  
+**Versión técnica:** TDD 0.14.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
-**Siguiente:** T05.4 — Estrellas, planetas, lunas y órbitas (T05.1–T05.3 aprobadas; consolidación parcial).  
+**Siguiente:** T05.6D — Abundancia y distribución (T05.4–T05.6C aprobadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -166,3 +166,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## 14. Checkpoint T05.1–T05.3 (v0.13.0, recuperación)
 
 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Una nueva tabla de ocho campos: [universe_expansion_corridors](data-model/03-universe.md). No se añaden columnas de región a universe_nodes. Consultar [T05](universe-generation.md); restricciones físicas exactas pendientes de contraste. No DDL ejecutado.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint). No cambios de esquema: resultados en tablas existentes, 300 filas de compatibilidad de recursos en body_resource_compatibilities, 120 pesos atmosféricos dentro de snapshot. [T05](universe-generation.md).

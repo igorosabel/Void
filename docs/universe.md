@@ -140,3 +140,7 @@ La presencia de jugadores conectados se muestra solo en la ubicación real actua
 ## Precisión técnica T05.1–T05.3 (11/12/2026)
 
 La nomenclatura vigente es S#X#Y (ejemplo S#-32#14). Las coordenadas natales, circuito reservado, corredores, regiones y RNG se concretan en [T05](technical/universe-generation.md), checkpoint reconstruido parcialmente. No altera los pesos nominales funcionales ni la visibilidad de reservas. Pendiente completar el algoritmo exacto antes de implementar.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.5](technical/universe-generation/05-affiliation.md) concreta influencia y probabilidades por distancia, protección natal y dificultad Nul. No cambia cartografía ni topología previa. T05.4/A–C en [T05](technical/universe-generation.md).

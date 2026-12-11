@@ -1,0 +1,13 @@
+Cuerpo,Hierro,Cobre,Silicio,Aluminio,Titanio,Níquel,Cobalto,Litio,Plata,Oro,Platino,Iridio,Krysalita,Asterita,Umbracita
+Terrestre,4,4,4,4,2,2,2,2,2,2,1,1,2,1,1
+Desértico,2,4,4,4,2,1,1,4,2,2,1,1,2,2,1
+Helado,2,2,2,1,2,4,2,4,1,1,2,2,2,4,2
+Oceánico,4,2,2,2,2,2,4,2,1,1,2,1,1,1,1
+Volcánico,4,4,2,2,4,4,4,1,2,4,4,4,2,4,4
+Rocoso,4,2,4,2,4,4,2,2,4,2,2,4,4,2,2
+Selvático,2,4,2,4,1,2,1,2,2,2,1,1,1,1,1
+Pantanoso,4,2,2,1,1,2,2,1,2,1,1,0,1,1,2
+Tóxico,2,2,2,1,4,4,4,2,1,1,2,2,1,2,4
+Radiactivo,2,1,2,1,4,4,4,2,2,2,4,4,2,4,4
+Gigante gaseoso,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0
+Gigante helado,0,0,0,0,0,0,0,0,0,0,0,0,0,0,0

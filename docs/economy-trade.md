@@ -184,3 +184,7 @@ Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones ef
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta catálogos, precios/stock local vs referencia remota, comparación de nave/componentes, resumen y consecuencias de transacción, depósitos vs reservas, comercio directo bilateral y cuatro pestañas de bazar. No cambia precios, reglas de acceso, comisión ni custodia.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.6](technical/universe-generation/06-playable-content.md) concreta generación base, rareza primero y disponibilidad local dentro de rareza, catálogo sin reemplazo, coeficientes para todos los recursos y garantía taller. No altera fórmulas de precio, reset ni límites; distribución fina y equilibrio D/E/T05.8.

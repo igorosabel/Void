@@ -505,3 +505,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión T05.3 (v0.13.0, recuperación)
 
 `universe_generation_versions`: snapshot canónico completo e inmutable, digest SHA-256, versión fijada al reservar y algoritmos/catálogos históricos conservados. No nuevos campos en esta tabla. Véase [T05](../universe-generation.md).
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05](../universe-generation.md) amplía snapshot canónico inmutable con perfiles físicos/orbitales, afiliación, recursos, instalaciones/NPC/catálogos y matrices atmosféricas. Mantener históricos necesarios para reproducir nodos reservados. No nuevos campos ni cambios retroactivos.

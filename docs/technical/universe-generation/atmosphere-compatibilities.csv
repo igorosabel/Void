@@ -1,0 +1,13 @@
+Cuerpo,Hidrógeno,Nitrógeno,Oxígeno,Metano,Helio,Argón,Neón,Xenón,Eterión,Nihilium
+Terrestre,1,4,4,2,1,2,1,1,1,1
+Desértico,1,4,1,2,1,4,2,1,1,1
+Helado,2,4,1,4,2,2,1,1,2,2
+Oceánico,1,4,4,2,1,2,1,1,1,1
+Volcánico,4,4,1,2,2,4,1,2,1,2
+Rocoso,1,2,1,1,2,4,2,1,1,1
+Selvático,1,4,4,2,1,2,1,1,1,1
+Pantanoso,1,4,2,4,1,2,1,1,1,2
+Tóxico,2,2,1,4,1,2,2,2,2,4
+Radiactivo,2,2,1,2,4,4,2,2,2,4
+Gigante gaseoso,4,2,1,4,4,2,1,1,1,2
+Gigante helado,4,2,1,4,2,2,1,1,2,2

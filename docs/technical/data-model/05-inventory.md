@@ -467,3 +467,7 @@ Repostaje desde reserva comercial entera: Q=min(Q_disponible,max(0,floor(C−F_a
 ## Inventario de tablas
 
 **20 tablas**: `resource_rarities`, `resource_rarity_translations`, `resources`, `resource_translations`, `fuel_types`, `fuel_type_translations`, `resource_abundances`, `resource_body_sizes`, `body_resource_profiles`, `body_resource_compatibilities`, `body_resources`, `body_resource_reservations`, `goods`, `inventories`, `inventory_entries`, `inventory_item_reservations`, `inventory_capacity_reservations`, `inventory_mission_cargo`, `inventory_movements`, `inventory_movement_lines`.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.6](../universe-generation/06-playable-content.md) y [B](../universe-generation/06b-resource-compatibilities.md): 300 combinaciones explícitas, pesos 0/1/2/4, allowed coherente; tamaño <2500/2500–10000/>10000 km, capacidad floor una vez. Mantener campos existentes y versión histórica. Abundancia y esterilidad D.

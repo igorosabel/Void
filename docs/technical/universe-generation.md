@@ -1,7 +1,7 @@
 # T05 — Motor del universo y generación procedural
 
-**Checkpoint:** TDD v0.13.0 (reconstrucción documental) · 11 de diciembre de 2026.
-**Estado:** T05.1–T05.3 aprobadas; T05.4 — Estrellas, planetas, lunas y órbitas, siguiente. No se ha recuperado el texto completo del chat original ni el ZIP original. Las lagunas de recuperación están identificadas al final. No es código de producción ni certificación de la garantía algorítmica.
+**Checkpoint:** TDD v0.14.0 · 11 de diciembre de 2026.
+**Estado:** T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. No código de producción ni certificación de garantía algorítmica.
 
 [Índice técnico](../technical-design.md) · [Universo funcional](../universe.md) · [Diccionario](data-model/03-universe.md) · [Cálculos](calculation-rules.md) · [Continuidad](../continuity.md)
 
@@ -72,8 +72,28 @@ Para nuevos candidatos, enumerar desplazamientos enteros `dx,dy` del anillo `100
 
 Reproducibilidad cruzada Python/PHP, independencia del orden de consultas y del idioma, muestras por descarte, límites y pesos, ausencia de dependencia del RNG global, fallos/reintentos, versiones coexistentes, configuración o algoritmo ausentes, no regeneración de sistemas materializados, simulación aislada. Vectores exactos y manejo detallado de errores pendientes de recuperar/acordar. No se han ejecutado pruebas del motor.
 
-## Continuidad
+## Continuidad histórica v0.13.0
 
 - Base verificada: TDD v0.12.0, 207 tablas, 2114 columnas y 370 endpoints REST. Recuento recuperado para v0.13.0: 208 tablas, 2122 columnas y 370 endpoints (ocho campos de una sola tabla nueva). No se han recuperado nuevos identificadores exactos del catálogo de fórmulas; preservar los 119 anteriores y registrar estas precisiones sin asignar IDs nuevos por inferencia.
 - T05.1–T05.3 aprobadas en el chat previo; consolidación parcial por pérdida del ZIP. No iniciar implementación hasta T15. Mantener pendientes previos del GDD y TDD.
 - Siguiente: **T05.4 — Estrellas, planetas, lunas y órbitas**. Antes de implementar topología y RNG, cerrar las lagunas detalladas arriba y validar todas las garantías. No reabrir decisiones ya aprobadas salvo discrepancia demostrada.
+
+## Checkpoint vigente v0.14.0
+
+T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. 208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint).
+
+| Apartado | Estado / documento |
+|---|---|
+| T05.1–T05.3 | Aprobadas, recuperación parcial anterior conservada arriba |
+| T05.4 | [Estrellas, planetas, lunas y órbitas](universe-generation/04-stellar-content.md) |
+| T05.5 | [Civilizaciones, territorios y sistemas Nul](universe-generation/05-affiliation.md) |
+| T05.6 | [Recursos naturales, instalaciones y NPC](universe-generation/06-playable-content.md) |
+| T05.6A | [Propiedades físicas y orbitales](universe-generation/04-stellar-content.md#t056a--escalas-y-propiedades-físicas) |
+| T05.6B | [Compatibilidad de recursos](universe-generation/06b-resource-compatibilities.md) |
+| T05.6C | [Generación de atmósferas](universe-generation/06c-atmospheres.md) |
+| T05.6D | Siguiente: abundancia y distribución |
+| T05.6E | Pendiente: configuración manual natales |
+| T05.7 | Pendiente: materialización, persistencia e integración |
+| T05.8 | Pendiente: simulaciones y validación |
+
+[Validación matemática del checkpoint](universe-generation/checkpoint-validation.md). CSV de matrices en el mismo directorio, datos de diseño no SQL ni seeds ejecutables. Las tablas textuales de las propuestas aprobadas son normativas frente a los simuladores de conversación. Los parámetros no definidos (precisión exacta RNG, densidad/temperatura y órbitas, catálogo NPC, balance) no se consideran cerrados por inferencia. Las lagunas de topología y RNG de v0.13.0 siguen pendientes antes de implementar. Los recuentos anteriores se conservan; no DDL ni código de producción.

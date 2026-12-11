@@ -356,3 +356,7 @@ T04.5.2: escáner gratuito instantáneo desde punto de entrada, planeta o luna, 
 ## Integración T05.1–T05.3 (v0.13.0, recuperación)
 
 [Especificación T05](../universe-generation.md) sustituye los pendientes de coordenadas natales y fija regiones de 32×32, restricciones cuadradas y la nomenclatura S#X#Y. Seis corredores protegidos, 153 nodos/153 conexiones iniciales, versión asignada al reservar. La geometría concreta del circuito, algoritmo completo y restricciones físicas quedan pendientes de recuperación. No DDL ejecutado.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.4/A](../universe-generation/04-stellar-content.md), [T05.5](../universe-generation/05-affiliation.md), [T05.6C](../universe-generation/06c-atmospheres.md) concretan campos existentes. Radiación/toxicidad índices 0–100, toxicidad NULL sin atmósfera, presión 0 o 1 de referencia gigantes; concentración exacta DECIMAL(7,4). Tipo/raza/dificultad invariantes, protección natal desde conexiones. No añadir columnas.

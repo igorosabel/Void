@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 11 de diciembre de 2026 · GDD v0.32.1 + cierre funcional v0.33.0 parcial · TDD v0.13.0 (reconstrucción parcial).
+**Punto de recuperación:** 11 de diciembre de 2026 · GDD v0.32.1 + cierre funcional v0.33.0 parcial · TDD v0.14.0.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
@@ -8,7 +8,7 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-**Checkpoint vigente:** T05.1–T05.3 aprobadas; consolidación v0.13.0 parcial por recuperación del chat; siguiente T05.4 — Estrellas, planetas, lunas y órbitas. [T05](technical/universe-generation.md). 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Los estados anteriores de esta guía son históricos y no sustituyen este checkpoint.
+**Checkpoint vigente:** T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. [T05](technical/universe-generation.md). 208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint). Los estados anteriores de esta guía son históricos y no sustituyen este checkpoint.
 
 Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios están redactados para revisión editorial del usuario; sus reglas y reparto están aprobados. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub están los 108 retratos WebP individuales. Bloques 11 y 12 también cerrados conceptual y gráficamente. Bloque 13 cerrado conceptualmente en cinco partes, sin nuevo arte. Bloque 14 cerrado conceptualmente en cuatro partes, sin nuevo arte. Bloque 15 cerrado conceptualmente en seis partes; fases gráficas A y B cerradas. 330 recursos gráficos aprobados y publicados: 325 WebP (307 anteriores y 18 cabeceras) y cinco PNG de identidad corporativa. Cero recortes pendientes. Equipo no bélico diferido hasta cerrar el catálogo. Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia. El bloque 09 queda fuera de v1.
 
@@ -117,3 +117,7 @@ Usuario publicó swagger-to-angular 1.4.0 y retomó Void. Revisión estática ta
 ## Checkpoint técnico v0.13.0 — recuperación T05.1–T05.3
 
 T05.1–T05.3 aprobadas; consolidación v0.13.0 parcial por recuperación del chat; siguiente T05.4 — Estrellas, planetas, lunas y órbitas. [Motor del universo](technical/universe-generation.md). Nomenclatura S#X#Y; circuito natal reservado de 147 conexiones; seis corredores y 153 nodos/153 conexiones iniciales (6 materializados); 2516 desplazamientos enteros candidatos; contrato void-rng-v1 y versión de generación fijada al reservar. 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Lagunas exactas en T05, pendientes de contraste antes de implementar. Sin código ni DDL; no eliminar pendientes previos.
+
+## Checkpoint técnico v0.14.0
+
+T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. [Índice T05](technical/universe-generation.md). 208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint). A continuación: abundancia, esterilidad y parámetros comerciales pendientes (D); semillas explícitas de 92 cuerpos natales (E); materialización y persistencia (T05.7); simulaciones (T05.8). Nombres/diálogos NPC en preparación de contenidos. No implementación hasta T15. Conservar pendientes del GDD v0.33.0 parcial y del checkpoint v0.13.0; no inventar algoritmo topológico, gramática RNG ni prueba de expansión.

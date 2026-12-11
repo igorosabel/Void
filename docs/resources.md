@@ -205,3 +205,7 @@ Contabilizar cantidades efectivamente obtenidas por extracción propia completad
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) integra recursos en ficha de cuerpo explorado, rareza, abundancia, disponibilidad cualitativa y duración; T04.5.4 confirma no mostrar intervalo de rendimiento ni reserva natural exacta, sin elegir cantidad ni revelar sorteo exacto mediante capacidad/reservas o valores inferibles. Archivo histórico usa arte racial y texto, sin 50 imágenes nuevas.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05.6](technical/universe-generation/06-playable-content.md) concreta dos sorteos rareza/compatibilidad, tamaño físico y floor de capacidad; [B](technical/universe-generation/06b-resource-compatibilities.md) fija 300 compatibilidades; [C](technical/universe-generation/06c-atmospheres.md) coordina gases y atmósferas. Nihilium ausente de atmósferas no Nul. Abundancias/esterilidad y natales pendientes D/E.

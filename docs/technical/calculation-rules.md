@@ -257,3 +257,23 @@ ADM-01/02: warning no restringe; medidas temporales vencen en instante exacto au
 ## Precisiones T05.1–T05.3 (v0.13.0, recuperación)
 
 [Capítulo T05](universe-generation.md) concreta UNI-01/02/08: distancia cuadrada, separación y rango inclusivo, regiones floor(x/32), floor(y/32), 2516 desplazamientos del anillo entero; circuito y corredores protegidos, restricciones de grado. SOC-08 usa S#X#Y, incluido signo negativo. Sorteos HMAC-SHA256 versionados, uint32 big-endian, descarte sin sesgo y pesos enteros ordenados. Se conservan 119 IDs anteriores; no asignar IDs de fórmulas nuevos sin recuperar el catálogo. Las fórmulas detalladas de corredores, prueba de expansión y vectores RNG están pendientes.
+
+## Precisiones de cálculo T05.4–T05.6C (v0.14.0)
+
+Se conservan los 119 IDs existentes; las siguientes extensiones se registran bajo sus familias de reglas, sin nuevos identificadores hasta consolidación del catálogo T05. Fuentes: [T05.4/A](universe-generation/04-stellar-content.md), [T05.5](universe-generation/05-affiliation.md), [T05.6](universe-generation/06-playable-content.md), [T05.6B](universe-generation/06b-resource-compatibilities.md), [T05.6C](universe-generation/06c-atmospheres.md).
+
+| Familia | Precisión aprobada | Ejemplo |
+|---|---|---|
+| UNI-03/06 | Peso tipo planeta=base×zona×perfil; luna=base sólida×zona padre×factor padre; normalizar candidatos viables | Terrestre zona templada base 4×3=12 antes de otros factores |
+| UNI-04/05 | Perfiles estelares, radios y categorías; gigante lunar pesos 15/20/20/20/15/10, media 2,30 | 0–5 lunas, sólidos media 1,28 |
+| UNI-06 | g=(radio km/6371)×densidad relativa, cuatro decimales; temperatura=min+(max−min)×(u1+u2)/2 | Tierra 6371, densidad 1 → 1 g |
+| UNI-07 | r1=min permitido+U(0;0,40); r siguiente=1,20r+U(0,25;0,80). Lunar intervalo min/max y segmentos con margen 20%; ver A | r=1, U=0,5 →1,70 UA |
+| UNI-07 | Pp=clamp(240+120r,300,1800); Pl=clamp(150+6000r,180,600); fase y sentido A; módulo período | r=3 UA→600 s; luna 0,015 UA→240 s |
+| UNI-08 | Entrada x=−max(1,3R_estelar,Rmax+0,50), y=0; Rmax incluye lunas | Rmax 4,2 UA → −4,7 UA si radio estelar no domina |
+| UNI-08 | Influencia 1/(d+60)^2, normalizar; tipo por tramos dmin, protección vecino natal traslada peso Nul a ordinario | ≤60 al 90/8/2; vecino 92/8/0 |
+| RES-01 | Tamaño <2500/2500–10000/>10000 km y floor(base×abundancia×tamaño) una vez | 2000×2×1,5=6000 |
+| RES-01/UNI-03 | Rareza primero y candidato ponderado sin reemplazo, renormalizar | Cobalto volcánico primer sorteo 0,15×4/7≈8,57% |
+| UNI-06/RES-01 | Composición: 1000000 unidades; mínimo 100 secundario; reparto proporcional con mayores restos y desempate canónico; garantizar suficientes candidatos extraíbles | Suma exacta 100,0000%; presión 0 sin atmósfera |
+| INS-01/03/04 | Fisher-Yates determinista, garantía taller categoría máxima primero, astillero grupo/fabricante/clase/modelo | Sin repetir tipos/modelos; límites existentes |
+
+Pruebas matemáticas del paquete en [validación](universe-generation/checkpoint-validation.md); no producción ni balance definitivo. Discretización exacta, RNG histórico, parámetros D/E y pendientes anteriores se mantienen.

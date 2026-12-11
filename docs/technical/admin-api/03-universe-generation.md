@@ -68,3 +68,7 @@ Routes AdminUniverse/AdminGeneration; AdminUniverseQueryService y AdminInstallat
 ## Precisión T05 (v0.13.0, recuperación)
 
 [Checkpoint T05](../universe-generation.md): coordenadas natales fijadas, seis corredores y RNG determinista versionado. No exponer semillas privadas; simulaciones aisladas. Sin nuevos endpoints en este checkpoint. No dar por resuelto el algoritmo completo de reserva ni los detalles de restricciones físicas.
+
+## Precisión técnica T05.4–T05.6C (v0.14.0)
+
+[T05](../universe-generation.md) concreta configuración de perfiles, matrices, catálogos y restricciones; editar borrador y publicar versión, no mutar sistemas/reservas previas. Protección natal no configurable. Laboratorio aislado; comprobaciones combinatorias no sustituyen simulaciones T05.8. No nuevos endpoints.
