@@ -66,3 +66,7 @@ Natales: 92 cuerpos manuales; Tierra ejemplo ilustrativo NO definitivo: N₂ 78,
 ## Verificación y límites
 
 Las comprobaciones reproducibles del paquete se resumen en [validación matemática](checkpoint-validation.md). No equivalen a pruebas del motor, distribución estadística o equilibrio. Sin cambios de tablas, columnas o endpoints.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[JSON natales](homeworlds/README.md): 61 atmósferas explícitas, composición exacta y gases extraíbles presentes. El ejemplo de Tierra se confirma como asignación manual. No cambiar perfiles procedurales.

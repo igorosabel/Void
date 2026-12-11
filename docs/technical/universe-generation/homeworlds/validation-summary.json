@@ -1,0 +1,224 @@
+{
+  "Sol": {
+    "stars": 1,
+    "planets": 8,
+    "moons": 12,
+    "atmospheres": 11,
+    "minerals": 45,
+    "gases": 30,
+    "deposits": 75,
+    "units": 496553,
+    "base_value": 15385525,
+    "rarities": {
+      "common": 30,
+      "uncommon": 19,
+      "exceptional": 2,
+      "rare": 16,
+      "very_rare": 8
+    },
+    "quantity_by_rarity": {
+      "common": 331250,
+      "uncommon": 125625,
+      "exceptional": 55,
+      "rare": 37000,
+      "very_rare": 2623
+    },
+    "home_units": 47500,
+    "home_value": 742500,
+    "distinct": 22,
+    "missing": [
+      "asterite",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-30.559",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  },
+  "Axiom": {
+    "stars": 2,
+    "planets": 5,
+    "moons": 8,
+    "atmospheres": 8,
+    "minerals": 46,
+    "gases": 21,
+    "deposits": 67,
+    "units": 386112,
+    "base_value": 13714050,
+    "rarities": {
+      "common": 22,
+      "uncommon": 17,
+      "rare": 16,
+      "very_rare": 10,
+      "exceptional": 2
+    },
+    "quantity_by_rarity": {
+      "common": 256250,
+      "uncommon": 89375,
+      "rare": 36750,
+      "very_rare": 3687,
+      "exceptional": 50
+    },
+    "home_units": 47500,
+    "home_value": 755000,
+    "distinct": 22,
+    "missing": [
+      "krysalite",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-15.724",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  },
+  "Kharos": {
+    "stars": 1,
+    "planets": 6,
+    "moons": 8,
+    "atmospheres": 10,
+    "minerals": 46,
+    "gases": 24,
+    "deposits": 70,
+    "units": 371924,
+    "base_value": 13788200,
+    "rarities": {
+      "common": 24,
+      "uncommon": 15,
+      "exceptional": 2,
+      "rare": 17,
+      "very_rare": 12
+    },
+    "quantity_by_rarity": {
+      "common": 252500,
+      "uncommon": 78125,
+      "exceptional": 50,
+      "rare": 36500,
+      "very_rare": 4749
+    },
+    "home_units": 47500,
+    "home_value": 747500,
+    "distinct": 22,
+    "missing": [
+      "etherion",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-16.522",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  },
+  "Thalassa": {
+    "stars": 1,
+    "planets": 6,
+    "moons": 9,
+    "atmospheres": 11,
+    "minerals": 40,
+    "gases": 40,
+    "deposits": 80,
+    "units": 475866,
+    "base_value": 15065400,
+    "rarities": {
+      "common": 26,
+      "uncommon": 24,
+      "very_rare": 10,
+      "rare": 18,
+      "exceptional": 2
+    },
+    "quantity_by_rarity": {
+      "common": 316250,
+      "uncommon": 119375,
+      "very_rare": 2686,
+      "rare": 37500,
+      "exceptional": 55
+    },
+    "home_units": 47500,
+    "home_value": 735000,
+    "distinct": 22,
+    "missing": [
+      "krysalite",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-18.524",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  },
+  "Aetheris": {
+    "stars": 1,
+    "planets": 7,
+    "moons": 9,
+    "atmospheres": 12,
+    "minerals": 45,
+    "gases": 35,
+    "deposits": 80,
+    "units": 508374,
+    "base_value": 16078525,
+    "rarities": {
+      "common": 28,
+      "uncommon": 23,
+      "exceptional": 2,
+      "rare": 19,
+      "very_rare": 8
+    },
+    "quantity_by_rarity": {
+      "common": 338750,
+      "uncommon": 126875,
+      "exceptional": 62,
+      "rare": 39750,
+      "very_rare": 2937
+    },
+    "home_units": 47500,
+    "home_value": 755000,
+    "distinct": 22,
+    "missing": [
+      "asterite",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-22.512",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  },
+  "Litharis": {
+    "stars": 1,
+    "planets": 6,
+    "moons": 8,
+    "atmospheres": 9,
+    "minerals": 48,
+    "gases": 22,
+    "deposits": 70,
+    "units": 388800,
+    "base_value": 14317500,
+    "rarities": {
+      "common": 24,
+      "uncommon": 16,
+      "rare": 16,
+      "very_rare": 12,
+      "exceptional": 2
+    },
+    "quantity_by_rarity": {
+      "common": 267500,
+      "uncommon": 78125,
+      "rare": 38250,
+      "very_rare": 4875,
+      "exceptional": 50
+    },
+    "home_units": 47500,
+    "home_value": 747500,
+    "distinct": 22,
+    "missing": [
+      "etherion",
+      "nihilium",
+      "umbracite"
+    ],
+    "entry_x": "-18.012",
+    "sterile": 1,
+    "installations": 8,
+    "npcs": 8
+  }
+}

@@ -74,3 +74,7 @@ Semillas JSON explícitas para 92 cuerpos, recursos/abundancias/atmósferas, ins
 ## Arquitectura y persistencia
 
 AtmosphereGenerator, BodyResourceGenerator, ResourceCompatibilityResolver, ResourceCapacityCalculator, InstallationGenerator, NpcGenerator, MarketCatalogGenerator, SupplyCatalogGenerator, WorkshopCatalogGenerator, ShipyardCatalogGenerator, SystemContentValidator. Tipados, puros, snapshot completo de catálogos históricos, orden lógico, servicio posterior materializa. No nuevas tablas/columnas/endpoints. Mantener separación entre generación y simulación temporal T06. No DDL ni seeds ejecutados.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+Complementos [D](06d-abundance-distribution.md) y [E](06e-homeworlds.md) resuelven los parámetros de abundancia, esterilidad, sorteos comerciales y contenido natal pendientes. 48 NPC en total, 36 exclusivos +12 adicionales manuales. Validación estática sin simulación.

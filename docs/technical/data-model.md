@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.14.0 · 11 de diciembre de 2026  
+**Versión técnica:** TDD 0.15.0 · 11 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12, 100 %); 208 tablas definidas (una añadida en T05.2). T03 cerrado como diseño.  
-**Siguiente:** T05.6D — Abundancia y distribución (T05.4–T05.6C aprobadas).  
+**Siguiente:** T05.7 — Materialización, persistencia e integración (T05.6D–E aprobadas y consolidadas).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -170,3 +170,7 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint). No cambios de esquema: resultados en tablas existentes, 300 filas de compatibilidad de recursos en body_resource_compatibilities, 120 pesos atmosféricos dentro de snapshot. [T05](universe-generation.md).
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 6 sistemas natales, 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC. Sin cambios de esquema. [T05](universe-generation.md).

@@ -188,3 +188,7 @@ Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones ef
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.6](technical/universe-generation/06-playable-content.md) concreta generación base, rareza primero y disponibilidad local dentro de rareza, catálogo sin reemplazo, coeficientes para todos los recursos y garantía taller. No altera fórmulas de precio, reset ni límites; distribución fina y equilibrio D/E/T05.8.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[T05.6D](technical/universe-generation/06d-abundance-distribution.md) fija sorteos comerciales; [E](technical/universe-generation/06e-homeworlds.md) fija catálogos natales, coeficientes y cantidades. 13000 unidades base por mercado, 6 modelos propios ×3; no se modifican precios efectivos ni modificadores. Equilibrio/recuperación pendientes.

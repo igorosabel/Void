@@ -148,3 +148,7 @@ Rmax=max(r_planeta+radio de su luna más exterior o 0), cero si no hay planetas.
 ### Validación pendiente
 
 0–10 planetas, 0–50 lunas, 0–60 cuerpos; radios planetarios físicos 1000–85000 km, lunares 50–6000 km; sin peligro ambiental. Verificar límites de cuantización, separación/viabilidad lunar, coherencia física simplificada y compatibilidad de tiempos/consumos de viajes con motores, depósitos y recuperación natal en T05.8. Natales manuales pueden tener excepciones justificadas. No se han ejecutado pruebas del motor. Las precisiones de discretización, round y contrato RNG pendientes no se sustituyen por decisiones inferidas.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Natales](06e-homeworlds.md): seis sistemas y 92 cuerpos manuales, mismos períodos y época, excepciones físicas a rangos procedurales documentadas. La posición de entrada se recalcula de extensión máxima incluyendo lunas. T09 pendiente.

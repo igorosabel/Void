@@ -226,3 +226,7 @@ Identidad básica de NPC conocido consultable remotamente, saludo/opciones y di�
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.6](technical/universe-generation/06-playable-content.md) concreta identidad permanente, raza NPC neutral uniforme, personalidades uniformes y evitar retratos repetidos en sistema cuando haya alternativas. Misiones siguen diferidas; catálogos textuales en preparación de contenidos.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Natales](technical/universe-generation/06e-homeworlds.md): 48 NPC, 36 exclusivos y 12 adicionales manuales con retratos reutilizables; informador comparte centro de misiones. Diálogos y revisión visual de adicionales pendientes. No generar misiones personales con sistema.

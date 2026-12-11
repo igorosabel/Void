@@ -135,3 +135,7 @@ Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.6](technical/universe-generation/06-playable-content.md) concreta barajado Fisher-Yates, límites y selección sin reemplazo, arquitectura/NPC y catálogos base; conserva probabilidades y reglas funcionales. No nuevos servicios ni reset de identidad.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Natales](technical/universe-generation/06e-homeworlds.md): seis servicios en cada origen y dos adicionales (abastecimiento lunar y taller II), 48 instalaciones, un bazar compartido con seis accesos. Mantener prohibición de bases privadas en natales. Recuperación cuantitativa pendiente.

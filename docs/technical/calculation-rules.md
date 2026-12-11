@@ -277,3 +277,7 @@ Se conservan los 119 IDs existentes; las siguientes extensiones se registran baj
 | INS-01/03/04 | Fisher-Yates determinista, garantía taller categoría máxima primero, astillero grupo/fabricante/clase/modelo | Sin repetir tipos/modelos; límites existentes |
 
 Pruebas matemáticas del paquete en [validación](universe-generation/checkpoint-validation.md); no producción ni balance definitivo. Discretización exacta, RNG histórico, parámetros D/E y pendientes anteriores se mantienen.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+Conservar 119 IDs previos. RES-01: abundancias 10/20/40/20/10, esperanza previa a floor 1,025; esterilidad por categoría 1–5%. ECO/INS: stock floor(referencia×multiplicador uniforme 0,5000–2,0000), coeficientes cuatro decimales; catálogos manuales natales. UNI-07/08: períodos y entrada de los seis sistemas recalculados. [D](universe-generation/06d-abundance-distribution.md) · [E](universe-generation/06e-homeworlds.md). No nuevos IDs.

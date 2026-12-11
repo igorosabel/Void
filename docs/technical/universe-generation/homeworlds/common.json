@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "description": "Datos declarativos de diseño TDD 0.15.0, no importador SQL. Códigos lógicos propuestos; resolver contra catálogos finales.",
+  "resource_catalog": [
+    {
+      "code": "iron",
+      "name_es": "Hierro",
+      "rarity": "common",
+      "base_price": 10,
+      "base_quantity": 10000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "copper",
+      "name_es": "Cobre",
+      "rarity": "common",
+      "base_price": 12,
+      "base_quantity": 10000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "silicon",
+      "name_es": "Silicio",
+      "rarity": "common",
+      "base_price": 14,
+      "base_quantity": 10000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "aluminium",
+      "name_es": "Aluminio",
+      "rarity": "uncommon",
+      "base_price": 35,
+      "base_quantity": 5000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "titanium",
+      "name_es": "Titanio",
+      "rarity": "uncommon",
+      "base_price": 45,
+      "base_quantity": 5000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "nickel",
+      "name_es": "Níquel",
+      "rarity": "uncommon",
+      "base_price": 40,
+      "base_quantity": 5000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "cobalt",
+      "name_es": "Cobalto",
+      "rarity": "rare",
+      "base_price": 120,
+      "base_quantity": 2000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "lithium",
+      "name_es": "Litio",
+      "rarity": "rare",
+      "base_price": 140,
+      "base_quantity": 2000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "silver",
+      "name_es": "Plata",
+      "rarity": "rare",
+      "base_price": 160,
+      "base_quantity": 2000,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "gold",
+      "name_es": "Oro",
+      "rarity": "very_rare",
+      "base_price": 450,
+      "base_quantity": 500,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "platinum",
+      "name_es": "Platino",
+      "rarity": "very_rare",
+      "base_price": 550,
+      "base_quantity": 500,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "iridium",
+      "name_es": "Iridio",
+      "rarity": "very_rare",
+      "base_price": 650,
+      "base_quantity": 500,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "krysalite",
+      "name_es": "Krysalita",
+      "rarity": "exceptional",
+      "base_price": 2000,
+      "base_quantity": 100,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "asterite",
+      "name_es": "Asterita",
+      "rarity": "exceptional",
+      "base_price": 2500,
+      "base_quantity": 100,
+      "kind": "mineral",
+      "nul_only": false
+    },
+    {
+      "code": "umbracite",
+      "name_es": "Umbracita",
+      "rarity": "exceptional",
+      "base_price": 4000,
+      "base_quantity": 100,
+      "kind": "mineral",
+      "nul_only": true
+    },
+    {
+      "code": "hydrogen",
+      "name_es": "Hidrógeno",
+      "rarity": "common",
+      "base_price": 10,
+      "base_quantity": 10000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "nitrogen",
+      "name_es": "Nitrógeno",
+      "rarity": "common",
+      "base_price": 12,
+      "base_quantity": 10000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "oxygen",
+      "name_es": "Oxígeno",
+      "rarity": "uncommon",
+      "base_price": 35,
+      "base_quantity": 5000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "methane",
+      "name_es": "Metano",
+      "rarity": "uncommon",
+      "base_price": 40,
+      "base_quantity": 5000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "helium",
+      "name_es": "Helio",
+      "rarity": "rare",
+      "base_price": 130,
+      "base_quantity": 2000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "argon",
+      "name_es": "Argón",
+      "rarity": "rare",
+      "base_price": 150,
+      "base_quantity": 2000,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "neon",
+      "name_es": "Neón",
+      "rarity": "very_rare",
+      "base_price": 500,
+      "base_quantity": 500,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "xenon",
+      "name_es": "Xenón",
+      "rarity": "very_rare",
+      "base_price": 600,
+      "base_quantity": 500,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "etherion",
+      "name_es": "Eterión",
+      "rarity": "exceptional",
+      "base_price": 2500,
+      "base_quantity": 100,
+      "kind": "gas",
+      "nul_only": false
+    },
+    {
+      "code": "nihilium",
+      "name_es": "Nihilium",
+      "rarity": "exceptional",
+      "base_price": 4000,
+      "base_quantity": 100,
+      "kind": "gas",
+      "nul_only": true
+    }
+  ],
+  "abundances": [
+    {
+      "code": "very_scarce",
+      "multiplier": "0.25",
+      "generation_weight": 10
+    },
+    {
+      "code": "scarce",
+      "multiplier": "0.50",
+      "generation_weight": 20
+    },
+    {
+      "code": "normal",
+      "multiplier": "1.00",
+      "generation_weight": 40
+    },
+    {
+      "code": "abundant",
+      "multiplier": "1.50",
+      "generation_weight": 20
+    },
+    {
+      "code": "very_abundant",
+      "multiplier": "2.00",
+      "generation_weight": 10
+    }
+  ],
+  "initial_player": {
+    "credits": 5000,
+    "initial_ship_class": "multipurpose",
+    "equipment_selector": "universal_initial_ten_category_I",
+    "fuel_fill_pct": 100,
+    "hangar_level": 1,
+    "storage_capacity": 200,
+    "storage_used": 0,
+    "homeworld_known": true,
+    "homeworld_first_exploration_reward": false,
+    "homeworld_explored": true,
+    "cargo_used": 0
+  },
+  "reset_utc": "03:00:00",
+  "market_base_quantities": {
+    "iron": 2000,
+    "copper": 2000,
+    "silicon": 2000,
+    "hydrogen": 2000,
+    "nitrogen": 2000,
+    "aluminium": 1000,
+    "oxygen": 1000,
+    "methane": 1000
+  },
+  "market_coefficient_rules": {
+    "home_body": "0.9000",
+    "other_body": "1.1000",
+    "absent": "1.5000"
+  },
+  "home_workshop": {
+    "category": 1,
+    "stock_selector": "all_tradeable_category_I",
+    "quantity_each": 5,
+    "other_stock": 0,
+    "component_coefficient_all": "1.0000",
+    "repair_coefficient": "1.0000",
+    "ship_valuation_coefficient_all": "1.0000"
+  },
+  "secondary_workshop": {
+    "category": 2,
+    "products": [
+      {
+        "component_type_code": "pulse_engine",
+        "category": 1,
+        "variant": "balanced",
+        "quantity": 3
+      },
+      {
+        "component_type_code": "veltrio_tank",
+        "category": 1,
+        "variant": null,
+        "quantity": 3
+      },
+      {
+        "component_type_code": "storage",
+        "category": 1,
+        "variant": null,
+        "quantity": 3
+      },
+      {
+        "component_type_code": "shield_generator",
+        "category": 1,
+        "variant": "balanced",
+        "quantity": 3
+      },
+      {
+        "component_type_code": "mineral_extractor",
+        "category": 2,
+        "variant": null,
+        "quantity": 3
+      },
+      {
+        "component_type_code": "gas_extractor",
+        "category": 2,
+        "variant": null,
+        "quantity": 3
+      }
+    ],
+    "other_stock": 0,
+    "component_coefficient_all": "1.0500",
+    "repair_coefficient": "1.0500",
+    "ship_valuation_coefficient_all": "1.0500"
+  },
+  "bazar": {
+    "global_market_key": "universal_bazaar",
+    "npc": false
+  },
+  "pending": [
+    "map_catalog_codes_to_final_identifiers",
+    "component_catalog_exact_ids",
+    "visual_seed_version_parameters_T09",
+    "portrait_role_visual_review",
+    "initial_fuel_capacities_and_navigation_equilibrium",
+    "topology_and_rng_recovery_T05.1-3"
+  ]
+}

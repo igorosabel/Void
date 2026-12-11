@@ -1,0 +1,1490 @@
+{
+  "schema_version": 1,
+  "code": "aetheris",
+  "name": "Aetheris",
+  "coordinates": {
+    "x": -60,
+    "y": 800
+  },
+  "original_designation": "S#-60#800",
+  "system_type": "home",
+  "race_code": "elyth",
+  "homeworld_code": "elyria",
+  "entry_x_au": "-22.512",
+  "entry_y_au": "0.000",
+  "stellar_objects": [
+    {
+      "code": "aetheris",
+      "name": "Aetheris",
+      "stellar_type_code": "F",
+      "position_index": 1,
+      "radius_km": 980000,
+      "temperature_k": 6850
+    }
+  ],
+  "bodies": [
+    {
+      "code": "astrion",
+      "name": "Astrion",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "rocky",
+      "orbital_radius_au": "0.450",
+      "orbital_period_ms": 300000,
+      "orbital_phase_deg": 25,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 3100,
+      "gravity_g": "0.4800",
+      "temperature_c": "155.000",
+      "pressure_atm": "0.000000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "30.000000",
+      "toxicity_level": null,
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "abundant",
+          "max_quantity": 15000
+        },
+        {
+          "resource_code": "copper",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "silicon",
+          "abundance_code": "abundant",
+          "max_quantity": 15000
+        },
+        {
+          "resource_code": "titanium",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "krysalite",
+          "abundance_code": "very_scarce",
+          "max_quantity": 25
+        }
+      ],
+      "orbital_index": 1
+    },
+    {
+      "code": "caelaris",
+      "name": "Caelaris",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "desert",
+      "orbital_radius_au": "0.950",
+      "orbital_period_ms": 354000,
+      "orbital_phase_deg": 180,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 4500,
+      "gravity_g": "0.5700",
+      "temperature_c": "65.000",
+      "pressure_atm": "0.450000",
+      "surface_water_pct": "2.0000",
+      "radiation_level": "22.000000",
+      "toxicity_level": "8.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "75.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "20.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "5.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "aluminium",
+          "abundance_code": "abundant",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "lithium",
+          "abundance_code": "abundant",
+          "max_quantity": 3000
+        },
+        {
+          "resource_code": "nickel",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "argon",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        }
+      ],
+      "orbital_index": 2
+    },
+    {
+      "code": "elyria",
+      "name": "Elyria",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "terrestrial",
+      "orbital_radius_au": "1.600",
+      "orbital_period_ms": 432000,
+      "orbital_phase_deg": 65,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 6800,
+      "gravity_g": "0.9600",
+      "temperature_c": "19.000",
+      "pressure_atm": "1.100000",
+      "surface_water_pct": "58.0000",
+      "radiation_level": "4.000000",
+      "toxicity_level": "2.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "70.0000"
+        },
+        {
+          "resource_code": "oxygen",
+          "concentration_pct": "24.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "2.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "3.0000"
+        },
+        {
+          "resource_code": "hydrogen",
+          "concentration_pct": "1.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "copper",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "silicon",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "oxygen",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "scarce",
+          "max_quantity": 2500
+        }
+      ],
+      "orbital_index": 3
+    },
+    {
+      "code": "sylvaris",
+      "name": "Sylvaris",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "jungle",
+      "orbital_radius_au": "2.700",
+      "orbital_period_ms": 564000,
+      "orbital_phase_deg": 285,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 5400,
+      "gravity_g": "0.7800",
+      "temperature_c": "34.000",
+      "pressure_atm": "1.650000",
+      "surface_water_pct": "36.0000",
+      "radiation_level": "6.000000",
+      "toxicity_level": "10.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "65.0000"
+        },
+        {
+          "resource_code": "oxygen",
+          "concentration_pct": "28.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "4.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "3.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "copper",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "aluminium",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "nickel",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "silver",
+          "abundance_code": "scarce",
+          "max_quantity": 1000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "abundant",
+          "max_quantity": 15000
+        },
+        {
+          "resource_code": "oxygen",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "scarce",
+          "max_quantity": 2500
+        },
+        {
+          "resource_code": "argon",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        }
+      ],
+      "orbital_index": 4
+    },
+    {
+      "code": "nebyra",
+      "name": "Nebyra",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "gas_giant",
+      "orbital_radius_au": "6.200",
+      "orbital_period_ms": 984000,
+      "orbital_phase_deg": 130,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 64000,
+      "gravity_g": "2.4500",
+      "temperature_c": "-105.000",
+      "pressure_atm": "1.000000",
+      "surface_water_pct": null,
+      "radiation_level": "40.000000",
+      "toxicity_level": "45.000000",
+      "has_rings": true,
+      "resource_body_size_code": "large",
+      "atmosphere": [
+        {
+          "resource_code": "hydrogen",
+          "concentration_pct": "80.0000"
+        },
+        {
+          "resource_code": "helium",
+          "concentration_pct": "14.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "3.0000"
+        },
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "2.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "0.8000"
+        },
+        {
+          "resource_code": "neon",
+          "concentration_pct": "0.2000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "hydrogen",
+          "abundance_code": "very_abundant",
+          "max_quantity": 30000
+        },
+        {
+          "resource_code": "helium",
+          "abundance_code": "abundant",
+          "max_quantity": 4500
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "normal",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "abundant",
+          "max_quantity": 22500
+        },
+        {
+          "resource_code": "neon",
+          "abundance_code": "scarce",
+          "max_quantity": 375
+        },
+        {
+          "resource_code": "argon",
+          "abundance_code": "normal",
+          "max_quantity": 3000
+        }
+      ],
+      "orbital_index": 5
+    },
+    {
+      "code": "celestia",
+      "name": "Celestia",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "ice_giant",
+      "orbital_radius_au": "12.400",
+      "orbital_period_ms": 1728000,
+      "orbital_phase_deg": 330,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 29000,
+      "gravity_g": "1.1500",
+      "temperature_c": "-180.000",
+      "pressure_atm": "1.000000",
+      "surface_water_pct": null,
+      "radiation_level": "15.000000",
+      "toxicity_level": "30.000000",
+      "has_rings": false,
+      "resource_body_size_code": "large",
+      "atmosphere": [
+        {
+          "resource_code": "hydrogen",
+          "concentration_pct": "62.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "25.0000"
+        },
+        {
+          "resource_code": "helium",
+          "concentration_pct": "11.0000"
+        },
+        {
+          "resource_code": "xenon",
+          "concentration_pct": "1.5000"
+        },
+        {
+          "resource_code": "etherion",
+          "concentration_pct": "0.5000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "hydrogen",
+          "abundance_code": "abundant",
+          "max_quantity": 22500
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "abundant",
+          "max_quantity": 11250
+        },
+        {
+          "resource_code": "helium",
+          "abundance_code": "normal",
+          "max_quantity": 3000
+        },
+        {
+          "resource_code": "xenon",
+          "abundance_code": "scarce",
+          "max_quantity": 375
+        },
+        {
+          "resource_code": "etherion",
+          "abundance_code": "very_scarce",
+          "max_quantity": 37
+        }
+      ],
+      "orbital_index": 6
+    },
+    {
+      "code": "veloria",
+      "name": "Veloria",
+      "body_kind": "planet",
+      "parent_code": null,
+      "body_type_code": "frozen",
+      "orbital_radius_au": "22.000",
+      "orbital_period_ms": 1800000,
+      "orbital_phase_deg": 220,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 3600,
+      "gravity_g": "0.2700",
+      "temperature_c": "-215.000",
+      "pressure_atm": "0.030000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "12.000000",
+      "toxicity_level": "5.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "methane",
+          "concentration_pct": "80.0000"
+        },
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "20.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "lithium",
+          "abundance_code": "abundant",
+          "max_quantity": 3000
+        },
+        {
+          "resource_code": "silicon",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "platinum",
+          "abundance_code": "scarce",
+          "max_quantity": 250
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        }
+      ],
+      "orbital_index": 7
+    },
+    {
+      "code": "lythe",
+      "name": "Lythe",
+      "body_kind": "moon",
+      "parent_code": "elyria",
+      "body_type_code": "rocky",
+      "orbital_radius_au": "0.008",
+      "orbital_period_ms": 198000,
+      "orbital_phase_deg": 30,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 1800,
+      "gravity_g": "0.2300",
+      "temperature_c": "-40.000",
+      "pressure_atm": "0.000000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "18.000000",
+      "toxicity_level": null,
+      "has_rings": false,
+      "resource_body_size_code": "small",
+      "atmosphere": [],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "abundant",
+          "max_quantity": 11250
+        },
+        {
+          "resource_code": "copper",
+          "abundance_code": "abundant",
+          "max_quantity": 11250
+        },
+        {
+          "resource_code": "silicon",
+          "abundance_code": "normal",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "titanium",
+          "abundance_code": "normal",
+          "max_quantity": 3750
+        }
+      ],
+      "orbital_index": 1
+    },
+    {
+      "code": "aelora",
+      "name": "Aelora",
+      "body_kind": "moon",
+      "parent_code": "elyria",
+      "body_type_code": "terrestrial",
+      "orbital_radius_au": "0.019",
+      "orbital_period_ms": 264000,
+      "orbital_phase_deg": 215,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 3200,
+      "gravity_g": "0.4700",
+      "temperature_c": "12.000",
+      "pressure_atm": "0.900000",
+      "surface_water_pct": "65.0000",
+      "radiation_level": "5.000000",
+      "toxicity_level": "3.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "75.0000"
+        },
+        {
+          "resource_code": "oxygen",
+          "concentration_pct": "22.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "3.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "aluminium",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "silver",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        },
+        {
+          "resource_code": "copper",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "oxygen",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        }
+      ],
+      "orbital_index": 2
+    },
+    {
+      "code": "elun",
+      "name": "Elun",
+      "body_kind": "moon",
+      "parent_code": "sylvaris",
+      "body_type_code": "jungle",
+      "orbital_radius_au": "0.011",
+      "orbital_period_ms": 216000,
+      "orbital_phase_deg": 120,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 2500,
+      "gravity_g": "0.3500",
+      "temperature_c": "27.000",
+      "pressure_atm": "1.250000",
+      "surface_water_pct": "42.0000",
+      "radiation_level": "8.000000",
+      "toxicity_level": "12.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "65.0000"
+        },
+        {
+          "resource_code": "oxygen",
+          "concentration_pct": "28.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "7.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "aluminium",
+          "abundance_code": "abundant",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "cobalt",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        },
+        {
+          "resource_code": "copper",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "abundant",
+          "max_quantity": 15000
+        },
+        {
+          "resource_code": "oxygen",
+          "abundance_code": "abundant",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "scarce",
+          "max_quantity": 2500
+        }
+      ],
+      "orbital_index": 1
+    },
+    {
+      "code": "vespera",
+      "name": "Vespera",
+      "body_kind": "moon",
+      "parent_code": "nebyra",
+      "body_type_code": "toxic",
+      "orbital_radius_au": "0.007",
+      "orbital_period_ms": 192000,
+      "orbital_phase_deg": 15,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 2700,
+      "gravity_g": "0.4000",
+      "temperature_c": "75.000",
+      "pressure_atm": "8.400000",
+      "surface_water_pct": "8.0000",
+      "radiation_level": "38.000000",
+      "toxicity_level": "85.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "methane",
+          "concentration_pct": "65.0000"
+        },
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "20.0000"
+        },
+        {
+          "resource_code": "xenon",
+          "concentration_pct": "10.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "5.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "nickel",
+          "abundance_code": "abundant",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "cobalt",
+          "abundance_code": "abundant",
+          "max_quantity": 3000
+        },
+        {
+          "resource_code": "platinum",
+          "abundance_code": "normal",
+          "max_quantity": 500
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "abundant",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "xenon",
+          "abundance_code": "normal",
+          "max_quantity": 500
+        },
+        {
+          "resource_code": "argon",
+          "abundance_code": "scarce",
+          "max_quantity": 1000
+        }
+      ],
+      "orbital_index": 1
+    },
+    {
+      "code": "orialis",
+      "name": "Orialis",
+      "body_kind": "moon",
+      "parent_code": "nebyra",
+      "body_type_code": "ocean",
+      "orbital_radius_au": "0.018",
+      "orbital_period_ms": 258000,
+      "orbital_phase_deg": 145,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 3300,
+      "gravity_g": "0.3100",
+      "temperature_c": "10.000",
+      "pressure_atm": "1.300000",
+      "surface_water_pct": "94.0000",
+      "radiation_level": "7.000000",
+      "toxicity_level": "5.000000",
+      "has_rings": false,
+      "resource_body_size_code": "medium",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "70.0000"
+        },
+        {
+          "resource_code": "oxygen",
+          "concentration_pct": "25.0000"
+        },
+        {
+          "resource_code": "argon",
+          "concentration_pct": "5.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "normal",
+          "max_quantity": 10000
+        },
+        {
+          "resource_code": "cobalt",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        },
+        {
+          "resource_code": "lithium",
+          "abundance_code": "scarce",
+          "max_quantity": 1000
+        },
+        {
+          "resource_code": "oxygen",
+          "abundance_code": "normal",
+          "max_quantity": 5000
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "abundant",
+          "max_quantity": 15000
+        },
+        {
+          "resource_code": "argon",
+          "abundance_code": "normal",
+          "max_quantity": 2000
+        }
+      ],
+      "orbital_index": 2
+    },
+    {
+      "code": "nyxara",
+      "name": "Nyxara",
+      "body_kind": "moon",
+      "parent_code": "nebyra",
+      "body_type_code": "rocky",
+      "orbital_radius_au": "0.034",
+      "orbital_period_ms": 354000,
+      "orbital_phase_deg": 280,
+      "orbital_direction": -1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 1000,
+      "gravity_g": "0.1400",
+      "temperature_c": "-130.000",
+      "pressure_atm": "0.000000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "25.000000",
+      "toxicity_level": null,
+      "has_rings": false,
+      "resource_body_size_code": "small",
+      "atmosphere": [],
+      "resources": [],
+      "orbital_index": 3
+    },
+    {
+      "code": "aster",
+      "name": "Aster",
+      "body_kind": "moon",
+      "parent_code": "celestia",
+      "body_type_code": "frozen",
+      "orbital_radius_au": "0.010",
+      "orbital_period_ms": 210000,
+      "orbital_phase_deg": 75,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 2100,
+      "gravity_g": "0.1400",
+      "temperature_c": "-165.000",
+      "pressure_atm": "0.080000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "10.000000",
+      "toxicity_level": "5.000000",
+      "has_rings": false,
+      "resource_body_size_code": "small",
+      "atmosphere": [
+        {
+          "resource_code": "methane",
+          "concentration_pct": "75.0000"
+        },
+        {
+          "resource_code": "helium",
+          "concentration_pct": "20.0000"
+        },
+        {
+          "resource_code": "hydrogen",
+          "concentration_pct": "5.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "lithium",
+          "abundance_code": "abundant",
+          "max_quantity": 2250
+        },
+        {
+          "resource_code": "silver",
+          "abundance_code": "scarce",
+          "max_quantity": 750
+        },
+        {
+          "resource_code": "iridium",
+          "abundance_code": "normal",
+          "max_quantity": 375
+        },
+        {
+          "resource_code": "methane",
+          "abundance_code": "normal",
+          "max_quantity": 3750
+        },
+        {
+          "resource_code": "helium",
+          "abundance_code": "scarce",
+          "max_quantity": 750
+        }
+      ],
+      "orbital_index": 1
+    },
+    {
+      "code": "selaris",
+      "name": "Selaris",
+      "body_kind": "moon",
+      "parent_code": "celestia",
+      "body_type_code": "rocky",
+      "orbital_radius_au": "0.028",
+      "orbital_period_ms": 318000,
+      "orbital_phase_deg": 250,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 1700,
+      "gravity_g": "0.2400",
+      "temperature_c": "-140.000",
+      "pressure_atm": "0.000000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "22.000000",
+      "toxicity_level": null,
+      "has_rings": false,
+      "resource_body_size_code": "small",
+      "atmosphere": [],
+      "resources": [
+        {
+          "resource_code": "iron",
+          "abundance_code": "normal",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "titanium",
+          "abundance_code": "abundant",
+          "max_quantity": 5625
+        },
+        {
+          "resource_code": "gold",
+          "abundance_code": "normal",
+          "max_quantity": 375
+        }
+      ],
+      "orbital_index": 2
+    },
+    {
+      "code": "eonis",
+      "name": "Eonis",
+      "body_kind": "moon",
+      "parent_code": "veloria",
+      "body_type_code": "frozen",
+      "orbital_radius_au": "0.012",
+      "orbital_period_ms": 222000,
+      "orbital_phase_deg": 160,
+      "orbital_direction": 1,
+      "orbital_epoch_at": "2026-01-01T00:00:00Z",
+      "radius_km": 1300,
+      "gravity_g": "0.0800",
+      "temperature_c": "-220.000",
+      "pressure_atm": "0.015000",
+      "surface_water_pct": "0.0000",
+      "radiation_level": "14.000000",
+      "toxicity_level": "4.000000",
+      "has_rings": false,
+      "resource_body_size_code": "small",
+      "atmosphere": [
+        {
+          "resource_code": "nitrogen",
+          "concentration_pct": "85.0000"
+        },
+        {
+          "resource_code": "methane",
+          "concentration_pct": "15.0000"
+        }
+      ],
+      "resources": [
+        {
+          "resource_code": "lithium",
+          "abundance_code": "normal",
+          "max_quantity": 1500
+        },
+        {
+          "resource_code": "silicon",
+          "abundance_code": "normal",
+          "max_quantity": 7500
+        },
+        {
+          "resource_code": "gold",
+          "abundance_code": "scarce",
+          "max_quantity": 187
+        },
+        {
+          "resource_code": "nitrogen",
+          "abundance_code": "scarce",
+          "max_quantity": 3750
+        }
+      ],
+      "orbital_index": 1
+    }
+  ],
+  "installations": [
+    {
+      "code": "elyria.market",
+      "body_code": "elyria",
+      "type_code": "market",
+      "race_code": "elyth",
+      "goods": [
+        {
+          "resource_code": "iron",
+          "base_quantity": 2000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "copper",
+          "base_quantity": 2000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "silicon",
+          "base_quantity": 2000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "aluminium",
+          "base_quantity": 1000,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "titanium",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "nickel",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "cobalt",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "lithium",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "silver",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "gold",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "platinum",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "iridium",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "krysalite",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "asterite",
+          "base_quantity": 0,
+          "coefficient": "1.5000"
+        },
+        {
+          "resource_code": "umbracite",
+          "base_quantity": 0,
+          "coefficient": "1.5000"
+        },
+        {
+          "resource_code": "hydrogen",
+          "base_quantity": 2000,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "nitrogen",
+          "base_quantity": 2000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "oxygen",
+          "base_quantity": 1000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "methane",
+          "base_quantity": 1000,
+          "coefficient": "0.9000"
+        },
+        {
+          "resource_code": "helium",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "argon",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "neon",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "xenon",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "etherion",
+          "base_quantity": 0,
+          "coefficient": "1.1000"
+        },
+        {
+          "resource_code": "nihilium",
+          "base_quantity": 0,
+          "coefficient": "1.5000"
+        }
+      ]
+    },
+    {
+      "code": "elyria.shipyard",
+      "body_code": "elyria",
+      "type_code": "shipyard",
+      "race_code": "elyth",
+      "models": [
+        {
+          "model_code": "HU-01",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "HU-02",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "HU-03",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "HU-04",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "HU-05",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "HU-06",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-01",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-02",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-03",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-04",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-05",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "NX-06",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-01",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-02",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-03",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-04",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-05",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "VK-06",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-01",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-02",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-03",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-04",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-05",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "AQ-06",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-01",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-02",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-03",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-04",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-05",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "EL-06",
+          "base_quantity": 3,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-01",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-02",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-03",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-04",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-05",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        },
+        {
+          "model_code": "KY-06",
+          "base_quantity": 0,
+          "coefficient": "1.0000"
+        }
+      ]
+    },
+    {
+      "code": "elyria.workshop",
+      "body_code": "elyria",
+      "type_code": "workshop",
+      "race_code": "elyth",
+      "catalog_template": "home_workshop"
+    },
+    {
+      "code": "elyria.supply",
+      "body_code": "elyria",
+      "type_code": "supply",
+      "race_code": "elyth",
+      "goods": [
+        {
+          "fuel_code": "veltrio",
+          "base_quantity": 10000,
+          "coefficient": "1.0000"
+        },
+        {
+          "fuel_code": "astralio",
+          "base_quantity": 5000,
+          "coefficient": "1.0000"
+        }
+      ],
+      "emergency_service_homeworld_only": true
+    },
+    {
+      "code": "elyria.mission_center",
+      "body_code": "elyria",
+      "type_code": "mission_center",
+      "race_code": "elyth"
+    },
+    {
+      "code": "lythe.supply",
+      "body_code": "lythe",
+      "type_code": "supply",
+      "race_code": "elyth",
+      "goods": [
+        {
+          "fuel_code": "veltrio",
+          "base_quantity": 5000,
+          "coefficient": "1.1000"
+        },
+        {
+          "fuel_code": "astralio",
+          "base_quantity": 2500,
+          "coefficient": "1.1000"
+        }
+      ],
+      "emergency_service_homeworld_only": false
+    },
+    {
+      "code": "sylvaris.workshop",
+      "body_code": "sylvaris",
+      "type_code": "workshop",
+      "race_code": "elyth",
+      "catalog_template": "secondary_workshop"
+    },
+    {
+      "code": "elyria.bazar",
+      "body_code": "elyria",
+      "type_code": "bazar",
+      "race_code": "elyth",
+      "global_market_key": "universal_bazaar"
+    }
+  ],
+  "npcs": [
+    {
+      "code": "elyria.market.merchant",
+      "installation_code": "elyria.market",
+      "name": "Elarion",
+      "race_code": "elyth",
+      "role_code": "merchant",
+      "personality_code": "friendly",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/merchant.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "elyria.shipyard.ship-dealer",
+      "installation_code": "elyria.shipyard",
+      "name": "Vaelith",
+      "race_code": "elyth",
+      "role_code": "ship-dealer",
+      "personality_code": "curious",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/ship-dealer.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "elyria.workshop.engineer",
+      "installation_code": "elyria.workshop",
+      "name": "Theryon",
+      "race_code": "elyth",
+      "role_code": "engineer",
+      "personality_code": "professional",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/engineer.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "elyria.supply.supplier",
+      "installation_code": "elyria.supply",
+      "name": "Aelira",
+      "race_code": "elyth",
+      "role_code": "supplier",
+      "personality_code": "friendly",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/supplier.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "elyria.mission_center.mission-agent",
+      "installation_code": "elyria.mission_center",
+      "name": "Lyssaren",
+      "race_code": "elyth",
+      "role_code": "mission-agent",
+      "personality_code": "curious",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/mission-agent.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "elyria.mission_center.informant",
+      "installation_code": "elyria.mission_center",
+      "name": "Seralyn",
+      "race_code": "elyth",
+      "role_code": "informant",
+      "personality_code": "reserved",
+      "portrait_path": "docs/races/elyth/npcs/homeworld/informant.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "homeworld"
+    },
+    {
+      "code": "lythe.supply.supplier",
+      "installation_code": "lythe.supply",
+      "name": "Aelion",
+      "race_code": "elyth",
+      "role_code": "supplier",
+      "personality_code": "friendly",
+      "portrait_path": "docs/races/elyth/npcs/procedural/npc-01.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "reusable_procedural"
+    },
+    {
+      "code": "sylvaris.workshop.engineer",
+      "installation_code": "sylvaris.workshop",
+      "name": "Vaelaris",
+      "race_code": "elyth",
+      "role_code": "engineer",
+      "personality_code": "curious",
+      "portrait_path": "docs/races/elyth/npcs/procedural/npc-02.webp",
+      "identity_origin": "manual",
+      "portrait_kind": "reusable_procedural"
+    }
+  ],
+  "initial_ship_model_code": "EL-01",
+  "initial_ship_name": "Astra"
+}

@@ -514,3 +514,7 @@ Se adopta la nomenclatura S#X#Y (ejemplo S#-32#14) y se remite a [T05](technical
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [TDD v0.14.0](technical-design.md) y [T05](technical/universe-generation.md): precisiones técnicas aprobadas sobre contenido físico, afiliación, recursos/instalaciones/NPC, compatibilidades y atmósferas. No cambia la versión funcional; no elimina lagunas del bloque 16 ni de T05.1–T05.3.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[TDD v0.15.0](technical-design.md) · [T05.6D–E](technical/universe-generation/06e-homeworlds.md): distribución y contenido de seis sistemas consolidados. No cambia versión funcional ni elimina pendientes del bloque 16.

@@ -175,3 +175,7 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.4/A](technical/universe-generation/04-stellar-content.md) fija órbitas circulares, períodos, época UTC 2026-01-01, fase/sentido y punto de entrada fijo exterior. No cambia NAV-02 ni duración contratada; verificar velocidades y combustible en T05.8.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Natales](technical/universe-generation/06e-homeworlds.md): posiciones de entrada y radios/períodos explícitos, época común. Validar viabilidad de distancias, duración, combustible y recuperación con nave inicial en T05.8; no afirmar demostrada.

@@ -1,7 +1,7 @@
 # T05 — Motor del universo y generación procedural
 
-**Checkpoint:** TDD v0.14.0 · 11 de diciembre de 2026.
-**Estado:** T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. No código de producción ni certificación de garantía algorítmica.
+**Checkpoint:** TDD v0.15.0 · 11 de diciembre de 2026.
+**Estado:** T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente T05.7 — Materialización, persistencia e integración. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. No código de producción ni certificación de garantía algorítmica.
 
 [Índice técnico](../technical-design.md) · [Universo funcional](../universe.md) · [Diccionario](data-model/03-universe.md) · [Cálculos](calculation-rules.md) · [Continuidad](../continuity.md)
 
@@ -78,7 +78,7 @@ Reproducibilidad cruzada Python/PHP, independencia del orden de consultas y del 
 - T05.1–T05.3 aprobadas en el chat previo; consolidación parcial por pérdida del ZIP. No iniciar implementación hasta T15. Mantener pendientes previos del GDD y TDD.
 - Siguiente: **T05.4 — Estrellas, planetas, lunas y órbitas**. Antes de implementar topología y RNG, cerrar las lagunas detalladas arriba y validar todas las garantías. No reabrir decisiones ya aprobadas salvo discrepancia demostrada.
 
-## Checkpoint vigente v0.14.0
+## Checkpoint histórico v0.14.0
 
 T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abundancia y distribución. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. 208 tablas, 2122 columnas, 370 endpoints REST y 119 identificadores previos de cálculo (precisiones nuevas en el catálogo, sin nuevos IDs en este checkpoint).
 
@@ -97,3 +97,17 @@ T05.1–T05.5 y T05.6 (arquitectura, A–C) aprobadas; siguiente T05.6D — Abun
 | T05.8 | Pendiente: simulaciones y validación |
 
 [Validación matemática del checkpoint](universe-generation/checkpoint-validation.md). CSV de matrices en el mismo directorio, datos de diseño no SQL ni seeds ejecutables. Las tablas textuales de las propuestas aprobadas son normativas frente a los simuladores de conversación. Los parámetros no definidos (precisión exacta RNG, densidad/temperatura y órbitas, catálogo NPC, balance) no se consideran cerrados por inferencia. Las lagunas de topología y RNG de v0.13.0 siguen pendientes antes de implementar. Los recuentos anteriores se conservan; no DDL ni código de producción.
+
+## Checkpoint vigente v0.15.0
+
+T05.1–T05.5 y T05.6 (arquitectura, A–E) aprobadas y consolidadas; siguiente T05.7 — Materialización, persistencia e integración. T05.1–T05.3 conservan las lagunas de recuperación v0.13.0. 208 tablas, 2122 columnas, 370 endpoints REST, 119 identificadores previos de cálculo. 6 sistemas natales, 7 estrellas, 38 planetas, 54 lunas, 442 yacimientos, 61 atmósferas, 48 instalaciones y 48 NPC.
+
+| Apartado | Estado |
+|---|---|
+| T05.1–T05.6C | Aprobadas; ver índices históricos y lagunas v0.13.0 |
+| T05.6D | [Abundancia y distribución](universe-generation/06d-abundance-distribution.md) |
+| T05.6E.1–7 | [Seis sistemas natales y consolidación](universe-generation/06e-homeworlds.md) |
+| T05.7 | Siguiente: materialización, persistencia e integración |
+| T05.8 | Pendiente: simulaciones y validación |
+
+[JSON y validador](universe-generation/homeworlds/README.md). No SQL ni semillas privadas ni topología ejecutable. Validación estática; equilibrio, T09 y catálogos finales pendientes.

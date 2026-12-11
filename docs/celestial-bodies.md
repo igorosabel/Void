@@ -214,3 +214,7 @@ Cada planeta y luna dispone de radio orbital propio persistente en UA, diferente
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.4/A](technical/universe-generation/04-stellar-content.md) concreta propiedades, distribución orbital, tamaño, gravedad, índices ambientales, anillos y condicionantes lunares; [T05.6C](technical/universe-generation/06c-atmospheres.md) fija composición y presión. Estas precisiones sustituyen los pendientes correspondientes del diseño conceptual. Natales manuales T05.6E, no cambiar inventario funcional.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Configuración manual de los seis sistemas](technical/universe-generation/06e-homeworlds.md) y [JSON](technical/universe-generation/homeworlds/README.md). 92 cuerpos y 7 estrellas, propiedades/órbitas/recursos/atmósferas definidos; nombres y categorías originales preservados. Excepciones manuales a perfiles procedurales conservadas. Sin recompensa de primer descubrimiento para planetas natales.

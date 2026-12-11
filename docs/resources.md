@@ -209,3 +209,7 @@ Contabilizar cantidades efectivamente obtenidas por extracción propia completad
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.6](technical/universe-generation/06-playable-content.md) concreta dos sorteos rareza/compatibilidad, tamaño físico y floor de capacidad; [B](technical/universe-generation/06b-resource-compatibilities.md) fija 300 compatibilidades; [C](technical/universe-generation/06c-atmospheres.md) coordina gases y atmósferas. Nihilium ausente de atmósferas no Nul. Abundancias/esterilidad y natales pendientes D/E.
+
+## Precisión técnica T05.6D–E (v0.15.0)
+
+[Abundancias y esterilidad](technical/universe-generation/06d-abundance-distribution.md) · [Yacimientos natales](technical/universe-generation/06e-homeworlds.md): 442 yacimientos (270 minerales, 172 gases), capacidad 2627629, 6 estériles, 6 recursos/47500 unidades en cada planeta natal. No cambios de compatibilidad ni dificultad. Bases privadas no permitidas en natales.
