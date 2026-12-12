@@ -100,3 +100,7 @@ Sin sesión; token cruzado entre ámbitos; cuenta sin personaje; suspensión; p�
 ## Integración T04.6.5–8
 
 AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET /auth/sanctions, POST /auth/logout (rutas públicas independientes); sin conexiones jugables ni elevación. Correctivo nombre excepción readonly, sin suspensión. SanctionAccessPolicy común, fechas efectivas, revalidación transaccional T06. Admin evidencia explícita auditada antes de devolver, sin replay genérico. Readonly/maintenance barrera efectiva contra nuevas mutaciones y cancelar trades; mantenimiento invalida conexiones jugables, conserva sesiones válidas; no cambiar contratos temporales. Retorno exige disponibilidad global. Admin REST independiente. Sin nuevo middleware; 14 candidatos, detalles T06/T07/T11.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.3–4](realtime/03-authentication.md): prepare emite ticket temporal, confirm usa proof y renueva REST, DELETE cierre de conexión propia; GAME/WRITE requieren sesión + X-Game-Connection-Id y X-Game-Connection-Proof de misma instancia vigente. Excepciones técnicas no requieren conexión previa. CORS/no-cache/secretos T11. Middleware no renueva automáticamente cada llamada. Readonly conexión técnica sin presencia jugable; normal revalidar bajo locks.

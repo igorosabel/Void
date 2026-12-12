@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.19.0 · 11 de diciembre de 2026  
-**Estado:** T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); siguiente T07 — Comunicación en tiempo real. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.20.0 · 12 de diciembre de 2026  
+**Estado:** T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T07.6 — Catálogo de acontecimientos. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -105,6 +105,12 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); T06.1–7 aprobados (7/10); sigu
 
 T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); siguiente T07 — Comunicación en tiempo real. 209 tablas, 2146 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo. Reposiciones y vencimientos, barrera de modo, publicación versionada, recuperación de eventos, RNG privado v1 y referencias reproducibles. +1 tabla event_resolution_runs (17 columnas), +7 columnas existentes y +1 endpoint administrativo. Sin implementación ni DDL. [T06](technical/action-engine.md). Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.
 
+## 5 undecies. Checkpoint T07.1–5 (v0.20.0)
+
+T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T07.6 — Catálogo de acontecimientos. 209 tablas, 2148 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo; 14 sugerencias OFW 10 y 3 sugerencias plugin WebSocket. Arquitectura WS CLI con Outbox integrado, protocolo v1 correlacionado, autenticación por ticket y prueba REST, presencia conjunta por instancia, vigencias y canales protegidos. +2 columnas de hashes en player_connections, sin nuevos endpoints REST ni tablas. Sin implementación ni DDL. [T07](technical/realtime.md). Pendientes: T07.6 catálogo y audiencias, T07.7 Outbox y reconciliación de canales, T07.8 resync, T07.9 AsyncAPI/generador y mejoras genéricas plugin, T07.10 validación; T11 secretos y sesión/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue. Mantener pendientes de T05/T06 (locks/correlaciones, recuperación, equilibrio), rescate ordinario y GDD v0.33.0 parcial. No implementación hasta T15.
+
+[Sugerencias plugin WebSocket](technical/plugin-websocket-suggestions.md).
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -115,7 +121,7 @@ T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); sigu
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
-| T07 | Comunicación en tiempo real | Siguiente |
+| T07 | [Comunicación en tiempo real](technical/realtime.md) | T07.1–5 aprobados (5/10); siguiente T07.6 |
 | T08 | Arquitectura del frontend | Pendiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
 | T10 | Aplicación de administración | Pendiente |
@@ -129,7 +135,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T07 — Comunicación en tiempo real. Consultar [T06 cerrado](technical/action-engine.md). Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.
+T07.6 — Catálogo de acontecimientos. Consultar [T07.1–5](technical/realtime.md) y [T06 cerrado](technical/action-engine.md). Pendientes: T07.6 catálogo y audiencias, T07.7 Outbox y reconciliación de canales, T07.8 resync, T07.9 AsyncAPI/generador y mejoras genéricas plugin, T07.10 validación; T11 secretos y sesión/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue. Mantener pendientes de T05/T06 (locks/correlaciones, recuperación, equilibrio), rescate ordinario y GDD v0.33.0 parcial. No implementación hasta T15.
 
 ## 8. Historial técnico
 
@@ -154,3 +160,4 @@ T07 — Comunicación en tiempo real. Consultar [T06 cerrado](technical/action-e
 | 0.17.0 | 2026-12-11 | T06.1–5 aprobados y consolidados; reloj, ciclo de vida, worker, transacciones/causalidad y reclamaciones/idempotencia. Siguiente T06.6. Sin cambios de esquema ni implementación. |
 | 0.18.0 | 2026-12-11 | T06.6 y T06.7A–C aprobados y consolidados; reservas, combate y dos referencias reproducibles. Siguiente T06.8. Sin cambios de esquema ni implementación. |
 | 0.19.0 | 2026-12-11 | T06.8–10 aprobados; T06 cerrado 10/10, siguiente T07. 209 tablas, 2146 columnas, 371 endpoints, 119 cálculos. Referencia temporal Python/PHP, sin implementación ni DDL. |
+| 0.20.0 | 2026-12-12 | T07.1–5 aprobados; siguiente T07.6. 209 tablas, 2148 columnas, 371 endpoints, 119 cálculos; 3 sugerencias plugin. Sin implementación. |

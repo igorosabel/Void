@@ -23,3 +23,7 @@ ApiVoid conserva la autoridad sobre operaciones de negocio REST, credenciales pe
 Antes de la v1 pública: evaluar carga representativa, cuotas por usuario/IP/membresías, límites de colas salientes y consumidores lentos, fragmentos incompletos, volumen de logs, monitorización y recuperación. Mantener el seguimiento de la obsolescencia conocida de RFC6455 0.3.1 y ampliar compatibilidad con OFW 10 únicamente tras verificar la versión estable. No introducir Redis, broker obligatorio ni escalado anticipado durante el desarrollo individual.
 
 Este documento registra la dependencia disponible y sus contratos; no altera el GDD ni decide nuevas reglas de juego. Integrar en el repositorio de Void únicamente cuando corresponda a su fase de desarrollo.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.1–5](realtime.md) aprovecha directamente tag v2.0.0. [Backlog plugin](plugin-websocket-suggestions.md) WS-S01 correlación errores, WS-S02 validación original estricta opcional, WS-S03 resultado protegido detallado. No cambios al plugin ni nueva versión comprometida; alternativas provisionales y pruebas descritas.

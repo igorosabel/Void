@@ -128,3 +128,7 @@ OFW `generateOpenAPI`/OMetadata previstos para 10.2: mantener JSON manual como f
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 Checkpoint T06 v0.19.0: 208 juego +163 admin =371 REST. Incorporar POST /admin/incidents/:incidentId/retry-work al futuro contrato administrativo, mantener rutas base y generación desde ApiVoid/public/openapi. Sin OpenAPI ejecutable generado.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.2–3](realtime.md): los 3 endpoints REST de conexión existentes se concretan; añadir schemas/headers de vinculación al futuro OpenAPI del juego, sin aumentar total371. Contrato WS separado candidato public/websocket/websocket-game.json; evaluar AsyncAPI en T07.9 antes de formato propio. No duplicar JSON en frontends ni generar código aún.

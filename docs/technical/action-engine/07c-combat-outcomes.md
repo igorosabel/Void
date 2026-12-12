@@ -45,3 +45,7 @@ Protección desde final efectivo: cualquier PvP ambos 120s PvP y pareja bidirecc
 ## Pruebas y límites
 
 Referencia Python 26 comprobaciones específicas, 20 secuencias exhaustivas N5 k2, 60000 selecciones y 60000 sorteos impar, 250000 botines (50000 por nivel), JSON reproducido. Medias pérdidas [39.9948,7.5011167,2.5040833] vs [40,7.5,2.5]. Exclusivos generados III 5.976%, IV 14.004%, V 40.03%; con 30 libres V recuperación al menos una unidad 12.514%. I/II ninguno. No equilibrio real, no presencia/rescate/atomicidad/DB ni prueba del RNG de producción. T06.10 contrato RNG y pruebas; T07 presencia y privacidad; T11 colusión; T12 rendimiento; T13 MariaDB. No tablas/columnas/endpoints nuevos.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.4](../realtime/04-presence.md): sólo reconexión global efectiva reinicia alerta Nul300s; nueva pestaña sin hueco de presencia no reinicia. Reconciliar hueco incluso antes de worker; no resucitar conexión vencida. Combate iniciado continúa, no crear retroactivamente Nul tras desconexión confirmada. No cambiar fórmulas ni referencias.

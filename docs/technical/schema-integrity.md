@@ -150,3 +150,7 @@ account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida 
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.8–10](action-engine.md): marcadores de ciclo monotónicos por entidad, dependencias antes de reset, unicidad de event_key, fencing, coherencia estados/lease y attempt_mode, gameplay_epoch nunca reutilizado, expiración trade persistente, rng_seed privada inmutable. Validación física y registro exhaustivo de locks/FK/correlaciones antes de implementación.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.3–5](realtime.md): player_connections añade ws_ticket_hash y rest_proof_hash CHAR(64) NOT NULL; nunca secretos originales. UNIQUE(connection_uuid) asegura consumo único mientras ticket admisible; FK sesión/instancia y vinculación propia, no resucitar vigencia vencida, generaciones monotónicas. Presencia agregada no sustituye autoridad; bloqueo service_instances relevante antes de cuenta/jugador (T06.4). Sin tablas de canales. Pruebas físicas pendientes.

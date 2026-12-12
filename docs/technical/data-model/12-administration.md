@@ -549,3 +549,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06](../action-engine.md): scheduled_task_runs pending/processing/completed/requires_review/skipped, retry manual persistido en result_data tipado, fencing por lote, ciclos cubiertos no ficticios; incident dedup bajo exclusión breve; conservar historial de transiciones de gameplay_epoch mientras existan referencias. 21 tablas y 259 columnas en esta parte.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.4](../realtime/04-presence.md): heartbeat de instancia15s/60s, distinto REST/WS de jugador15s/45s y ping/pong transporte30s/60s. Instancia vencida no recupera antiguas conexiones, nueva identidad. Invalida por instancia y revalida antes de ataque. service_instances relevantes en jerarquía antes de cuentas/jugadores. VoidAdmin REST independiente; sin cambio columnas en esta parte.

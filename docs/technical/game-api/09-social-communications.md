@@ -65,3 +65,7 @@ Errores: PLAYER_NOT_FOUND,FRIEND_REQUEST_NOT_FOUND,CONVERSATION_NOT_FOUND,REPORT
 ## Integración T04.6.5 y T04.6.8
 
 Acceso evidencia administrativo explícito auditado, solo mensaje denunciado; resolución final avisa denunciante sin sanción ajena; restricción social solo nuevos mensajes y solicitudes, respuesta a entrantes permitida, solicitudes previas conservadas. Suspensión/rename_required invalidan presencia y cancelan trade conforme offline; historial propio GET /auth/sanctions. Aviso administrativo individual reutiliza notificaciones, no chat ni envío masivo; global anuncio una fila sin no-leído, vigencia por fechas, no duplicación; readonly cancela trades pendientes, maintenance invalida conexiones. [Moderación](../admin-api/05-moderation.md) · [Sistema](../admin-api/08-maintenance-system-audit.md).
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.4–5](../realtime.md): estado conectado único para social/PvP, amigo remoto sólo presencia, local exacto por canal automático de invalidación, mensajes nuevos a participantes y lectura exclusivamente propia por canal privado. Bloqueo conserva histórico, no anuncia bloqueo ni cambia PvP/local/bazar. Revalidar audiencia específica además del permiso de canal; catálogo T07.6 y distribución T07.7 pendientes.

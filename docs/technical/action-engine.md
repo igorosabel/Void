@@ -70,3 +70,7 @@ Reservas especializadas y compromisos atómicos; combate PvP/PvE común, admisi�
 ## Referencia temporal v0.19.0
 
 [Validador conjunto](action-engine/validation/README.md): 79 comprobaciones específicas de modelos, 1680 combinaciones de daño, 4096 de reservas, 60000+60000 sorteos, 250000 botines, 38 tiradas y 48 palabras RNG contrastadas Python/PHP. Sin BD ni certificación de producción.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.1–5](realtime.md) aprobados en v0.20.0: presencia por vigencias y generación, no reactivar expiradas, lock de jugador compartido con admisión, service_instances relevantes antes de cuenta/jugador. +2 columnas en conexiones, total diseño209/2148. T06 permanece cerrado y referencias matemáticas intactas. Pendientes de integración T07.6–10/T11/T12/T13/T14.

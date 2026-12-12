@@ -71,3 +71,7 @@ Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollba
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.8–10](action-engine.md): DailyCycleService, ScheduledTaskService, ResourceResetService, MarketResetService, MissionExpirationService, MissionDailyCatalogService, BazaarExpirationService, DirectTradeExpirationService, LeaderboardService; nombres orientativos, compartir resolutores entre task/REST/worker, EventResolutionService con registro cerrado y lease; RNG privado v1 independiente del procedural. Sin nuevos paquetes ni código.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.1–5](realtime.md): PresenceService, SubscriptionService, RealtimeAuthorizationService, EventAudienceService, OutboxService, OutboxDispatchService; adaptador estrecho RealtimeTransportInterface/OfwWebsocketTransport. No red dentro de negocio, no dependencia de APIs futuras; nombres orientativos.

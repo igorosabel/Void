@@ -68,3 +68,7 @@ Deadlocks posibles incluso con orden por FK/índices. Máximo 3 intentos transac
 ## Índices y pruebas pendientes
 
 Candidatos: interstellar_travels(destination_node_id,operation_id), exploration_operations(body_id,operation_id), extraction_operations(body_resource_id,operation_id), reservas de yacimiento/inventario por padre y estado; revisar cobertura y EXPLAIN, no DDL aprobado. Probar PDO/ORM misma conexión, compras última unidad, extracciones, transferencias cruzadas, doble inicio, escaneos cercanos, empate llegada/autoría, admisión concurrente y primera llegada en revisión, ataque/fin, reset, publicación/contratación, mantenimiento, deadlock/timeout, commit incierto, rollback Outbox. Forzar intercalaciones con conexiones independientes y MariaDB real (T13). No ejecutadas aún.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.4](../realtime/04-presence.md): incorporar service_instances relevantes a LockPlan inmediatamente después de barrera global y antes de cuentas/jugadores, orden estable IDs; expiración/cierre/renovación coordinados con admisión, replan sin violar jerarquía. Invalidación de instancia sin lock de todos los jugadores; reconciliación individual y dependencias trade. Registro exhaustivo y pruebas MariaDB pendientes.

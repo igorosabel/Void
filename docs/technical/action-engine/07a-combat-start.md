@@ -29,3 +29,7 @@ PvP al confirmar inicio: agresor −10 raza atacada, −5 aliada, +5 enemiga, 0 
 Antes: nombre/raza/modelo y nombre de nave/actividad general; durante: casco/escudo actual/máximo, daños y preparación de huida visible. No equipo privado, combustible, saldo, mercancía, protocolo automático ni probabilidades de victoria. Terceros sólo actividad general; informes privados. CombatService coordina Eligibility/Snapshot/Protection/PvpReputation/NulEncounter/Query; CombatEngine, InitiativeCalculator, DamageCalculator, FleeCalculator puros. Nombres orientativos.
 
 Pruebas pendientes MariaDB: natal, offline, distinta ubicación, interrupción/extracción vencida, rollback de contratación, doble agresión/recíproca, negociación tercero, empate iniciativa, equipo inmutable, protección/cooldown, concesiones concurrentes, Nul prioritario. Sin cambios de esquema; presencia T07 y causalidad de Nul T06.7C/T07.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.4](../realtime/04-presence.md): vigencia por instancia min REST/WS/sesión/servidor, agregado max válido, frontera exclusiva, normal y generación vigente. Ataque revalida autoridad bajo lock jugador; caducidad anterior impide ataque aunque worker atrasado. Cierre de pestaña con otra válida no desconecta. Combate contratado continúa.

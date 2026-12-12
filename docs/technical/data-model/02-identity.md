@@ -312,3 +312,7 @@ T11: normalización definitiva, protocolo de sesiones/credenciales, privacidad y
 ## Inventario de tablas
 
 **14 tablas**: `accounts`, `account_sessions`, `account_tokens`, `players`, `player_name_history`, `player_preferences`, `languages`, `races`, `race_translations`, `race_avatars`, `race_relations`, `race_modifiers`, `player_reputations`, `player_reputation_history`.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.3](../realtime/03-authentication.md): sesión HTTP distinta de ticket WS/proof por instancia. Scope normal y sesión válida para prepare, sanctions_only nunca WS. Revocar sesión afecta sólo sus conexiones, cambio/reset password todas; conservar sesiones válidas en mantenimiento, renovar conexiones. Criptografía/caducidad sesión T11.

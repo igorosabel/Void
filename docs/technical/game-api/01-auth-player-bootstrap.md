@@ -33,8 +33,8 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 | 23 | GET `/game/player/preferences` | GetPlayerPreferencesComponent | PlayerPreferenceService | GAME/N | — | 200 PlayerPreferences |
 | 24 | PUT `/game/player/preferences` | UpdatePlayerPreferencesComponent | PlayerPreferenceService | WRITE/R | preferencias completas, expectedRevision | 200 PlayerPreferences |
 | 25 | GET `/game/player/reputations` | GetPlayerReputationsComponent | ReputationService | GAME/N | — | 200 PlayerReputation[] |
-| 26 | POST `/game/connections/prepare` | PrepareConnectionComponent | PresenceService | ACCESS/N | protocolo pendiente T07 | 200 ConnectionPreparation |
-| 27 | POST `/game/connections/:connectionId/confirm` | ConfirmConnectionComponent | PresenceService | ACCESS/N | connectionId UUID path; prueba de vinculación T07 | 200 connectionId, connected, connectionEpoch |
+| 26 | POST `/game/connections/prepare` | PrepareConnectionComponent | PresenceService | ACCESS/N | sin cuerpo; sesión válida | 200 ConnectionPreparation (ticket, UUID, URL, expiresAt, protocolVersion) |
+| 27 | POST `/game/connections/:connectionId/confirm` | ConfirmConnectionComponent | PresenceService | ACCESS/N | connectionId UUID path; connectionProof | 200 connectionId, connected, gameplayConnected, connectionEpoch |
 | 28 | DELETE `/game/connections/:connectionId` | CloseConnectionComponent | PresenceService | AUTH propietaria/N | connectionId UUID path | 204 |
 | 29 | GET `/game/bootstrap` | GetGameBootstrapComponent | GameBootstrapService | GAME/N | — | 200 GameBootstrapResponse |
 | 30 | GET `/game/announcements` | GetGameAnnouncementsComponent | AnnouncementService | GAME/N | — | 200 GameAnnouncement[] vigentes |
@@ -62,7 +62,7 @@ Reputación: seis relaciones, raceId, raceCode, diplomaticRelation, reputationLe
 
 ## 5. Conexión y bootstrap
 
-Prepare: websocketUrl wss://apivoid.osumi.es/ws, connectionId UUID y mecanismo de autenticación pendiente. No crear fila player_connections con server_instance_uuid desconocido; registro materializado al vincular instancia servidor. Confirm valida sesión y ambos transportes, no confiar en websocketConnected del cliente. connectionEpoch string; tiempos y pruebas T07/T11. Cierre por propietario, 204, sin revocar sesión; cierre de pestaña es mejor esfuerzo, vencimientos autoritativos. No REST-only.
+Prepare emite ticket firmado HMAC de admisión30s, UUID, URL WSS, expiresAt y protocolVersion; no fila hasta autenticar socket. Confirm exige misma sesión y proof privado entregado por WS, vigencias, modo/generación; también renueva REST. DELETE cierre propietario204 sin revocar sesión. No REST-only. [T07.3](../realtime/03-authentication.md) · [T07.4](../realtime/04-presence.md).
 
 Bootstrap: GameBootstrapService reconcilia actividades vencidas mediante resolutor compartido, lectura breve consistente posterior (aislamiento T06), no transacción abierta durante envío. Buffer WS antes de pedir bootstrap, aplicar snapshot y acontecimientos no reflejados, revisiones y resincronización T07; habilitar interacción después. No ruta Angular devuelta. UI decide terminal Sistema, tránsito, combate, rescate, bienvenida o hangar si sin activa.
 
@@ -98,3 +98,7 @@ Bootstrap no completa consultas de iniciación por sí solo; incluir resumen de 
 ## Precisiones T04.6.5 y T04.6.8
 
 GET /auth/sanctions historial propio paginado cursor30/max100, {id,type,status,message,startsAt,expiresAt,liftedAt,fulfilledAt}, sin reportId, denunciante, admin, notas ni evidencia. No necesita personaje conectado ni cabina; si no existe personaje, representación vacía (forma final T04.7). `account_sessions.scope` normal|sanctions_only, determinado por servidor. Suspensión revoca sesiones previas, no estado físico cuenta. Cambio requerido conserva sesión normal, invalida presencia/conexiones; PUT name sin conexión para medida vigente, sin suspensión, nombre distinto normalizado, revisión; cumple todas correctivas vigentes atómicamente con historial/Outbox/auditoría, normal y readonly como excepción; mantenimiento según disponibilidad. Tras mantenimiento no se reutiliza conexión confirmada anterior, nuevo REST+WS y bootstrap; sesiones válidas conservadas. Ver [moderación](../admin-api/05-moderation.md) y [sistema](../admin-api/08-maintenance-system-audit.md).
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+Contratos de conexión concretados arriba, sin aumentar 31 endpoints de la parte. Headers X-Game-Connection-Id/Proof para GAME/WRITE; verify con sesión y conexión vigente. No exigirlos en prepare/confirm inicial ni recuperación técnica. WS connection.authenticate, presence.heartbeat, subscription.sync/add/remove según T07.3–5. Bootstrap y recuperación T07.8; no habilitar controles antes de sincronizar. Sesión HTTP y criptografía exacta T11.

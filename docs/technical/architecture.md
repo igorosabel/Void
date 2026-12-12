@@ -317,3 +317,7 @@ T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión fun
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06 cerrado](action-engine.md): barrera global, gameplay_epoch, resolution_suspended, recuperación temporal sin pausar reloj, tasks por ciclo y event_resolution_runs; supervisión y backoff de infraestructura. Siguiente T07: presencia REST+WS y eventos. No implementación ni pruebas de carga.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.1–5](realtime.md): WSS /ws sobre apivoid.osumi.es, loopback candidato8080, daemon CLI único y Outbox integrado; REST comandos, VoidAdmin REST. Perfiles de polling independientes, presencia y autorización según T07. No sustituir reglas de negocio por transporte.

@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.19.0 · 11 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12, 100 %); 209 tablas definidas tras T06. T03 cerrado como diseño.  
-**Siguiente:** T07 — Comunicación en tiempo real (T06 cerrado).  
+**Versión técnica:** TDD 0.20.0 · 12 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12, 100 %); 209 tablas y 2148 columnas tras T07.1–5. T03 cerrado como diseño.  
+**Siguiente:** T07.6 — Catálogo de acontecimientos (T07.1–5 aprobados).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -126,6 +126,8 @@ Total 5 created_at y 11 updated_at. Las demás 14 ya cumplían. Desde parte 4 se
 
 Base v0.4.0 recuperada del ZIP anterior; nueve diccionarios originales, no ocho (corrección del recuento expresado en el chat). Los nueve hashes Git blob coinciden con el árbol publicado 548021cf5292c8639d7d681251f81ebf5b3bce7c. 174 tablas y 1728 columnas antes de cambios. Las partes 11–12 se documentan a partir de las propuestas aprobadas, preservando los acuerdos del GDD y la precisión del usuario sobre coordenadas. Se han comprobado además los tipos de 14 referencias explícitas nuevas/ajustadas. No se han ejecutado migraciones/ORM ni revisado exhaustivamente todas las FK físicas. Los valores exactos faltantes del bloque16 no se sustituyen por ejemplos. Los campos auxiliares de columnas generadas todavía no están contabilizados.
 
+Recuento histórico anterior a T06 (no vigente; ver cierre T07.1–5 al final).
+
 | Parte | Tablas | Columnas documentadas |
 |---|---:|---:|
 | 2 | 14 | 129 |
@@ -190,3 +192,24 @@ Comprobación estructural de fichas: PK, created_at, updated_at, comentarios de 
 ## Cierre T06 (v0.19.0)
 
 209 tablas, 2146 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo. Reposiciones y vencimientos, barrera de modo, publicación versionada, recuperación de eventos, RNG privado v1 y referencias reproducibles. +1 tabla event_resolution_runs (17 columnas), +7 columnas existentes y +1 endpoint administrativo. Sin implementación ni DDL. Diccionarios 06,07,11,12 actualizados. Pendientes antes de implementación: registro exhaustivo de locks, dependencias, fechas y correlaciones por dominio; serialización HTTP canónica y JSON duplicado; T07 presencia y Outbox; T08–09 privacidad/UI; T11 secretos y rotación; T12 rendimiento; T13 MariaDB/OFW y pruebas de fallos; T14 despliegue y transiciones. T05, rescate ordinario, catálogos, autonomía, equilibrio y GDD v0.33.0 parcial conservados. No implementación hasta T15.
+
+## Checkpoint T07.1–5 (v0.20.0)
+
+209 tablas, 2148 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo; 14 sugerencias OFW 10 y 3 sugerencias plugin WebSocket. Única ampliación: ws_ticket_hash y rest_proof_hash en player_connections. Sin DDL. [T07](realtime.md).
+
+| Parte | Tablas | Columnas vigentes |
+|---|---:|---:|
+| 2 | 14 | 129 |
+| 3 | 15 | 152 |
+| 4 | 24 | 184 |
+| 5 | 20 | 175 |
+| 6 | 17 | 169 |
+| 7 | 18 | 205 |
+| 8 | 15 | 197 |
+| 9 | 15 | 130 |
+| 10 | 37 | 410 |
+| 11 | 13 | 138 |
+| 12 | 21 | 259 |
+| **Total** | **209** | **2148** |
+
+Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendientes: T07.6 catálogo y audiencias, T07.7 Outbox y reconciliación de canales, T07.8 resync, T07.9 AsyncAPI/generador y mejoras genéricas plugin, T07.10 validación; T11 secretos y sesión/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue. Mantener pendientes de T05/T06 (locks/correlaciones, recuperación, equilibrio), rescate ordinario y GDD v0.33.0 parcial. No implementación hasta T15.

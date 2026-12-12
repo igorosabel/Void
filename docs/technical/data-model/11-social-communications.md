@@ -17,6 +17,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `account_session_id` | BIGINT, NOT NULL | — | Sesión autenticada asociada |
 | `connection_uuid` | CHAR(36), NOT NULL | — | Identificador único de conexión |
 | `server_instance_uuid` | CHAR(36), NOT NULL | — | Instancia del servidor WebSocket responsable |
+| `ws_ticket_hash` | CHAR(64), NOT NULL | — | Hash de la credencial WebSocket admitida, nunca el ticket original |
+| `rest_proof_hash` | CHAR(64), NOT NULL | — | Hash de la prueba de vinculación REST, nunca el secreto original |
 | `ws_authenticated_at` | DATETIME(3), NULL | — | Autenticación WebSocket UTC |
 | `ws_confirmed_at` | DATETIME(3), NULL | — | Última comprobación WebSocket satisfactoria |
 | `ws_valid_until` | DATETIME(3), NULL | — | Vencimiento de conectividad WebSocket |
@@ -315,7 +317,7 @@ Pérdida REST con WS activo; cierres múltiples y revocación; reconexión despu
 
 ## Inventario de tablas
 
-**13 tablas, 136 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
+**13 tablas, 138 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
 
 ## Precisiones aprobadas T04.5.9
 
@@ -324,3 +326,7 @@ Ver [contratos sociales](../game-api/09-social-communications.md). Solicitud pue
 ## Integración v0.11.0
 
 Denuncias finalizadas no reabiertas ordinariamente; resolución con sanción opcional atómica y notificación privada al denunciante. Acceso evidencia explícito auditado antes de devolver; no texto en auditoría, retención independiente pendiente. Rectificación excepcional vía corrección; no cambia medidas automáticamente. Aviso administrativo individual en player_notifications, no duplicar global ni chat; no editar entregado. Distribución Outbox no prueba recepción; diagnóstico no consume ni reenvía, autorización vigente. [Moderación](../admin-api/05-moderation.md) · [Sistema](../admin-api/08-maintenance-system-audit.md).
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07](../realtime.md) prevalece sobre ejemplos iniciales de canales/envelope. Hashes privados, consumo de ticket único y proof por instancia; no resucitar vigencias. Normal presencia jugable; readonly conexión técnica. Min vigencia de conexión, max agregado, epoch por transición, autoridad antes de ataque. No tablas de canales. Canales internos game:system/player:<id>/location:<system>:<body|entry>/combat:<id>, automáticos salvo combate explícito. Outbox y audiencia específica T07.6–7, resync T07.8. No nuevo campo de eventId público aún; el ID opaco se concreta T07.7.

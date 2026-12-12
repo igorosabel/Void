@@ -174,3 +174,7 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.9–10](action-engine.md): retry-work administrativo I/R, datos técnicos mínimos sin token ni rng_seed, contrato exacto del RNG en referencia. Idempotencia HTTP permanece 7d; canonicalización/JSON duplicado y replay de intenciones con rotación pendientes de implementación.
+
+## Precisión técnica T07.1–5 (v0.20.0)
+
+[T07.2](realtime/02-message-protocol.md): action/data con protocolVersion y requestId dentro de data; type=response data XOR error/meta, type=event schemaVersion/eventId opaco/subject/effectiveAt/data/meta. Tipos exactos REST compartidos. Errores nativos plugin sin correlación, normalizar y recuperar; validación original limitada, WS-S01/02 pendientes. T07.6–9 cierra catálogo, sync y documento descriptivo.
