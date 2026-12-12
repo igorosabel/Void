@@ -38,3 +38,7 @@ Orbitron para identidad y títulos; Inter para lectura y controles. Escala en re
 ## Pendientes de recuperación/implementación
 
 No se han recuperado los nombres completos de tokens, asignación individual de superficies, escala íntegra de radios/sombras, pesos e interlineados, curvas de movimiento ni árbol exacto de parciales. No fijarlos aquí. Contrastar fuentes, licencias y carga de fuentes al implementar; comprobar contraste, foco, ampliación, movimiento reducido y tamaños efectivos.
+
+## Precisión T09.9–10 (v0.26.0)
+
+Ver [feedback](09-motion-feedback.md) para duraciones 100/180/300 ms, curvas y política de movimiento reducido. [Contraste calculado](10-validation-closure.md#2-contraste-calculado): los seis colores de texto/estado superan 4.5:1 sobre las cuatro superficies opacas; #2c3b4d sólo 1.27–1.69:1, mantener para separación decorativa, definir tokens separados de borde funcional y foco visible con contraste adecuado (3:1 cuando corresponda). Hex definitivos y combinación de paletas pendientes de validar; no certificación WCAG.

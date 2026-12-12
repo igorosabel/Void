@@ -161,3 +161,7 @@ T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, cód
 ## Precisión T09.6–8 (v0.25.0)
 
 SVG elegido inicialmente para mapa y monitor orbital; HTML/SCSS para controles, Canvas/híbrido sólo si mediciones justifican. Generadores TypeScript puros versionados y plantillas SVG seguras; sin motor gráfico ni dependencias nuevas. Componentes genéricos en Void UI, dominio en Void. Paletas, parámetros concretos y rendimiento pendientes de implementación. No se han instalado paquetes. [T09](interface.md).
+
+## Precisión T09.9–10 (v0.26.0)
+
+CSS Transitions/Animations, WAAPI y rAF bajo demanda; sin motor o dependencia adicional. Vitest/TestBed, Playwright, DevTools y dispositivos reales para validación; laboratorios aislados sólo desarrollo y sin API. Movimiento reducido, sonido/música v2. 60/30 FPS objetivos iniciales no medidos, T12/T13 validación real pendiente. [T09 cerrado](interface.md).

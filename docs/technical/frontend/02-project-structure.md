@@ -53,3 +53,7 @@ Ver [tokens](../interface/01-design-tokens.md), [cabina](../interface/03-cockpit
 ## Precisión T09.6–8 (v0.25.0)
 
 Estructuras candidatas en [mapa](../interface/06-interstellar-map.md), [monitor](../interface/07-orbital-monitor.md) y [componentes de dominio](../interface/08-game-components.md): features/universe, features/system (graphics puro, primitives y versions/v1), game/ui (recursos, indicadores, naves, inventario, operaciones, progresión, diplomacia, instalaciones). Indicador de posición único compartido. shared/core no dependen de game/features; layout conserva barra de actividad. Estado y servicios propietarios según T08. No crear carpetas de antemano ni duplicar Void UI; nombres ajustables al implementar.
+
+## Precisión T09.9–10 (v0.26.0)
+
+Estructuras candidatas: styles/animations (tokens/transiciones/keyframes/reduced-motion), core/motion (política genérica), game/feedback (coordinación de efectos confirmados, no segundo bus/store), layout alertas/actividad. Laboratorios /dev/cockpit, /dev/celestial, /dev/universe, /dev/components, /dev/feedback aislados del build público y sin cuenta/API; fixtures sintéticos. [Feedback](../interface/09-motion-feedback.md) y [cierre](../interface/10-validation-closure.md). Nombres ajustables al implementar. Core no depende de game/features.

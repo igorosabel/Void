@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.25.0 · 12 de diciembre de 2026  
-**Estado:** T01–T08 cerrados como diseño (8/15, 53,3 %); T09.1–8 aprobados (8/10; T09.1–5 con recuperación documental parcial); T09 abierto; siguiente T09.9 — Animaciones y feedback. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.26.0 · 12 de diciembre de 2026  
+**Estado:** T01–T09 cerrados como diseño (9/15, 60 %); T09.1–10 aprobados (10/10; T09.1–5 con recuperación documental parcial); siguiente T10 — Aplicación de administración (VoidAdmin). T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -135,19 +135,19 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
 | T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
-| T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | T09.1–8 aprobados (8/10); siguiente T09.9 |
-| T10 | Aplicación de administración | Pendiente |
+| T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
+| T10 | Aplicación de administración (VoidAdmin) | Siguiente |
 | T11 | Autenticación y seguridad | Pendiente |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
-El progreso por bloques (8/15, 53,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
+El progreso por bloques (9/15, 60 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T09 — Componentes gráficos y sistema de interfaz. Siguiente T09.9 — Animaciones y feedback; después T09.10 validación y cierre. [T09.1–8](technical/interface.md). Consultar [T08 cerrado](technical/frontend.md) y [referencia](technical/frontend/validation/README.md). Sin implementación ni DDL. Pendientes: T09.9–10; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes. Seguir [protocolo preventivo de continuidad](continuity.md#protocolo-preventivo-de-continuidad-v0250).
+T10 — Aplicación de administración (VoidAdmin). Consultar [T09 cerrado](technical/interface.md), [T08](technical/frontend.md) y [catálogo administrativo T04.6](technical/admin-api.md). Proponer índice T10 y contrastar diseño funcional vigente. Sin implementación ni DDL. Pendientes: T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Seguir [protocolo preventivo](continuity.md#protocolo-preventivo-de-continuidad-v0250). Renovar conversación tras verificar commit v0.26.0.
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -156,6 +156,10 @@ T09.1–5 aprobados; reconstrucción documental parcial del acuerdo del 12/12/20
 ## Checkpoint T09.6–8 (v0.25.0)
 
 T09.6–8 aprobados y consolidados a partir de la conversación vigente: mapa interestelar SVG con proyección exacta, LOD, carga regional y rutas; monitor orbital de tres niveles, generador SVG determinista y versionado, escala comprimida y reloj común; indicador sencillo compartido con paleta del modelo de nave activa; componentes de dominio, cantidades exactas, reserva oculta, comparadores, transferencias, confirmaciones proporcionales, barra global y estados de presentación. T09.1–8 aprobados (8/10); T09.1–5 conservan sus advertencias de recuperación parcial. T01–T08 cerrados (8/15, 53,3 %); siguiente T09.9 — Animaciones y feedback; T09.10 validación y cierre. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios funcionales, esquema, API, catálogo, implementación, compilación ni pruebas de navegador. Preservar pendientes anteriores y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. [T09](technical/interface.md).
+
+## Checkpoint T09 cerrado (v0.26.0)
+
+T09.9–10 aprobados y consolidados desde la conversación vigente: feedback y animaciones CSS/WAAPI/rAF, iluminación combate > alerta > normal, efectos no autoritativos, avisos 4/4/6/8 s con máximo 3/2, alertas críticas persistentes, movimiento reducido, sonido y música v2; validación conjunta, 108 combinaciones de cabina, matriz teórica 1728, cinco laboratorios dev-only, contraste calculado (borde funcional/foco pendientes), objetivos iniciales 60/30 FPS no medidos. T09 cerrado 10/10; T09.1–5 conservan recuperación parcial, T09.6–10 consolidados. T01–T09 cerrados (9/15, 60 %); siguiente T10 — Aplicación de administración (VoidAdmin). 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios de reglas, esquema, API, catálogo, implementación, compilación ni pruebas de navegador. Conservar pendientes T05–T08, rescate ordinario y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. [T09](technical/interface.md).
 
 ## 8. Historial técnico
 
@@ -186,3 +190,4 @@ T09.6–8 aprobados y consolidados a partir de la conversación vigente: mapa in
 | 0.23.0 | 2026-12-12 | T08 cerrado 10/10; siguiente T09. Reloj, i18n, PWA, ciclo de vida, showLog y referencia reproducible. 209 tablas, 2149 columnas, 371 REST, 58 eventos; sin implementación. |
 | 0.24.0 | 2026-12-12 | T09.1–5 aprobados; recuperación documental parcial. Tokens, Void UI, cabina, landing procedural y responsive. Siguiente T09.6. Sin cambios de cifras ni implementación. |
 | 0.25.0 | 2026-12-12 | T09.6–8 aprobados (8/10); mapa SVG, monitor orbital y generador versionado, indicador de nave, componentes de dominio y protocolo preventivo. Siguiente T09.9. Sin cambios de cifras ni implementación. |
+| 0.26.0 | 2026-12-12 | T09.9–10 aprobados; T09 cerrado 10/10. Animaciones, feedback, laboratorios y validación prevista, contraste calculado. T01–T09 cerrados 9/15 (60 %); siguiente T10. Sin cambios de cifras ni implementación. |

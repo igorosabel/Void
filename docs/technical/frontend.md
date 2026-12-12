@@ -28,3 +28,7 @@ T08 permanece cerrado. [T09](interface.md) desarrolla tokens, Void UI, cabina, l
 ## Continuación T09.6–8 (v0.25.0)
 
 T08 permanece cerrado. [Mapa](interface/06-interstellar-map.md), [monitor orbital](interface/07-orbital-monitor.md), [componentes](interface/08-game-components.md). SVG inicialmente, carga regional según T07/T08 y T12, reloj/ticker común, generador determinista versionado, indicador compartido por paleta de nave activa. No duplicar estado ni temporizadores, mantener autorización y revisiones. Siguiente T09.9; los checkpoints previos son históricos.
+
+## Continuación T09 cerrado (v0.26.0)
+
+T08 permanece cerrado. [T09.9](interface/09-motion-feedback.md): feedback sólo tras estado confirmado, deduplicación, replay sin efectos antiguos, movimiento reducido y limpieza. [T09.10](interface/10-validation-closure.md): laboratorios dev-only sin cuenta ni API, pruebas visuales, contraste y objetivos de rendimiento. Sin nuevos stores, estados de negocio ni timers por componente. T09 cerrado; siguiente T10. Checkpoints anteriores históricos.

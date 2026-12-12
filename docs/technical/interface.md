@@ -1,6 +1,6 @@
 # T09 — Componentes gráficos y sistema de interfaz
 
-**Checkpoint:** TDD v0.25.0 · 12 de diciembre de 2026. **Estado:** T09.1–8 aprobados (8/10); T09 abierto. T01–T08 cerrados (8/15, 53,3 %). Siguiente T09.9 — Animaciones y feedback.
+**Checkpoint:** TDD v0.26.0 · 12 de diciembre de 2026. **Estado:** T09 cerrado (10/10); T01–T09 cerrados como diseño (9/15, 60 %). Siguiente T10 — Aplicación de administración (VoidAdmin).
 
 [Documento maestro](../technical-design.md) · [T08](frontend.md) · [GDD interfaz](../interface-ux.md) · [Arte](../interface-art.md) · [Tecnologías](technologies.md) · [Desarrollo público](public-development.md).
 
@@ -14,8 +14,8 @@
 | [T09.6 Mapa interestelar](interface/06-interstellar-map.md) | Aprobado; SVG, cartografía y rutas |
 | [T09.7 Monitor orbital](interface/07-orbital-monitor.md) | Aprobado; cuerpos procedurales e indicador de nave |
 | [T09.8 Componentes del juego](interface/08-game-components.md) | Aprobado; inventario, indicadores, equipamiento y operaciones |
-| T09.9 Animaciones y feedback | Siguiente; transiciones, efectos y avisos |
-| T09.10 Validación y cierre | Pendiente; accesibilidad, rendimiento y coherencia |
+| [T09.9 Animaciones y feedback](interface/09-motion-feedback.md) | Aprobado; iluminación, transiciones, efectos y avisos |
+| [T09.10 Validación y cierre](interface/10-validation-closure.md) | Aprobado; laboratorios, accesibilidad y rendimiento previsto |
 
 ## Alcance y recuperación
 
@@ -25,8 +25,12 @@ No se modifica el GDD, los catálogos, las reglas de juego ni el esquema. Se man
 
 ## Reanudación
 
-T09.9 — Animaciones y feedback: definir transiciones, avisos y efectos visuales, respetar preferencias de movimiento reducido y sonido/música fuera de v1; después T09.10 — Validación y cierre. No repetir T09.1–8. Los detalles no recuperados de T09.1–5 siguen pendientes cuando sean necesarios. Próxima pausa documental prevista tras T09.10. Consultar [continuidad](../continuity.md).
+T09 cerrado 10/10. Siguiente T10 — Aplicación de administración (VoidAdmin); consultar [continuidad](../continuity.md), [T04.6](admin-api.md) y T08. No repetir T09. Renovar conversación tras verificar commit v0.26.0. Pendientes de recuperación/implementación preservados.
 
 ## Consolidación T09.6–8 (v0.25.0)
 
 T09.6–8 aprobados y consolidados a partir de la conversación vigente: mapa interestelar SVG con proyección exacta, LOD, carga regional y rutas; monitor orbital de tres niveles, generador SVG determinista y versionado, escala comprimida y reloj común; indicador sencillo compartido con paleta del modelo de nave activa; componentes de dominio, cantidades exactas, reserva oculta, comparadores, transferencias, confirmaciones proporcionales, barra global y estados de presentación. T09.1–8 aprobados (8/10); T09.1–5 conservan sus advertencias de recuperación parcial. T01–T08 cerrados (8/15, 53,3 %); siguiente T09.9 — Animaciones y feedback; T09.10 validación y cierre. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios funcionales, esquema, API, catálogo, implementación, compilación ni pruebas de navegador. Preservar pendientes anteriores y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. Los apartados 6–8 se documentan desde la conversación vigente, no son reconstrucción parcial. Las decisiones de implementación aún abiertas se distinguen de los acuerdos; bocetos no constituyen recursos finales ni pruebas.
+
+## Consolidación T09.9–10 (v0.26.0)
+
+T09.9–10 aprobados y consolidados desde la conversación vigente: feedback y animaciones CSS/WAAPI/rAF, iluminación combate > alerta > normal, efectos no autoritativos, avisos 4/4/6/8 s con máximo 3/2, alertas críticas persistentes, movimiento reducido, sonido y música v2; validación conjunta, 108 combinaciones de cabina, matriz teórica 1728, cinco laboratorios dev-only, contraste calculado (borde funcional/foco pendientes), objetivos iniciales 60/30 FPS no medidos. T09 cerrado 10/10; T09.1–5 conservan recuperación parcial, T09.6–10 consolidados. T01–T09 cerrados (9/15, 60 %); siguiente T10 — Aplicación de administración (VoidAdmin). 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios de reglas, esquema, API, catálogo, implementación, compilación ni pruebas de navegador. Conservar pendientes T05–T08, rescate ordinario y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. [Validación y pendientes](interface/10-validation-closure.md). Checkpoints anteriores históricos.
