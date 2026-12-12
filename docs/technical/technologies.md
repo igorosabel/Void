@@ -149,3 +149,7 @@ T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, cód
 ## Precisión T08.1–5 (v0.22.0)
 
 [T08](frontend.md) desarrolla arquitectura, estructura, Signals, transportes y rutas; Angular22/CLI22/TS6/Node26, zoneless, ngx-translate y librerías propias. Dependencias WS futuras según plan T07; no cambiar toolchain por suposición. Código y documentación públicos durante el desarrollo; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Landing pública como primer hito T15, contratos REST juego/admin y AsyncAPI públicos, enlaces cruzados de README y GitHub desde home. Secretos, datos privados y semillas de producción excluidos. No afirmar cambios de visibilidad ni publicación efectivos.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08 cerrado](frontend.md): reloj común, ngx-translate por dominio, locale dinámico, Service Worker sólo estáticos (dataGroups vacío), preview sin SW, diagnóstico circular en memoria y showLog/clearLog sólo desarrollo. No nueva dependencia externa; pruebas de navegador y versiones reales pendientes.

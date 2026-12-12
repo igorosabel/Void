@@ -178,3 +178,7 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.2](realtime/02-message-protocol.md): action/data con protocolVersion y requestId dentro de data; type=response data XOR error/meta, type=event schemaVersion/eventId opaco/subject/effectiveAt/data/meta. Tipos exactos REST compartidos. Errores nativos plugin sin correlación, normalizar y recuperar; validación original limitada, WS-S01/02 pendientes. T07.6–9 cierra catálogo, sync y documento descriptivo.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08.6–7](frontend.md): meta.serverTime al preparar respuesta, estimación cliente no autoridad; Accept-Language para consultas localizadas, es fallback, Vary: Accept-Language en públicas cacheables, privadas no-store; Content-Language según contenido real, detallar fallback parcial. IDs/códigos/cantidades invariantes, proyecciones localizadas no equivalentes por mera igualdad de revisión. No campos físicos ni endpoints nuevos.

@@ -41,3 +41,7 @@ Features candidatos: public/{home,login,register,verify-email,recover-password,m
 ## Dependencias y DI
 
 Features/layouts consumen game/core/shared; game consume core/servicios generados y utilidades/tipos inferiores (no UI); core no importa features ni estados de dominio para evitar ciclos, composición en game/session/synchronization/app config. Servicios generados no importan lógica Void. Coordinadores conocen estados, estados no conocen coordinador. ESLint restricciones de importación, evitar ciclos y comprobar también imports de tipos. Alias @core/*, @shared/*, @game/*, @api/* (services), @features/*, @layouts/*; imports relativos cortos en mismo ámbito; verificar con TS/Vitest/ESLint/build. Sesión HTTP, WS y reloj únicos por aplicación; cartera/nave/combate compartidos con reset explícito al cerrar sesión/cambiar cuenta, no redeclarar providers por ruta. Estado filtros/formularios local y cancelable. Limpieza privada independiente de destrucción de ruta. No generar archivos aún.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08.6–9](../frontend.md) añaden core/time, core/i18n, core/storage, core/updates, core/lifecycle, core/errors y core/logging; componentes de coordinación de negocio en game/session/synchronization o composición, no imports core→game. DeadlineMonitor y UpdatePolicy pueden usar adaptador de dominio; nombres candidatos. showLog/clearLog globales sólo desarrollo. Mantener convención atributo privado nullable + inject en constructor y tipos explícitos.

@@ -35,3 +35,7 @@ Conservar pantalla si compatible: extracción completada cabina, viaje terminado
 ## Precisión T08.1–5 (v0.22.0)
 
 [T08.3–4](../frontend.md): generación local de sesión además de conexión; ambas comprobadas antes de aplicar. QueryCoordinator por representación/contexto, una consulta en curso, no caché universal; WalletSummary/WalletDetail. Comandos uncertain sin retry ciego, idempotencia T06.5. [T08.5](../frontend/05-routing.md): entrada completa puede priorizar combate/rescate/viaje; combate que comienza durante navegación sólo alerta, reconexión conserva vista compatible. No bloquear guards con formularios ante revocación.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08.6–10](../frontend.md): reloj estimado mediante RTT y monotónico, no autoridad; ticker visual independiente de heartbeats y watchdog. Plazos +2s críticos/+5s vistas ordinarias candidatos adaptables al perfil, single-flight/backoff y respeto 429; pruebas reales pendientes. Idioma añade generación sólo en localizadas. bfcache/retorno primer plano revalidar sesión/vínculo/reloj antes de habilitar acciones; actualización PWA voluntaria aplaza situación crítica y reevalúa antes de recargar, incompatibilidad bloquea. No replay tras recarga, no modificar presencia.

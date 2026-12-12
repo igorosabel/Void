@@ -27,3 +27,7 @@ Contratos previstos públicos: https://apivoid.osumi.es/openapi/openapi-game.jso
 ## Dependencias futuras
 
 Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-websocket y los dos nuevos paquetes. Continuar diseño sin esperar, asumir disponibles y validados en implementación, no afirmar que están publicados. Cinco mejoras plugin y plan L01–L10 en [plan autocontenido](asyncapi-to-angular-development-plan.md); S01–04 previstas para integración definitiva, S05 generación automática posterior según T07. No reinventar mecanismos si mejora genérica de OFW/plugin/librería los simplifica. Mantener desarrollo independiente, pruebas y releases por usuario. El usuario realiza commits y publicaciones.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08.8](frontend/08-persistence-pwa.md): preview landing inicialmente sin Service Worker ni inicialización juego; PWA funcional posterior. [T08.9](frontend/09-errors-lifecycle.md): documentar showLog(), filtro de severidad y clearLog() en README de desarrollo de Void cuando implementados, sólo builds desarrollo por defecto. Sin cambios de visibilidad ni publicación efectiva.

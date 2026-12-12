@@ -99,3 +99,7 @@ Routes/GameCatalog.php,GameShips.php,GameHangar.php,GameInventory.php. ShipServi
 ## Complemento T04.5.7
 
 GET /game/ships/active deliberado satisface parte de iniciación «Un nuevo comienzo» (idempotente; bootstrap no cuenta). No precargar para simular cumplimiento. Concesión del premio único solo en modo normal; política exacta solo lectura pendiente T06/T11. Ver 07-npcs-missions.md.
+
+## Precisión T08.6–10 (v0.23.0)
+
+[T08.6/10](../frontend/06-time-and-timers.md): ShieldState debe definir puntos consolidados a referenceAt, tasa efectiva y elegibilidad; sumar sólo desde max(referenceAt,regenerationStartsAt), cap máximo, no regen durante combate ni casco pasivo. Confirmar contrato preciso al implementar; no doble conteo ni cambio de SHIP-04. Cliente sólo proyección visual.
