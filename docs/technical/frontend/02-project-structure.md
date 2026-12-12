@@ -45,3 +45,7 @@ Features/layouts consumen game/core/shared; game consume core/servicios generado
 ## Precisión T08.6–10 (v0.23.0)
 
 [T08.6–9](../frontend.md) añaden core/time, core/i18n, core/storage, core/updates, core/lifecycle, core/errors y core/logging; componentes de coordinación de negocio en game/session/synchronization o composición, no imports core→game. DeadlineMonitor y UpdatePolicy pueden usar adaptador de dominio; nombres candidatos. showLog/clearLog globales sólo desarrollo. Mantener convención atributo privado nullable + inject en constructor y tipos explícitos.
+
+## Precisión T09.1–5 (v0.24.0)
+
+Ver [tokens](../interface/01-design-tokens.md), [cabina](../interface/03-cockpit.md), [landing](../interface/04-landing.md) y [responsive](../interface/05-responsive-layout.md). `src/styles/{foundations,themes,accessibility,animations,utilities}`, `layouts/game-layout/`, `features/public/home/`; `_breakpoints.scss`, `_responsive.scss`, `_safe-areas.scss`. Mantener estructura T08 y un único layout adaptable; no duplicar componentes por dispositivo. Detalles de rutas y archivos no recuperados pendientes.

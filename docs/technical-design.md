@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.23.0 · 12 de diciembre de 2026  
-**Estado:** T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); siguiente T09 — Componentes gráficos y sistema de interfaz. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.24.0 · 12 de diciembre de 2026  
+**Estado:** T01–T08 cerrados como diseño (8/15, 53,3 %); T09.1–5 aprobados (recuperación documental parcial); T09 abierto; siguiente T09.6 — Mapa interestelar. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -135,7 +135,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
 | T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
-| T09 | Componentes gráficos y sistema de interfaz | Siguiente |
+| T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | T09.1–5 aprobados; siguiente T09.6 |
 | T10 | Aplicación de administración | Pendiente |
 | T11 | Autenticación y seguridad | Pendiente |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
@@ -147,7 +147,11 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T09 — Componentes gráficos y sistema de interfaz. Siguiente T09.1 — Sistema de diseño y tokens visuales. Consultar [T08 cerrado](technical/frontend.md) y [referencia](technical/frontend/validation/README.md). Sin implementación ni DDL. Pendientes: T09 interfaz, tokens y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes.
+T09 — Componentes gráficos y sistema de interfaz. Siguiente T09.6 — Mapa interestelar. [T09.1–5](technical/interface.md). Consultar [T08 cerrado](technical/frontend.md) y [referencia](technical/frontend/validation/README.md). Sin implementación ni DDL. Pendientes: T09 interfaz, tokens y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes.
+
+## Checkpoint T09.1–5 (v0.24.0)
+
+T09.1–5 aprobados; reconstrucción documental parcial del acuerdo del 12/12/2026. Sistema de tokens y tema oscuro, Void UI 0.1.0 y Lucide Angular, cabina con doble identidad racial y tres estados, landing pública con generación procedural y layout responsive. Siguiente T09.6 — Mapa interestelar. No se recuperó el ZIP original ni todas las propuestas íntegras; los detalles no recuperados quedan pendientes, sin introducir acuerdos nuevos. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios funcionales, esquema, endpoints, implementación, compilación ni pruebas de navegador. Preservar pendientes anteriores y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. [T09](technical/interface.md).
 
 ## 8. Historial técnico
 
@@ -176,3 +180,4 @@ T09 — Componentes gráficos y sistema de interfaz. Siguiente T09.1 — Sistema
 | 0.21.0 | 2026-12-12 | T07 cerrado 10/10; siguiente T08. 209 tablas, 2149 columnas, 371 REST, 58 eventos, 32 notificaciones, 5 mejoras plugin, plan librerías y referencia T07. Sin implementación. |
 | 0.22.0 | 2026-12-12 | T08.1–5 aprobados; siguiente T08.6. Desarrollo público, landing primer hito, contratos públicos, README cruzados; WalletSummary/WalletDetail. 209 tablas, 2149 columnas, 371 REST, 58 eventos; sin implementación. |
 | 0.23.0 | 2026-12-12 | T08 cerrado 10/10; siguiente T09. Reloj, i18n, PWA, ciclo de vida, showLog y referencia reproducible. 209 tablas, 2149 columnas, 371 REST, 58 eventos; sin implementación. |
+| 0.24.0 | 2026-12-12 | T09.1–5 aprobados; recuperación documental parcial. Tokens, Void UI, cabina, landing procedural y responsive. Siguiente T09.6. Sin cambios de cifras ni implementación. |

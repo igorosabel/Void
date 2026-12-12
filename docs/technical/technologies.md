@@ -153,3 +153,7 @@ T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, cód
 ## Precisión T08.6–10 (v0.23.0)
 
 [T08 cerrado](frontend.md): reloj común, ngx-translate por dominio, locale dinámico, Service Worker sólo estáticos (dataGroups vacío), preview sin SW, diagnóstico circular en memoria y showLog/clearLog sólo desarrollo. No nueva dependencia externa; pruebas de navegador y versiones reales pendientes.
+
+## Precisión T09.1–5 (v0.24.0)
+
+[T09](interface.md) concreta tokens, tema oscuro, Orbitron/Inter, Void UI 0.1.0 (cuatro componentes iniciales), Lucide Angular para iconos generales y recursos propios para marca y juego, cabina CSS/SVG y layout responsive. No se fija versión de Lucide sin verificar compatibilidad; no se ha instalado ninguna dependencia. Decisión SVG/Canvas para mapa pendiente de T09.6.

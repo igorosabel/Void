@@ -1,0 +1,37 @@
+# T09.4 — Landing page pública
+
+**Estado:** aprobado; recuperación parcial con corrección expresa del usuario sobre generación procedural. [T09](../interface.md) · [Política pública](../public-development.md) · [T08](../frontend.md).
+
+## Finalidad
+
+Landing pública `https://void.osumi.es`, primer hito T15, presentación del juego y escaparate profesional del proyecto. Antes de funcionalidades jugables: no requiere ApiVoid, MariaDB, WebSocket ni inicialización de estado del juego. Preview independiente, inicialmente sin Service Worker según T08.8; no registro/login operativo ni fechas de lanzamiento no acordadas. Código y documentación públicos; acceso jugable restringido al autor y colaboradores autorizados hasta v1. Utilizar arte ya aprobado seleccionado explícitamente, no copiar `docs/` íntegro al sitio. La home se reutiliza en producción con CTA de acceso cuando proceda.
+
+## Siete secciones
+
+| Orden | Sección | Identificador de diseño recuperado |
+|---|---|---|
+| 1 | Presentación / hero | `hero` |
+| 2 | Gran Ruptura | `history` |
+| 3 | Cuatro pilares | `pillars` |
+| 4 | Civilizaciones jugables | `civilizations` |
+| 5 | Amenaza Nul | `nul-threat` |
+| 6 | Ecosistema técnico y repositorios | `ecosystem` |
+| 7 | Estado del desarrollo | `status` |
+
+Ubicación Angular `features/public/home/`. Tema neutral de aplicación (no cabina racial), responsive. Logotipo oficial, narrativa introductoria sin spoilers, presentación visual de las seis civilizaciones jugables y Nul como amenaza no jugable; cuatro pilares recursos, comercio, exploración y combate. Estado «En desarrollo» y «Próximamente» sin prometer calendario. Enlaces a Void, ApiVoid, VoidAdmin, void-ui, librerías y contratos cuando estén realmente publicados; aplicar las reglas de [desarrollo público](../public-development.md). No afirmar que existen contratos operativos o repositorios aún pendientes. Enlaces de marca no dependen de un icono inexistente de Lucide.
+
+## Textos recuperados
+
+**Hero:** «El universo está por descubrir.»
+
+**Exploración (corrección aprobada):**
+
+> Adéntrate en un universo de generación procedural que crece a medida que los jugadores lo exploran. Descubre nuevos sistemas estelares, planetas y lunas, vive tu propia aventura y contribuye a reconstruir la cartografía del universo.
+
+La corrección se incorpora al texto de exploración: enfatizar experiencias distintas de jugadores dentro del mismo universo persistente compartido, no mundos independientes ni universos nuevos por cuenta.
+
+**Cierre:** «Cada jugador escribe su propia historia. Entre todos construyen el universo.»
+
+## Pendientes editoriales
+
+No se recuperaron íntegramente los textos de historia, restantes pilares, civilizaciones, Nul, ecosistema, estado, botones y pies de página ni composición visual exacta. La estructura y los textos anteriores conservan lo recuperado; no presentar una nueva redacción como texto aprobado. Completar/confirmar durante preparación de la landing, manteniendo el lore del GDD, internacionalización y accesibilidad. No se ha implementado, compilado ni publicado la landing.

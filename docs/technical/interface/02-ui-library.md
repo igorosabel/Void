@@ -1,0 +1,26 @@
+# T09.2 — Librería de componentes UI
+
+**Estado:** aprobado; recuperación parcial. [T09](../interface.md) · [T02](../technologies.md) · [Tokens](01-design-tokens.md).
+
+## Primer paquete y desarrollo incremental
+
+`@osumi/void-ui`, versión inicial `0.1.0`, repositorio [osumionline/void-ui](https://github.com/osumionline/void-ui), catálogo público [voidui.osumi.dev](https://voidui.osumi.dev). MIT, Angular, selectores `vui-`, clases `Vui`, SCSS, tipado explícito y API/documentación pública en inglés conforme a T02. El plan independiente de la librería es la fuente de su implementación. No se requiere una librería completa ni v1 antes de construir Void; crecer según necesidades reales.
+
+| Clase | Selector | Función |
+|---|---|---|
+| `VuiButton` | `vui-button` | Acción con texto |
+| `VuiIconButton` | `vui-icon-button` | Acción con icono y nombre accesible |
+| `VuiPanel` | `vui-panel` | Contenedor genérico de contenido |
+| `VuiCard` | `vui-card` | Agrupación visual genérica |
+
+Estos cuatro son el alcance recuperado de la primera versión, no una especificación de todos sus inputs/outputs. Catálogo posterior progresivo, ejemplos, variantes, tokens, pruebas y documentación del uso. Separar componentes reutilizables de los que conocen estado, reglas y modelos del juego. Los componentes específicos de cabina, universo, combate y recursos permanecen en Void. VoidAdmin puede consumir los genéricos con su propio tema. No añadir una librería de diseño externa; conservar las decisiones de T02 sobre Angular CDK, accesibilidad y temas.
+
+## Iconos
+
+Lucide Angular para iconos generales SVG (`@lucide/angular`, nombre recuperado; verificar paquete y versión compatibles cuando se inicialice). Importar los iconos que se usen, no un catálogo completo innecesario. Iconos 16/20/24 px según contexto; área de interacción independiente del tamaño del dibujo (44 px mínimo táctil, controles 32/40/44/48). Icono decorativo no sustituye etiqueta accesible; acciones sólo icono deben tener un nombre accesible.
+
+Lucide no proporciona iconos de marca en la versión 1 mencionada en el acuerdo; no inventar un icono de GitHub del catálogo. Recursos de marca propios, incluido GitHub según la propuesta recuperada, y recursos gráficos propios para logotipo, emblemas raciales, materiales/recursos, insignias, cartografía y orbitales. Conservar licencias y condiciones de uso de marcas al incorporar activos. No confundir iconografía general con arte del universo. No se han descargado ni incorporado recursos en esta pausa.
+
+## Pendientes
+
+No se recuperó la tabla íntegra de variantes, eventos, contratos, nombres de componentes futuros y orden detallado de entregas. No inventar APIs ni modificar el plan del repositorio UI. Verificar dependencias, licencia de iconos, empaquetado y accesibilidad durante implementación. No se han ejecutado tests de librería ni publicado npm.

@@ -31,3 +31,7 @@ Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-w
 ## Precisión T08.6–10 (v0.23.0)
 
 [T08.8](frontend/08-persistence-pwa.md): preview landing inicialmente sin Service Worker ni inicialización juego; PWA funcional posterior. [T08.9](frontend/09-errors-lifecycle.md): documentar showLog(), filtro de severidad y clearLog() en README de desarrollo de Void cuando implementados, sólo builds desarrollo por defecto. Sin cambios de visibilidad ni publicación efectiva.
+
+## Precisión T09.4 (v0.24.0)
+
+Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas, textos recuperados y corrección de generación procedural. Preview independiente, sin backend ni juego operativo; primer hito T15. No se han publicado cambios. Los textos no recuperados quedan pendientes de revisión editorial.
