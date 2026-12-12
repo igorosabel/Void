@@ -24,3 +24,7 @@ Reloj estimado RTT/monotónico, ticker compartido, vigilancia temporal, escudo c
 ## Continuación T09.1–5 (v0.24.0)
 
 T08 permanece cerrado. [T09](interface.md) desarrolla tokens, Void UI, cabina, landing pública y layout responsive; siguiente T09.6. Mantener arquitectura única, estado y ciclo de vida de T08. Los checkpoints de T08 son históricos.
+
+## Continuación T09.6–8 (v0.25.0)
+
+T08 permanece cerrado. [Mapa](interface/06-interstellar-map.md), [monitor orbital](interface/07-orbital-monitor.md), [componentes](interface/08-game-components.md). SVG inicialmente, carga regional según T07/T08 y T12, reloj/ticker común, generador determinista versionado, indicador compartido por paleta de nave activa. No duplicar estado ni temporizadores, mantener autorización y revisiones. Siguiente T09.9; los checkpoints previos son históricos.

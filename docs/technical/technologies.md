@@ -157,3 +157,7 @@ T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, cód
 ## Precisión T09.1–5 (v0.24.0)
 
 [T09](interface.md) concreta tokens, tema oscuro, Orbitron/Inter, Void UI 0.1.0 (cuatro componentes iniciales), Lucide Angular para iconos generales y recursos propios para marca y juego, cabina CSS/SVG y layout responsive. No se fija versión de Lucide sin verificar compatibilidad; no se ha instalado ninguna dependencia. Decisión SVG/Canvas para mapa pendiente de T09.6.
+
+## Precisión T09.6–8 (v0.25.0)
+
+SVG elegido inicialmente para mapa y monitor orbital; HTML/SCSS para controles, Canvas/híbrido sólo si mediciones justifican. Generadores TypeScript puros versionados y plantillas SVG seguras; sin motor gráfico ni dependencias nuevas. Componentes genéricos en Void UI, dominio en Void. Paletas, parámetros concretos y rendimiento pendientes de implementación. No se han instalado paquetes. [T09](interface.md).

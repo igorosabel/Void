@@ -49,3 +49,7 @@ Features/layouts consumen game/core/shared; game consume core/servicios generado
 ## Precisión T09.1–5 (v0.24.0)
 
 Ver [tokens](../interface/01-design-tokens.md), [cabina](../interface/03-cockpit.md), [landing](../interface/04-landing.md) y [responsive](../interface/05-responsive-layout.md). `src/styles/{foundations,themes,accessibility,animations,utilities}`, `layouts/game-layout/`, `features/public/home/`; `_breakpoints.scss`, `_responsive.scss`, `_safe-areas.scss`. Mantener estructura T08 y un único layout adaptable; no duplicar componentes por dispositivo. Detalles de rutas y archivos no recuperados pendientes.
+
+## Precisión T09.6–8 (v0.25.0)
+
+Estructuras candidatas en [mapa](../interface/06-interstellar-map.md), [monitor](../interface/07-orbital-monitor.md) y [componentes de dominio](../interface/08-game-components.md): features/universe, features/system (graphics puro, primitives y versions/v1), game/ui (recursos, indicadores, naves, inventario, operaciones, progresión, diplomacia, instalaciones). Indicador de posición único compartido. shared/core no dependen de game/features; layout conserva barra de actividad. Estado y servicios propietarios según T08. No crear carpetas de antemano ni duplicar Void UI; nombres ajustables al implementar.
