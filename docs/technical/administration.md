@@ -1,6 +1,6 @@
 # T10 — Aplicación de administración (VoidAdmin)
 
-**Checkpoint:** TDD v0.29.0 · 12 de diciembre de 2026. **Estado:** T10.1–9 aprobados (9/11); T10 abierto; T01–T09 cerrados como diseño (9/15, 60 %). Siguiente T10.10 — Sistema y auditoría.
+**Checkpoint:** TDD v0.30.0 · 12 de diciembre de 2026. **Estado:** T10 cerrado (11/11); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11 — Autenticación y seguridad.
 
 [Maestro](../technical-design.md) · [Continuidad](../continuity.md) · [GDD administración](../administration-balance.md) · [T04.6: API administrativa](admin-api.md) · [Tecnologías](technologies.md) · [T08](frontend.md) · [T09](interface.md).
 
@@ -15,8 +15,8 @@
 | [T10.7 Estadísticas y equilibrio](administration/07-statistics-balance.md) | Análisis, simulaciones y balance | Aprobado |
 | [T10.8 Moderación](administration/08-moderation.md) | Denuncias, investigaciones y sanciones | Aprobado |
 | [T10.9 Operaciones e incidencias](administration/09-operations-incidents-corrections.md) | Recuperación y correcciones | Aprobado |
-| T10.10 Sistema y auditoría | Mantenimiento, comunicaciones, supervisión y trazabilidad | Siguiente |
-| T10.11 Validación y cierre | Revisión conjunta | Pendiente |
+| [T10.10 Sistema y auditoría](administration/10-system-audit.md) | Mantenimiento, comunicaciones, supervisión y trazabilidad | Aprobado |
+| [T10.11 Validación y cierre](administration/11-validation-closure.md) | Revisión conjunta | Aprobado |
 
 ## Alcance
 
@@ -26,7 +26,7 @@ Las cuatro familias de gráficos genéricos aprobadas se incorporarán increment
 
 ## Reanudación
 
-T10.10: consultar [mantenimiento y auditoría T04.6.8](admin-api/08-maintenance-system-audit.md), T06.9–10, T10.3 y T10.9. Diseñar modos, comunicaciones, procesos, tareas, Outbox y auditoría sin ejecución arbitraria ni nuevas operaciones. Después T10.11 y cierre documental. Mantener índice de 11 apartados y protocolo preventivo.
+T11: autenticación y seguridad. Consultar [cierre T10](administration/11-validation-closure.md), [continuidad](../continuity.md), [TDD](../technical-design.md) y contratos pertinentes. T10.1–11 aprobados, no repetir. Renovar conversación tras verificar v0.30.0.
 
 ## Consolidación T10.4–6 (v0.28.0)
 
@@ -35,3 +35,7 @@ T10.4–6 aprobados: cuentas/personajes y ocho secciones de ficha, patrimonio y 
 ## Consolidación T10.7–9 (v0.29.0)
 
 T10.7–9 aprobados: ocho paneles estadísticos, explorador de métricas, cobertura, matriz PvP y comparador de versiones, Balance Lab aislado; moderación con evidencia protegida, resolución atómica, medidas combinadas y acceso restringido; monitor de operaciones, incidencias, retry y retry-work, inspección económica, integridad y once correcciones tipadas con preview y trazabilidad. Sin ajustes automáticos, CRUD arbitrario ni efectos de consulta. T10 abierto 9/11; siguiente T10.10. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10 y 5 mejoras plugin. No código, DDL, API, catálogo, implementación, compilación ni pruebas reales. Mantener pendientes T05, T06, T07, T08, rescate ordinario, recuperación parcial T09.1–5 y GDD v0.33.0 (tablas bloque16), instrumentación/retención T12/T14, seguridad T11, landing primer hito T15. Void Utils aprobada, todavía sin repo ni paquete. Bocetos sintéticos, no valores de balance.
+
+## Consolidación y cierre T10 (v0.30.0)
+
+T10.10–11 aprobados: mantenimiento y barrera de modo, comunicaciones globales/individuales, salud e instancias, tareas periódicas y recuperación, Outbox y auditoría; revisión de cobertura documental de 163 combinaciones método/ruta únicas en T04.6, navegación y dominios consolidados, diez componentes Void UI identificados (incl. vui-diff-viewer progresivo), Void Utils y laboratorios admin sintéticos excluidos de producción, recorridos integrales y criterios de aceptación. T10 cerrado 11/11, T01–T10 cerrados 10/15 (66,7 %). 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10 y 5 mejoras plugin. No código, DDL, API, catálogo, implementación, compilación ni pruebas reales; sólo recuento documental admin recalculado. Mantener pendientes T05, T06, T07, T08, rescate ordinario, recuperación parcial T09.1–5 y GDD v0.33.0 (bloque16), instrumentación/retención T12/T14, recuperación Outbox T13, seguridad T11, landing primer hito T15. Void Utils aprobada, todavía sin repo ni paquete. Bocetos sintéticos, no valores de balance. Nombre candidato de tarea collectGameMetrics según T06.8. Siguiente T11 — Autenticación y seguridad. [Sistema](administration/10-system-audit.md) · [Cierre](administration/11-validation-closure.md).

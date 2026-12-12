@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.29.0 · 12 de diciembre de 2026  
-**Estado:** T01–T09 cerrados como diseño (9/15, 60 %); T10.1–9 aprobados (9/11); T10 abierto; siguiente T10.10 — Sistema y auditoría. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.30.0 · 12 de diciembre de 2026  
+**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); siguiente T11 — Autenticación y seguridad. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -28,6 +28,7 @@ El diseño funcional de v1 está aprobado (15/15 bloques incluidos; el bloque 09
 | ApiVoid | [igorosabel/ApiVoid](https://github.com/igorosabel/ApiVoid) | `https://apivoid.osumi.es` | Monolito modular PHP/OFW; API, lógica de juego, workers, WebSocket, tasks |
 | VoidAdmin | [igorosabel/VoidAdmin](https://github.com/igorosabel/VoidAdmin) | `https://voidadmin.osumi.es` | Administración Angular independiente |
 | Void UI | [osumionline/void-ui](https://github.com/osumionline/void-ui) | `https://voidui.osumi.dev` | Biblioteca Angular `@osumi/void-ui` y showcase independiente |
+| Void Utils | `osumionline/void-utils` (previsto, no creado) | Sin dominio propio previsto en este diseño | [Utilidades TypeScript `@osumi/void-utils`](technical/void-utils.md), compartidas, independientes de Angular |
 
 VoidAdmin está creado, vacío y con certificado SSL configurado según el usuario. Void UI tiene repositorio público, plan de desarrollo incorporado y subdominio creado según el usuario. Cada aplicación tendrá despliegue independiente; inicialmente compartirán el servidor Debian/Plesk existente. Una base MariaDB por entorno, sin separación del universo por regiones. Frontends estáticos, sin SSR ni Node permanente para servirlos.
 
@@ -136,8 +137,8 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
-| T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | T10.1–9 aprobados (9/11); siguiente T10.10 |
-| T11 | Autenticación y seguridad | Pendiente |
+| T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
+| T11 | Autenticación y seguridad | Siguiente |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
@@ -147,7 +148,7 @@ El progreso por bloques (9/15, 60 %) no representa esfuerzo de programación ni 
 
 ## 7. Próximo punto de reanudación
 
-T10.10 — Sistema y auditoría. Consultar [T10](technical/administration.md), [T04.6.8](technical/admin-api/08-maintenance-system-audit.md), T06.9–10 y T10.3. T10.1–9 aprobados, no repetir. [Void Utils](technical/void-utils.md) forma parte de planificación T15. Sin implementación ni DDL. Pendientes: T10.10–11; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical, landing primer hito. Preservar pendientes anteriores y GDD v0.33.0 parcial. Seguir [protocolo preventivo](continuity.md#protocolo-preventivo-de-continuidad-v0250).
+T11 — Autenticación y seguridad. Consultar contratos de autenticación de juego/admin, HTTP, T06/T07, T08 y [cierre T10](technical/administration/11-validation-closure.md) antes de proponer subíndice. T01–T10 aprobados, no repetir. [Void Utils](technical/void-utils.md) forma parte de planificación T15. Sin implementación ni DDL. Pendientes: T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical, landing primer hito. Preservar pendientes anteriores y GDD v0.33.0 parcial. Seguir [protocolo preventivo](continuity.md#protocolo-preventivo-de-continuidad-v0250).
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -172,6 +173,10 @@ T10.4–6 aprobados: cuentas/personajes y ocho secciones de ficha, patrimonio y 
 ## Checkpoint T10.7–9 (v0.29.0)
 
 T10.7–9 aprobados: ocho paneles estadísticos, explorador de métricas, cobertura, matriz PvP y comparador de versiones, Balance Lab aislado; moderación con evidencia protegida, resolución atómica, medidas combinadas y acceso restringido; monitor de operaciones, incidencias, retry y retry-work, inspección económica, integridad y once correcciones tipadas con preview y trazabilidad. Sin ajustes automáticos, CRUD arbitrario ni efectos de consulta. T10 abierto 9/11; siguiente T10.10. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10 y 5 mejoras plugin. No código, DDL, API, catálogo, implementación, compilación ni pruebas reales. Mantener pendientes T05, T06, T07, T08, rescate ordinario, recuperación parcial T09.1–5 y GDD v0.33.0 (tablas bloque16), instrumentación/retención T12/T14, seguridad T11, landing primer hito T15. Void Utils aprobada, todavía sin repo ni paquete. Bocetos sintéticos, no valores de balance. [T10](technical/administration.md).
+
+## Checkpoint cierre T10 (v0.30.0)
+
+T10.10–11 aprobados: mantenimiento y barrera de modo, comunicaciones globales/individuales, salud e instancias, tareas periódicas y recuperación, Outbox y auditoría; revisión de cobertura documental de 163 combinaciones método/ruta únicas en T04.6, navegación y dominios consolidados, diez componentes Void UI identificados (incl. vui-diff-viewer progresivo), Void Utils y laboratorios admin sintéticos excluidos de producción, recorridos integrales y criterios de aceptación. T10 cerrado 11/11, T01–T10 cerrados 10/15 (66,7 %). 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10 y 5 mejoras plugin. No código, DDL, API, catálogo, implementación, compilación ni pruebas reales; sólo recuento documental admin recalculado. Mantener pendientes T05, T06, T07, T08, rescate ordinario, recuperación parcial T09.1–5 y GDD v0.33.0 (bloque16), instrumentación/retención T12/T14, recuperación Outbox T13, seguridad T11, landing primer hito T15. Void Utils aprobada, todavía sin repo ni paquete. Bocetos sintéticos, no valores de balance. Nombre candidato de tarea collectGameMetrics según T06.8. Siguiente T11 — Autenticación y seguridad. [T10](technical/administration.md) · [Cierre](technical/administration/11-validation-closure.md).
 
 ## 8. Historial técnico
 
@@ -206,3 +211,4 @@ T10.7–9 aprobados: ocho paneles estadísticos, explorador de métricas, cobert
 | 0.27.0 | 2026-12-12 | T10.1–3 aprobados (3/11); arquitectura VoidAdmin, tema oscuro, logo SVG, colaboradores y dashboard; gráficos Void UI aprobados. Siguiente T10.4. Sin cambios de cifras ni implementación. |
 | 0.28.0 | 2026-12-12 | T10.4–6 aprobados (6/11); jugadores, universo, catálogos y borradores; Void Utils independiente y tree shaking. Siguiente T10.7. Sin cambios de cifras ni implementación. |
 | 0.29.0 | 2026-12-12 | T10.7–9 aprobados (9/11); estadísticas y Balance Lab, moderación, operaciones/incidencias e integridad/correcciones. Siguiente T10.10. Sin cambios de cifras ni implementación. |
+| 0.30.0 | 2026-12-12 | T10.10–11 aprobados; cierre T10 (11/11), 10/15 bloques técnicos; sistema, auditoría, validación y vui-diff-viewer. Siguiente T11. Sin cambios de cifras ni implementación. |
