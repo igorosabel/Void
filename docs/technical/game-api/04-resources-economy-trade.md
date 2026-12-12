@@ -58,7 +58,7 @@ Catálogo 15 minerales/10 gases, ID INT, código/nombre/tipo/rareza/arte/descrip
 
 ## Cartera
 
-GET wallet: balance, reservedCredits, availableCredits, reservations[{type,amount,referenceId}], revision; todos importes string. Ejemplo 80000 saldo, 20000 pujas+5000 reparación, 55000 disponible. Reservar no gasta. GET movements cursor, límite, fechas/categoría; líneas propias, fecha efectiva, concepto, delta, saldo posterior, nunca contraparte privada. credit_movements/lines; sin endpoint de ajuste de saldo. Reutilizar WalletState en bootstrap.
+GET wallet: balance, reservedCredits, availableCredits, reservations[{type,amount,referenceId}], revision; todos importes string. Ejemplo 80000 saldo, 20000 pujas+5000 reparación, 55000 disponible. Reservar no gasta. GET movements cursor, límite, fechas/categoría; líneas propias, fecha efectiva, concepto, delta, saldo posterior, nunca contraparte privada. credit_movements/lines; sin endpoint de ajuste de saldo. Reutilizar WalletSummary (sin reservations) en bootstrap y wallet.changed; GET wallet devuelve WalletDetail (incluye reservations).
 
 ## Mercados
 
@@ -82,7 +82,7 @@ Un único mercado universal, propio natal presencial para consultas y mutaciones
 
 ## Organización, esquemas, errores y pruebas
 
-Routes planos GameResources.php, GameEconomy.php, GameMarkets.php, GameDirectTrade.php, GameBazaar.php. Service/Resource, Economy, Trade; CartographyTradeService, BazaarSettlementService, Wallet/CreditReservation/Inventory/TransactionManager comunes; Domain/Resource ExtractionCalculator, Domain/Economy PriceCalculator, ShipValuationCalculator, CommissionCalculator, FuelSupplyCalculator. Inyección OFW por constructor. Esquemas ResourceSummary, BodyResource, ExtractionPreview, WalletState, CreditMovement, MarketSummary, MarketReference, MarketGoodsEntry, GoodsTransactionPreview, ShipPurchasePreview, ShipSalePreview, CommercialRefuelPreview, DirectTrade, DirectTradeOffer, CartographyOfferSummary, BazaarListing, BazaarBid, BazaarCollection, BazaarCapacity.
+Routes planos GameResources.php, GameEconomy.php, GameMarkets.php, GameDirectTrade.php, GameBazaar.php. Service/Resource, Economy, Trade; CartographyTradeService, BazaarSettlementService, Wallet/CreditReservation/Inventory/TransactionManager comunes; Domain/Resource ExtractionCalculator, Domain/Economy PriceCalculator, ShipValuationCalculator, CommissionCalculator, FuelSupplyCalculator. Inyección OFW por constructor. Esquemas ResourceSummary, BodyResource, ExtractionPreview, WalletSummary, WalletDetail, CreditMovement, MarketSummary, MarketReference, MarketGoodsEntry, GoodsTransactionPreview, ShipPurchasePreview, ShipSalePreview, CommercialRefuelPreview, DirectTrade, DirectTradeOffer, CartographyOfferSummary, BazaarListing, BazaarBid, BazaarCollection, BazaarCapacity.
 
 Errores candidatos 404 RESOURCE_NOT_AVAILABLE, MARKET_NOT_AVAILABLE, BAZAAR_COLLECTION_NOT_AVAILABLE; 403 DIPLOMATIC_ACCESS_DENIED; 422 BAZAAR_BID_INVALID; 409 RESOURCE_DEPLETED, EXTRACTION_NOT_AVAILABLE, MARKET_PRESENCE_REQUIRED, MARKET_STOCK_CHANGED, PRICE_CHANGED, HANGAR_FULL, LAST_SHIP_SALE_FORBIDDEN, SHIP_SALE_CONDITIONS_CHANGED, EMERGENCY_FUEL_NOT_AVAILABLE, DIRECT_TRADE_ALREADY_ACTIVE, TRADE_PARTICIPANT_UNAVAILABLE, TRADE_OFFER_CHANGED, TRADE_CAPACITY_EXCEEDED, BAZAAR_PRESENCE_REQUIRED, BAZAAR_CAPACITY_EXCEEDED, BAZAAR_LISTING_NOT_ACTIVE, BAZAAR_BID_NOT_ACTIVE; generales de saldo/capacidad/revisión. No fuga por errores o sondeo de reservas ocultas.
 
@@ -91,3 +91,7 @@ Tests: dos extracciones últimas unidades, reset con reserva, cancelación, no i
 ## Precisión aprobada T04.6.4 (v0.10.0)
 
 Comisión inmutable por publicación, `bazaar_listings.commission_rate` DECIMAL(9,6). Preview de alta informa tasa aplicable; confirmación revalida versión/tasa y solicita nueva confirmación si difiere; campo exacto DTO T04.7. Liquidación usa tasa del lote y conserva en bazaar_sales; nueva tasa solo afecta altas nuevas. Ficha del vendedor muestra condiciones de su publicación. No endpoints nuevos. [Equilibrio](../admin-api/04-catalogs-rules-balance.md).
+
+## Precisión T08.1–5 (v0.22.0)
+
+[T08.3](../frontend/03-state-management.md): WalletSummary/WalletDetail, mismos campos existentes. Revisión común sólo permite comparar representaciones equivalentes; detalle obsoleto se invalida, no se pierden reservas por resumen. WalletState nombre de servicio Angular. No nueva ruta.

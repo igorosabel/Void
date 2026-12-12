@@ -321,3 +321,7 @@ T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión fun
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.1–5](realtime.md): WSS /ws sobre apivoid.osumi.es, loopback candidato8080, daemon CLI único y Outbox integrado; REST comandos, VoidAdmin REST. Perfiles de polling independientes, presencia y autorización según T07. No sustituir reglas de negocio por transporte.
+
+## Precisión T08.1–5 (v0.22.0)
+
+[T08](frontend.md): SPA estática sin SSR, GameLayout persistente, servicios por dominio, rutas y precarga selectiva. VoidAdmin REST independiente conforme T07, no requerir socket para operar. Código y documentación públicos durante el desarrollo; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Landing pública como primer hito T15, contratos REST juego/admin y AsyncAPI públicos, enlaces cruzados de README y GitHub desde home. Secretos, datos privados y semillas de producción excluidos. No afirmar cambios de visibilidad ni publicación efectivos. [Política pública](public-development.md). Las referencias a desarrollo privado anteriores se refieren al acceso jugable, no a visibilidad de código.

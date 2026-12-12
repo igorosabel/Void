@@ -42,7 +42,7 @@
 | ship.fuel.changed | P | I | shipId |
 | hangar.changed | P | I | {} |
 | inventory.changed | P | I | inventoryId |
-| wallet.changed | P | E | WalletState {balance,reservedCredits,availableCredits,revision}, todos string |
+| wallet.changed | P | E | WalletSummary {balance,reservedCredits,availableCredits,revision}, todos string |
 | base.changed | P | I | baseId |
 
 Recuperar mediante rutas de naves/hangar/inventario/base; IDs de entidad cerrada sólo si referencia todavía autorizada, nunca datos de nuevo propietario. Escudo se representa a partir de referencia temporal autoritativa, no ticks WS de regeneración. Revisiones compuestas dependientes de reglas necesitan invalidación; no asumir que una revisión de fila cubre derivados.
@@ -134,3 +134,7 @@ Códigos/parámetros tipados, categoría, severidad, referencia autorizada, fech
 ## Registro y reacción
 
 EventRegistry / EventDefinition / EventCode / EventAudienceType / EventDeliveryType (nombres candidatos), EventProjectionService y EventAudienceService. Cada código fija versión, DTO, sujeto, clase, audiencia y política de proyección; no canal arbitrario elegido por componente. Proyecciones distintas crean eventos distintos. Readonly sólo contenido compatible con consulta autorizada; no L/C ni alertas que habiliten comandos; mantenimiento recupera status público. Dedupe de invalidación por entidad dentro de transacción. Ventana Angular 100ms ordinaria, críticas inmediatas, vistas no activas dirty; si invalidación durante GET mantener pendiente. Ejemplo extracción con vestigio/logro puede producir operation.changed, extraction.completed, inventory.changed, statistics.changed, collection.changed, lore.fragment.discovered, achievement.unlocked, activity.changed, notification.created, communications.summary.changed; sólo efectos reales, no diez GET obligatorios. Sin nuevas tablas/endpoints. 58 públicos, 32 notificaciones, cinco acciones WS. Esquemas ejecutables y equivalencia REST pendientes en implementación.
+
+## Precisión T08.1–5 (v0.22.0)
+
+[T08.3–4](../frontend.md): evento cartera sólo resumen; detalle REST incluye reservations y se invalida si revisión nueva. 58 códigos conservados; cobertura explícita de handlers tipados por dominio en Angular, sin duplicar receptores.

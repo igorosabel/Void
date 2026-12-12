@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.21.0 · 12 de diciembre de 2026  
+**Versión técnica:** TDD 0.22.0 · 12 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12); 209 tablas y 2149 columnas tras T07. T03 cerrado como diseño.  
-**Siguiente:** T08 — Arquitectura del frontend (T07 cerrado).  
+**Siguiente:** T08.6 — Temporizadores, reloj y estado reactivo (T08.1–5 aprobados).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -217,3 +217,7 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 ## Cierre T07 (v0.21.0)
 
 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. +1 columna outbox_events.public_uuid CHAR(36) NOT NULL UNIQUE; las dos columnas de conexión ya incorporadas v0.20.0. Recuento vigente: parte11 13 tablas/139 columnas, restantes partes iguales al checkpoint anterior (histórico). Total209/2149. Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción. [T07](realtime.md).
+
+## Precisión T08.1–5 (v0.22.0)
+
+209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. Sin cambios en diccionarios; WalletSummary/WalletDetail son proyecciones, no tablas. [T08](frontend.md). Sin implementación ni DDL. Pendientes: T08.6–10; T09 interfaz y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes.

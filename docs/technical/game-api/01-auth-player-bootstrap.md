@@ -71,7 +71,7 @@ Bootstrap: GameBootstrapService reconcilia actividades vencidas mediante resolut
 | player | identidad propia |
 | preferences | PlayerPreferences |
 | activeShip | resumen nave, casco, combustible, prestaciones; null tras venta activa |
-| wallet | balance,reservedCredits,availableCredits,revision |
+| wallet | WalletSummary: balance,reservedCredits,availableCredits,revision |
 | location | systemId,systemName,systemCode,bodyId/bodyName nullable, isInTransit, revision |
 | activeOperation | OperationSummary o null |
 | combat, nulEncounter | estado autorizado o null |
@@ -106,3 +106,7 @@ Contratos de conexión concretados arriba, sin aumentar 31 endpoints de la parte
 ## Consolidación T07 (v0.21.0)
 
 [Resync T07.8](../realtime/08-resynchronization.md) prevalece: confirm inicial30s desde auth WS; buffer antes de altas, bootstrap consistente después, generaciones locales, reconciliar revisiones/dirty/historial. Heartbeat enriquecido con revisiones existentes y referencias activo o null; 60s revalidación candidata. No nuevo endpoint ni presencia previa a confirm.
+
+## Precisión T08.1–5 (v0.22.0)
+
+[T08](../frontend.md): estados por dominio, bootstrap sin completar iniciación, rutas frontend y guards no sustituyen autorización; cartera Summary (detalle reservas mediante GET wallet). Entrada inicial contextual, alertas durante partida no fuerzan terminal, reconexión conserva vista compatible. Sin nuevas rutas REST.

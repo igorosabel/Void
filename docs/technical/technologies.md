@@ -4,7 +4,7 @@
 **Estado:** cinco partes aprobadas.  
 [Documento maestro](../technical-design.md) · [Arquitectura T01](architecture.md) · [Continuidad](../continuity.md)
 
-Las versiones son referencias iniciales, no versiones congeladas hasta v1. Los nombres de scripts, directorios, tipos de campos y APIs de componentes son candidatos que se concretarán al implementar. Las pruebas de compatibilidad y las mediciones de ApiVoid aún no se han realizado. No se inicia código en este bloque. Desarrollo privado para el autor y colaboradores puntuales hasta la publicación de v1; dimensionar para necesidades reales, no para una población hipotética.
+Las versiones son referencias iniciales, no versiones congeladas hasta v1. Los nombres de scripts, directorios, tipos de campos y APIs de componentes son candidatos que se concretarán al implementar. Las pruebas de compatibilidad y las mediciones de ApiVoid aún no se han realizado. No se inicia código en este bloque. Desarrollo público; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Dimensionar para necesidades reales, no para una población hipotética. [Política pública](public-development.md).
 
 ## 1. Parte 1/5 — Backend
 
@@ -145,3 +145,7 @@ Contrato JSON camelCase (propiedades DTO públicas igual, resto PHP snake_case),
 ## Actualización T04.7 (v0.12.0)
 
 T04 cerrado; T05 siguiente. swagger-to-angular 1.4.0 publicado por usuario, código y tests de compatibilidad revisados estáticamente, Angular 22 por defecto, Node >=24 compatible con Node 26 previsto. No se ha compilado ApiVoid ni sus clientes. Mantener limitación del menor 2xx y fixtures reales; detalles en [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md).
+
+## Precisión T08.1–5 (v0.22.0)
+
+[T08](frontend.md) desarrolla arquitectura, estructura, Signals, transportes y rutas; Angular22/CLI22/TS6/Node26, zoneless, ngx-translate y librerías propias. Dependencias WS futuras según plan T07; no cambiar toolchain por suposición. Código y documentación públicos durante el desarrollo; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Landing pública como primer hito T15, contratos REST juego/admin y AsyncAPI públicos, enlaces cruzados de README y GitHub desde home. Secretos, datos privados y semillas de producción excluidos. No afirmar cambios de visibilidad ni publicación efectivos.

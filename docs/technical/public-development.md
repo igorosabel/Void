@@ -1,0 +1,29 @@
+# Desarrollo público, landing y escaparate profesional
+
+**Decisión expresa del usuario · TDD v0.22.0 · 12 de diciembre de 2026.** [T08](frontend.md) · [TDD](../technical-design.md). Sustituye la premisa de repositorios/desarrollo privado hasta v1 en documentos anteriores; se mantiene acceso jugable restringido al autor y colaboradores autorizados hasta lanzamiento. No cambia dimensionamiento ni publicación de v1. No se ha cambiado visibilidad de ningún repositorio desde esta actualización documental.
+
+## Repositorios, documentación y contratos
+
+Void Universe es juego y escaparate profesional del autor. Código y documentación funcional/técnica públicos durante desarrollo, no esperar v1. Enlaces públicos a GitHub y contratos desde landing; posibles spoilers en diseño/código, advertir cuando proceda. No asumir licencia concreta para repos del juego por ser públicos; decidir licencia y derechos de recursos antes de publicación, void-ui mantiene MIT acordada. No publicar secretos, tokens, claves, semillas de producción, datos personales, dumps, logs, configuración sensible ni estado real de partidas. Algoritmos, reglas, catálogos y ejemplos sintéticos pueden ser públicos; API filtra información que el jugador puede conocer, no confundir visibilidad de repositorio con acceso a datos. Revisar historial y recursos antes de hacer público; si secretos previos, retirar/rotar. CORS no sustituye autorización.
+
+Contratos previstos públicos: https://apivoid.osumi.es/openapi/openapi-game.json, https://apivoid.osumi.es/openapi/openapi-admin.json y https://apivoid.osumi.es/websocket/asyncapi-game.json. Admin público confirmado; operaciones administrativas siempre autenticadas y autorizadas por backend; sin ejemplos privados o secretos. No publicar especificaciones como operativas hasta implementar/verificar operaciones. Contratos únicos en ApiVoid/public; generados versionados en clientes con manifiesto, no duplicar JSON. En desarrollo backend jugable/test protegido incluso si código público. No confiar en rutas ocultas, builds, robots.txt o conocimiento de endpoints como autorización.
+
+## Landing, primer hito de implementación T15
+
+`https://void.osumi.es`, antes de funcionalidades jugables, sin necesidad de backend, DB, WS ni futuras librerías. Tema neutral, responsive, logotipo oficial, introducción narrativa sin spoilers, cuatro pilares exploración/recursos/comercio/combate, presentación visual seis razas jugables, «Próximamente», sin fecha de lanzamiento no acordada, enlaces repositorios y sección técnica. Recursos ya aprobados seleccionados explícitamente; no copiar docs completos a web pública. Diseño visual T09. Integrada en Void features/public/home; build preview independiente (sin inicializar transportes, ni código jugable/registro operativo); producción completa cuando lanzamiento, reutilizar home y cambiar CTA a login/registro/continuar. T14 configuración Plesk, T15 primer hito. Desarrollo posterior vertical por funcionalidad (DB+API+clientes+estado+UI+pruebas).
+
+## README y enlaces cruzados
+
+| Repositorio | Relacionados |
+|---|---|
+| [Void](https://github.com/igorosabel/Void) | ApiVoid, VoidAdmin, void-ui, swagger-to-angular, asyncapi-to-angular, websocket-client |
+| [ApiVoid](https://github.com/igorosabel/ApiVoid) | Void, VoidAdmin, [Osumi Framework](https://github.com/osumionline/framework), [plugin-websocket](https://github.com/osumionline/plugin-websocket) |
+| [VoidAdmin](https://github.com/igorosabel/VoidAdmin) | ApiVoid, void-ui, swagger-to-angular |
+| [void-ui](https://github.com/osumionline/void-ui) | [Showcase](https://voidui.osumi.dev), aplicaciones consumidoras |
+| Nuevas librerías | Documentación, ejemplos, consumidores |
+
+[swagger-to-angular](https://github.com/osumionline/swagger-to-angular) publicado; nuevos paquetes y repositorios pendientes, añadir enlaces reales cuando existan (no inventar URL ni afirmar publicación). Landing enlaza los cuatro repos principales y librerías cuando disponibles, contratos publicados y documentación. README raíz de cada proyecto explica papel, estado, stack, instalación/validación cuando implementado, documentación, dependencias propias y enlaces. Prepararlos cuando se desarrollen los repos correspondientes; esta actualización no escribe otros repositorios ni crea README de aplicación prematuramente.
+
+## Dependencias futuras
+
+Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-websocket y los dos nuevos paquetes. Continuar diseño sin esperar, asumir disponibles y validados en implementación, no afirmar que están publicados. Cinco mejoras plugin y plan L01–L10 en [plan autocontenido](asyncapi-to-angular-development-plan.md); S01–04 previstas para integración definitiva, S05 generación automática posterior según T07. No reinventar mecanismos si mejora genérica de OFW/plugin/librería los simplifica. Mantener desarrollo independiente, pruebas y releases por usuario. El usuario realiza commits y publicaciones.

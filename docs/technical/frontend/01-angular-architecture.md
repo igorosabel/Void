@@ -1,0 +1,19 @@
+# T08.1 — Arquitectura general Angular
+
+**Aprobado · TDD v0.22.0.** [Índice](../frontend.md) · [T02](../technologies.md) · [Interfaz](../../interface-ux.md).
+
+Angular/CLI 22.x, TypeScript 6.0.x, RxJS 7 compatible, Node 26.15.0, SCSS y variables CSS, standalone, zoneless, Signals, ngx-translate, ESLint, Vitest/Playwright. Verificar versiones, peer dependencies y APIs estables en implementación. Tipado explícito incluso inferible, inglés, strict/strictTemplates, no any injustificado. `inject()`, `input()`, `output()`, control flow @if/@for/@switch, computed para derivados; effect sólo efectos reales; limpieza automática según ámbito. Sin NgRx, Redux, motores 3D ni librerías de diseño de terceros. CDK auxiliar no visual permitido. Aplicación estática Plesk, sin SSR ni Node permanente. HTML/SCSS principalmente, SVG para representaciones, Canvas candidato T09, animación únicamente cuando aporta valor y visible; no simulación gráfica continua. Resultados de negocio autoritativos ApiVoid.
+
+## Capas y ámbitos
+
+Presentación (pantallas, layouts, componentes) → servicios funcionales → estados reactivos por dominio, infraestructura y sincronización → clientes generados REST/WS → ApiVoid. Separación de responsabilidades, no recorrido obligatorio para cada tarea visual. Componentes no llaman directamente clientes para comandos ni duplican políticas. Servicios generados sin edición manual. Estado de aplicación (sesión, transporte, configuración e idioma); estado de partida compartido por instancia con reinicio explícito; estado de pantalla/componente efímero. No duplicar stores ni sockets mediante providers de rutas. Destruir animaciones, consultas de vista y suscripciones al salir. Signals de lectura y derivados; Observables para HTTP, WS, coordinación y cancelación. Pruebas zoneless de librerías propias pendientes.
+
+PublicLayout (home, auth), OnboardingLayout (alta), GameLayout (cabina permanente y router-outlet de terminal). Gestión correctiva y mantenimiento fuera de dependencia de la cabina. Cabecera, navegación, estado nave, barra actividad, alertas críticas sobreviven cambio de terminal. El inicio de combate en partida activa muestra alerta sin forzar navegación; en entrada completa combate activo preferente. Rescate, viaje y demás prioridades según GDD/T08.5. Reconexión conserva vista compatible; no repetir avisos históricos.
+
+## Identidad y responsive
+
+SoftwareThemeService (raza del personaje) y CockpitThemeService (fabricante de nave activa), dos conjuntos de clases/variables CSS; marcos no alteran posiciones exteriores ni acentos del software. Neutral en páginas públicas. Alerta/combate tercer estado visual independiente. Seis identidades; no tema manual ni 36 duplicados de componentes. Colores y formas de conversación ilustrativos, diseño definitivo T09. `@osumi/void-ui`: botones, modales, progreso, pestañas, tooltip, selector genérico; fichas nave, barra actividad, mapas y combate en Void. UI no depende de API ni dominio; temas en consumidores. Una aplicación responsive: Grid/Flexbox, container/media queries, safe areas, controles teclado/táctil; evitar árboles duplicados al cambiar orientación y bucles de animación ocultos.
+
+## Implementación
+
+Tras plan T15, funcionalidades verticales completas: esquema y reglas, servicio/contrato ApiVoid, clientes, estado, interfaz, pruebas de extremo a extremo. No desarrollar horizontalmente todo backend y luego todo frontend. void-ui crece con necesidades concretas. Excepción aprobada: landing pública independiente como primer hito antes de funcionalidades jugables; [política pública](../public-development.md). Asumir disponibles y verificadas las cinco mejoras previstas plugin y dos paquetes nuevos cuando se necesiten (S05 automatización no bloqueante según T07); evitar workarounds definitivos. No iniciar código ahora ni afirmar que esas versiones existen. Orden y dependencias T15.

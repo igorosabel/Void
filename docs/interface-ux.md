@@ -154,3 +154,7 @@ Seis partes aprobadas, incluida doble identidad (opción B), geometrías raciale
 ## Integración T04.5.7–9
 
 No precargar los endpoints deliberados de iniciación de nave/instalaciones natales para completar automáticamente la primera misión; bootstrap no cuenta. Colecciones históricas privadas y conjuntos de logros originales fijos; vestigios bloqueados sin título/raza/era ni texto. Mensajes y detalles de denuncia máximo1000 puntos de código Unicode, no UTF-16, texto plano seguro; lectura explícita y cursor privado monotónico, sin confirmación al remitente. Consulta y edición de nombres comparten validador servidor, buscador prefijo3. No confundir avisos breves con alertas activas ni con mensajes. Ver [catálogo técnico completo](technical/game-api.md).
+
+## Precisión T08.1–5 (v0.22.0)
+
+Landing pública como primer hito aprobado: logotipo, cuatro pilares, seis razas, Próximamente, enlaces a GitHub y contratos/documentación cuando publicados. Diseño concreto T09, implementación T15; preview sin código jugable ni backend. [Política](technical/public-development.md) · [T08](technical/frontend.md). No cambia mecánicas ni versión funcional; no nueva arte ni mockups definitivos.

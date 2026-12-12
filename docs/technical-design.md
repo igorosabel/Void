@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.21.0 · 12 de diciembre de 2026  
-**Estado:** T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.22.0 · 12 de diciembre de 2026  
+**Estado:** T01–T07 cerrados como diseño (7/15); T08.1–5 aprobados (5/10); siguiente T08.6 — Temporizadores, reloj y estado reactivo. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -14,7 +14,7 @@ El diseño funcional de v1 está aprobado (15/15 bloques incluidos; el bloque 09
 
 ## 2. Premisa de desarrollo y publicación
 
-- Hasta la publicación de v1, el juego es de desarrollo privado: principalmente el autor, y como mucho algún amigo o colaborador. No se presupone una base de jugadores pública ni se dimensiona infraestructura para ella.
+- Código y documentación públicos durante el desarrollo; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Landing pública como primer hito T15, contratos REST juego/admin y AsyncAPI públicos, enlaces cruzados de README y GitHub desde home. Secretos, datos privados y semillas de producción excluidos. No afirmar cambios de visibilidad ni publicación efectivos. No se presupone una base de jugadores pública ni se dimensiona infraestructura para ella. [Política pública](technical/public-development.md).
 - Priorizar sencillez, integridad de datos, reproducibilidad y consumo mínimo en reposo. Ajustar los recursos a las necesidades reales del desarrollo, sin invertir anticipadamente en capacidad masiva.
 - Una vez completa v1, el usuario la publicará y monitorizará la carga real para decidir si ajustar intervalos, consultas, procesos o infraestructura.
 - Antes de publicar, comprobar seguridad, concurrencia, recuperación, funcionamiento de las mecánicas y una capacidad inicial razonable en un entorno controlado. Las pruebas masivas y la ampliación de infraestructura no son requisitos automáticos; se harán cuando estén justificadas. En particular, los intervalos largos de desarrollo se ajustarán para respetar la cadencia de combate de tres segundos al validar el comportamiento definitivo.
@@ -115,6 +115,10 @@ T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T0
 
 T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend. 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.
 
+## 5 terdecies. Checkpoint T08.1–5 (v0.22.0)
+
+T01–T07 cerrados como diseño (7/15); T08.1–5 aprobados (5/10); siguiente T08.6 — Temporizadores, reloj y estado reactivo. 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. Sin implementación ni DDL. Pendientes: T08.6–10; T09 interfaz y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes. [T08](technical/frontend.md). Código y documentación públicos durante el desarrollo; entorno jugable restringido al autor y colaboradores autorizados hasta v1. Landing pública como primer hito T15, contratos REST juego/admin y AsyncAPI públicos, enlaces cruzados de README y GitHub desde home. Secretos, datos privados y semillas de producción excluidos. No afirmar cambios de visibilidad ni publicación efectivos. WalletSummary/WalletDetail: misma cartera, diferentes representaciones. Sin cambios en cifras.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -126,7 +130,7 @@ T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); si
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
 | T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
-| T08 | Arquitectura del frontend | Siguiente |
+| T08 | [Arquitectura del frontend](technical/frontend.md) | T08.1–5 aprobados (5/10); siguiente T08.6 |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
 | T10 | Aplicación de administración | Pendiente |
 | T11 | Autenticación y seguridad | Pendiente |
@@ -139,7 +143,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T08 — Arquitectura del frontend. Consultar [T07 cerrado](technical/realtime.md) y [plan de librerías](technical/asyncapi-to-angular-development-plan.md). Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.
+T08.6 — Temporizadores, reloj y estado reactivo. Consultar [T08.1–5](technical/frontend.md). Sin implementación ni DDL. Pendientes: T08.6–10; T09 interfaz y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes.
 
 ## 8. Historial técnico
 
@@ -166,3 +170,4 @@ T08 — Arquitectura del frontend. Consultar [T07 cerrado](technical/realtime.md
 | 0.19.0 | 2026-12-11 | T06.8–10 aprobados; T06 cerrado 10/10, siguiente T07. 209 tablas, 2146 columnas, 371 endpoints, 119 cálculos. Referencia temporal Python/PHP, sin implementación ni DDL. |
 | 0.20.0 | 2026-12-12 | T07.1–5 aprobados; siguiente T07.6. 209 tablas, 2148 columnas, 371 endpoints, 119 cálculos; 3 sugerencias plugin. Sin implementación. |
 | 0.21.0 | 2026-12-12 | T07 cerrado 10/10; siguiente T08. 209 tablas, 2149 columnas, 371 REST, 58 eventos, 32 notificaciones, 5 mejoras plugin, plan librerías y referencia T07. Sin implementación. |
+| 0.22.0 | 2026-12-12 | T08.1–5 aprobados; siguiente T08.6. Desarrollo público, landing primer hito, contratos públicos, README cruzados; WalletSummary/WalletDetail. 209 tablas, 2149 columnas, 371 REST, 58 eventos; sin implementación. |
