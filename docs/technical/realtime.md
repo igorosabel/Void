@@ -1,7 +1,7 @@
 # T07 — Comunicación en tiempo real
 
-**Checkpoint:** TDD v0.20.0 · 12 de diciembre de 2026.
-**Estado:** T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T07.6.
+**Checkpoint:** TDD v0.21.0 · 12 de diciembre de 2026.
+**Estado:** T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend.
 **Alcance:** diseño; sin implementación, DDL, contratos ejecutables ni pruebas de integración.
 
 [Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [T06](action-engine.md) · [Plugin 2.0.0](websocket-v2.0.0.md) · [Sugerencias plugin](plugin-websocket-suggestions.md) · [API](api-contract.md)
@@ -13,15 +13,15 @@
 | [T07.3 Autenticación y vinculación REST/WS](realtime/03-authentication.md) | Aprobado |
 | [T07.4 Presencia efectiva y conexiones múltiples](realtime/04-presence.md) | Aprobado |
 | [T07.5 Canales, suscripciones y autorización](realtime/05-channels.md) | Aprobado |
-| T07.6 Catálogo de acontecimientos | Siguiente |
-| T07.7 Outbox y distribución | Pendiente |
-| T07.8 Reconexión, revisiones y resincronización | Pendiente |
-| T07.9 Generación cliente WebSocket Angular | Pendiente |
-| T07.10 Validación conjunta y cierre | Pendiente |
+| [T07.6 Catálogo de acontecimientos](realtime/06-event-catalog.md) | Aprobado |
+| [T07.7 Outbox y distribución](realtime/07-outbox-distribution.md) | Aprobado |
+| [T07.8 Reconexión, revisiones y resincronización](realtime/08-resynchronization.md) | Aprobado |
+| [T07.9 Generación cliente WebSocket Angular](realtime/09-angular-client-generation.md) | Aprobado |
+| [T07.10 Validación conjunta y cierre](realtime/10-validation-closure.md) | Aprobado |
 
 ## Decisiones transversales
 
-REST comandos y consultas de negocio; WSS autenticación de conexión, presencia, suscripciones y acontecimientos. Mismo monolito modular ApiVoid, procesos FPM, WS CLI (consumidor Outbox integrado inicialmente), Game Worker y tasks separados. MariaDB autoritativa; canales efímeros. Plugin OFW 2.0.0 sin dependencia de mejoras futuras. VoidAdmin REST independiente. Estado y Outbox atómicos; no red en transacciones de negocio. No exactamente una vez ni acuse de recepción del navegador por retorno de transporte.
+REST comandos y consultas de negocio; WSS autenticación de conexión, presencia, suscripciones y acontecimientos. Mismo monolito modular ApiVoid, procesos FPM, WS CLI (consumidor Outbox integrado inicialmente), Game Worker y tasks separados. MariaDB autoritativa; canales efímeros. Plugin OFW 2.0.0 como base histórica; WS-S01–04 mejoras previstas antes de integración definitiva, S05 posterior. VoidAdmin REST independiente. Estado y Outbox atómicos; no red en transacciones de negocio. No exactamente una vez ni acuse de recepción del navegador por retorno de transporte.
 
 Conexión por instancia: sesión HTTP, ticket WS temporal de admisión, prueba REST privada; UUID no es credencial. En normal presencia jugable si existe alguna conexión conjunta vigente. En readonly conexión técnica para consulta, sin presencia jugable. Generación global invalida conexiones y negociaciones anteriores; presencia personal controla transición Nul y trade. No reactivar conexiones/instancias vencidas. Ataques comparten bloqueo de personaje y comprueban vigencia real.
 
@@ -29,6 +29,6 @@ Protocolo v1 sobre action/data del plugin, UUID correlación dentro de data; res
 
 ## Modelo y siguientes pasos
 
-209 tablas, 2148 columnas (+2 en player_connections: ws_ticket_hash y rest_proof_hash), 371 endpoints REST (208 juego, 163 admin), 119 identificadores de cálculo, 14 sugerencias OFW 10 y 3 sugerencias independientes para el plugin. Tres endpoints de conexión existentes se concretan, confirm reutilizado para heartbeat REST. Cinco acciones WS candidatas (connection.authenticate, presence.heartbeat, subscription.sync/add/remove); no son nuevos endpoints HTTP. Sin código ni migraciones hasta T15.
+209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. +1 public_uuid en outbox_events. Sin DDL. [Plan de las dos librerías](asyncapi-to-angular-development-plan.md) · [Referencia reproducible](realtime/validation/README.md).
 
-T07.6 debe cerrar nombres, esquemas, destinatarios, proyecciones y reacciones; T07.7 entrega, identidades opacas, audiencia contextual por evento, backoff/leases, caducidad y reconciliación de canales; T07.8 bootstrap, huecos, buffers y reconexión; T07.9 evaluar AsyncAPI, generador y mejoras genéricas del plugin; T07.10 referencias y cierre. T11 criptografía, sesión, límites y secretos; T12 coste SQL y event loop; T13 integración concurrente/navegadores; T14 proxy, systemd y configuración. No dar por resueltos los pendientes de T05/T06 ni el cierre funcional v0.33.0 parcial. Los valores técnicos iniciales son configurables, no resultados de benchmark de Void.
+Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.

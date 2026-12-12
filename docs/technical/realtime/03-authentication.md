@@ -24,3 +24,7 @@ Dos nuevas columnas player_connections: ws_ticket_hash CHAR(64) NOT NULL, rest_p
 ## Pruebas pendientes
 
 Ticket caducado/manipulado, doble uso simultáneo, otra sesión/proof incorrecto/UUID solo, fallo antes/después de consumo, revalidación posterior a expiry inicial, confirm duplicado, revocación concurrente, cierre pestaña y revocación sesión, admin token/scope restringido, cambio modo/generación, caída BD fallo cerrado, socket provisional sin datos privados, exacta asociación a socket sin reutilización. No pruebas reales ni implementación. T07.4 vigencias; T07.8 recuperación; T11 firma/rotación, retención y sesión; T13 concurrencia. 209 tablas, +2 columnas, no endpoint nuevo.
+
+## Consolidación T07 (v0.21.0)
+
+Confirmación inicial máximo30s desde autenticación WS, también exige sesión/WS/instancia/generación vigentes; expiración ticket sólo admisión. [Resync](08-resynchronization.md): buffer antes de suscripción y bootstrap, generación local. Prueba no atestación hardware. T11 criptografía y T13 concurrencia.

@@ -250,6 +250,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 |---|---|---|---|
 | `id` | BIGINT, NOT NULL | PK | Identificador de evento |
 | `event_key` | VARCHAR(128), NOT NULL | — | Identificador idempotente del acontecimiento |
+| `public_uuid` | CHAR(36), NOT NULL | UNIQUE | Identificador público UUID v4 inmutable del acontecimiento |
 | `event_type` | VARCHAR(80), NOT NULL | — | Código estable de evento |
 | `schema_version` | INT UNSIGNED, NOT NULL | — | Versión del contrato de datos |
 | `aggregate_type` | VARCHAR(40), NULL | — | Tipo de entidad principal afectada |
@@ -317,7 +318,7 @@ Pérdida REST con WS activo; cierres múltiples y revocación; reconexión despu
 
 ## Inventario de tablas
 
-**13 tablas, 138 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
+**13 tablas, 139 columnas.** `player_connections`, `player_presence`, `player_friendships`, `player_friend_requests`, `private_conversations`, `private_conversation_members`, `private_messages`, `player_blocks`, `player_reports`, `player_report_evidence`, `player_notifications`, `outbox_events`, `outbox_event_targets`.
 
 ## Precisiones aprobadas T04.5.9
 
@@ -330,3 +331,7 @@ Denuncias finalizadas no reabiertas ordinariamente; resolución con sanción opc
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07](../realtime.md) prevalece sobre ejemplos iniciales de canales/envelope. Hashes privados, consumo de ticket único y proof por instancia; no resucitar vigencias. Normal presencia jugable; readonly conexión técnica. Min vigencia de conexión, max agregado, epoch por transición, autoridad antes de ataque. No tablas de canales. Canales internos game:system/player:<id>/location:<system>:<body|entry>/combat:<id>, automáticos salvo combate explícito. Outbox y audiencia específica T07.6–7, resync T07.8. No nuevo campo de eventId público aún; el ID opaco se concreta T07.7.
+
+## Cierre T07 (v0.21.0)
+
+[T07.7](../realtime/07-outbox-distribution.md): public_uuid único, estable en reintentos, no exponer ID/event_key. Dispatched y dispatched_at conclusión técnica incluso si audiencia vacía, no recepción. Seis intentos automáticos máximo, lease30s, expiración y retención técnica separadas. [Catálogo](../realtime/06-event-catalog.md) y [resync](../realtime/08-resynchronization.md) prevalecen sobre ejemplos anteriores; sin tablas nuevas.

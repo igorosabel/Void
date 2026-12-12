@@ -56,3 +56,7 @@ Tests: natal/santuario/offline/otra luna rechazo, extracción interrumpida, agre
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.7A](../action-engine/07a-combat-start.md): consulta previa sin reserva, cambios visibles relevantes requieren nueva confirmación; no revelar cambios privados; revalidación bajo lock y presencia. [T06.7B](../action-engine/07b-combat-turns.md): manual después de programados vencidos, huida atómica, no adelantar turnos. [T06.7C](../action-engine/07c-combat-outcomes.md): informes proyectados por participante, no saldo/compromisos/porcentaje de pérdida ajenos, ciclo Nul y rescate. Sin endpoints nuevos.
+
+## Consolidación T07 (v0.21.0)
+
+[Catálogo](../realtime/06-event-catalog.md) cierra combat.flee.changed compartido y combat.flee.own.changed privado; inicio/resultado privado, turnos canal activo. Sequence cursor REST autorizado no avanza por mayor WS, turnNumber detecta huecos incl omitidos; snapshot y recuperación historial, watchdog nextTurnAt+2s candidato; nunca aplicar daño histórico sobre snapshot reciente. Sin cambio de rutas.

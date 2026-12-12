@@ -69,3 +69,7 @@ Acceso evidencia administrativo explícito auditado, solo mensaje denunciado; re
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.4–5](../realtime.md): estado conectado único para social/PvP, amigo remoto sólo presencia, local exacto por canal automático de invalidación, mensajes nuevos a participantes y lectura exclusivamente propia por canal privado. Bloqueo conserva histórico, no anuncia bloqueo ni cambia PvP/local/bazar. Revalidar audiencia específica además del permiso de canal; catálogo T07.6 y distribución T07.7 pendientes.
+
+## Consolidación T07 (v0.21.0)
+
+[Catálogo T07.6](../realtime/06-event-catalog.md) fija 58 eventos y 32 notificaciones, sustituye ejemplos candidatos. Presencia amigo sólo ID/estado, no epoch/revisión privada; autorización contextual. Mensajes recuperan cursor REST, dedup ID/secuencia, retención puede causar hueco, no marcar leído. Contadores por resumen REST, no incrementos WS. [Resync](../realtime/08-resynchronization.md).

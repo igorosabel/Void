@@ -102,3 +102,7 @@ GET /auth/sanctions historial propio paginado cursor30/max100, {id,type,status,m
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 Contratos de conexión concretados arriba, sin aumentar 31 endpoints de la parte. Headers X-Game-Connection-Id/Proof para GAME/WRITE; verify con sesión y conexión vigente. No exigirlos en prepare/confirm inicial ni recuperación técnica. WS connection.authenticate, presence.heartbeat, subscription.sync/add/remove según T07.3–5. Bootstrap y recuperación T07.8; no habilitar controles antes de sincronizar. Sesión HTTP y criptografía exacta T11.
+
+## Consolidación T07 (v0.21.0)
+
+[Resync T07.8](../realtime/08-resynchronization.md) prevalece: confirm inicial30s desde auth WS; buffer antes de altas, bootstrap consistente después, generaciones locales, reconciliar revisiones/dirty/historial. Heartbeat enriquecido con revisiones existentes y referencias activo o null; 60s revalidación candidata. No nuevo endpoint ni presencia previa a confirm.

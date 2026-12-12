@@ -34,3 +34,7 @@ Además del permiso de canal, validar audiencia concreta del evento: pertenecer 
 sendToChannels calcula unión, no intersección: una copia por socket en una llamada, payload apto para TODOS los destinatarios autorizados en cualquier canal. Separar proyecciones privadas con identidad/evento apropiados; no dedup entre reintentos, Angular eventId. Retorno count transporte, no confirmación navegador; 0 ambiguo, WS-S03 sugerencia de resultado detallado opcional, evaluar en T07.7.
 
 Service/Realtime/{PresenceService,SubscriptionService,RealtimeAuthorizationService,EventAudienceService,OutboxService,OutboxDispatchService}, nombres orientativos, compartir políticas con REST, evitar ciclos de dependencias. Sin nueva tabla/columna/endpoint ni código. Pruebas T13: acceso ajeno, provisional, mapa remoto, salida/llegada y revocación con eventos atrasados, espectador, amistad eliminada, mensaje leído privado, dedup/limite/duplicado, reconexión, cambio modo y pérdida de evento de suscripción. Coste revalidación y coordinación Outbox pendientes.
+
+## Consolidación T07 (v0.21.0)
+
+[Catálogo](06-event-catalog.md) y [Outbox](07-outbox-distribution.md) cierran códigos y audiencia contextual. WS-S03–04 mejoras previstas; v2.0.0 provisional. [Resync](08-resynchronization.md) define subscription.sync y recuperación de canal activo; no exponer IDs internos de pertenencia. Readonly sistema y privado compatible con consulta, sin L/C.

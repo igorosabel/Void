@@ -43,3 +43,7 @@ Estado completo equivalente sólo si revisión superior; igualdad/antigua descar
 Plugin conserva último valor de propiedades duplicadas, pierde distinción objeto/lista vacíos anidados, ignora extras raíz; ORequest coerciona. Rechazar campos desconocidos en data, tipos/rangos donde disponibles, preferir estructuras simples. No prometer recuperar JSON original tras transformación. WS-S02 validación estricta opcional; T07.9/T11 evalúan garantías necesarias antes de contratos ambiguos.
 
 ApiVoid fuente de verdad: candidato public/websocket/websocket-game.json junto a public/openapi/openapi-{game,admin}.json. Debe describir info/servidor, autenticación, acciones/respuestas/errores, eventos/versiones/modelos, suscripciones. Evaluar AsyncAPI antes de formato propio en T07.9; no fijado estándar ni versión ni generador. No cambios de tablas/endpoints, no código ni pruebas de protocolo real.
+
+## Consolidación T07 (v0.21.0)
+
+eventId UUID v4 persistente public_uuid; ejemplos evt_* previos ilustrativos y sustituidos por UUID. [Catálogo](06-event-catalog.md), [Outbox](07-outbox-distribution.md), [AsyncAPI 3.1.0](09-angular-client-generation.md). Contrato en public/websocket/asyncapi-game.json. WS-S01–02 se desarrollarán, errores ilegibles sin correlación siguen posibles. No prometer validación ejecutable aún.

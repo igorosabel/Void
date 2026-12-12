@@ -73,3 +73,7 @@ Pruebas: modos y excepciones, REST admin y público durante mantenimiento, conse
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.8–9](../action-engine.md): retry task 202 registra solicitud de misma ejecución lógica en pending y result_data tipado; intento manual único, no reset de historial. Modo bajo lock exclusivo y gameplay_epoch, auditoría de cada transición, limpieza posterior; impedir nuevos ataques Nul también en readonly. resolution_suspended independiente, CLI autorizado y auditado inicialmente. No nuevo endpoint en esta parte.
+
+## Consolidación T07 (v0.21.0)
+
+[Outbox T07.7](../realtime/07-outbox-distribution.md): dispatched conclusión técnica incluso sin destinatario, no recepción; métricas incertidumbre, lag, P95, claims, throughput. Retención técnica7d candidata; no replay arbitrario ni ruta nueva. Recuperación administrativa concreta auditada pendiente T10/T13; no asumir retry-work aplicable a destinos Outbox.

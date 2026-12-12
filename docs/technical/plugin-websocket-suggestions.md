@@ -1,6 +1,6 @@
 # Sugerencias para osumionline/plugin-websocket
 
-**Origen:** Void Universe, T07.2 y T07.5 · 12 de diciembre de 2026. **Referencia:** tag v2.0.0. Backlog independiente, no cambios implementados ni versión de publicación comprometida. Integrado en TDD v0.20.0. Revisar la versión disponible antes de abordar cada propuesta.
+**Origen:** Void Universe, T07.2 y T07.5 · 12 de diciembre de 2026. **Referencia:** tag v2.0.0. Plan de mejoras confirmado por el usuario, sin cambios implementados ni versión de publicación comprometida. Consolidado en TDD v0.21.0. WS-S01–04 previstos para integración definitiva; WS-S05 automatización posterior no bloqueante. Evitar workarounds permanentes. Revisar la versión disponible antes de abordar cada propuesta.
 
 ## WS-S01 — Correlación de errores del dispatcher (alta)
 
@@ -22,7 +22,7 @@
 
 **Solución provisional en Void:** contratos simples, validación de parámetros y campos conocidos tras decodificación, identidad exclusivamente de contexto autenticado; no prometer detectar duplicados o distinguir estructuras que el decoder ya ha colapsado. Resolver antes de habilitar contratos que necesiten estas garantías; revisar en T07.9/T11.
 
-## WS-S03 — Resultado detallado opcional de distribución protegida (evaluar T07.7)
+## WS-S03 — Resultado detallado opcional de distribución protegida (alta)
 
 **Origen:** [canales v2.0.0](https://github.com/osumionline/plugin-websocket/blob/v2.0.0/docs/channels.md). `sendToChannel()` y `sendToChannels()` devuelven un entero de llamadas de transporte exitosas. Cero puede significar canal vacío, todos denegados, fallos de transporte o parada. Un consumidor persistente necesita distinguir ausencia legítima de destinatarios de fallo técnico sin inferir recepción de cliente.
 
@@ -32,6 +32,18 @@
 
 **Solución provisional en Void:** no confundir count=0 con fallo reintentable ni con entrega confirmada; definir política de consumidor y observabilidad en T07.7, resync REST. No es requisito para comenzar ApiVoid.
 
+## WS-S04 — Contexto explícito de autorización por envío (alta)
+
+Origen T07.7–8: callback de autorización recibe canal, socket y claims, no evento concreto. La pertenencia al canal propio no autoriza presencia de un amigo anterior. Propuesta: API opcional junto a WS-S03 pasa contexto acotado y explícito de la llamada al autorizador; datos definidos por aplicación, no interpretados por plugin, no enviados ni almacenados/logueados; preservar firma/comportamiento actual. Sin contexto implícito global ni recursión; distinguir denegación de fallo, no prometer atomicidad BD/red. Pruebas aislamiento entre llamadas, excepción/parada, reentrancia, ausencia de contexto, compatibilidad callbacks, datos no expuestos, unión y autorización contextual. Alternativa v2.0.0 adaptador síncrono con finally, sólo provisional.
+
+## WS-S05 — Generación de contratos AsyncAPI (posterior)
+
+Origen T07.9: task candidata `php of generateAsyncAPI`, desde acciones registradas, DTO y metadatos explícitos de respuestas, correlación y catálogo de eventos de aplicación. AsyncAPI 3.1.0 JSON, no inferir hechos del cuerpo PHP. Reutilizar introspección DTO/OpenAPI de OFW10 cuando viable; no introducir reglas de Void en plugin. Validar contrato con parser, refs, unicidad, compatibilidad y reproducción determinista; sin secretos ni datos reales. Manual inicialmente, no bloquea integración. Delimitar responsabilidades plugin/framework en desarrollo independiente. [Plan](asyncapi-to-angular-development-plan.md).
+
 ## Gestión
 
 Asignar identificadores WS-SNN a nuevas propuestas; mantener origen, prioridad, alcance, alternativa provisional, pruebas y estado. No trasladar reglas de Void Universe al plugin genérico. Verificar compatibilidad, pruebas de regresión, benchmarks y documentación antes de publicar. Sin cambios en repositorios ni nuevas versiones por este documento.
+
+### Precisión T07.7–10
+
+WS-S03 resultado candidato candidates/authorized/accepted/denied/transportFailures/authorizationFailures/aborted; retorno no prueba recepción. WS-S01–04 se abordarán como mejoras genéricas antes de integración definitiva; revisar versiones publicadas, tests/benchmarks y migración. S05 posterior. Las cinco propuestas se mantienen separadas de las 14 sugerencias OFW10.

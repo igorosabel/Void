@@ -132,3 +132,7 @@ Checkpoint T06 v0.19.0: 208 juego +163 admin =371 REST. Incorporar POST /admin/i
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.2–3](realtime.md): los 3 endpoints REST de conexión existentes se concretan; añadir schemas/headers de vinculación al futuro OpenAPI del juego, sin aumentar total371. Contrato WS separado candidato public/websocket/websocket-game.json; evaluar AsyncAPI en T07.9 antes de formato propio. No duplicar JSON en frontends ni generar código aún.
+
+## Consolidación T07 (v0.21.0)
+
+T07 aprueba AsyncAPI 3.1.0 JSON independiente en ApiVoid/public/websocket/asyncapi-game.json; equivalencia de DTO REST/WS y manifiesto reproducible. Dos nuevos paquetes previstos: @osumi/asyncapi-to-angular (dev), @osumi/websocket-client (runtime). [Plan](asyncapi-to-angular-development-plan.md). No cambiar contratos OpenAPI ni afirmar parser/compilación comprobados.

@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.20.0 · 12 de diciembre de 2026  
-**Estado:** T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T07.6 — Catálogo de acontecimientos. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.21.0 · 12 de diciembre de 2026  
+**Estado:** T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -111,6 +111,10 @@ T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T0
 
 [Sugerencias plugin WebSocket](technical/plugin-websocket-suggestions.md).
 
+## 5 duodecies. Cierre T07 (v0.21.0)
+
+T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend. 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.
+
 ## 6. Bloques técnicos
 
 | Bloque | Contenido | Estado |
@@ -121,8 +125,8 @@ T01–T06 cerrados como diseño (6/15); T07.1–5 aprobados (5/10); siguiente T0
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
-| T07 | [Comunicación en tiempo real](technical/realtime.md) | T07.1–5 aprobados (5/10); siguiente T07.6 |
-| T08 | Arquitectura del frontend | Pendiente |
+| T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
+| T08 | Arquitectura del frontend | Siguiente |
 | T09 | Componentes gráficos y sistema de interfaz | Pendiente |
 | T10 | Aplicación de administración | Pendiente |
 | T11 | Autenticación y seguridad | Pendiente |
@@ -135,7 +139,7 @@ El progreso por bloques (4/15, 26,7 %) no representa esfuerzo de programación n
 
 ## 7. Próximo punto de reanudación
 
-T07.6 — Catálogo de acontecimientos. Consultar [T07.1–5](technical/realtime.md) y [T06 cerrado](technical/action-engine.md). Pendientes: T07.6 catálogo y audiencias, T07.7 Outbox y reconciliación de canales, T07.8 resync, T07.9 AsyncAPI/generador y mejoras genéricas plugin, T07.10 validación; T11 secretos y sesión/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue. Mantener pendientes de T05/T06 (locks/correlaciones, recuperación, equilibrio), rescate ordinario y GDD v0.33.0 parcial. No implementación hasta T15.
+T08 — Arquitectura del frontend. Consultar [T07 cerrado](technical/realtime.md) y [plan de librerías](technical/asyncapi-to-angular-development-plan.md). Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.
 
 ## 8. Historial técnico
 
@@ -161,3 +165,4 @@ T07.6 — Catálogo de acontecimientos. Consultar [T07.1–5](technical/realtime
 | 0.18.0 | 2026-12-11 | T06.6 y T06.7A–C aprobados y consolidados; reservas, combate y dos referencias reproducibles. Siguiente T06.8. Sin cambios de esquema ni implementación. |
 | 0.19.0 | 2026-12-11 | T06.8–10 aprobados; T06 cerrado 10/10, siguiente T07. 209 tablas, 2146 columnas, 371 endpoints, 119 cálculos. Referencia temporal Python/PHP, sin implementación ni DDL. |
 | 0.20.0 | 2026-12-12 | T07.1–5 aprobados; siguiente T07.6. 209 tablas, 2148 columnas, 371 endpoints, 119 cálculos; 3 sugerencias plugin. Sin implementación. |
+| 0.21.0 | 2026-12-12 | T07 cerrado 10/10; siguiente T08. 209 tablas, 2149 columnas, 371 REST, 58 eventos, 32 notificaciones, 5 mejoras plugin, plan librerías y referencia T07. Sin implementación. |
