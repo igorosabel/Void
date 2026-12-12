@@ -165,3 +165,7 @@ SVG elegido inicialmente para mapa y monitor orbital; HTML/SCSS para controles, 
 ## Precisión T09.9–10 (v0.26.0)
 
 CSS Transitions/Animations, WAAPI y rAF bajo demanda; sin motor o dependencia adicional. Vitest/TestBed, Playwright, DevTools y dispositivos reales para validación; laboratorios aislados sólo desarrollo y sin API. Movimiento reducido, sonido/música v2. 60/30 FPS objetivos iniciales no medidos, T12/T13 validación real pendiente. [T09 cerrado](interface.md).
+
+## Precisión T10.1–3 (v0.27.0)
+
+VoidAdmin usa únicamente tema oscuro, sin selector ni adaptación al sistema; Void UI multitema. Angular/TS/Node/SCSS/ESLint/Signals/ngx-translate y REST generado acordados, sin PWA/SSR ni WS obligatorio. Tablas remotas y gráficos SVG/HTML genéricos (line/bar/donut/sparkline) aprobados incrementalmente; no dependencias gráficas nuevas ni ampliar v0.1.0. Refresco dashboard 30s visible, pausa/manual, instantáneas horarias. [T10](administration.md). Acceso contrato admin y credenciales pendientes T11; sin código ni paquetes instalados.

@@ -24,3 +24,7 @@ Lucide no proporciona iconos de marca en la versión 1 mencionada en el acuerdo;
 ## Pendientes
 
 No se recuperó la tabla íntegra de variantes, eventos, contratos, nombres de componentes futuros y orden detallado de entregas. No inventar APIs ni modificar el plan del repositorio UI. Verificar dependencias, licencia de iconos, empaquetado y accesibilidad durante implementación. No se han ejecutado tests de librería ni publicado npm.
+
+## Ampliación aprobada en T10.3 (v0.27.0)
+
+El usuario aprueba incorporar progresivamente `vui-line-chart`, `vui-bar-chart`, `vui-donut-chart` y `vui-sparkline`: SVG/HTML genérico, sin dependencias gráficas externas inicialmente, datos/opciones tipados, unidades y formatos del consumidor, huecos distintos de cero, accesibilidad y temas. No hacen peticiones ni conocen reglas de juego. API concreta y pruebas pendientes. No modificar alcance de v0.1.0 (cuatro componentes iniciales); registrar en plan independiente de la librería al abordar su desarrollo. `vui-table` genérico según T02/T10.1, consumidor controla paginación/orden/filtros remotos. VoidAdmin sólo tema oscuro por elección del usuario, Void UI conserva capacidad multitema. [Dashboard T10.3](../administration/03-dashboard.md). Sin cambios ni publicación del repo de librería.

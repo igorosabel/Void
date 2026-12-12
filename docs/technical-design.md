@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.26.0 · 12 de diciembre de 2026  
-**Estado:** T01–T09 cerrados como diseño (9/15, 60 %); T09.1–10 aprobados (10/10; T09.1–5 con recuperación documental parcial); siguiente T10 — Aplicación de administración (VoidAdmin). T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.27.0 · 12 de diciembre de 2026  
+**Estado:** T01–T09 cerrados como diseño (9/15, 60 %); T10.1–3 aprobados (3/11); T10 abierto; siguiente T10.4 — Gestión de jugadores. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -136,7 +136,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T07 | [Comunicación en tiempo real](technical/realtime.md) | Aprobado (10/10) |
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
-| T10 | Aplicación de administración (VoidAdmin) | Siguiente |
+| T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | T10.1–3 aprobados (3/11); siguiente T10.4 |
 | T11 | Autenticación y seguridad | Pendiente |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
@@ -147,7 +147,7 @@ El progreso por bloques (9/15, 60 %) no representa esfuerzo de programación ni 
 
 ## 7. Próximo punto de reanudación
 
-T10 — Aplicación de administración (VoidAdmin). Consultar [T09 cerrado](technical/interface.md), [T08](technical/frontend.md) y [catálogo administrativo T04.6](technical/admin-api.md). Proponer índice T10 y contrastar diseño funcional vigente. Sin implementación ni DDL. Pendientes: T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Seguir [protocolo preventivo](continuity.md#protocolo-preventivo-de-continuidad-v0250). Renovar conversación tras verificar commit v0.26.0.
+T10.4 — Gestión de jugadores. Consultar [T10](technical/administration.md), [T04.6.2](technical/admin-api/02-accounts-players-assets.md) y GDD administración. T10.1–3 aprobados, no repetir. Sin implementación ni DDL. Pendientes: T10.4–11; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical, landing primer hito. Preservar pendientes anteriores y GDD v0.33.0 parcial. Seguir [protocolo preventivo](continuity.md#protocolo-preventivo-de-continuidad-v0250); continuar mismo chat por decisión del usuario mientras viable.
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -160,6 +160,10 @@ T09.6–8 aprobados y consolidados a partir de la conversación vigente: mapa in
 ## Checkpoint T09 cerrado (v0.26.0)
 
 T09.9–10 aprobados y consolidados desde la conversación vigente: feedback y animaciones CSS/WAAPI/rAF, iluminación combate > alerta > normal, efectos no autoritativos, avisos 4/4/6/8 s con máximo 3/2, alertas críticas persistentes, movimiento reducido, sonido y música v2; validación conjunta, 108 combinaciones de cabina, matriz teórica 1728, cinco laboratorios dev-only, contraste calculado (borde funcional/foco pendientes), objetivos iniciales 60/30 FPS no medidos. T09 cerrado 10/10; T09.1–5 conservan recuperación parcial, T09.6–10 consolidados. T01–T09 cerrados (9/15, 60 %); siguiente T10 — Aplicación de administración (VoidAdmin). 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin. Sin cambios de reglas, esquema, API, catálogo, implementación, compilación ni pruebas de navegador. Conservar pendientes T05–T08, rescate ordinario y GDD v0.33.0 parcial. Landing primer hito T15; acceso jugable restringido hasta v1. [T09](technical/interface.md).
+
+## Checkpoint T10.1–3 (v0.27.0)
+
+T10.1–3 aprobados: VoidAdmin independiente REST, tema oscuro exclusivo (sin selector ni tema automático), logo SVG V blanca con triángulo invertido azul, layout administrativo responsive, tablas remotas, formularios auditados, cliente OpenAPI separado, dos roles (Administrador único y colaboradores con iguales permisos salvo gestión de colaboradores), invitaciones, sesiones y perfil; dashboard observacional, modo y salud independientes, indicadores y estadísticas con vigencia, refresco 30s visible/pausable/manual, cuatro gráficos genéricos aprobados para Void UI incremental. T10 abierto 3/11, T01–T09 cerrados 9/15 (60 %); siguiente T10.4 — Gestión de jugadores. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10 y 5 mejoras plugin. No código, DDL, API, catálogo, implementación, compilación ni pruebas reales; SVG de identidad de diseño únicamente. No se modifica repo Void UI ni su v0.1.0 inicial. Conservar pendientes anteriores, rescate ordinario, T09.1–5 y GDD v0.33.0 parcial (tablas de equilibrio bloque16), landing primer hito T15. [T10](technical/administration.md).
 
 ## 8. Historial técnico
 
@@ -191,3 +195,4 @@ T09.9–10 aprobados y consolidados desde la conversación vigente: feedback y a
 | 0.24.0 | 2026-12-12 | T09.1–5 aprobados; recuperación documental parcial. Tokens, Void UI, cabina, landing procedural y responsive. Siguiente T09.6. Sin cambios de cifras ni implementación. |
 | 0.25.0 | 2026-12-12 | T09.6–8 aprobados (8/10); mapa SVG, monitor orbital y generador versionado, indicador de nave, componentes de dominio y protocolo preventivo. Siguiente T09.9. Sin cambios de cifras ni implementación. |
 | 0.26.0 | 2026-12-12 | T09.9–10 aprobados; T09 cerrado 10/10. Animaciones, feedback, laboratorios y validación prevista, contraste calculado. T01–T09 cerrados 9/15 (60 %); siguiente T10. Sin cambios de cifras ni implementación. |
+| 0.27.0 | 2026-12-12 | T10.1–3 aprobados (3/11); arquitectura VoidAdmin, tema oscuro, logo SVG, colaboradores y dashboard; gráficos Void UI aprobados. Siguiente T10.4. Sin cambios de cifras ni implementación. |
