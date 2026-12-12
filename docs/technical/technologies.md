@@ -169,3 +169,7 @@ CSS Transitions/Animations, WAAPI y rAF bajo demanda; sin motor o dependencia ad
 ## Precisión T10.1–3 (v0.27.0)
 
 VoidAdmin usa únicamente tema oscuro, sin selector ni adaptación al sistema; Void UI multitema. Angular/TS/Node/SCSS/ESLint/Signals/ngx-translate y REST generado acordados, sin PWA/SSR ni WS obligatorio. Tablas remotas y gráficos SVG/HTML genéricos (line/bar/donut/sparkline) aprobados incrementalmente; no dependencias gráficas nuevas ni ampliar v0.1.0. Refresco dashboard 30s visible, pausa/manual, instantáneas horarias. [T10](administration.md). Acceso contrato admin y credenciales pendientes T11; sin código ni paquetes instalados.
+
+## Precisión T10.4–6 — Void Utils (v0.28.0)
+
+[Void Utils](void-utils.md) aprobada: TypeScript estricto, ESM y exportaciones acotadas, tree shaking comprobable con builds de consumidores, sideEffects false sólo si veraz, Vitest, sin Angular ni dependencia de UI, MIT y v0.1.0 propuestos. No instalar paquetes ni crear repo todavía. Cartografía y monitor comparten geometría/visual, motor real en ApiVoid. T10.6 editores tipados y simulaciones aisladas, sin librería gráfica adicional ni cambios de API. T12/T13/T15 mediciones y planificación.

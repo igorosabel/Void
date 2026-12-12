@@ -54,3 +54,7 @@ Iniciar `visual_version=1`. Nuevas versiones pueden aplicarse a nuevos cuerpos, 
 ## 8. Validación prevista
 
 Repetibilidad por semilla/versión, nombres/idiomas distintos y cambio de viewport, consistencia de rasgos entre calidades, perfiles 12 planetarios/10 lunares/11 estelares, seis natales (mismo generador), sistemas 0/10 planetas, 0/5 lunas, 1/2/3 estrellas, anillos autorizados, radios extremos y orden/separación, accesibilidad y foco, actualización tras suspensión, movimientos en ambas direcciones, selección/ubicación y viajes con confirmación tardía, contraste del indicador en las seis paletas y al cambiar nave. Medir geometría y coste de animación en móviles, comprobar no actividad visual oculta. Bocetos vectoriales e interacciones de conversación son referencias estéticas, no arte final ni implementación/profiling probado. Sin cambios de catálogo, reglas, DDL, API o código.
+
+## Reutilización aprobada T10.5 (v0.28.0)
+
+Una implementación versionada del generador visual y cálculos orbitales puros en [Void Utils](../void-utils.md) por decisión expresa del usuario; Void/ VoidAdmin consumen resultados tipados y renderizan por separado. Sin Angular/DOM/servicios ni RNG privado. Identidad persistida estable y versiones compatibles. [Monitor admin](../administration/05-universe.md) añade previsualización temporal sin mutar reloj ni estado, no cambia reglas del juego. Empaquetado y pruebas pendientes T15.

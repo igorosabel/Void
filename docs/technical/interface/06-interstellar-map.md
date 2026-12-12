@@ -39,3 +39,7 @@ Usar contratos existentes de T04.5.2: consulta de nodo, ubicación, escáner, pr
 ## 7. Validación prevista
 
 Culling de elementos fuera de región visible (considerar arcos que atraviesan viewport), claves estables, rAF sólo si necesario durante interacción, sin animación permanente cuando oculto/inactivo, LOD y movimiento reducido. Pruebas sintéticas 100/1.000/10.000/100.000 sistemas conocidos (no estimaciones ni límites), medir elementos simultáneos, memoria, tiempos de interacción y consultas en móviles. Verificar signos, precisión con coordenadas grandes, proyección inversa, escalas, paneo/zoom, selección, filtros y rutas, revisión/orden de respuestas, paginación, carga y errores, seguridad de datos. Validar accesibilidad con listado/teclado/táctil. Cambiar a Canvas/híbrido sólo si resultados justifican. Bocetos interactivos eran ilustraciones, no catálogo ni resultados de benchmark; no se ha implementado o probado Angular.
+
+## Reutilización aprobada T10.5 (v0.28.0)
+
+Extraer geometría pura y proyección cartográfica compartida cuando proceda a [Void Utils](../void-utils.md), sin estado, peticiones, renderer ni autoridad de viaje. [Mapa administrativo](../administration/05-universe.md) usa proyección distinta de datos globales/reservas; no compartir DTO ni información privada con Void. Mantener escala uniforme y BigInt antes de convertir deltas locales.

@@ -39,3 +39,7 @@ Estados candidatos `AdminSessionState`, `AdminRuntimeState`, `AdminPreferencesSt
 Estructura candidata `src/app/{core/{api,auth,config,errors,guards,interceptors,logging},shared/{components,directives,interfaces,pipes,utils},admin/{state,services,policies,ui},layouts/{auth-layout,admin-layout},features/{auth,dashboard,players,universe,generation,catalogs,rules,balance,statistics,moderation,operations,incidents,corrections,system,communications,audit,collaborators,settings}}`, `app.config.ts`, `app.routes.ts`; `src/styles/{foundations,themes,animations,accessibility,utilities}`, `public/{assets,i18n}`. Lazy loading por dominio; construir incrementalmente, nombres candidatos, no copiar frontend de Void ni mover lógica de negocio a librería.
 
 No phpMyAdmin, SQL arbitrario, SSH, despliegue, suplantación de jugador, edición de movimientos históricos o resultados de combate. Operaciones de negocio explícitas según T04.6, validadas, transaccionales y auditadas. Sin cambios de API/esquema/implementación. Próximo T10.2.
+
+## Precisión T10.5 (v0.28.0)
+
+Void y VoidAdmin compartirán además [Void Utils](../void-utils.md), librería TypeScript independiente de Angular, inicialmente generador visual/orbital, geometría y utilidades puras según necesidades reales. Void UI permanece genérica. ApiVoid es autoridad; no compartir secretos, DTO admin ni estado. Cinco proyectos principales, quinto repo/paquete aún no creado. T15 define hitos de implementación.
