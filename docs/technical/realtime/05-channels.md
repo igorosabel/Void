@@ -42,3 +42,7 @@ Service/Realtime/{PresenceService,SubscriptionService,RealtimeAuthorizationServi
 ## Actualización v0.31.0
 
 [Plugin 2.1.0](../websocket-v2.1.0.md) publica WS-S03/04: distribución detallada y política contextual Join/Send. No usar contexto global temporal ni primitivas históricas sin contexto al activar política contextual. Reglas de canal/audiencia y revalidación T07 intactas. Resultado aceptado no es recepción; recuperación Outbox T13. Integración y pruebas pendientes.
+
+## Consolidación T11.6 (v0.32.0)
+
+[Seguridad WS](../security/06-websocket-security.md) sustituye propuesta de política tradicional por setContextualChannelAuthorizer de plugin2.1.0. Join contexto null; Send contexto explícito y audiencia evento, servicios construyen contexto/payload coherentes. APIs detalladas obligatorias, context_required si falta; no bypass mediante sendToUser/broadcastAuthenticated/joinChannel. Invariantes de resultados, no ACK, unión no intersección, no repetir parcial indiscriminadamente. Recuperación Outbox T13. [Canales 2.1.0](https://github.com/osumionline/plugin-websocket/blob/v2.1.0/docs/contextual-authorization.md).

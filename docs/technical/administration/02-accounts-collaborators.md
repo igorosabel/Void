@@ -29,3 +29,7 @@ Rutas frontend candidatas `/login`, `/activate`, `/forgot-password`, `/reset-pas
 ## 5. Validación prevista
 
 Credenciales cruzadas, correo común, admin único concurrente, invitación vencida/repetida/fallo email/reenvío, cambio correo y contraseña, sesión propia/revocada, deshabilitar pendiente/activar/reactivar, cambios concurrentes, guard y rechazo servidor a colaborador/role manipulado, cuenta principal protegida, auditoría y no secretos, REST sin WS/mantenimiento, borrado de estado privado al salir. Maquetas sin conexión a ApiVoid. Sin nuevos roles, tablas, columnas o endpoints.
+
+## Consolidación T11.5 (v0.32.0)
+
+[MFA](../security/05-administrative-authentication.md) obligatoria TOTP, login correo/password/código, activación con QR/primer código y 10 códigos recovery una vez, perfil seguridad, sustitución y regeneración, sin desactivar. OWNER reset excepcional colaborador con reauth reciente/motivo/auditoría, conservar identidad; principal recuperación CLI recoverAdministrator, no REST. Sesiones8h/30min, step-up5min, sin aviso periódico; no ampliación absoluta. Confirmaciones/revisiones y permisos T10 se mantienen. No implementación.

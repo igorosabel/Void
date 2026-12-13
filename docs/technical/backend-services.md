@@ -75,3 +75,7 @@ Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollba
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.1–5](realtime.md): PresenceService, SubscriptionService, RealtimeAuthorizationService, EventAudienceService, OutboxService, OutboxDispatchService; adaptador estrecho RealtimeTransportInterface/OfwWebsocketTransport. No red dentro de negocio, no dependencia de APIs futuras; nombres orientativos.
+
+## T11.4–6 — Responsabilidades de seguridad
+
+Candidatos Security/SessionCredentialService, SessionCookieService, SessionPolicyService, AccountSessionService, AdminSessionService, TotpService, AdminMfaService, AdminRecoveryCodeService, AdminReauthenticationService, WebsocketTicketService, ConnectionProofService; Realtime/WebsocketAuthenticationService, PresenceService, ChannelAuthorizationService, EventAudienceService, RealtimeDeliveryService. Reutilizar servicios ya diseñados, nombres no definitivos, OConfig y DI, no duplicar lógica, no mezclar ámbitos. Tareas initializeAdministrator y recoverAdministrator CLI. [T11](security.md). Locks T06, autorización T11.7, claves T11.9; no implementación.

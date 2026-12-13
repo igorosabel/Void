@@ -1,6 +1,6 @@
 # T04.6.1 — Autenticación, colaboradores y panel general
 
-**Aprobado · TDD v0.10.0 · 10 de diciembre de 2026.** Diseño de 22 endpoints; no implementación. [Índice administrativo](../admin-api.md) · [HTTP](../http-pipeline.md) · [Contrato](../api-contract.md) · [Diccionario 12](../data-model/12-administration.md).
+**Aprobado · TDD v0.10.0 · 10 de diciembre de 2026.** Diseño de 27 endpoints (ampliación T11.5); no implementación. [Índice administrativo](../admin-api.md) · [HTTP](../http-pipeline.md) · [Contrato](../api-contract.md) · [Diccionario 12](../data-model/12-administration.md).
 
 ## Principios y acceso
 
@@ -15,7 +15,11 @@ Prefijo común `/api/v1`. Nombres de componentes y servicios candidatos; DTO de 
 | POST | `/admin/auth/login` | AdminLoginComponent | APUB | 200 sesión |
 | GET | `/admin/auth/session` | GetAdminSessionComponent | ADMIN | 200 sesión actual |
 | POST | `/admin/auth/logout` | AdminLogoutComponent | ADMIN | Cierre propio |
-| POST | `/admin/auth/activate` | ActivateAdminAccountComponent | APUB | Activación |
+| POST | `/admin/auth/activate` | ActivateAdminAccountComponent | APUB | Activación + MFA y códigos de recuperación |
+| POST | `/admin/auth/mfa/enrollment` | StartAdminMfaEnrollmentComponent | APUB/ADMIN según purpose | Configuración provisional |
+| POST | `/admin/auth/mfa/enrollment/confirm` | ConfirmAdminMfaEnrollmentComponent | APUB/ADMIN según purpose | Sustitución o recuperación |
+| POST | `/admin/auth/mfa/recovery-codes/regenerate` | RegenerateAdminRecoveryCodesComponent | ADMIN + ambos factores | Códigos nuevos |
+| POST | `/admin/auth/reauthenticate` | ReauthenticateAdminComponent | ADMIN + ambos factores | 200 ventana de autenticación reciente |
 | POST | `/admin/auth/password/reset-request` | RequestAdminPasswordResetComponent | APUB | 202 genérico |
 | POST | `/admin/auth/password/reset` | ResetAdminPasswordComponent | APUB | Cambio con token |
 | POST | `/admin/auth/password/change` | ChangeAdminPasswordComponent | ADMIN | Cambio propio |
@@ -31,6 +35,7 @@ Prefijo común `/api/v1`. Nombres de componentes y servicios candidatos; DTO de 
 | POST | `/admin/collaborators/:adminId/enable` | EnableCollaboratorComponent | OWNER | Reactivación |
 | POST | `/admin/collaborators/:adminId/resend-invitation` | ResendCollaboratorInvitationComponent | OWNER | Nueva invitación |
 | POST | `/admin/collaborators/:adminId/revoke-sessions` | RevokeCollaboratorSessionsComponent | OWNER | Revocación |
+| POST | `/admin/collaborators/:adminId/reset-authentication` | ResetCollaboratorAuthenticationComponent | OWNER + reauth reciente | Recuperación excepcional |
 | PUT | `/admin/profile` | UpdateAdminProfileComponent | AWRITE | 200 perfil propio |
 | GET | `/admin/bootstrap` | GetAdminBootstrapComponent | ADMIN | 200 inicio |
 | GET | `/admin/dashboard` | GetAdminDashboardComponent | ADMIN | 200 panel |
@@ -60,3 +65,15 @@ Errores candidatos: INVALID_CREDENTIALS/ADMIN_SESSION_EXPIRED 401; ADMIN_ACCOUNT
 ## Precisión T11.3 (v0.31.0)
 
 [Políticas](../security/03-account-lifecycle.md): invitación 48h, activación con password y verificación atómica, no login automático; reset 15min y cambio correo 30min configurables. Cambio correo mantiene única sesión confirmante válida; reset/cambio password revocan todas y tokens anteriores aplicables. No reactivar deshabilitados; correo tras commit, no persistir token original. No cambios de rutas/entradas admin. MFA T11.5 y credenciales HTTP T11.4 pendientes.
+
+## T11.5 — Contratos ampliados (v0.32.0)
+
+27 endpoints. [Política](../security/05-administrative-authentication.md). Login {email,password,totpCode} (string6), sin sesión parcial; cookie __Host-void-admin-session y estado solo tras ambos factores. Activate {token,password,enrollmentToken,totpCode}; principal verifica contraseña CLI previa, colaborador establece password; commit activa, consume invitación y devuelve 10 códigos originales una vez, sin login. Perfil propio estado MFA y contador, sin secretos.
+
+- Enrollment POST: unión discriminada estricta purpose=activation {invitationToken}, replacement {currentPassword,totpCode} + sesión admin, recovery {email,password,recoveryCode}. Devuelve enrollmentToken, configuración TOTP QR/manual y expiresAt10min, sin sesión ordinaria; referencias origen/revisión. No-store, sin logs ni idempotencia genérica.
+- Enrollment confirm POST: {enrollmentToken,totpCode}, solo replacement/recovery, misma sesión para replacement; revalidar origen/revisión/código, sustitución atómica y revocación total sesiones/códigos previos, devolver 10 nuevos códigos una vez. Activation termina en activate, no confirm separado.
+- Regenerate POST: {currentPassword,totpCode}, sesión admin; revoca códigos previos y otras sesiones, conserva confirmante, emite10 nuevos, notifica. No-store, sin almacenamiento genérico de respuesta.
+- Reauthenticate POST: {currentPassword,totpCode}; 200 {reauthenticatedAt,validUntil}, ventana5min, sin token nuevo ni ampliación absoluta. ADMIN_REAUTHENTICATION_REQUIRED 403 candidato al exigir ventana vencida.
+- Reset authentication colaborador POST: OWNER + reauth reciente, {reason,expectedRevision}, confirmación e idempotencia de negocio; revoca credenciales, cambia a pendiente y emite invitación al correo verificado, auditoría junto a commit, correo después, no afectar ID/autoría, no principal ni deshabilitado. Sin originales en respuesta.
+
+Reset password por correo mantiene TOTP; cambios password/email sensibles según T11.5; reauth no sustituye currentPassword donde ya requerido. Revocaciones de T11.3 y T11.5 prevalecen. Reautenticar no repite automáticamente mutación. Origen estricto admin y X-Void-Client: admin, sesión8h/30min, no refresh. T11.7 clasificación exhaustiva. Recuperación del principal solo CLI, no ruta. Sin código ni tests.

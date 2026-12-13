@@ -154,3 +154,7 @@ account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida 
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.3–5](realtime.md): player_connections añade ws_ticket_hash y rest_proof_hash CHAR(64) NOT NULL; nunca secretos originales. UNIQUE(connection_uuid) asegura consumo único mientras ticket admisible; FK sesión/instancia y vinculación propia, no resucitar vigencia vencida, generaciones monotónicas. Presencia agregada no sustituye autoridad; bloqueo service_instances relevante antes de cuenta/jugador (T06.4). Sin tablas de canales. Pruebas físicas pendientes.
+
+## Integridad T11.4–6
+
+Sesión deslizante solo si vigente, revocaciones/last_used_at atómicos; MFA un autenticador y un enrollment por cuenta, origen único según propósito, FK y titularidad, revisión, paso TOTP estrictamente creciente y consumo de recovery code bajo locks. Mantener administrador único; cuenta activa requiere MFA confirmada. No revivir credenciales; invalidar antes de cerrar socket. Claves y constraints físicos T11.9/T13; 212 tablas/2177 columnas, sin DDL. [Diccionario 12](data-model/12-administration.md).

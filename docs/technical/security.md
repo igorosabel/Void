@@ -1,6 +1,6 @@
 # T11 — Autenticación y seguridad
 
-**Checkpoint:** TDD v0.31.0 · 13 de diciembre de 2026. **Estado:** T11.1–3 aprobados (3/12); siguiente T11.4. T01–T10 cerrados como diseño (10/15, 66,7 %).
+**Checkpoint:** TDD v0.32.0 · 13 de diciembre de 2026. **Estado:** T11.1–6 aprobados (6/12); siguiente T11.7. T01–T10 cerrados como diseño (10/15, 66,7 %).
 
 [Maestro](../technical-design.md) · [Continuidad](../continuity.md) · [HTTP](http-pipeline.md) · [Identidad](data-model/02-identity.md) · [Admin](administration.md) · [Tiempo real](realtime.md) · [Registro SEC](security/threat-register.md) · [Plugin 2.1.0](websocket-v2.1.0.md).
 
@@ -9,10 +9,10 @@
 | [T11.1](security/01-architecture-threat-model.md) | Arquitectura de seguridad y modelo de amenazas | Aprobado |
 | [T11.2](security/02-identity-passwords.md) | Identidad, contraseñas y normalización | Aprobado |
 | [T11.3](security/03-account-lifecycle.md) | Registro, verificación y recuperación de cuentas | Aprobado |
-| T11.4 | Sesiones HTTP y gestión de credenciales | Siguiente |
-| T11.5 | Autenticación administrativa reforzada | Pendiente |
-| T11.6 | Autenticación y seguridad WebSocket | Pendiente |
-| T11.7 | Autorización y control de acceso | Pendiente |
+| [T11.4](security/04-http-sessions.md) | Sesiones HTTP y gestión de credenciales | Aprobado |
+| [T11.5](security/05-administrative-authentication.md) | Autenticación administrativa reforzada | Aprobado |
+| [T11.6](security/06-websocket-security.md) | Autenticación y seguridad WebSocket | Aprobado |
+| T11.7 | Autorización y control de acceso | Siguiente |
 | T11.8 | Seguridad HTTP, navegador y PWA | Pendiente |
 | T11.9 | Criptografía, secretos y generación aleatoria | Pendiente |
 | T11.10 | Protección contra abusos y trampas | Pendiente |
@@ -32,3 +32,9 @@ Plugin 2.1.0 publicado: WS-S01–04 cerradas en plugin, S05 aplazada. Integraci�
 T11.4: elegir transporte, almacenamiento, duración, renovación y revocación de credenciales HTTP, sin asumir JWT/cookie; conservar identidad separada, sanctions_only, vinculación REST/WS y sesiones previas válidas en mantenimiento. T11.5 MFA, administrador único y recuperación excepcional; T11.6 tickets/pruebas e integración 2.1.0; T11.7 autorización; T11.8 CORS/CSRF/XSS/CSP/validación estricta/contratos públicos y acceso desarrollo; T11.9 claves/RNG/rotación; T11.10 límites, enumeración y abuso; T11.11 privacidad/retención; T11.12 revisión.
 
 Preservar recuperación GDD v0.33.0 parcial (bloque 16, tablas exactas), T09.1–5 parcial, T05 topología/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración y recuperación Outbox T13, T08 validaciones, fase gráfica C y revisión de 50 vestigios. T12 índices/rendimiento, T13 pruebas reales, T14 Plesk/operación/copias/retenciones, T15 planificación de cinco proyectos. Sin código hasta planificación aprobada. Usuario realiza commits.
+
+## Consolidación T11.4–6 y checkpoint vigente
+
+T11.1–6 aprobados (6/12, 50 %); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11.7 — Autorización y control de acceso. 212 tablas, 2177 columnas, 377 endpoints REST (209 juego, 168 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC. +3 tablas MFA (27 columnas), +1 columna admin_sessions, +1 REST juego, +5 REST admin desde v0.31.0. No DDL, código de producción ni pruebas de integración. Sesiones normales de jugador deslizantes7d, cookie30d renovable transparentemente sin rotación inicial, sin límite absoluto ni avisos; admin8h/30min, TOTP obligatorio y reauth5min. Plugin2.1.0: integración de diseño WS-S01–04, ticket HMAC versionado y proof, no cambio de presencia. Prevalece este checkpoint sobre resúmenes históricos. Mantener todos los pendientes previos: GDD v0.33.0 parcial, recuperación T09.1–5 parcial, T05 topología/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración y Outbox T13, T08 validaciones, fase gráfica C y revisión de 50 vestigios. T11.7–12 autorización, HTTP/navegador, criptografía, abuso, privacidad y cierre; T12 rendimiento, T13 pruebas reales, T14 Plesk/operación/copias/retenciones, T15 planificación de cinco proyectos y landing primer hito. Desarrollo público, juego restringido hasta v1, contratos públicos; no iniciar implementación hasta planificación aprobada.
+
+T11.4 revisión aprobada: no límite absoluto del jugador normal ni aviso de caducidad; refresh de cookie no amplía actividad. T11.5 obligatorio TOTP para OWNER y colaboradores, tres tablas y reauthenticated_at. T11.6 WS-S01–04 activadas en diseño; firma/clave detallada pendiente T11.9. Los apartados T11.1–3 anteriores son históricos. Siguiente pausa tras T11.9, v0.33.0 técnica (no confundir con GDD).

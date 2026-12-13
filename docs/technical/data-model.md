@@ -225,3 +225,7 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 ## Precisión T08.6–10 (v0.23.0)
 
 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. Sin cambios en diccionarios; idioma/preferencias reutilizan tablas existentes; proyecciones temporales y localizadas no añaden columnas. [T08](frontend.md). Sin implementación ni DDL. Pendientes: T09 interfaz, tokens y landing; T10 administración; T11 credenciales/seguridad; T12 rendimiento; T13 integración; T14 despliegue; T15 plan vertical y dependencias, landing primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y GDD v0.33.0 parcial. Pruebas reales de frontend y librerías pendientes.
+
+## Ampliación T11.4–6 — v0.32.0
+
+212 tablas y 2177 columnas vigentes. +3 tablas MFA admin (7+7+13 columnas) y reauthenticated_at (1) en admin_sessions. [Diccionario 12](data-model/12-administration.md). account_sessions existente: expires_at deslizante7d para normal, absoluto para sanctions_only; admin absoluto. Sin nueva tabla sesión/refresh/WS. Recuentos anteriores históricos. No DDL. PK, timestamps y comentarios obligatorios.

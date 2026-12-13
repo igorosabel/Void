@@ -38,3 +38,7 @@ Pruebas pendientes sockets/navegadores/BD: REST solo, WS solo, mezcla A/B, dos p
 ## Consolidación T07 (v0.21.0)
 
 Heartbeat enriquecido y reconciliación de suscripciones, [resync](08-resynchronization.md); confirm inicial30s desde autenticación WS, vigencias completas45s. Amigo sólo ID público y conectado, no epoch/revisión privada; reconsulta si incertidumbre. No cambio de mecánicas Nul/trade.
+
+## Consolidación T11.4/6 (v0.32.0)
+
+expires_at de sesión normal es deslizante7d, actividad REST admitida (incl. heartbeat REST) actualiza last_used_at/expires_at máximo60s. Refresh cookie no actividad, WS/pong no renuevan sesión HTTP; peticiones ordinarias HTTP no renuevan vigencia REST de conexión (solo confirm/heartbeat). Mantener V de T07 y fronteras exclusivas; no revivir conexión vencida. Sin cambios en presencia, Nul o combate. [T11.4](../security/04-http-sessions.md) · [T11.6](../security/06-websocket-security.md).

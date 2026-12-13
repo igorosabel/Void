@@ -140,3 +140,7 @@ T07 aprueba AsyncAPI 3.1.0 JSON independiente en ApiVoid/public/websocket/asynca
 ## Precisión T08.1–5 (v0.22.0)
 
 [Integración T08.4](frontend/04-transport-integration.md): interceptores funcionales limitados a origen y rutas autorizadas; Idempotency-Key explícita por intención; registro acceso contrastado OpenAPI; consultas single-flight; errores preservados; generación reproducible. No nueva sugerencia de generador. WalletSummary/WalletDetail distinguen proyecciones REST/WS (T08.3).
+
+## T11.4–6 — Ampliación de contratos (v0.32.0)
+
+377 REST, 209 juego/168 admin. Nuevas rutas refresh juego y cinco MFA/reauth/reset colaborador, entradas login y activate admin ampliadas, perfil MFA, detalles en catálogos T04.5.1/T04.6.1. OpenAPI apiKey in cookie separado por ámbito, no secretos; interceptores Angular gestionan withCredentials/cabecera exacta, no requiere cambio swagger-to-angular1.4.0 inicialmente. Contratos publicados siguen públicos, ninguna credencial en ejemplos reales. No generación ni tests ejecutados.

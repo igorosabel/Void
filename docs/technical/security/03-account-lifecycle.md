@@ -50,3 +50,7 @@ Enviar tras commit, sin cola persistente específica inicial. No almacenar origi
 ## Validación
 
 Token correcto/manipulado/caducado/usado/revocado, finalidad/ámbito incorrectos; dos consumos simultáneos, reenvío concurrente, GET sin efectos, contraseña verificación incorrecta, destino ocupado al confirmar, reset suspendido/deshabilitado, pendiente recuperada, fallo SMTP, reset previo invalidado por cambio correo, login concurrente con cambio contraseña, ausencia secretos logs/Outbox. MariaDB real T13, no mocks como sustituto. Retenciones T11.11, MFA T11.5, sesiones T11.4, límites T11.10. Sin implementación, DDL ni prueba real de aplicación.
+
+## Complemento T11.5 (v0.32.0)
+
+[TOTP obligatorio admin](05-administrative-authentication.md): activación amplía entrada con enrollmentToken y totpCode, confirma ambos factores y emite códigos una vez; principal conserva contraseña CLI previa y la verifica. Reset por correo no elimina MFA. Cambio password/email sujeto a step-up reciente, reglas revocación conservadas; recuperación de factor por código + contraseña o procedimiento OWNER/CLI, no correo solo para login. Prevalece sobre descripción inicial de activación sin MFA. Correo tras commit, sin secretos en Outbox/logs.

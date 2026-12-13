@@ -55,3 +55,7 @@ Dos columnas de diseño, sin nuevas tablas: account_sessions.scope VARCHAR(24) N
 ## Ampliación v0.13.0 (recuperación)
 
 Incorporar universe_expansion_corridors tras universe_nodes; ocho campos y seis filas según [diccionario](data-model/03-universe.md). No generar DDL ni seeds hasta cerrar restricciones y geometría exacta de [T05](universe-generation.md). 208 tablas, 2122 columnas y 370 endpoints REST; se conservan los 119 IDs anteriores de cálculo. Mantener convenciones SQL y pruebas de migración.
+
+## Alcance añadido T11.5 (v0.32.0)
+
+Diseño pendiente de migraciones: admin_mfa_credentials (7), admin_mfa_recovery_codes (7), admin_mfa_enrollments (13), admin_sessions.reauthenticated_at (1), FK y restricciones diccionario12. PK, timestamps y comentarios SQL obligatorios, orden por dependencias, no semillas con secretos; activación principal CLI. 212 tablas y 2177 columnas. No SQL ejecutable ni migración aplicada.

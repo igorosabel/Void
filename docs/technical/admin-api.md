@@ -1,10 +1,10 @@
 # T04.6 — Catálogo de endpoints de VoidAdmin
 
-**TDD v0.11.0 · 11 de diciembre de 2026 · 8/8 partes aprobadas (163 endpoints tras T06).** [TDD](../technical-design.md) · [API juego](game-api.md) · [Contrato](api-contract.md) · [HTTP](http-pipeline.md) · [Diccionario](data-model.md). Diseño, no implementación.
+**TDD v0.11.0 · 11 de diciembre de 2026 · 8/8 partes aprobadas (168 endpoints tras T11.5).** [TDD](../technical-design.md) · [API juego](game-api.md) · [Contrato](api-contract.md) · [HTTP](http-pipeline.md) · [Diccionario](data-model.md). Diseño, no implementación.
 
 | Parte | Documento | Endpoints | Estado |
 |---|---|---:|---|
-| T04.6.1 | [Autenticación, colaboradores y panel general](admin-api/01-auth-collaborators-dashboard.md) | 22 | Aprobada |
+| T04.6.1 | [Autenticación, colaboradores y panel general](admin-api/01-auth-collaborators-dashboard.md) | 27 | Aprobada |
 | T04.6.2 | [Cuentas, personajes y patrimonio](admin-api/02-accounts-players-assets.md) | 30 | Aprobada |
 | T04.6.3 | [Universo, cartografía y generación procedural](admin-api/03-universe-generation.md) | 24 | Aprobada |
 | T04.6.4 | [Catálogos, reglas y equilibrio](admin-api/04-catalogs-rules-balance.md) | 17 | Aprobada |
@@ -12,7 +12,7 @@
 | T04.6.6 | [Operaciones, incidencias y correcciones](admin-api/06-operations-incidents-corrections.md) | 25 | Aprobada; ampliación T06 |
 | T04.6.7 | [Estadísticas internas y análisis de equilibrio](admin-api/07-statistics-balance-analysis.md) | 14 | Aprobada |
 | T04.6.8 | [Mantenimiento, comunicaciones, auditoría y supervisión](admin-api/08-maintenance-system-audit.md) | 21 | Aprobada |
-| **Total aprobado** | | **163** | **100 % de partes** |
+| **Total aprobado** | | **168** | **100 % de partes** |
 
 208 endpoints juego + 163 admin = 371. Prefijo `/api/v1` omitido en cada tabla. APUB autenticación administrativa pública, ADMIN sesión admin, AWRITE añade AdminMutationMiddleware, OWNER añade AdminOwnerMiddleware a ADMIN o AWRITE. No roles dinámicos: único Administrador y colaboradores con iguales permisos salvo gestión de colaboradores. VoidAdmin separado, REST suficiente aun si WS caído, accesible en los tres modos, mutaciones específicas sujetas a políticas. Sin suplantación ni CRUD arbitrario de patrimonio, universo o tablas. Consultas observacionales, no reconciliación de operaciones vencidas ni materialización, auditoría individual sensible y de evidencia; nunca explorador general de mensajes privados. Modificaciones de negocio justificadas y auditadas en transacción, revisión/idempotencia según contrato. DTO admin distintos de juego; campos y status concretar durante implementación conforme a [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). No pruebas físicas ejecutadas.
 
@@ -25,3 +25,7 @@ Checkpoint v0.11.0: 207 tablas/2114 columnas, 119 reglas, 14 sugerencias OFW ind
 ## Cierre T06 (v0.19.0)
 
 +1 endpoint POST /admin/incidents/:incidentId/retry-work en T04.6.6, total 163 admin / 371 REST. [T06](action-engine.md). Historial T04.7 anterior conservado.
+
+## Ampliación T11.5 — v0.32.0
+
+168 admin (6.1:27) +209 juego =377 REST. MFA obligatoria antes de sesión, cinco nuevos endpoints y cambios login/activate. [T11.5](security/05-administrative-authentication.md), [T04.6.1 actualizado](admin-api/01-auth-collaborators-dashboard.md). Step-up de 5min en operaciones sensibles; clasificación exhaustiva T11.7. Recuentos anteriores históricos.

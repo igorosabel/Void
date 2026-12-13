@@ -36,3 +36,7 @@ Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 adminis
 ## Actualización de dependencia v0.31.0
 
 [Plugin 2.1.0](websocket-v2.1.0.md), WS-S01–04 disponibles. Sustituye workarounds 2.0.0 de T07; no altera las cinco acciones, 58 eventos, tres controles, tickets, presencia ni contratos aprobados. Correlación `meta.requestId` de errores nativos si válido; mantener errores sin correlación. JSON estricto y validación propia; envíos detallados con autorización contextual. S05 pendiente; T11.6–7, T12 y T13 integración/Outbox pendientes. T07 histórico permanece aprobado.
+
+## Seguridad integrada en diseño T11.6 (v0.32.0)
+
+[Documento](security/06-websocket-security.md): plugin ^2.1, WSS y Origin exacto, ticket/proof separados, cookie excluida del proxy WS, modo estricto JSON, correlación, autorización contextual y resultados detallados. WS-S01–04 publicadas, WS-S05 aplazada. T07 cerrado, cifras antiguas históricas; integración real pendiente T13 y capacidad T12. No cambio de 5 acciones/58 acontecimientos/3 controles. No implementación.

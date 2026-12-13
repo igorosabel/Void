@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.31.0 · 13 de diciembre de 2026  
-**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–3 aprobados (3/12); siguiente T11.4 — Sesiones HTTP y gestión de credenciales. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.32.0 · 13 de diciembre de 2026  
+**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–6 aprobados (6/12); siguiente T11.7 — Autorización y control de acceso. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -72,8 +72,8 @@ Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 vigentes tras T05.2, véa
 | 2 | [Servicios, motores y persistencia](technical/backend-services.md) | Aprobada |
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
-| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 208 endpoints |
-| 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 163 endpoints tras T06 |
+| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 209 endpoints tras T11.4 |
+| 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 168 endpoints tras T11.5 |
 | 7 | [OpenAPI, clientes e integración final](technical/openapi-angular-clients.md) | Aprobada |
 
 24 dominios, estructura nativa OFW, Service/Model en subcarpetas, Routes plano mientras no exista soporte recursivo validado, clases singulares/tablas plurales (mapeo pendiente de prueba), PSR-4. Inyección acordada por usuario: atributo privado nullable null y inject en constructor de cada componente/servicio para sus propias dependencias. Servicios sin estado mutable de jugador, motores puros y contextos tipados, coordinador transaccional ORM/SQL y resolutores compartidos REST/worker. Catorce middleware candidatos, cinco prefijos /api/v1, identidad separada y conexión conjunta por instancia, validación transaccional. JSON camelCase, BIGINT/DECIMAL exactos como string, UTC ms; booleano físico TINYINT(1) 0/1 CHECK, ORM bool y JSON boolean. Respuestas data/meta o error/meta, códigos estables, traducción Angular, ODTO y validación estricta complementaria, OStreamResponse inicialmente sujeto a prueba de errores globales. Paginación 30/100 por defecto/máximo, cursor o página, revisiones y previsualizaciones, Idempotency-Key UUID v4, SHA-256 canónico y retención 7 días configurable. OpenAPI manual inicial 3.0.3 JSON, clientes separados con swagger-to-angular 1.4.0 y --name/--preserve-http-errors; especificaciones únicas en ApiVoid/public/openapi, sin copias en frontends. Reproducir desde commit exacto y SHA-256, código generado versionado sin edición manual. WS separado. 207 tablas; 2114 columnas y 119 reglas (v0.11.0 añade account_sessions.scope, player_sanctions.revision y ADM-09–12; ECO-08 conserva ID y tasa fijada por lote); 14 sugerencias OFW en backlog separado, sin implementar framework aquí.
@@ -138,7 +138,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
-| T11 | [Autenticación y seguridad](technical/security.md) | En curso (3/12); siguiente T11.4 |
+| T11 | [Autenticación y seguridad](technical/security.md) | En curso (6/12); siguiente T11.7 |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
@@ -216,3 +216,9 @@ T10.10–11 aprobados: mantenimiento y barrera de modo, comunicaciones globales/
 ## Consolidación T11.1–3 — v0.31.0
 
 T11.1–3 aprobados (3/12), T01–T10 cerrados como diseño (10/15, 66,7 %); siguiente T11.4 — Sesiones HTTP y gestión de credenciales. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC. Argon2id 64 MiB/3/1 verificado por usuario en PHP CLI 8.6.0 (72,53 ms/66,63 ms), intl/mbstring/pcre OK, ICU 76.1; FPM y concurrencia pendientes. Verificación jugador exige token y password, única ampliación de entrada, sin rutas ni columnas nuevas. Plugin 2.1.0 publicado, integración T13 pendiente; contrato admin público ya aprobado. No código/DDL/pruebas reales de aplicación. Cinco proyectos principales, landing primer hito T15. Mantener pendientes de GDD v0.33.0 parcial, T05/T06/T07/T08/T09, rescate ordinario, fase gráfica C y revisión de vestigios; T12–15 intactos. [Detalle T11](technical/security.md).
+
+## Consolidación T11.4–6 (v0.32.0)
+
+T11.1–6 aprobados (6/12, 50 %); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11.7 — Autorización y control de acceso. 212 tablas, 2177 columnas, 377 endpoints REST (209 juego, 168 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC. +3 tablas MFA (27 columnas), +1 columna admin_sessions, +1 REST juego, +5 REST admin desde v0.31.0. No DDL, código de producción ni pruebas de integración. Sesiones normales de jugador deslizantes7d, cookie30d renovable transparentemente sin rotación inicial, sin límite absoluto ni avisos; admin8h/30min, TOTP obligatorio y reauth5min. Plugin2.1.0: integración de diseño WS-S01–04, ticket HMAC versionado y proof, no cambio de presencia. Prevalece este checkpoint sobre resúmenes históricos. Mantener todos los pendientes previos: GDD v0.33.0 parcial, recuperación T09.1–5 parcial, T05 topología/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración y Outbox T13, T08 validaciones, fase gráfica C y revisión de 50 vestigios. T11.7–12 autorización, HTTP/navegador, criptografía, abuso, privacidad y cierre; T12 rendimiento, T13 pruebas reales, T14 Plesk/operación/copias/retenciones, T15 planificación de cinco proyectos y landing primer hito. Desarrollo público, juego restringido hasta v1, contratos públicos; no iniciar implementación hasta planificación aprobada.
+
+[Índice T11](technical/security.md).

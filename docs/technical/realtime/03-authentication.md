@@ -28,3 +28,7 @@ Ticket caducado/manipulado, doble uso simultáneo, otra sesión/proof incorrecto
 ## Consolidación T07 (v0.21.0)
 
 Confirmación inicial máximo30s desde autenticación WS, también exige sesión/WS/instancia/generación vigentes; expiración ticket sólo admisión. [Resync](08-resynchronization.md): buffer antes de suscripción y bootstrap, generación local. Prueba no atestación hardware. T11 criptografía y T13 concurrencia.
+
+## Consolidación T11.6 (v0.32.0)
+
+[Seguridad WS](../security/06-websocket-security.md): cookie HTTP independiente, refresh no cambia sesión/conexión. Ticket v1.keyId.payload.signature HMAC-SHA256, 30s admisión; hash ASCII ticket, proof32 bytes hash original. Validador revalida conexión admitida y no expiry inicial, asociación exacta mediante servicio, no reautenticación de otro socket. Confirm inicial30s, sin privado provisional. Claves/formato final T11.9, integración T13. Proxy elimina Cookie hacia WS. Sin nuevas rutas/acciones.

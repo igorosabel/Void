@@ -32,3 +32,7 @@ T08 permanece cerrado. [Mapa](interface/06-interstellar-map.md), [monitor orbita
 ## Continuación T09 cerrado (v0.26.0)
 
 T08 permanece cerrado. [T09.9](interface/09-motion-feedback.md): feedback sólo tras estado confirmado, deduplicación, replay sin efectos antiguos, movimiento reducido y limpieza. [T09.10](interface/10-validation-closure.md): laboratorios dev-only sin cuenta ni API, pruebas visuales, contraste y objetivos de rendimiento. Sin nuevos stores, estados de negocio ni timers por componente. T09 cerrado; siguiente T10. Checkpoints anteriores históricos.
+
+## T11.4–6 — Credenciales frontend (v0.32.0)
+
+[Sesiones](security/04-http-sessions.md) cookie HttpOnly gestionada navegador, interceptor withCredentials + X-Void-Client únicamente ApiVoid/ámbito. GET session bootstrap, refresh cookie transparente al abrir, cada24h activo y reanudación si procede; no almacenar secretos, no aviso ni límite absoluto jugador. BroadcastChannel señales sin credenciales, generación protege respuestas antiguas, no auto replay mutaciones. WS proof/ticket solo memoria, nueva prepare cada reconexión. [MFA admin](security/05-administrative-authentication.md), no PWA admin. Mantener política T08 no privado offline, showLog saneado. T13 pruebas reales y T14 orígenes dev.

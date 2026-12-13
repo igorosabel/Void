@@ -44,7 +44,7 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | `user_agent` | VARCHAR(512), NULL | — | Información del navegador utilizado |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
 | `last_used_at` | DATETIME(3), NOT NULL | — | Fecha UTC del último uso registrado |
-| `expires_at` | DATETIME(3), NOT NULL | — | Fecha UTC de caducidad |
+| `expires_at` | DATETIME(3), NOT NULL | — | Caducidad UTC deslizante para sesión normal o absoluta para ámbito restringido |
 | `revoked_at` | DATETIME(3), NULL | — | Fecha UTC de revocación |
 | `revocation_reason` | VARCHAR(50), NULL | — | Código del motivo de revocación |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
@@ -320,3 +320,7 @@ T11: normalización definitiva, protocolo de sesiones/credenciales, privacidad y
 ## Precisión T11.2–3 (v0.31.0)
 
 [Identidad](../security/02-identity-passwords.md): Argon2id 64 MiB/3/1, contraseña NFC, correo IDNA y clave ASCII minúsculas, nombres NFC y case folding con acentos distintos, mínimo 6 grafemas/máximo 32 puntos de código. Colación binaria explícita para clave normalizada, validar física/ICU. [Tokens](../security/03-account-lifecycle.md): SHA-256 de 32 bytes aleatorios, Base64URL de 43 chars, unicidad token_hash por tabla, uno vigente por cuenta/finalidad bajo lock, plazos y target_email existentes. Verificación token+password. No nuevas columnas ni tablas; DDL y retención pendientes. Sesión HTTP T11.4.
+
+## Sesiones HTTP — T11.4 (v0.32.0)
+
+[Política aprobada](../security/04-http-sessions.md). Scope normal: expires_at=last_used_at+7d, actualizar conjuntamente bajo condición vigente y máximo una vez60s, sin absoluto. sanctions_only: expires_at absoluto1h, inactividad15min calculada. created_at inmutable, hash credencial32 bytes, cookie HttpOnly separada. Refresh solo reemite cookie30d, sin modificar vigencia/ID/token, no scope restringido. No columnas nuevas.

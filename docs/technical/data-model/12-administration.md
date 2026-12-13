@@ -42,7 +42,8 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `token_hash` | CHAR(64), NOT NULL | — | Hash de token de sesión |
 | `user_agent` | VARCHAR(512), NULL | — | Información del navegador |
 | `last_used_at` | DATETIME(3), NOT NULL | — | Última utilización UTC |
-| `expires_at` | DATETIME(3), NOT NULL | — | Caducidad UTC |
+| `reauthenticated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de la última verificación completa de credenciales administrativas |
+| `expires_at` | DATETIME(3), NOT NULL | — | Caducidad absoluta UTC |
 | `revoked_at` | DATETIME(3), NULL | — | Revocación UTC |
 | `revocation_reason` | VARCHAR(50), NULL | — | Motivo de invalidación |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
@@ -50,7 +51,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 
 **Restricciones y ciclo de vida:**
 
-- FK admin_accounts; UNIQUE(token_hash); índices cuenta y expiración. Sesión jugador nunca admin aunque mismo correo. T11 protocolo y duraciones.
+- FK admin_accounts; UNIQUE(token_hash); índices cuenta y expiración. Sesión jugador nunca admin aunque mismo correo. T11.4–5: absoluto8h e inactividad30min; reauthenticated_at inicializa al login completo y se actualiza al verificar ambos factores, ventana5min, sin ampliar absoluto. Cookie admin HttpOnly. MFA obligatoria; no sesiones parciales.
 
 ### `admin_tokens`
 
@@ -557,3 +558,61 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión T11.2–3 (v0.31.0)
 
 [Identidad](../security/02-identity-passwords.md) y [ciclo de cuentas](../security/03-account-lifecycle.md): Argon2id común, ámbitos separados; display_name 1–100 sin unicidad, NFC; tokens 32 bytes y SHA-256, UNIQUE por tabla y único vigente por finalidad bajo lock. Invitación 48h, reset 15min, cambio correo 30min, verificación 24h si procede. Activación incluye verificación; no nuevas rutas/tablas/columnas. MFA y recuperación excepcional T11.5; retención T11.11.
+
+## Ampliación T11.5 — MFA administrativa (v0.32.0)
+
+[Política de autenticación](../security/05-administrative-authentication.md). TOTP obligatorio, cuenta activa exige una credencial confirmada. +3 tablas y 28 columnas totales contando reauthenticated_at en admin_sessions; tipos de diseño, sin DDL. Todas las FK tienen ámbito de identidad administrativo y titularidad validada por servicio.
+
+### `admin_mfa_credentials`
+
+**Comentario SQL de tabla:** Credenciales de autenticación multifactor de las cuentas administrativas.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador de la credencial multifactor |
+| `admin_account_id` | INT UNSIGNED, NOT NULL | FK, UNIQUE | Cuenta administrativa propietaria |
+| `secret_ciphertext` | VARBINARY(256), NOT NULL | — | Secreto TOTP cifrado autenticado |
+| `key_id` | VARCHAR(32), NOT NULL | — | Identificador de clave de cifrado |
+| `last_accepted_step` | BIGINT UNSIGNED, NULL | — | Último intervalo TOTP aceptado |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+7 columnas. FK admin_accounts. Un autenticador confirmado por cuenta, actualizar paso bajo lock y exigir estrictamente posterior. Inicializar con paso de confirmación, no permitir reuso. Cifrado/key_id T11.9. No incluir secreto en auditoría, ni cifrado. Reemplazo/eliminación solo por flujos autorizados; no FK destructivas sobre historial de autoría.
+
+### `admin_mfa_recovery_codes`
+
+**Comentario SQL de tabla:** Códigos de recuperación de autenticación multifactor de un solo uso.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador del código |
+| `admin_account_id` | INT UNSIGNED, NOT NULL | FK | Cuenta administrativa propietaria |
+| `code_hash` | CHAR(64), NOT NULL | — | SHA-256 de los bytes aleatorios originales |
+| `used_at` | DATETIME(3), NULL | — | Fecha UTC de consumo |
+| `revoked_at` | DATETIME(3), NULL | — | Fecha UTC de revocación |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+7 columnas. FK admin_accounts; índice cuenta/estado, unicidad de hash por cuenta como restricción de diseño a validar físicamente. Diez códigos nuevos de 128 bits, un uso, sin vencimiento periódico, consumo/revocación coherentes, conservar usados/revocados hasta T11.11. Nunca recuperar original. Confirmación de recuperación consume bajo bloqueo.
+
+### `admin_mfa_enrollments`
+
+**Comentario SQL de tabla:** Procesos temporales de configuración y sustitución de autenticadores administrativos.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador de configuración provisional |
+| `admin_account_id` | INT UNSIGNED, NOT NULL | FK, UNIQUE | Cuenta administrativa destinataria |
+| `purpose` | VARCHAR(24), NOT NULL | — | Finalidad de configuración o recuperación |
+| `token_hash` | CHAR(64), NOT NULL | UNIQUE | Hash de la credencial provisional |
+| `secret_ciphertext` | VARBINARY(256), NOT NULL | — | Secreto TOTP provisional cifrado autenticado |
+| `key_id` | VARCHAR(32), NOT NULL | — | Identificador de clave de cifrado |
+| `admin_token_id` | BIGINT, NULL | FK | Invitación autorizante para activación |
+| `admin_session_id` | BIGINT, NULL | FK | Sesión autorizante para sustitución |
+| `recovery_code_id` | BIGINT, NULL | FK | Código autorizante para recuperación |
+| `account_revision` | BIGINT, NOT NULL | — | Revisión de cuenta vinculada al inicio |
+| `expires_at` | DATETIME(3), NOT NULL | — | Fecha UTC de caducidad provisional |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+13 columnas. FK admin_accounts/admin_tokens/admin_sessions/admin_mfa_recovery_codes. Solo una referencia de origen no nula según purpose cerrado activation/replacement/recovery, titularidad misma cuenta, revisión y origen vigentes al completar. Índice expires_at; máximo uno por cuenta. 10min, nuevo proceso autorizado invalida anterior, eliminar tras completar/cancelar/caducar. Nunca autenticar ruta ordinaria con token provisional. Limpiar configuraciones dependientes antes de purgar registros referenciados; políticas FK y retención definitivas T11.11/T13. No invalidar factor anterior hasta confirmar reemplazo. No original token/secret sin cifrar. Sin migraciones.

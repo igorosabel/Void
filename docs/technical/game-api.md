@@ -6,7 +6,7 @@
 
 | Parte | Documento | Endpoints | Estado |
 |---|---|---:|---|
-| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 31 | Aprobada |
+| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 32 | Aprobada |
 | 5.2 | [Universo, cartografía, exploración y navegación](game-api/02-universe-navigation.md) | 25 | Aprobada |
 | 5.3 | [Naves, equipamiento, hangares e inventarios](game-api/03-ships-inventory.md) | 29 | Aprobada |
 | 5.4 | [Recursos, extracción, economía y comercio](game-api/04-resources-economy-trade.md) | 43 | Aprobada |
@@ -15,7 +15,7 @@
 | 5.7 | [NPC y misiones](game-api/07-npcs-missions.md) | 20 | Aprobada |
 | 5.8 | [Progresión, estadísticas, logros y vestigios](game-api/08-progression.md) | 11 | Aprobada |
 | 5.9 | [Interacción social, mensajes y notificaciones](game-api/09-social-communications.md) | 23 | Aprobada |
-| **Total aprobado** | | **208** | 100 % de partes |
+| **Total aprobado** | | **209** | 100 % de partes |
 
 ## Convenciones
 
@@ -60,3 +60,7 @@ Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar a
 ## Cierre T04.7 (v0.12.0)
 
 208 endpoints sin cambios. Contrato Game OpenAPI 3.0.3 en ApiVoid/public/openapi/openapi-game.json, generación con swagger-to-angular 1.4.0 --name game-api --preserve-http-errors. Sin copia JSON en Void. [T04.7 — OpenAPI y clientes Angular](openapi-angular-clients.md). T05 siguiente.
+
+## Ampliación T11.4 — v0.32.0
+
+209 REST juego (5.1:32); 168 admin; total377. Nuevo POST /auth/session/refresh, sin cuerpo, AUTH normal, sin conexión WS, 200 SessionState + Set-Cookie; no actividad por refresh. [Sesiones](security/04-http-sessions.md). Recuentos previos históricos.

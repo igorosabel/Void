@@ -1,6 +1,6 @@
 # T04.5.1 — Autenticación, personaje e inicialización
 
-**TDD v0.11.0 · Aprobada · 31 endpoints (incluye ampliación T04.6.5).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
+**TDD v0.11.0 · Aprobada · 32 endpoints (incluye ampliaciones T04.6.5 y T11.4).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
 
 ## 1. Catálogo de contratos
 
@@ -15,6 +15,7 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 | 5 | POST `/auth/email/resend-verification` | ResendVerificationComponent | AccountTokenService | PUB/N | email | 202 accepted |
 | 6 | POST `/auth/login` | LoginComponent | AuthenticationService | PUB/N | email, password | 200 SessionState |
 | 7 | GET `/auth/session` | GetSessionComponent | AccountSessionService | AUTH/N | — | 200 SessionState |
+| 32 | POST `/auth/session/refresh` | RefreshSessionComponent | AccountSessionService | AUTH/N normal | — | 200 SessionState + Set-Cookie |
 | 8 | POST `/auth/logout` | LogoutComponent | AccountSessionService | AUTH/N | — | 204 |
 | 9 | POST `/auth/password/reset-request` | RequestPasswordResetComponent | AccountTokenService | PUB/N | email | 202 accepted |
 | 10 | POST `/auth/password/reset` | ResetPasswordComponent | AccountService | PUB/N | token, newPassword | 204 |
@@ -114,3 +115,7 @@ Contratos de conexión concretados arriba, sin aumentar 31 endpoints de la parte
 ## Precisión aprobada T11.3 (v0.31.0)
 
 Verificación inicial POST `/auth/email/verify` requiere token y password elegida durante registro; no consumir/activar ante contraseña incorrecta, revalidar bajo lock. Mantener 200 emailVerified, no login automático. Registro existente no sobrescribe; reset pendiente conserva estado y emite verificación nueva. Cambio/reset contraseña revoca todas sesiones y tokens aplicables; cambio correo conserva únicamente sesión confirmante válida, revoca demás y reset antiguos. [Política completa y plazos](../security/03-account-lifecycle.md), [normalización](../security/02-identity-passwords.md). No nuevos endpoints ni cambios de scope sanctions_only. Transporte sesión pendiente T11.4.
+
+## T11.4 — Ampliación de sesiones (v0.32.0)
+
+32 endpoints. [Política](../security/04-http-sessions.md) prevalece sobre pendientes anteriores. Login emite cookie opaca __Host-void-session, no token en JSON. Normal expiresAt efectivo deslizante7d, cookie30d renovable; sanctions_only solo session/sanctions/logout, absoluto1h/inactividad15min. POST /auth/session/refresh AUTH/N normal exclusivamente, sin cuerpo, sin conexión jugable, 200 SessionState y Set-Cookie misma credencial, no renovar actividad ni rotar token, no idempotencia genérica. 401 inválida/caducada/revocada; 403 scope insuficiente. No aviso ni absoluto jugador normal. Origen/cabecera T11.4, no-store. T11.6 confirma mismo protocolo prepare/auth/confirm, sin rutas ni acciones nuevas.

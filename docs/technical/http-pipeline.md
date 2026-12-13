@@ -108,3 +108,7 @@ AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET
 ## Precisión T11.1–3 (v0.31.0)
 
 [Seguridad](security.md) añade política de fallo seguro y clasificación; no altera pipeline ni middleware aprobados. Verificación inicial jugador requiere token/password; POST explícito, no GET con efectos, no-store, errores genéricos y logs sin credenciales. Política HTTP sesión T11.4 y CORS/CSRF/canonicalización/DTO T11.8 pendientes. Plugin 2.1.0 resuelve capacidad estricta WS, no REST.
+
+## T11.4–6 — Autenticación HTTP (v0.32.0)
+
+[Sesiones](security/04-http-sessions.md): cookies opacas __Host-void-session y __Host-void-admin-session, HttpOnly Secure Strict host-only; verificar ámbito de ruta, Origin exacto y X-Void-Client game/admin incluso login y seguridad pública, preflight y JSON; no confundir CORS con auth. Normal deslizante7d, refresh cookie30d sin actividad, admin absoluto8h/30min; sanctions_only1h/15min. [MFA](security/05-administrative-authentication.md): login admin ambos factores, reauth reciente5min según acción, no sesión parcial; clasificación/middleware definitivo T11.7. Contextos existentes, locks y proyecciones conservados. T11.8 cierre CSRF/CSP; no código.
