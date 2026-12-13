@@ -45,3 +45,7 @@ Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 adminis
 
 Audiencia contextual actual, fallo cerrado, relación/propiedad/proyección coherentes; no ampliar canales/acciones. Ticket HMAC versionado, máximo2048/1024, clave específica, rotación90d objetivo y margen120s tras cese confirmado de emisiones antiguas, revocación inmediata ante compromiso; sesión deslizante sin corte WS. [Autorización](security/07-authorization.md) · [Criptografía](security/09-cryptography-secrets.md).
 
+
+## Precisión T12.7 — v0.37.0
+
+[WebSocket, presencia y Outbox](performance/07-websocket-performance.md): conservar plugin 2.1.0, un proceso WS y consumidor integrado mediante temporizador propio, dev5s/privado250ms/experimental100ms candidatos, 100 candidatos/25ms cooperativos y claim individual. No confundir aceptación transporte con recepción. Reutilizar resultado detallado/autorización contextual, sin caché de permisos ni reenvío ciego parcial. Prioridades 40/40/20, rueda y reintentos T07.7 intactos. Objetivos lag loop P95 25ms/P99 100ms, acción ligera P95 100ms, Outbox P95 500ms; no SLA. Backpressure de salida es investigación, no protección ya publicada. T13 política exacta de recuperación parcial, pruebas SQL y privacidad; T14 configuración. Sin cambios API.

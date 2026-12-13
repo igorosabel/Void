@@ -41,3 +41,7 @@ Disco: objetivo 2GiB iniciales para Void, revisar tamaño físico y logs/histór
 | OOM | — | nuevo evento confirmado |
 
 Candidatos, ventanas de observación y ámbito correcto pendientes T14. No reinicios, sanciones ni cambios de modo automáticos. Mantener 512MiB mínimo deseado disponible, no swap dentro LXC sin conocer anfitrión. Decisión: ninguna ampliación, Redis ni ajuste global inicialmente. No capacidad de jugadores demostrada; primera prueba privada de tamaño reducido, no requiere investigar ahora más el contenedor.
+
+## Precisión T12.10 — v0.37.0
+
+Argon2id: dos plazas compartidas candidatas mediante `flock(LOCK_EX|LOCK_NB)` sobre dos archivos estables en directorio privado del entorno, mismo host/sistema de archivos compatible, sin unlink/recrear mientras exista uso. Todos los flujos hash/verify/dummy/rehash y CLI aplicables respetan el mismo límite, no locks/transacciones SQL durante hash o espera. Liberar en finally/cerrar descriptor, salida del proceso también libera. Si ocupadas o mecanismo no disponible, fallo cerrado 503 temporal con Retry-After apropiado sin distinguir existencia de cuenta; 429 separado para cuota individual. Validar permisos de FPM y CLI, fallos y concurrencia real antes de uso, considerar una plaza si mediciones lo aconsejan. No mecanismo distribuido, ni garantía de tercer FPM libre. [T12.10](10-validation-closure.md). Cgroups efectivos siguen pendientes T14.

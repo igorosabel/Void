@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.36.0 · 13 de diciembre de 2026  
-**Estado:** T01–T11 cerrados como diseño (11/15, 73,3 %); T10.1–11 aprobados (11/11); T11.1–12 aprobados (12/12); T12.1–6 aprobados (6/10); siguiente T12.7 — WebSocket, presencia y Outbox. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.37.0 · 13 de diciembre de 2026  
+**Estado:** T01–T12 cerrados como diseño (12/15, 80 %); T10.1–11 aprobados (11/11); T11.1–12 aprobados (12/12); T12.1–10 aprobados (10/10); siguiente T13 — Tests y simulaciones. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -139,8 +139,8 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
 | T11 | [Autenticación y seguridad](technical/security.md) | Aprobado (12/12); [cierre](technical/security/12-validation-closure.md) |
-| T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | En curso (6/10); siguiente T12.7 |
-| T13 | Tests y simulaciones | Pendiente |
+| T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | Aprobado (10/10) |
+| T13 | Tests y simulaciones | Siguiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
@@ -255,3 +255,11 @@ Servidor actual OVH/Plesk para desarrollo, primera implantación y pruebas priva
 
 Mantener todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C gráfica y revisión editorial de50 vestigios. T11 seguridad, privacidad, cierre de cuenta, aceptación/versionado de términos, páginas /terms y /privacy, revisión legal y recuperación siguen pendientes de implementación y validación. T12.7 WS/Outbox, T12.8 frontend, T12.9 crecimiento, T12.10 cierre y v0.37.0. T13 pruebas reales, T14 Plesk/cgroups/operación/secretos/restauración, T15 planificación de cinco proyectos y landing. No iniciar implementación hasta plan aprobado. Prevalece este checkpoint sobre resúmenes históricos sin alterar sus evidencias.
 
+
+## Checkpoint técnico v0.37.0 — cierre T12
+
+T01–T12 cerrados como diseño (12/15, 80 %); T12.1–10 aprobados (10/10); siguiente T13 — Tests y simulaciones (pruebas, integración y calidad). Diseño funcional 15/15, conservando recuperación parcial GDD v0.33.0. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC, 15 middlewares distintos, 5 familias de claves, 28 rutas de reauth, 330 activos gráficos (325 WebP y 5 PNG), cinco proyectos principales. 17 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), investigación de backpressure sin contabilizar WS-S06. 18 índices candidatos y 105 escenarios de rendimiento previstos, ninguno ejecutado sobre ApiVoid. Sin DDL, código de producción, nuevas dependencias, tablas, columnas ni rutas.
+
+[T12](technical/performance.md) · [Registro de benchmarks](technical/performance/benchmark-registry.md) · [Cierre](technical/performance/10-validation-closure.md). Servidor actual para desarrollo y pruebas privadas con 5–10 usuarios; posible lanzamiento público condicionado a evaluación, servidor mejor y dominio propio. No decidir aún si se conserva el universo privado, informar de posible reinicio antes de pruebas. Un worker/WS, sin Redis ni broker. Presupuestos candidatos no garantías. No implementar antes de T15 aprobado.
+
+Preservar pendientes anteriores: bloque16 y tablas numéricas GDD parcial, recuperación T09.1–5, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración autorización y recuperación Outbox, T08 navegador/PWA, fase C gráfica y revisión editorial 50 vestigios, T11 seguridad/privacidad/cierre de cuenta/términos y páginas /terms y /privacy, revisión jurídica, recuperación y registro independiente. T13 pruebas y contratos, T14 Plesk/cgroups/operación/secretos/restauración, T15 planificación de cinco proyectos y landing pública primer hito. Prevalece este checkpoint sin borrar evidencias históricas.

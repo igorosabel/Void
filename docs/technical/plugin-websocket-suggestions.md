@@ -51,3 +51,7 @@ WS-S03 resultado candidato candidates/authorized/accepted/denied/transportFailur
 ## Estado actualizado v0.31.0
 
 [Plugin 2.1.0](websocket-v2.1.0.md) cumple WS-S01–04; cerradas como desarrollo/publicación, no integración. WS-S05 pendiente no bloqueante. Propuestas y soluciones provisionales anteriores son históricas: usar correlación nativa, modo JSON estricto, distribución detallada y contexto explícito en integración definitiva; conservar recuperación de errores no correlacionados, autorización de negocio, límites y resync. T12 rendimiento, T13 integración/Outbox. No modificar OFW-S13 ni los 14 IDs OFW10.
+
+## Investigación T12.7 — v0.37.0 (sin nuevo ID aprobado)
+
+[WSPERF-10](performance/07-websocket-performance.md): investigar consumidores lentos y backpressure saliente con Ratchet/ReactPHP y APIs soportadas. Límites entrantes no acotan salida; `accepted` no es ACK ni longitud de buffer. Reproducir acumulación con cliente lento, medir bytes/heap/RSS/lag y aislar socket si viable sin perjudicar otros. Si se demuestra carencia, proponer WS-S06 independiente con pruebas de compatibilidad; no contabilizar aún ni modificar plugin. REST resync tras cierre controlado, sin descartar datos autoritativos ni fingir entrega. Cinco propuestas existentes, cuatro publicadas, S05 pendiente.

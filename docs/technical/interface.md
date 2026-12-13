@@ -38,3 +38,7 @@ T09.9–10 aprobados y consolidados desde la conversación vigente: feedback y a
 ## Continuación T10.1–3 (v0.27.0)
 
 T09 permanece cerrado 10/10. [T10](administration.md) define VoidAdmin independiente con tema exclusivamente oscuro, [logotipo SVG](administration/assets/void-admin-logo.svg), estructura administrativa y gráficos genéricos incrementales de Void UI. No cambiar identidad de juego ni decisiones de T09. Checkpoints anteriores históricos.
+
+## Precisión T12.8 — v0.37.0
+
+[Rendimiento Angular y gráficos](performance/08-frontend-performance.md): mantener SVG, LOD y proyección exacta; optimizar culling y carga regional antes de evaluar Canvas. Geometría procedural reutilizable, movimiento por transformación, 10Hz orbital visible candidato, 60/30 FPS objetivos no medidos. Recursos WebP/PNG bajo demanda y variantes según uso, no nueva colección obligatoria. Movimiento reducido, liberación de recursos, medición laboratorios y dispositivos modernos. Mantener recuperación parcial T09.1–5, arte fase C y pendientes visuales.
