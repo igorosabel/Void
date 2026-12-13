@@ -41,3 +41,6 @@ v2.0.0 sendToChannel(s) int ambiguo (vacío/denegado/fallo/parada), aceptación 
 ## Supervisión y pruebas
 
 GET /admin/system/outbox ya existe, agregados por estado/tipo, pendientes y antigüedad, P95 procesamiento, throughput destinos, leases caducados, incertidumbre y error saneado, lag loop; nunca tokens ni payloads privados, no efectos al consultar. T10/T12. T13 rollback/commit offline, crash antes/después, fencing, expiry, audiencia cambiada, control atrasado, prioridades saturadas, cleanup referencias, fallo BD/callback, resultado parcial, event loop lento. Referencia T07.10 no sustituye pruebas reales. +1 columna, sin tablas/endpoints; 58 públicos y tres controles internos.
+
+## Cierre T11.11–12
+Retención destino terminal7d confirmada, padre tras todos terminales y dependencias, requires_review no purgar sin resolución. No replay de datos personales vencidos, revalidar audiencia/privacidad al enviar. Cierre de cuenta revoca primero, control interno después; no secretos ni borrado de compromiso. CleanupTechnicalData acotado y matriz FK T13. SECINT-04/07/09.

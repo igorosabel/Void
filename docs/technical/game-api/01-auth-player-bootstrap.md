@@ -1,6 +1,6 @@
 # T04.5.1 — Autenticación, personaje e inicialización
 
-**TDD v0.11.0 · Aprobada · 32 endpoints (incluye ampliaciones T04.6.5 y T11.4).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
+**TDD v0.11.0 · Aprobada · 33 endpoints (incluye ampliaciones T04.6.5 y T11.4/11).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
 
 ## 1. Catálogo de contratos
 
@@ -16,6 +16,7 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 | 6 | POST `/auth/login` | LoginComponent | AuthenticationService | PUB/N | email, password | 200 SessionState |
 | 7 | GET `/auth/session` | GetSessionComponent | AccountSessionService | AUTH/N | — | 200 SessionState |
 | 32 | POST `/auth/session/refresh` | RefreshSessionComponent | AccountSessionService | AUTH/N normal | — | 200 SessionState + Set-Cookie |
+| 33 | POST `/auth/account/close` | CloseAccountComponent | AccountClosureService | AUTH/N normal | — | 204 |
 | 8 | POST `/auth/logout` | LogoutComponent | AccountSessionService | AUTH/N | — | 204 |
 | 9 | POST `/auth/password/reset-request` | RequestPasswordResetComponent | AccountTokenService | PUB/N | email | 202 accepted |
 | 10 | POST `/auth/password/reset` | ResetPasswordComponent | AccountService | PUB/N | token, newPassword | 204 |
@@ -119,3 +120,6 @@ Verificación inicial POST `/auth/email/verify` requiere token y password elegid
 ## T11.4 — Ampliación de sesiones (v0.32.0)
 
 32 endpoints. [Política](../security/04-http-sessions.md) prevalece sobre pendientes anteriores. Login emite cookie opaca __Host-void-session, no token en JSON. Normal expiresAt efectivo deslizante7d, cookie30d renovable; sanctions_only solo session/sanctions/logout, absoluto1h/inactividad15min. POST /auth/session/refresh AUTH/N normal exclusivamente, sin cuerpo, sin conexión jugable, 200 SessionState y Set-Cookie misma credencial, no renovar actividad ni rotar token, no idempotencia genérica. 401 inválida/caducada/revocada; 403 scope insuficiente. No aviso ni absoluto jugador normal. Origen/cabecera T11.4, no-store. T11.6 confirma mismo protocolo prepare/auth/confirm, sin rutas ni acciones nuevas.
+
+## Cierre de cuenta T11.11–12 (v0.34.0)
+33 endpoints. POST /auth/account/close recibe `{currentPassword,confirmClosure:true}`, verifica contraseña, cuota, Origin/cabeceras y sesión esperada, sin conexión ni personaje requeridos, permitido readonly/mantenimiento si identidad disponible. No guardar contraseña ni respuesta en idempotencia genérica. Revalidar bajo locks; cerrar cuenta y personaje, retirar credenciales y revocar todas las sesiones/tokens/conexiones atómicamente; 204 sin cuerpo, borrar cookie propia. Respuesta perdida: revalidar sesión, no repetir con otra identidad. No reapertura. Compromisos, patrimonio, minimización y canal de derechos según [T11.11](../security/11-privacy-retention.md). Scope sanctions_only sin excepción nueva; canal independiente. [T11.12](../security/12-validation-closure.md) añade protección de sesión esperada. Aceptación/versionado de términos pendiente T15; no campos nuevos de registro todavía.

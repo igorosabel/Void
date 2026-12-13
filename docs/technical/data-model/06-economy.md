@@ -411,3 +411,6 @@ Saldos/stock no negativos; reservas<=saldo; movimiento para todo cambio, sumas e
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.6](../action-engine/06-reservations.md): sustitución atómica de reserva de puja, compra con reserva propia, límite bazar 10 y conversiones de plaza, liquidación neta del intercambio e invalidación de aceptaciones. [T06.7C](../action-engine/07c-combat-outcomes.md): pérdidas por saldo disponible tras resolver interrupciones, transferencia PvP, destrucción derrota Nul, emisión victoria floor. No cambiar reglas de admisión de pujas. Colusión pendiente T11.
+
+## Cierre T11.11
+Cuenta cerrada retira patrimonio activo sin eliminar libro ni redistribuir automáticamente. Resolver compromisos ya contratados, cancelar negociación directa según desconexión, bazar válido conserva obligaciones/vencimientos; no nueva acción ni aceptar manualmente pujas. Restante archivado e inaccesible, separar estadísticas activo/retirado; matriz exacta de liquidación/reservas/recogidas/plazas T13. Conservar movimientos y correlaciones necesarias aun tras anonimización parcial; no asumir anonimato. Sin nuevas fórmulas.

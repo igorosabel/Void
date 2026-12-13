@@ -6,7 +6,7 @@
 
 | Parte | Documento | Endpoints | Estado |
 |---|---|---:|---|
-| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 32 | Aprobada |
+| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 33 | Aprobada |
 | 5.2 | [Universo, cartografía, exploración y navegación](game-api/02-universe-navigation.md) | 25 | Aprobada |
 | 5.3 | [Naves, equipamiento, hangares e inventarios](game-api/03-ships-inventory.md) | 29 | Aprobada |
 | 5.4 | [Recursos, extracción, economía y comercio](game-api/04-resources-economy-trade.md) | 43 | Aprobada |
@@ -15,7 +15,7 @@
 | 5.7 | [NPC y misiones](game-api/07-npcs-missions.md) | 20 | Aprobada |
 | 5.8 | [Progresión, estadísticas, logros y vestigios](game-api/08-progression.md) | 11 | Aprobada |
 | 5.9 | [Interacción social, mensajes y notificaciones](game-api/09-social-communications.md) | 23 | Aprobada |
-| **Total aprobado** | | **209** | 100 % de partes |
+| **Total aprobado** | | **210** | 100 % de partes |
 
 ## Convenciones
 
@@ -69,3 +69,6 @@ Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar a
 
 209 endpoints sin cambios. Política explícita PUB/AUTH/PLAYER/ACCESS/GAME/WRITE; excepciones de conexión/sanciones cerradas, AUTH normal para refresh. Ownership, conocimiento, proyecciones, filtros y relaciones antes de devolver datos; revalidación de mutaciones bajo locks. No acceso a resultados idempotentes tras pérdida de permisos. Estado público amplía representación con minimumGameClientBuild, recommendedGameClientBuild, minimumAdminClientBuild; build no autentica cliente. [Autorización](security/07-authorization.md) · [HTTP](security/08-http-browser-security.md).
 
+
+## Cierre T11.10–12 (v0.34.0)
+210 endpoints juego, 168 admin, 378 total. +1 POST /auth/account/close AUTH normal sin conexión jugable, también mantenimiento/readonly, contraseña y confirmación; 204. Scope sanctions_only conserva exactamente sus tres rutas. No nuevos endpoints por cuotas ni derechos legales. X-Void-Expected-Session-Id en privadas autenticadas que ya conocen la sesión; bootstrap/login y recuperación pública no exigen sesión esperada, no permitir replay automático tras discrepancia. Cuotas técnicas y privacidad prevalecen sobre respuestas idempotentes almacenadas. [Cierre](security/12-validation-closure.md).

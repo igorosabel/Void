@@ -78,3 +78,6 @@ Registro cerrado en código/metadatos por método/ruta, nivel, relación/propied
 ## Validación prevista
 
 AUTHZ-01 nave ajena; 02 propiedad indirecta; 03 ruta anidada incoherente; 04 identidad cliente; 05 perfil público; 06 amigo remoto sin ubicación; 07 observador combate; 08 sistema desconocido/inexistente; 09 filtros/contadores; 10 cartografía sin descubridor; 11 sanciones acumulativas; 12 social no bloquea comercio; 13 scope restringido; 14 excepción nombre; 15 readonly; 16 colaborador gestiona colaboradores; 17 reauth vencida; 18 evidencia sin motivo; 19 auditoría fallida; 20 suspensión concurrente; 21 revocación concurrente; 22 replay tras pérdida permiso; 23 ruta sin política; 24 worker sin sesión; 25 audiencia WS retirada; 26 fallo técnico. SEC-003/004/008/009/017/020. Pendiente T13: cobertura exhaustiva y pruebas reales, no ejecutadas.
+
+## Cierre T11.10–12
+Registro por ruta incorpora cuotas y cabecera de sesión esperada en privadas con sesión conocida, comparar contexto y no replay automático; bootstrap explícito. 28 rutas de reauth sin cambio. Cierre cuenta AUTH normal sin GAME; sanctions_only solo tres rutas, derechos por canal externo. Retired no reactivar, referencias históricas internas no acceso jugable. Idempotencia respeta autorización y retención vigentes. RateLimitMiddleware ya existente, 15 distintos. [Cierre](12-validation-closure.md).

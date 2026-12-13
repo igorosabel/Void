@@ -13,12 +13,12 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | Campo | Tipo MariaDB | Clave | Comentario SQL |
 |---|---|---|---|
 | `id` | INT UNSIGNED, NOT NULL | PK | Identificador de cuenta administrativa |
-| `email` | VARCHAR(254), NOT NULL | — | Correo electrónico de acceso |
-| `email_normalized` | VARCHAR(254), NOT NULL | — | Correo normalizado para identificación |
-| `password_hash` | VARCHAR(255), NOT NULL | — | Hash seguro de contraseña |
+| `email` | VARCHAR(254), NULL | — | Correo electrónico de acceso; NULL tras retirada definitiva |
+| `email_normalized` | VARCHAR(254), NULL | — | Correo normalizado para identificación; NULL tras retirada definitiva |
+| `password_hash` | VARCHAR(255), NULL | — | Hash seguro de contraseña; NULL tras retirada definitiva |
 | `display_name` | VARCHAR(100), NOT NULL | — | Nombre identificativo del responsable |
 | `role` | VARCHAR(24), NOT NULL | — | Administrador o colaborador |
-| `status` | VARCHAR(24), NOT NULL | — | Estado administrativo de cuenta |
+| `status` | VARCHAR(24), NOT NULL | — | Estado administrativo pending_activation, active, disabled o retired |
 | `created_by_admin_id` | INT UNSIGNED, NULL | — | Administrador creador de cuenta |
 | `email_verified_at` | DATETIME(3), NULL | — | Verificación de correo UTC |
 | `last_login_at` | DATETIME(3), NULL | — | Último acceso UTC |
@@ -622,3 +622,23 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 
 `event_resolution_runs` pasa de 17 a 18 columnas; `rng_seed` NULL exclusivamente si no requiere RNG, 32 bytes en hex minúscula si lo requiere, asignado bajo identidad lógica y persistido antes del primer intento. No rotar ni reescribir en reintentos, ni proyectar a API, WS, logs o auditoría. Identidades canónicas por tipo de evento y condiciones de asignación pendientes del registro T06/T13. La columna no cambia el ciclo de estados, lease o fencing. Diccionario 12: 24 tablas, 288 columnas (21/259 históricos tras T06, +3/+28 T11.5, +1 T11.9). [Criptografía](../security/09-cryptography-secrets.md).
 
+
+## Ampliación T11.10–11 (v0.34.0)
+### `security_rate_limits`
+
+**Comentario SQL de tabla:** Estado temporal de las cuotas técnicas de seguridad y limitación de peticiones.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador único del contador |
+| `policy_code` | VARCHAR(64), NOT NULL | — | Código cerrado de política técnica |
+| `subject_hash` | CHAR(64), NOT NULL | — | HMAC del sujeto canónico y su ámbito |
+| `available_units` | BIGINT UNSIGNED, NOT NULL | — | Unidades enteras disponibles de cuota |
+| `refilled_at` | DATETIME(3), NOT NULL | — | Instante UTC de referencia de recuperación |
+| `expires_at` | DATETIME(3), NOT NULL | — | Fecha UTC a partir de la que puede purgarse si está recuperado |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
+
+UNIQUE(policy_code,subject_hash); índice expires_at. 8 columnas. Sin correo/IP original, sin FK polimórfica; seudónimos HMAC con clave dedicada, normalización por ámbito. Consumo atómico independiente de negocio, recuperación entera sin pérdida de fracciones, política de redondeo/overflow/cambio de configuración y limpieza concurrente a validar T12/T13. No eliminar agotados o activos por límite de cardinalidad.
+
+admin_accounts: retired terminal solo colaborador, por procedimiento excepcional autorizado/auditado, no endpoint; email/email_normalized/password_hash NULL exclusivamente retired; demás estados no nulos. Deshabilitado no es retirado y puede reactivarse según T11.5; retired nunca. Revocar/eliminar credenciales MFA, enrollment, tokens y códigos conforme privacidad; preservar autoría mínima, display_name reservado. No retirar OWNER ordinariamente. Auditoría inmutable en operación normal, conservación y bloqueo legal T11.11; no borrar correlaciones críticas. Diccionario 12: 25 tablas, 296 columnas. [Abuso](../security/10-abuse-prevention.md) · [Privacidad](../security/11-privacy-retention.md).

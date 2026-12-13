@@ -149,3 +149,6 @@ T07 aprueba AsyncAPI 3.1.0 JSON independiente en ApiVoid/public/websocket/asynca
 
 Contratos públicos sin credenciales, CORS * solo estáticos, no-cache, ejemplos sintéticos. Cookie auth por ámbito y headers X-Void-Client/X-Void-Client-Build/Idempotency-Key/proof según política; campos de estado mínimo/recomendado build. Documentar 28 rutas admin con reauth reciente sin sustituir sus políticas previas. DTO de ordenación REST sin cambio; mapear a SortDirection PHP8.6 en servidor. No nueva ruta, no modificar swagger-to-angular por esta precisión. [Seguridad](security.md).
 
+
+## Cierre T11.10–12
+Contratos previstos 210 juego/168 admin, +POST /auth/account/close con 204 y entrada password/confirmación; X-Void-Expected-Session-Id en privadas con sesión conocida, no credencial, bootstrap excepciones explícitas, 429/Retry-After; no auto replay de mutación. Estado admin retired y proyecciones históricas nullable según dominio; aceptación términos pendiente T15. Generación de clientes/validación estricta T13, no contratos JSON ejecutables creados.

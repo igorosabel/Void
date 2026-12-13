@@ -64,3 +64,6 @@ Diseño pendiente de migraciones: admin_mfa_credentials (7), admin_mfa_recovery_
 
 Incluir `event_resolution_runs.rng_seed CHAR(64) NULL` y comentario del diccionario 12 en futuro DDL. Recuentos vigentes 212/2178. No migraciones ejecutadas; migración y restauración deben preservar semillas, no inicializar por fallback ni distribuir claves reales en seeds/fixtures. Copias de DB y secretos coherentes, invalidación de credenciales restauradas T14. [Criptografía](security/09-cryptography-secrets.md).
 
+
+## Cierre T11.10–12 (v0.34.0)
+Diseñar security_rate_limits 8 columnas (diccionario12), UNIQUE e índice; 6 columnas existentes pasan a NULL condicionado por estado, admin retired terminal, nombres retirados reservados, preservar integridad y comentarios SQL/PK/timestamps. 213 tablas,2186 columnas,378 REST. Pruebas de nulabilidad, unicidad NULL, FK/cascadas, ORM deleted_at y purga; no DDL todavía. Aceptación/versionado términos pendiente T15, no migración provisional. Ver T11.10–12.

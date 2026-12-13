@@ -42,3 +42,6 @@ Candidatos Security/SessionCredentialService, SessionCookieService, SessionPolic
 
 Sin token CSRF adicional v1: Origin exacto, X-Void-Client, SameSite Strict y tipo de contenido/contrato; preflight600s, autorización real en cada petición. Scope sanctions_only conserva solo tres endpoints autenticados; refresh ordinario no amplía last_used_at. X-Void-Client-Build para compatibilidad, no autenticación. No se altera sesión deslizante ni duración admin/restringida. [T11.8](08-http-browser-security.md).
 
+
+## Cierre T11.10–12
+Sin cambio de vigencias ni avisos. Sesiones finalizadas jugador30d/admin90d, conexiones7d respetando FK. Cierre definitivo invalida todas, no recuperar identidad. `X-Void-Expected-Session-Id` para privadas con sesión conocida (no secreto), comparar con cookie/contexto, discrepancia rechaza antes de efectos, limpiar/revalidar sin replay; bootstrap/login sin ID previo. Cuota refresh 3 capacidad/1 cada60s por sesión, no amplía actividad. [Cierre](12-validation-closure.md).

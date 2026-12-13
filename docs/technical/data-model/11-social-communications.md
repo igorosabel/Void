@@ -335,3 +335,6 @@ Denuncias finalizadas no reabiertas ordinariamente; resolución con sanción opc
 ## Cierre T07 (v0.21.0)
 
 [T07.7](../realtime/07-outbox-distribution.md): public_uuid único, estable en reintentos, no exponer ID/event_key. Dispatched y dispatched_at conclusión técnica incluso si audiencia vacía, no recepción. Seis intentos automáticos máximo, lease30s, expiración y retención técnica separadas. [Catálogo](../realtime/06-event-catalog.md) y [resync](../realtime/08-resynchronization.md) prevalecen sobre ejemplos anteriores; sin tablas nuevas.
+
+## Cierre T11.10–11
+Límites sociales existentes sin cambio; intentos técnicos distintos de envíos exitosos. Mensajes90d desde envío, invisibles al vencer antes de purga; mantener secuencias/cursores y recalcular última fecha. Avisos ordinarios90d, admin individuales180d, solicitudes terminales30d, evidencias independientes 90d tras descarte/1 año tras procedente, pendientes hasta resolución con revisión. Conexiones terminales7d, instancias30d si sin referencias, Outbox terminal7d sin purgar incertidumbre. Cierre personaje termina nuevas relaciones/interacciones y retira identidad en proyecciones; derechos de terceros/retención conforme T11.11. No cambios de columnas.

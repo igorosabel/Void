@@ -49,3 +49,6 @@ MFA-01 vectores RFC; 02 ceros; 03 expiración; 04 tolerancia; 05 replay; 06 conc
 
 [Matriz](07-authorization.md) de 28 rutas con reauth reciente, ventana estricta5min y revalidación definitiva. Cifrado XChaCha20-Poly1305 IETF Sodium, 61 bytes version+nonce+ciphertext/tag, AAD ligado a cuenta/contexto/key_id, recifrar enrollment al confirmar. Rotación ordinaria anual objetivo, clave anterior mientras datos/backups la necesiten; compromiso de clave y ciphertext obliga sustituir autenticadores. [Formato y procedimientos](09-cryptography-secrets.md). CLI confirma disponibilidad Sodium, no pruebas FPM ni integración.
 
+
+## Cierre T11.10–12
+Cuota segundo factor compartida 5 capacidad/1 cada120s por cuenta, IP20/1 cada10s, password admin5/1 cada120s; sin bloqueo permanente. Enrollment eliminar al terminar/caducar, recovery codes usados/revocados30d. Retired colaborador terminal no reactivar, revocar/retirar todos factores y minimizar identidad mediante procedimiento excepcional auditado, sin REST nuevo; OWNER protegido. Sesión esperada y reauth vigente revalidar. [Abuso](10-abuse-prevention.md) · [Privacidad](11-privacy-retention.md).

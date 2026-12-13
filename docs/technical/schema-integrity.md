@@ -163,3 +163,6 @@ Sesión deslizante solo si vigente, revocaciones/last_used_at atómicos; MFA un 
 
 `event_resolution_runs.rng_seed CHAR(64) NULL` hex minúscula de 32 bytes, inmutable después de asignar, presente cuando el evento requiere RNG antes del primer intento; condición según registro de work_type, validación de aplicación y restricciones físicas donde viables. Persistencia bajo identidad lógica única; reintentos conservan, jamás proyectar secreto. 212 tablas/2178 columnas vigentes. [Diccionario 12](data-model/12-administration.md). No DDL ejecutado.
 
+
+## Cierre T11.10–11 (v0.34.0)
+security_rate_limits UNIQUE(policy_code,subject_hash), índice expires_at, cuota recuperada entera y atómica independiente de negocio; HMAC seudónimo, sin FK polimórfica. accounts campos email/email_normalized/password_hash NULL exclusivamente closed, admin_accounts exclusivamente retired; demás estados no nulos, UNIQUE nullable, CHECK coherencia pendiente DDL; retired terminal colaborador únicamente. FK históricas/PK preservadas, no cascada destructiva. Cierre/revocación atómicos, no nuevas operaciones, liquidación según contrato; no borrar referencias necesarias a efectos. Matriz de purga T13 (conexión antes de sesión/instancia, destinos antes de Outbox padre, auditoría/evidencia/operaciones), no FK desactivadas; privacidad/bloqueo legal fuera de app. 213/2186; no DDL ejecutado.

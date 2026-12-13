@@ -33,3 +33,6 @@ Credenciales cruzadas, correo común, admin único concurrente, invitación venc
 ## Consolidación T11.5 (v0.32.0)
 
 [MFA](../security/05-administrative-authentication.md) obligatoria TOTP, login correo/password/código, activación con QR/primer código y 10 códigos recovery una vez, perfil seguridad, sustitución y regeneración, sin desactivar. OWNER reset excepcional colaborador con reauth reciente/motivo/auditoría, conservar identidad; principal recuperación CLI recoverAdministrator, no REST. Sesiones8h/30min, step-up5min, sin aviso periódico; no ampliación absoluta. Confirmaciones/revisiones y permisos T10 se mantienen. No implementación.
+
+## Cierre T11.11
+Retired colaborador terminal distinto de disabled, excepcional operador autorizado/auditado, sin botón/REST. Retirar correo/hash/MFA y nombre identificativo innecesario, conservar ID/autoría, no reactivar, no OWNER ordinario. Cuentas jugador cerradas irreversibles, compromisos/patrimonio históricos según T11.11; privacidad y derechos no dependen de acceso a VoidAdmin.

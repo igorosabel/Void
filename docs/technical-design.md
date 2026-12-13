@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.33.0 · 13 de diciembre de 2026  
-**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–9 aprobados (9/12); siguiente T11.10 — Protección contra abusos y trampas. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.34.0 · 13 de diciembre de 2026  
+**Estado:** T01–T11 cerrados como diseño (11/15, 73,3 %); T10.1–11 aprobados (11/11); T11.1–12 aprobados (12/12); siguiente T12 — Rendimiento, caché y escalabilidad. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -72,7 +72,7 @@ Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 vigentes tras T05.2, véa
 | 2 | [Servicios, motores y persistencia](technical/backend-services.md) | Aprobada |
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
-| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 209 endpoints tras T11.4 |
+| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 210 endpoints tras T11.11 |
 | 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 168 endpoints tras T11.5 |
 | 7 | [OpenAPI, clientes e integración final](technical/openapi-angular-clients.md) | Aprobada |
 
@@ -138,8 +138,8 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
-| T11 | [Autenticación y seguridad](technical/security.md) | En curso (9/12); siguiente T11.10 |
-| T12 | Rendimiento, caché y escalabilidad | Pendiente |
+| T11 | [Autenticación y seguridad](technical/security.md) | Aprobado (12/12); [cierre](technical/security/12-validation-closure.md) |
+| T12 | Rendimiento, caché y escalabilidad | Siguiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
@@ -229,3 +229,9 @@ T11.1–9 aprobados (9/12, 75 %); T01–T10 cerrados como diseño (10/15, 66,7 %
 
 Conservar pendientes: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C arte equipo no combate y revisión editorial de vestigios. T11.10 cuotas y abuso; T11.11 privacidad/retención; T11.12 cierre; T12 rendimiento/índices/capacidad; T13 pruebas reales, recuperación, cobertura de rutas y vectores; T14 despliegue, Plesk, HTTPS, CSP, configuración privada, backups y rotación/recuperación; T15 plan incremental. No reemplazar contratos RNG ni resolver por inferencia los pendientes. Próxima pausa tras T11.12, TDD v0.34.0.
 
+
+## Checkpoint técnico v0.34.0 — cierre T11
+
+T01–T11 cerrados como diseño (11/15, 73,3 %); T11.1–12 aprobados (12/12). Siguiente T12 — Rendimiento, caché y escalabilidad. 213 tablas, 2186 columnas, 378 endpoints REST (210 juego, 168 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC con controles diseñados (no verificados), 28 rutas de reauth, 5 familias criptográficas, 14 sugerencias OFW10 y 5 mejoras plugin (4 publicadas, 1 aplazada). T11 añade 4 tablas/37 columnas/7 REST desde v0.31.0; respecto a v0.33.0 +1 tabla `security_rate_limits` (8 columnas), +1 REST cierre cuenta, 6 columnas existentes pasan a nullable y estado admin `retired`. 15 middlewares distintos: en T11.10 se amplía RateLimitMiddleware ya incluido en los 14 de T04, no se duplica; la cifra 16 de la propuesta oral contabilizaba dos veces el mismo middleware. No DDL, código de producción ni pruebas de integración. [Cierre T11](technical/security/12-validation-closure.md).
+
+Conservar todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas numéricas exactas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C equipo no bélico y revisión editorial de 50 vestigios. T12 índices, EXPLAIN, límites/capacidad, contención, memoria/Argon2id y aislamiento del servidor compartido; T13 cobertura/contratos/seguridad/concurrencia/retención; T14 Plesk, FPM, proxy, claves, backups, reconciliación de cierres/revocaciones, permisos, correo y privacidad; T15 plan vertical de cinco proyectos, dos librerías auxiliares pendientes, landing primer hito. Añadir páginas públicas `/terms` y `/privacy`, textos versionados/revisados, aceptación expresa de versión de términos (persistencia y contrato por diseñar en T15, no contabilizados), información de cookies y canal de derechos. Antes de abrir registro público validar puertas de seguridad, integridad, navegador, operación y privacidad. No implementar hasta planificación aprobada. Usuario realiza commits. Este checkpoint prevalece sobre cifras/pendientes históricos sin reescribir evidencias previas.

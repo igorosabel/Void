@@ -62,3 +62,6 @@ Vencimientos no operations (bazar, negociación, misión, Nul): lock padre, reva
 ## Pruebas obligatorias (pendientes)
 
 Worker/REST simultáneo, caída antes/después de claim, durante resolución y después de commit, lease expirado y ejecutor antiguo, renovación inválida, rollback, intento admin abandonado, 6 intentos fallidos y revisión, contador por paso y diferidos, caída BD, dos compras misma clave, distinta huella, JSON reordenado/duplicado, revocación, replay posterior a cambio de stock/reglas, expiry y recuperación, extracción/reward/turno únicos, reset parcial y corrección auditada. Usar reloj controlado y conexiones independientes a MariaDB; terminar procesos en puntos controlados. Sin pruebas de producción ejecutadas.
+
+## Cierre T11.11–12
+Idempotencia completada7d, intentos técnicos terminales90d salvo referencias. No purgar pendientes/incertidumbre ni correlaciones permanentes. Replay revalida autorización/privacidad actuales (incluida caducidad de mensaje), no reevaluar condiciones consumidas. Cierre cuenta no destruye referencias, resolutor interno autorizado lee retiradas según contrato, no contrata nuevas. Matriz liquidación y FK T13. Cuota técnica independiente de transacción/replay.

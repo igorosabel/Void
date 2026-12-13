@@ -82,3 +82,6 @@ Reset password por correo mantiene TOTP; cambios password/email sensibles según
 
 Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
 
+
+## Cierre T11.10–12
+168 endpoints admin sin cambios de rutas; reauth28 permanece. `retired` terminal para colaborador, excepcional operador auditado, no endpoint, nunca activar/reinvitar/restablecer autenticación de retired; conservar autoría mínima, correo/hash NULL, no exponer credenciales. Cuotas MFA/password compartidas, sesión esperada en privadas con bootstrap explícito. Retención T11.11.

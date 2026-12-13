@@ -1,6 +1,6 @@
 # T11 — Autenticación y seguridad
 
-**Checkpoint:** TDD v0.33.0 · 13 de diciembre de 2026. **Estado:** T11.1–9 aprobados (9/12); siguiente T11.10. T01–T10 cerrados como diseño (10/15, 66,7 %).
+**Checkpoint:** TDD v0.34.0 · 13 de diciembre de 2026. **Estado:** T11.1–12 aprobados (12/12); siguiente T12. T01–T11 cerrados como diseño (11/15, 73,3 %).
 
 [Maestro](../technical-design.md) · [Continuidad](../continuity.md) · [HTTP](http-pipeline.md) · [Identidad](data-model/02-identity.md) · [Admin](administration.md) · [Tiempo real](realtime.md) · [Registro SEC](security/threat-register.md) · [Plugin 2.1.0](websocket-v2.1.0.md).
 
@@ -15,9 +15,9 @@
 | [T11.7](security/07-authorization.md) | Autorización y control de acceso | Aprobado |
 | [T11.8](security/08-http-browser-security.md) | Seguridad HTTP, navegador y PWA | Aprobado |
 | [T11.9](security/09-cryptography-secrets.md) | Criptografía, secretos y generación aleatoria | Aprobado |
-| T11.10 | Protección contra abusos y trampas | Siguiente |
-| T11.11 | Privacidad, auditoría y retención | Pendiente |
-| T11.12 | Validación conjunta y cierre | Pendiente |
+| [T11.10](security/10-abuse-prevention.md) | Protección contra abusos y trampas | Aprobado |
+| [T11.11](security/11-privacy-retention.md) | Privacidad, auditoría y retención | Aprobado |
+| [T11.12](security/12-validation-closure.md) | Validación conjunta y cierre | Aprobado |
 
 Pausas previstas tras 3/6/9/12 (v0.31.0–0.34.0, ajustables). Cinco proyectos principales: Void, ApiVoid, VoidAdmin, Void UI y Void Utils. Código y documentación públicos, juego restringido hasta v1. Contrato OpenAPI administrativo público aprobado en T08; política de exposición aprobada T11.8, despliegue y verificación pendientes. Landing primer hito T15.
 
@@ -45,3 +45,9 @@ T11.1–9 aprobados (9/12, 75 %); T01–T10 cerrados como diseño (10/15, 66,7 %
 
 Conservar pendientes: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C arte equipo no combate y revisión editorial de vestigios. T11.10 cuotas y abuso; T11.11 privacidad/retención; T11.12 cierre; T12 rendimiento/índices/capacidad; T13 pruebas reales, recuperación, cobertura de rutas y vectores; T14 despliegue, Plesk, HTTPS, CSP, configuración privada, backups y rotación/recuperación; T15 plan incremental. No reemplazar contratos RNG ni resolver por inferencia los pendientes. Próxima pausa tras T11.12, TDD v0.34.0.
 
+
+## Checkpoint técnico v0.34.0 — cierre T11
+
+T01–T11 cerrados como diseño (11/15, 73,3 %); T11.1–12 aprobados (12/12). Siguiente T12 — Rendimiento, caché y escalabilidad. 213 tablas, 2186 columnas, 378 endpoints REST (210 juego, 168 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC con controles diseñados (no verificados), 28 rutas de reauth, 5 familias criptográficas, 14 sugerencias OFW10 y 5 mejoras plugin (4 publicadas, 1 aplazada). T11 añade 4 tablas/37 columnas/7 REST desde v0.31.0; respecto a v0.33.0 +1 tabla `security_rate_limits` (8 columnas), +1 REST cierre cuenta, 6 columnas existentes pasan a nullable y estado admin `retired`. 15 middlewares distintos: en T11.10 se amplía RateLimitMiddleware ya incluido en los 14 de T04, no se duplica; la cifra 16 de la propuesta oral contabilizaba dos veces el mismo middleware. No DDL, código de producción ni pruebas de integración. [Cierre T11](security/12-validation-closure.md).
+
+Conservar todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas numéricas exactas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C equipo no bélico y revisión editorial de 50 vestigios. T12 índices, EXPLAIN, límites/capacidad, contención, memoria/Argon2id y aislamiento del servidor compartido; T13 cobertura/contratos/seguridad/concurrencia/retención; T14 Plesk, FPM, proxy, claves, backups, reconciliación de cierres/revocaciones, permisos, correo y privacidad; T15 plan vertical de cinco proyectos, dos librerías auxiliares pendientes, landing primer hito. Añadir páginas públicas `/terms` y `/privacy`, textos versionados/revisados, aceptación expresa de versión de términos (persistencia y contrato por diseñar en T15, no contabilizados), información de cookies y canal de derechos. Antes de abrir registro público validar puertas de seguridad, integridad, navegador, operación y privacidad. No implementar hasta planificación aprobada. Usuario realiza commits. Este checkpoint prevalece sobre cifras/pendientes históricos sin reescribir evidencias previas.

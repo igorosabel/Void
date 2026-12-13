@@ -45,3 +45,6 @@ showLog(), showLog('warn'), clearLog() según T08: buffer200 en memoria solo bui
 ## Validación prevista
 
 HTTPSEC-01 CORS Void; 02 admin; 03 hermano; 04 preflight; 05 origen/cabecera inválidos; 06 CSRF login; 07 HTML mensajes; 08 nombres/traducciones; 09 CSP efectiva; 10 iframe; 11 duplicados; 12 fuentes; 13 tipos originales; 14 tamaño; 15 SQL sort; 16 no-store; 17 offline sin privado; 18 Cache Storage; 19 actualización obligatoria; 20 no replay; 21 entornos; 22 contratos sin secretos; 23 descarga; 24 logs/global; 25 errores pre-router; 26 bfcache. Safari iOS/PWA instalada y escritorio; pruebas builds reales T13, proxy/TLS/CSP/entornos T14. No pruebas ejecutadas. Sin nuevas tablas/columnas/endpoints/sugerencias OFW.
+
+## Cierre T11.10–12
+CORS permite X-Void-Expected-Session-Id en ámbito autorizado, no credencial; comparar en backend, limpiar estado previo al discrepar, no replay, bootstrap exento explícitamente. 429 + Retry-After, no-store. PWA sin estado privado tras cierre/cambio de identidad. Páginas públicas /terms y /privacy sin backend/WS, links y versionado; aceptación expresa términos por diseñar T15. [Privacidad](11-privacy-retention.md) · [Cierre](12-validation-closure.md).

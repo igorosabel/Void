@@ -17,9 +17,9 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 | Campo | Tipo MariaDB | Clave | Comentario SQL |
 |---|---|---|---|
 | `id` | INT UNSIGNED, NOT NULL | PK | Identificador único de la cuenta |
-| `email` | VARCHAR(254), NOT NULL | — | Correo electrónico del usuario |
-| `email_normalized` | VARCHAR(254), NOT NULL | — | Correo normalizado para identificación y unicidad |
-| `password_hash` | VARCHAR(255), NOT NULL | — | Hash seguro de la contraseña |
+| `email` | VARCHAR(254), NULL | — | Correo electrónico del usuario; NULL tras retirada definitiva |
+| `email_normalized` | VARCHAR(254), NULL | — | Correo normalizado para identificación y unicidad; NULL tras retirada definitiva |
+| `password_hash` | VARCHAR(255), NULL | — | Hash seguro de la contraseña; NULL tras retirada definitiva |
 | `status` | VARCHAR(24), NOT NULL | — | Estado del ciclo de vida de la cuenta |
 | `email_verified_at` | DATETIME(3), NULL | — | Fecha UTC de verificación del correo |
 | `last_login_at` | DATETIME(3), NULL | — | Fecha UTC del último acceso satisfactorio |
@@ -324,3 +324,6 @@ T11: normalización definitiva, protocolo de sesiones/credenciales, privacidad y
 ## Sesiones HTTP — T11.4 (v0.32.0)
 
 [Política aprobada](../security/04-http-sessions.md). Scope normal: expires_at=last_used_at+7d, actualizar conjuntamente bajo condición vigente y máximo una vez60s, sin absoluto. sanctions_only: expires_at absoluto1h, inactividad15min calculada. created_at inmutable, hash credencial32 bytes, cookie HttpOnly separada. Refresh solo reemite cookie30d, sin modificar vigencia/ID/token, no scope restringido. No columnas nuevas.
+
+## T11.11 — cierre y minimización (v0.34.0)
+accounts: active/pending_verification exigen email/email_normalized/password_hash no nulos, closed los tres NULL; UNIQUE admite varios NULL; no revivir closed ni autenticar por referencia. deleted_at cierre UTC; retirar email_verified_at/last_login_at si innecesarios según política. Eliminar pending_verification a 30d desde creación bajo lock si sin personaje ni conservación justificada. players: deleted_at, nombre/normalizado reservado no reutilizable como nombre activo (ej. Personaje retirado #48, etiqueta localizada en proyección), mantener ID, raza y FK históricas. Liberar correo y nombre anteriores, sin lista permanente automática. Nunca cascada destructiva de libro/descubrimientos/compromisos. Conservar IDs como datos potencialmente personales. Resolutores autorizados acceden a referencias retiradas sin reactivarlas; prueba ORM T13. [Privacidad](../security/11-privacy-retention.md).

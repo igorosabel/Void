@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.23.0 · 12 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12); 209 tablas y 2149 columnas tras T07. T03 cerrado como diseño.  
-**Siguiente:** T09 — Componentes gráficos y sistema de interfaz (T08 cerrado 10/10).  
+**Versión técnica:** TDD 0.34.0 · 13 de diciembre de 2026  
+**Estado:** partes 1–12 aprobadas (12/12); 213 tablas y 2186 columnas tras T11. T03 cerrado como diseño.  
+**Siguiente:** T12 — Rendimiento, caché y escalabilidad (T11 cerrado 12/12).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -22,8 +22,8 @@
 | 9 | [Instalaciones y construcción](data-model/09-installations.md) | 15 | Aprobada |
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
 | 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
-| 12 | [Administración e integración final](data-model/12-administration.md) | 21 | Aprobada; ampliación T06 |
-| **Total definido** | | **209** | **12/12** |
+| 12 | [Administración e integración final](data-model/12-administration.md) | 25 | Aprobada; ampliaciones T06/T11 |
+| **Total definido** | | **213** | **12/12** |
 
 Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
@@ -234,3 +234,6 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 
 212 tablas y 2178 columnas vigentes. +1 columna nullable `event_resolution_runs.rng_seed CHAR(64)`; diccionario 12. Sin cambios en las 377 rutas REST, 119 cálculos o acciones WS. Recuentos anteriores son históricos. Ver [T11.9](security/09-cryptography-secrets.md).
 
+
+## Cierre T11 — v0.34.0
+213 tablas/2186 columnas. Parte 12: 25 tablas/296 columnas (24/288 en v0.33.0; +1/+8 security_rate_limits). Parte 2: mismos recuentos, tres campos de accounts nullable; parte 12 otros tres de admin_accounts nullable y estado retired. Sin nuevas columnas para cierre ni aceptación legal (T15 pendiente). 378 REST (210 juego,168 admin). Recuentos anteriores históricos. [T11.10](security/10-abuse-prevention.md), [T11.11](security/11-privacy-retention.md).

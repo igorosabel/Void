@@ -50,3 +50,6 @@ WSSEC-01 origen permitido; 02 denegado/admin; 03 firma manipulada; 04 caducidad 
 
 Ticket máximo 2048 bytes, payload decodificado máximo1024, keyId ASCII permitido de 1–32, firma32 bytes/43 Base64URL, HMAC-SHA256 sobre segmentos ASCII exactos, hash_equals. Clave de tickets separada, objetivo rotación90d, margen120s desde cese confirmado de emisión antigua sin extender tickets30s; conexiones admitidas se revalidan por hash/estado y no precisan clave antigua. Si compromiso, retirar inmediatamente y evaluar conexiones afectadas. [T11.9](09-cryptography-secrets.md).
 
+
+## Cierre T11.10–12
+Máximo inicial4 conexiones/sesión y8/cuenta incluidas provisionales admitidas válidas; prepare preliminar y admisión bajo locks, no expulsar antigua. Prepare cuota4/1 cada10s por cuenta. Heartbeats no cuota comandos; persistencia cada10s por transporte, vigencias T07. Reconexión base1,2,4,8,16,30s+jitter, respetar Retry-After superior. Purga conexión7d desde terminal, instancia30d si sin referencias; revocación antes de transporte. Cierre cuenta invalida todas. Sin nuevas acciones/eventos. [T11.10](10-abuse-prevention.md) · [T11.11](11-privacy-retention.md).

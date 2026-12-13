@@ -54,3 +54,6 @@ Token correcto/manipulado/caducado/usado/revocado, finalidad/ámbito incorrectos
 ## Complemento T11.5 (v0.32.0)
 
 [TOTP obligatorio admin](05-administrative-authentication.md): activación amplía entrada con enrollmentToken y totpCode, confirma ambos factores y emite códigos una vez; principal conserva contraseña CLI previa y la verifica. Reset por correo no elimina MFA. Cambio password/email sujeto a step-up reciente, reglas revocación conservadas; recuperación de factor por código + contraseña o procedimiento OWNER/CLI, no correo solo para login. Prevalece sobre descripción inicial de activación sin MFA. Correo tras commit, sin secretos en Outbox/logs.
+
+## Cierre T11.10–12
+Cuentas pendientes no verificadas30d desde creación, reenvío no extiende. Cuotas por identidad/IP y correo (60s mínimo,5 capacidad/1 cada4h48min), 202 genérico, no invalidar token por reenvío limitado. Cierre definitivo POST /auth/account/close con sesión normal, password/confirmación, revocación total y NULL credenciales; no WS ni modo normal obligatorio, sin acceso nuevo; scope sanctions_only canal privacidad independiente. Admin retired terminal distinto de disabled. [Abuso](10-abuse-prevention.md) · [Privacidad](11-privacy-retention.md). Aceptación versión términos pendiente T15.
