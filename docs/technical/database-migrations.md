@@ -59,3 +59,8 @@ Incorporar universe_expansion_corridors tras universe_nodes; ocho campos y seis 
 ## Alcance añadido T11.5 (v0.32.0)
 
 Diseño pendiente de migraciones: admin_mfa_credentials (7), admin_mfa_recovery_codes (7), admin_mfa_enrollments (13), admin_sessions.reauthenticated_at (1), FK y restricciones diccionario12. PK, timestamps y comentarios SQL obligatorios, orden por dependencias, no semillas con secretos; activación principal CLI. 212 tablas y 2177 columnas. No SQL ejecutable ni migración aplicada.
+
+## Precisión T11.9 (v0.33.0)
+
+Incluir `event_resolution_runs.rng_seed CHAR(64) NULL` y comentario del diccionario 12 en futuro DDL. Recuentos vigentes 212/2178. No migraciones ejecutadas; migración y restauración deben preservar semillas, no inicializar por fallback ni distribuir claves reales en seeds/fixtures. Copias de DB y secretos coherentes, invalidación de credenciales restauradas T14. [Criptografía](security/09-cryptography-secrets.md).
+

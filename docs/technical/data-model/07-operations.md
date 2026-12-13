@@ -466,3 +466,8 @@ Reintento administrativo solo requires_review, un intento explícito con reclama
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.6](../action-engine/06-reservations.md): reservas no caducan por lease/revisión; terminal sin compromisos activos propios. [T06.7B](../action-engine/07b-combat-turns.md): calendario inmutable, fecha efectiva del siguiente paso=min(turno, huidas, límite), next_run_at técnico, agrupar mismo instante. [T06.7C](../action-engine/07c-combat-outcomes.md): resultado terminal y rescate atómicos, ciclos Nul sin operaciones ficticias, excepción presencia antes de contratación; rescate ordinario pendiente.
+
+## Precisión T11.7–9 (v0.33.0)
+
+Idempotencia bajo autorización actual, recuperar únicamente proyección permitida sin repetir efectos; no volver a exigir condiciones de negocio previas al efecto ya confirmado. `operations.rng_seed` inmutable, privada; no cambia en rotación de raíz. Eventos independientes usan columna nueva en diccionario 12, no nueva tabla. [T11.7](../security/07-authorization.md) · [T11.9](../security/09-cryptography-secrets.md).
+

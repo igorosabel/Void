@@ -17,7 +17,7 @@
 | POST | `/admin/rules/drafts/:draftId/discard` | DiscardRuleDraftComponent | AWRITE |
 | POST | `/admin/rules/drafts/:draftId/validate` | ValidateRuleDraftComponent | ADMIN |
 | POST | `/admin/rules/drafts/:draftId/simulate` | SimulateRuleDraftComponent | ADMIN |
-| POST | `/admin/rules/drafts/:draftId/publish` | PublishRuleDraftComponent | AWRITE |
+| POST | `/admin/rules/drafts/:draftId/publish` | PublishRuleDraftComponent | AWRITE + reauth reciente |
 | POST | `/admin/rules/drafts/:draftId/rebase` | RebaseRuleDraftComponent | AWRITE |
 | GET | `/admin/rules/versions` | GetRuleVersionsComponent | ADMIN |
 | GET | `/admin/rules/versions/:versionId` | GetRuleVersionComponent | ADMIN |
@@ -73,3 +73,8 @@ Errores candidatos: CATALOG_NOT_FOUND/CATALOG_ENTRY_NOT_FOUND/RULE_DRAFT_NOT_FOU
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.9](../action-engine/09-maintenance-recovery.md): políticas temporales por parámetro, cambios históricos inmutables, restauración como nueva versión, escudo por tramos, preservar compromisos y excedentes, bloquear reducción de casco/depósito insegura y cambio de hora de ciclo hasta transición probada. No retroactividad contractual.
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

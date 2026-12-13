@@ -79,3 +79,8 @@ Autocarga/DI subdirectorios, nombre plural en todos métodos ORM, ORM+SQL rollba
 ## T11.4–6 — Responsabilidades de seguridad
 
 Candidatos Security/SessionCredentialService, SessionCookieService, SessionPolicyService, AccountSessionService, AdminSessionService, TotpService, AdminMfaService, AdminRecoveryCodeService, AdminReauthenticationService, WebsocketTicketService, ConnectionProofService; Realtime/WebsocketAuthenticationService, PresenceService, ChannelAuthorizationService, EventAudienceService, RealtimeDeliveryService. Reutilizar servicios ya diseñados, nombres no definitivos, OConfig y DI, no duplicar lógica, no mezclar ámbitos. Tareas initializeAdministrator y recoverAdministrator CLI. [T11](security.md). Locks T06, autorización T11.7, claves T11.9; no implementación.
+
+## Precisiones T11.7–9 (v0.33.0)
+
+Candidatos Security/AccessPolicyService, EntityOwnershipService, AccountScopePolicy, AdminAccessPolicy, SecureRandomService, SecretEncodingService, CryptographicKeyService, AuthenticatedEncryptionService; reutilizar servicios de dominio, no duplicar motores. Middleware AdminRecentAuthenticationMiddleware (15 candidatos totales). Contexto interno explícito para worker/CLI/WS, sin cuenta humana ficticia. `SortDirection` PHP8.6; listas cerradas de campos de SQL. Validación original antes de coerción y autorización transaccional. UniverseRng y GameRng contratos T05/T06; no RNG determinista inyectable en generación de credenciales de producción. [Seguridad](security.md).
+

@@ -127,3 +127,8 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de accio
 | T05.8E | [Criterios y cierre](universe-generation/08-validation.md) |
 
 [Validación conjunta](universe-generation/validation/README.md). Las precisiones de A/B sustituyen las lagunas recuperadas de geometría/contrato binario; no afirmar recuperadas todas las decisiones originales. Pendientes trasladados: catálogo final, serialización canónica y ámbitos RNG restantes, búsqueda topológica opcional de producción, orden causal/locks/fencing/reset, cuantificación de recuperación y equipamiento, validación de equilibrio, PHP objetivo y MariaDB, visual T09, seguridad y pruebas. Bloque16 funcional parcial conservado. No implementación hasta T15.
+
+## Precisión de seguridad T11.9 (v0.33.0)
+
+Semilla maestra privada permanente 32 bytes, respaldada fuera del repo; T05.8B preservado byte a byte. No rotación rutinaria ni regeneración de sistemas materializados; compromiso/pérdida exige transición excepcional explícita. `generation_seed` privada 16 bytes hex, nunca API. Para objetos nuevos, `visual_seed` independiente de 16 bytes CSPRNG persistida al materializar, conservar semillas fijas de objetos manuales; no derivar directamente de generación privada. Apariencia reproducible desde datos visuales persistidos, no exigir reconstruir esa semilla aleatoria a partir de la maestra procedural. Topología y ámbitos pendientes sin cambios. [T11.9](security/09-cryptography-secrets.md).
+

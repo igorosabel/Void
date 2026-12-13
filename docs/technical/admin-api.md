@@ -29,3 +29,8 @@ Checkpoint v0.11.0: 207 tablas/2114 columnas, 119 reglas, 14 sugerencias OFW ind
 ## Ampliación T11.5 — v0.32.0
 
 168 admin (6.1:27) +209 juego =377 REST. MFA obligatoria antes de sesión, cinco nuevos endpoints y cambios login/activate. [T11.5](security/05-administrative-authentication.md), [T04.6.1 actualizado](admin-api/01-auth-collaborators-dashboard.md). Step-up de 5min en operaciones sensibles; clasificación exhaustiva T11.7. Recuentos anteriores históricos.
+
+## Autorización reforzada T11.7 (v0.33.0)
+
+168 endpoints sin cambios. 28 rutas por método y path requieren autenticación reciente adicional (5min) conservando ADMIN/AWRITE/OWNER y condiciones de dominio. Ver [matriz completa](security/07-authorization.md); las filas afectadas en los catálogos incluyen `reauth reciente`. Los flujos de autenticación directa de T11.5 y las consultas protegidas conservan requisitos específicos; no reauth para consultas ordinarias, edición de borrador, estadísticas ni inspección auditada de correo/inventario. Evidencias privadas: motivo, reauth y auditoría previa. No nuevos permisos dinámicos.
+

@@ -45,3 +45,8 @@ Servicios candidatos Security/WebsocketTicketService, ConnectionProofService; Re
 ## Pruebas y pendientes
 
 WSSEC-01 origen permitido; 02 denegado/admin; 03 firma manipulada; 04 caducidad admisión; 05 doble consumo concurrente; 06 provisional sin privado; 07 confirm ajena; 08 proof; 09 conexión previamente admitida sigue tras30s (no nueva admisión caducada); 10 asociación exacta/generación; 11 duplicados; 12 contrato; 13 correlación; 14 ausencia ID; 15 suscripción indebida; 16 amistad eliminada; 17 ubicación cambiada; 18 contexto/payload; 19 contexto omitido; 20 parcial; 21 revocación selectiva; 22 control perdido; 23 caída BD; 24 no revivir; 25 refresh sin corte WS; 26 secretos ausentes. Plugin2.1.0 publicado, suite322/2015 según evidencia del mantenedor, no pruebas Void. T11.7 autorización, T11.8 navegador, T11.9 formato/clave, T11.10 cuotas, T11.11 retención, T12 carga, T13 integración/outbox/concurrencia, T14 proxy/operación. [Documentación plugin](https://github.com/osumionline/plugin-websocket/tree/v2.1.0/docs). Sin implementación ni DDL.
+
+## Precisión T11.9 (v0.33.0)
+
+Ticket máximo 2048 bytes, payload decodificado máximo1024, keyId ASCII permitido de 1–32, firma32 bytes/43 Base64URL, HMAC-SHA256 sobre segmentos ASCII exactos, hash_equals. Clave de tickets separada, objetivo rotación90d, margen120s desde cese confirmado de emisión antigua sin extender tickets30s; conexiones admitidas se revalidan por hash/estado y no precisan clave antigua. Si compromiso, retirar inmediatamente y evaluar conexiones afectadas. [T11.9](09-cryptography-secrets.md).
+

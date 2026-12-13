@@ -12,14 +12,14 @@ Inspeccionar sin modificar, recuperar efecto legítimo pendiente, compensar efec
 | GET | `/admin/operations/:operationId` | GetAdminOperationComponent | ADMIN |
 | GET | `/admin/operations/:operationId/attempts` | GetOperationAttemptsComponent | ADMIN |
 | GET | `/admin/operations/:operationId/reservations` | GetOperationReservationsComponent | ADMIN |
-| POST | `/admin/operations/:operationId/retry` | RetryOperationComponent | AWRITE I/R |
-| POST | `/admin/operations/:operationId/cancel` | AdminCancelOperationComponent | AWRITE I/R |
+| POST | `/admin/operations/:operationId/retry` | RetryOperationComponent | AWRITE I/R + reauth reciente |
+| POST | `/admin/operations/:operationId/cancel` | AdminCancelOperationComponent | AWRITE I/R + reauth reciente |
 | GET | `/admin/incidents` | GetSystemIncidentsComponent | ADMIN |
 | GET | `/admin/incidents/:incidentId` | GetSystemIncidentComponent | ADMIN |
 | POST | `/admin/incidents` | CreateSystemIncidentComponent | AWRITE I |
 | POST | `/admin/incidents/:incidentId/acknowledge` | AcknowledgeSystemIncidentComponent | AWRITE I/R |
 | POST | `/admin/incidents/:incidentId/resolve` | ResolveSystemIncidentComponent | AWRITE I/R |
-| POST | `/admin/incidents/:incidentId/retry-work` | RetryIncidentWorkComponent | AWRITE I/R |
+| POST | `/admin/incidents/:incidentId/retry-work` | RetryIncidentWorkComponent | AWRITE I/R + reauth reciente |
 | GET | `/admin/economy/movements/:kind` | GetAdminEconomyMovementsComponent | ADMIN |
 | GET | `/admin/economy/movements/:kind/:movementId` | GetAdminEconomyMovementComponent | ADMIN |
 | GET | `/admin/economy/npc-transactions` | GetAdminNpcTransactionsComponent | ADMIN |
@@ -32,7 +32,7 @@ Inspeccionar sin modificar, recuperar efecto legítimo pendiente, compensar efec
 | GET | `/admin/corrections` | GetAdminCorrectionsComponent | ADMIN |
 | GET | `/admin/corrections/:correctionId` | GetAdminCorrectionComponent | ADMIN |
 | POST | `/admin/corrections/preview` | PreviewAdminCorrectionComponent | ADMIN |
-| POST | `/admin/corrections` | ExecuteAdminCorrectionComponent | AWRITE I/R |
+| POST | `/admin/corrections` | ExecuteAdminCorrectionComponent | AWRITE I/R + reauth reciente |
 
 ## Operaciones
 
@@ -91,3 +91,8 @@ Pruebas: observación sin resolución, lease concurrente, preservar sorteo, pér
 ## Precisión T06.9–10 (v0.19.0)
 
 POST /api/v1/admin/incidents/:incidentId/retry-work: recuperación de una ejecución event_resolution_runs asociada, requiere identidad de ejecución, contador esperado, motivo, autorización, revisión aplicable e Idempotency-Key. Sólo revisión recuperable; un intento administrativo, conservar presupuesto, fencing, mismo vencimiento y resolutor; si falla o se aplaza por dependencia retorna requires_review. DTO exacto y status a concretar conforme T04.7; sin ejecución arbitraria. Ficha incidencia muestra trabajo asociado y errores saneados, nunca claim_token o rng_seed. Total parte25. [T06.9–10](../action-engine.md).
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

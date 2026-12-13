@@ -10,14 +10,14 @@ Separar denuncia, decisión disciplinaria, sanción y corrección patrimonial. N
 |---|---|---|---|---|
 | GET | `/admin/reports` | GetAdminReportsComponent | ADMIN | 200 lista |
 | GET | `/admin/reports/:reportId` | GetAdminReportComponent | ADMIN sensible | 200 ficha |
-| POST | `/admin/reports/:reportId/evidence/access` | AccessReportEvidenceComponent | ADMIN protegido | 200 evidencia |
-| POST | `/admin/reports/:reportId/resolve` | ResolvePlayerReportComponent | AWRITE I/R | 200 resolución |
+| POST | `/admin/reports/:reportId/evidence/access` | AccessReportEvidenceComponent | ADMIN protegido + reauth reciente | 200 evidencia |
+| POST | `/admin/reports/:reportId/resolve` | ResolvePlayerReportComponent | AWRITE I/R + reauth reciente | 200 resolución |
 | GET | `/admin/sanctions` | GetAdminSanctionsComponent | ADMIN sensible | 200 lista |
 | GET | `/admin/sanctions/:sanctionId` | GetAdminSanctionComponent | ADMIN sensible | 200 detalle |
 | GET | `/admin/players/:playerId/sanctions` | GetAdminPlayerSanctionsComponent | ADMIN sensible | 200 historial |
-| POST | `/admin/players/:playerId/sanctions` | IssuePlayerSanctionComponent | AWRITE I/R | 201 medida |
-| POST | `/admin/sanctions/:sanctionId/lift` | LiftPlayerSanctionComponent | AWRITE I/R | 200 retirada |
-| POST | `/admin/accounts/:accountId/revoke-sessions` | RevokePlayerAccountSessionsComponent | AWRITE I | 200 resultado |
+| POST | `/admin/players/:playerId/sanctions` | IssuePlayerSanctionComponent | AWRITE I/R + reauth reciente | 201 medida |
+| POST | `/admin/sanctions/:sanctionId/lift` | LiftPlayerSanctionComponent | AWRITE I/R + reauth reciente | 200 retirada |
+| POST | `/admin/accounts/:accountId/revoke-sessions` | RevokePlayerAccountSessionsComponent | AWRITE I + reauth reciente | 200 resultado |
 
 ## Denuncias y evidencia
 
@@ -56,3 +56,8 @@ Routes AdminModeration, AdminPlayerAccounts, Auth; ReportService, AdminReportQue
 Errores candidatos: ADMIN_REPORT_NOT_FOUND, REPORT_EVIDENCE_NOT_AVAILABLE, ADMIN_SANCTION_NOT_FOUND 404; REPORT_ALREADY_RESOLVED, SANCTION_CONDITIONS_CHANGED, SANCTION_NOT_LIFTABLE 409; REPORT_RESOLUTION_INVALID, SANCTION_DURATION_INVALID, SANCTION_TYPE_INVALID, SANCTION_REPORT_MISMATCH, SANCTION_REASON_REQUIRED 422; PLAYER_SUSPENDED, PLAYER_RENAME_REQUIRED, SOCIAL_RESTRICTION_ACTIVE, SESSION_SCOPE_INSUFFICIENT 403; ADMIN_PROTECTED_ACCESS_FAILED 503; REVISION_CONFLICT común.
 
 Pruebas: no sanción automática, listado sin evidencia, acceso auditado/rollback, evidencia tras depuración, doble resolución y replay, sanción directa/referencia ajena, restricciones exactas y expiración sin cron, suspensión todas sesiones/operaciones/trade/combate/bazar, acceso limitado y no elevación, corrección nombre distinto válida/atómica, medidas combinadas, retirada warning, ranking exclusión y reentrada, revocar sin sanción, propio historial sin datos ajenos, concurrencia real con contratación y WS. No ejecutadas. Pendientes retención, revisión externa, T06/T07/T11. +2 columnas, sin tablas ni fórmulas nuevas.
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

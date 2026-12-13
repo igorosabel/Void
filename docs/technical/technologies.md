@@ -177,3 +177,8 @@ VoidAdmin usa únicamente tema oscuro, sin selector ni adaptación al sistema; V
 ## Actualización v0.31.0
 
 [Plugin 2.1.0](websocket-v2.1.0.md) sustituye 2.0.0 como versión inicial; requisitos Composer sin cambios, 322 tests/2015 aserciones según publicación, OFW10-dev experimental. [T11.2](security/02-identity-passwords.md): Argon2id, intl, mbstring y pcre requeridos; prueba PHP CLI 8.6.0 del usuario OK con ICU 76.1. FPM y carga concurrente pendientes. No otras versiones redefinidas.
+
+## Requisitos explícitos T11.8–9 (v0.33.0)
+
+PHP 8.6.0 mínimo obligatorio para ApiVoid (rama 8.6.x inicialmente en CLI/FPM/dev), Composer `php: ^8.6` y `ext-sodium`, arquitectura PHP 64 bits, Argon2id y extensiones intl/mbstring/pcre ya previstas. `SortDirection` nativo para ordenaciones internas, sin enum equivalente ni polyfill; casos Ascending/Descending y adaptación explícita a SQL; columnas de lista cerrada, valores parametrizados. [Manual oficial](https://www.php.net/manual/es/enum.sortdirection.php). No elevar requisito del plugin (2.1.0 mantiene PHP>=8.5). [Evidencia CLI](security/validation/php-cli-sodium.md) PHP8.6.0, libsodium1.0.18, XChaCha20-Poly1305 y SortDirection disponibles, 64 bits; no es prueba de cifrado, FPM ni carga. Cuatro familias de claves y OConfig con carga externa privada, sin secretos en repo/public; procedimientos T14. [T11.9](security/09-cryptography-secrets.md).
+

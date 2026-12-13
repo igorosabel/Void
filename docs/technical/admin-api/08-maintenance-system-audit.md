@@ -10,14 +10,14 @@ Prefijo /api/v1; ADMIN consulta/preview, AWRITE mutación auditada I (UUIDv4), R
 |---|---|---|---|
 | GET | `/admin/system/runtime` | GetSystemRuntimeComponent | ADMIN |
 | POST | `/admin/system/mode/preview` | PreviewSystemModeComponent | ADMIN |
-| PUT | `/admin/system/mode` | UpdateSystemModeComponent | AWRITE I/R |
+| PUT | `/admin/system/mode` | UpdateSystemModeComponent | AWRITE I/R + reauth reciente |
 | GET | `/admin/announcements` | GetAdminAnnouncementsComponent | ADMIN |
 | GET | `/admin/announcements/:announcementId` | GetAdminAnnouncementComponent | ADMIN |
-| POST | `/admin/announcements` | CreateAnnouncementComponent | AWRITE I |
-| PUT | `/admin/announcements/:announcementId` | UpdateAnnouncementComponent | AWRITE I/R |
-| POST | `/admin/announcements/:announcementId/withdraw` | WithdrawAnnouncementComponent | AWRITE I/R |
+| POST | `/admin/announcements` | CreateAnnouncementComponent | AWRITE I + reauth reciente |
+| PUT | `/admin/announcements/:announcementId` | UpdateAnnouncementComponent | AWRITE I/R + reauth reciente |
+| POST | `/admin/announcements/:announcementId/withdraw` | WithdrawAnnouncementComponent | AWRITE I/R + reauth reciente |
 | GET | `/admin/players/:playerId/admin-notifications` | GetAdminPlayerNotificationsComponent | ADMIN sensible |
-| POST | `/admin/players/:playerId/admin-notifications` | SendAdminPlayerNotificationComponent | AWRITE I |
+| POST | `/admin/players/:playerId/admin-notifications` | SendAdminPlayerNotificationComponent | AWRITE I + reauth reciente |
 | GET | `/admin/system/health` | GetAdminSystemHealthComponent | ADMIN |
 | GET | `/admin/system/services` | GetServiceInstancesComponent | ADMIN |
 | GET | `/admin/system/services/:instanceId` | GetServiceInstanceComponent | ADMIN |
@@ -25,7 +25,7 @@ Prefijo /api/v1; ADMIN consulta/preview, AWRITE mutación auditada I (UUIDv4), R
 | GET | `/admin/system/tasks` | GetScheduledTasksComponent | ADMIN |
 | GET | `/admin/system/task-runs` | GetScheduledTaskRunsComponent | ADMIN |
 | GET | `/admin/system/task-runs/:runId` | GetScheduledTaskRunComponent | ADMIN |
-| POST | `/admin/system/task-runs/:runId/retry` | RetryScheduledTaskRunComponent | AWRITE I/R |
+| POST | `/admin/system/task-runs/:runId/retry` | RetryScheduledTaskRunComponent | AWRITE I/R + reauth reciente |
 | GET | `/admin/audit/events` | GetAdminAuditEventsComponent | ADMIN |
 | GET | `/admin/audit/events/:eventId` | GetAdminAuditEventComponent | ADMIN |
 | GET | `/admin/audit/correlations/:correlationKey` | GetAdminAuditCorrelationComponent | ADMIN |
@@ -77,3 +77,8 @@ Pruebas: modos y excepciones, REST admin y público durante mantenimiento, conse
 ## Consolidación T07 (v0.21.0)
 
 [Outbox T07.7](../realtime/07-outbox-distribution.md): dispatched conclusión técnica incluso sin destinatario, no recepción; métricas incertidumbre, lag, P95, claims, throughput. Retención técnica7d candidata; no replay arbitrario ni ruta nueva. Recuperación administrativa concreta auditada pendiente T10/T13; no asumir retry-work aplicable a destinos Outbox.
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

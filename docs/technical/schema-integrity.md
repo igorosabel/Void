@@ -158,3 +158,8 @@ account_sessions.scope CHECK normal|sanctions_only, normal inicial; restringida 
 ## Integridad T11.4–6
 
 Sesión deslizante solo si vigente, revocaciones/last_used_at atómicos; MFA un autenticador y un enrollment por cuenta, origen único según propósito, FK y titularidad, revisión, paso TOTP estrictamente creciente y consumo de recovery code bajo locks. Mantener administrador único; cuenta activa requiere MFA confirmada. No revivir credenciales; invalidar antes de cerrar socket. Claves y constraints físicos T11.9/T13; 212 tablas/2177 columnas, sin DDL. [Diccionario 12](data-model/12-administration.md).
+
+## Precisión T11.9 (v0.33.0)
+
+`event_resolution_runs.rng_seed CHAR(64) NULL` hex minúscula de 32 bytes, inmutable después de asignar, presente cuando el evento requiere RNG antes del primer intento; condición según registro de work_type, validación de aplicación y restricciones físicas donde viables. Persistencia bajo identidad lógica única; reintentos conservan, jamás proyectar secreto. 212 tablas/2178 columnas vigentes. [Diccionario 12](data-model/12-administration.md). No DDL ejecutado.
+

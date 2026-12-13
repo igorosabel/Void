@@ -37,3 +37,8 @@ API privada y flujos públicos de seguridad: Origin exacto `https://void.osumi.e
 ## Servicios y validación
 
 Candidatos Security/SessionCredentialService, SessionCookieService, SessionPolicyService, AccountSessionService y AdminSessionService (reutilizar existentes). SES-01 atributos cookie; 02 no secretos JSON/logs; 03 token manipulado; 04 límite absoluto admin/restringida; 05 siete días/inactividad; 06 throttling; 07 no revivir; 08 revocación remota; 09 cookies separadas; 10 origen cruzado; 11 CSRF login; 12 pestañas; 13 dispositivos; 14 revocación concurrente con mutación; 15 password/login concurrente; 16 expiración con WS; 17 recuperación PWA; 18 logout offline; 19 respuestas antiguas; 20 sanctions_only sin elevación; añadir casos de refresh tras30 días con actividad, refresh no cuenta como actividad, refresh expirado, cookie perdida, refresh/logout concurrentes y ausencia de cortes WS. Safari/iOS, PWA y navegadores reales T13, SQL/carga T12, despliegue T14. +1 endpoint juego, sin tablas/columnas nuevas. No implementación ni pruebas ejecutadas.
+
+## Cierre T11.7–8 (v0.33.0)
+
+Sin token CSRF adicional v1: Origin exacto, X-Void-Client, SameSite Strict y tipo de contenido/contrato; preflight600s, autorización real en cada petición. Scope sanctions_only conserva solo tres endpoints autenticados; refresh ordinario no amplía last_used_at. X-Void-Client-Build para compatibilidad, no autenticación. No se altera sesión deslizante ni duración admin/restringida. [T11.8](08-http-browser-security.md).
+

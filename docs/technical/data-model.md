@@ -229,3 +229,8 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 ## Ampliación T11.4–6 — v0.32.0
 
 212 tablas y 2177 columnas vigentes. +3 tablas MFA admin (7+7+13 columnas) y reauthenticated_at (1) en admin_sessions. [Diccionario 12](data-model/12-administration.md). account_sessions existente: expires_at deslizante7d para normal, absoluto para sanctions_only; admin absoluto. Sin nueva tabla sesión/refresh/WS. Recuentos anteriores históricos. No DDL. PK, timestamps y comentarios obligatorios.
+
+## Ampliación T11.9 — v0.33.0
+
+212 tablas y 2178 columnas vigentes. +1 columna nullable `event_resolution_runs.rng_seed CHAR(64)`; diccionario 12. Sin cambios en las 377 rutas REST, 119 cálculos o acciones WS. Recuentos anteriores son históricos. Ver [T11.9](security/09-cryptography-secrets.md).
+

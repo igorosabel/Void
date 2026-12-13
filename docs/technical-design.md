@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.32.0 · 13 de diciembre de 2026  
-**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–6 aprobados (6/12); siguiente T11.7 — Autorización y control de acceso. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.33.0 · 13 de diciembre de 2026  
+**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–9 aprobados (9/12); siguiente T11.10 — Protección contra abusos y trampas. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -138,7 +138,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
-| T11 | [Autenticación y seguridad](technical/security.md) | En curso (6/12); siguiente T11.7 |
+| T11 | [Autenticación y seguridad](technical/security.md) | En curso (9/12); siguiente T11.10 |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
@@ -222,3 +222,10 @@ T11.1–3 aprobados (3/12), T01–T10 cerrados como diseño (10/15, 66,7 %); sig
 T11.1–6 aprobados (6/12, 50 %); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11.7 — Autorización y control de acceso. 212 tablas, 2177 columnas, 377 endpoints REST (209 juego, 168 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC. +3 tablas MFA (27 columnas), +1 columna admin_sessions, +1 REST juego, +5 REST admin desde v0.31.0. No DDL, código de producción ni pruebas de integración. Sesiones normales de jugador deslizantes7d, cookie30d renovable transparentemente sin rotación inicial, sin límite absoluto ni avisos; admin8h/30min, TOTP obligatorio y reauth5min. Plugin2.1.0: integración de diseño WS-S01–04, ticket HMAC versionado y proof, no cambio de presencia. Prevalece este checkpoint sobre resúmenes históricos. Mantener todos los pendientes previos: GDD v0.33.0 parcial, recuperación T09.1–5 parcial, T05 topología/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración y Outbox T13, T08 validaciones, fase gráfica C y revisión de 50 vestigios. T11.7–12 autorización, HTTP/navegador, criptografía, abuso, privacidad y cierre; T12 rendimiento, T13 pruebas reales, T14 Plesk/operación/copias/retenciones, T15 planificación de cinco proyectos y landing primer hito. Desarrollo público, juego restringido hasta v1, contratos públicos; no iniciar implementación hasta planificación aprobada.
 
 [Índice T11](technical/security.md).
+
+## Checkpoint técnico v0.33.0 — T11.7–9
+
+T11.1–9 aprobados (9/12, 75 %); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11.10 — Protección contra abusos y trampas. 212 tablas, 2178 columnas, 377 endpoints REST (209 juego, 168 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC y 15 middlewares candidatos de aplicación. +1 columna `event_resolution_runs.rng_seed` respecto a v0.32.0; ningún nuevo endpoint ni tabla. PHP 8.6 mínimo, `SortDirection` nativo, Sodium y arquitectura 64 bits comprobados en CLI del usuario; FPM e integración pendientes. T11.7: 28 rutas administrativas con autenticación reciente y política explícita por ruta; T11.8: CSP, CORS/CSRF, JSON estricto, caches y build mínimo; T11.9: cuatro familias independientes, cifrado MFA, rotación y RNG persistente. Sesión ordinaria jugador deslizante7d, cookie30d renovable sin caducidad absoluta ni avisos; admin8h/30min MFA obligatorio, reauth5min. Plugin 2.1.0, WS-S01–04 integradas en diseño. Cinco proyectos principales, desarrollo público y juego restringido hasta v1, landing primer hito. No DDL, código de producción ni pruebas de integración. Prevalece este checkpoint sobre resúmenes históricos, sin alterar sus referencias de validación.
+
+Conservar pendientes: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C arte equipo no combate y revisión editorial de vestigios. T11.10 cuotas y abuso; T11.11 privacidad/retención; T11.12 cierre; T12 rendimiento/índices/capacidad; T13 pruebas reales, recuperación, cobertura de rutas y vectores; T14 despliegue, Plesk, HTTPS, CSP, configuración privada, backups y rotación/recuperación; T15 plan incremental. No reemplazar contratos RNG ni resolver por inferencia los pendientes. Próxima pausa tras T11.12, TDD v0.34.0.
+

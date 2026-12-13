@@ -36,3 +36,8 @@ T08 permanece cerrado. [T09.9](interface/09-motion-feedback.md): feedback sólo 
 ## T11.4–6 — Credenciales frontend (v0.32.0)
 
 [Sesiones](security/04-http-sessions.md) cookie HttpOnly gestionada navegador, interceptor withCredentials + X-Void-Client únicamente ApiVoid/ámbito. GET session bootstrap, refresh cookie transparente al abrir, cada24h activo y reanudación si procede; no almacenar secretos, no aviso ni límite absoluto jugador. BroadcastChannel señales sin credenciales, generación protege respuestas antiguas, no auto replay mutaciones. WS proof/ticket solo memoria, nueva prepare cada reconexión. [MFA admin](security/05-administrative-authentication.md), no PWA admin. Mantener política T08 no privado offline, showLog saneado. T13 pruebas reales y T14 orígenes dev.
+
+## Precisión T11.7–9 (v0.33.0)
+
+Guards y canExecute son UX, nunca autoridad; DTOs específicos por relación/conocimiento. Texto plano, CSP, no unsafe-eval/script inline, Trusted Types cuando compatible; no datos privados persistidos. Interceptor destino/ámbito exactos, X-Void-Client-Build, cookies gestionadas navegador, no replay. SW estáticos únicamente; actualización incompatible mediante build mínimo, sin confianza de seguridad en cabecera. [T11.7](security/07-authorization.md) · [T11.8](security/08-http-browser-security.md) · [T11.9](security/09-cryptography-secrets.md).
+

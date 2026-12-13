@@ -24,8 +24,8 @@
 | GET | `/admin/universe/installations/:installationId` | GetAdminPublicInstallationComponent | ADMIN |
 | GET | `/admin/universe/npcs` | GetAdminNpcsComponent | ADMIN |
 | GET | `/admin/universe/npcs/:npcId` | GetAdminNpcComponent | ADMIN |
-| PUT | `/admin/universe/systems/:systemId/name` | AdminRenameSystemComponent | AWRITE |
-| PUT | `/admin/universe/bodies/:bodyId/name` | AdminRenameCelestialBodyComponent | AWRITE |
+| PUT | `/admin/universe/systems/:systemId/name` | AdminRenameSystemComponent | AWRITE + reauth reciente |
+| PUT | `/admin/universe/bodies/:bodyId/name` | AdminRenameCelestialBodyComponent | AWRITE + reauth reciente |
 | GET | `/admin/universe/generation-versions` | GetGenerationVersionsComponent | ADMIN |
 | GET | `/admin/universe/generation-versions/:versionId` | GetGenerationVersionComponent | ADMIN |
 | GET | `/admin/universe/generation-status` | GetGenerationStatusComponent | ADMIN |
@@ -72,3 +72,8 @@ Routes AdminUniverse/AdminGeneration; AdminUniverseQueryService y AdminInstallat
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05](../universe-generation.md) concreta configuración de perfiles, matrices, catálogos y restricciones; editar borrador y publicar versión, no mutar sistemas/reservas previas. Protección natal no configurable. Laboratorio aislado; comprobaciones combinatorias no sustituyen simulaciones T05.8. No nuevos endpoints.
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

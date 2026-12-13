@@ -23,6 +23,7 @@ Void/VoidAdmin → HTTPS Nginx/PHP-FPM → router OFW → middleware generales/e
 | Game | GameMutationMiddleware | Nuevas modificaciones de juego permitidas |
 | Game | GameConnectionMiddleware | Conectividad REST+WS de la instancia solicitante |
 | Admin | AdminOwnerMiddleware | Solo Administrador para gestión colaboradores |
+| Admin | AdminRecentAuthenticationMiddleware | Autenticación administrativa reciente de cinco minutos en rutas explícitas |
 | Admin | AdminMutationMiddleware | Requisitos generales de modificación administrativa y auditoría |
 
 Nombres/orden exacto en código a verificar. Prueba automática del registro de rutas para impedir rutas privadas sin controles. CORS/preflight y errores antes de router necesitan tratamiento específico, no confiar únicamente en middleware ordinarios.
@@ -112,3 +113,8 @@ AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET
 ## T11.4–6 — Autenticación HTTP (v0.32.0)
 
 [Sesiones](security/04-http-sessions.md): cookies opacas __Host-void-session y __Host-void-admin-session, HttpOnly Secure Strict host-only; verificar ámbito de ruta, Origin exacto y X-Void-Client game/admin incluso login y seguridad pública, preflight y JSON; no confundir CORS con auth. Normal deslizante7d, refresh cookie30d sin actividad, admin absoluto8h/30min; sanctions_only1h/15min. [MFA](security/05-administrative-authentication.md): login admin ambos factores, reauth reciente5min según acción, no sesión parcial; clasificación/middleware definitivo T11.7. Contextos existentes, locks y proyecciones conservados. T11.8 cierre CSRF/CSP; no código.
+
+## Precisión T11.7–9 (v0.33.0)
+
+15 middlewares candidatos de aplicación (no sugerencias OFW). Añadir `AdminRecentAuthenticationMiddleware` tras autenticación administrativa y antes del componente sensible; revalidar la ventana bajo locks. Registro cerrado por método/ruta; denegación por defecto, no tabla de permisos. [Matriz 28 rutas](security/07-authorization.md). CORS por origen exacto/ámbito, X-Void-Client, preflight 600s, credenciales solo privadas, no token CSRF adicional; rechazar origen ausente/null y cabeceras ambiguas. X-Void-Client-Build candidato aprobado para compatibilidad (no prueba del cliente oficial). Límites iniciales 8KiB seguridad, 64KiB comandos, 1MiB borradores, profundidad32; máximo real de entrada, límites de contrato, 400/413/415/422/429. Validación antes de coerción OFW; S10–13 siguen pendientes de integración, no parchear vendor. No-store privado, políticas de CSP y headers por perímetro. [T11.8](security/08-http-browser-security.md).
+

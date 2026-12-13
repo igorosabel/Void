@@ -457,6 +457,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 |---|---|---|---|
 | `id` | BIGINT, NOT NULL | PK | Identificador permanente del registro |
 | `event_key` | VARCHAR(128), NOT NULL | UNIQUE | Identidad lógica única del acontecimiento |
+| `rng_seed` | CHAR(64), NULL | — | Semilla privada inmutable para la resolución aleatoria del acontecimiento, cuando proceda |
 | `work_type` | VARCHAR(40), NOT NULL | — | Código cerrado del tipo de trabajo |
 | `entity_reference` | VARCHAR(128), NOT NULL | — | Referencia lógica tipada de la entidad origen |
 | `effective_at` | DATETIME(3), NOT NULL | — | Fecha UTC efectiva del acontecimiento |
@@ -616,3 +617,8 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación |
 
 13 columnas. FK admin_accounts/admin_tokens/admin_sessions/admin_mfa_recovery_codes. Solo una referencia de origen no nula según purpose cerrado activation/replacement/recovery, titularidad misma cuenta, revisión y origen vigentes al completar. Índice expires_at; máximo uno por cuenta. 10min, nuevo proceso autorizado invalida anterior, eliminar tras completar/cancelar/caducar. Nunca autenticar ruta ordinaria con token provisional. Limpiar configuraciones dependientes antes de purgar registros referenciados; políticas FK y retención definitivas T11.11/T13. No invalidar factor anterior hasta confirmar reemplazo. No original token/secret sin cifrar. Sin migraciones.
+
+## Ampliación T11.9 — RNG de acontecimientos (v0.33.0)
+
+`event_resolution_runs` pasa de 17 a 18 columnas; `rng_seed` NULL exclusivamente si no requiere RNG, 32 bytes en hex minúscula si lo requiere, asignado bajo identidad lógica y persistido antes del primer intento. No rotar ni reescribir en reintentos, ni proyectar a API, WS, logs o auditoría. Identidades canónicas por tipo de evento y condiciones de asignación pendientes del registro T06/T13. La columna no cambia el ciclo de estados, lease o fencing. Diccionario 12: 24 tablas, 288 columnas (21/259 históricos tras T06, +3/+28 T11.5, +1 T11.9). [Criptografía](../security/09-cryptography-secrets.md).
+

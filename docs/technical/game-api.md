@@ -64,3 +64,8 @@ Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar a
 ## Ampliación T11.4 — v0.32.0
 
 209 REST juego (5.1:32); 168 admin; total377. Nuevo POST /auth/session/refresh, sin cuerpo, AUTH normal, sin conexión WS, 200 SessionState + Set-Cookie; no actividad por refresh. [Sesiones](security/04-http-sessions.md). Recuentos previos históricos.
+
+## Precisión T11.7–8 (v0.33.0)
+
+209 endpoints sin cambios. Política explícita PUB/AUTH/PLAYER/ACCESS/GAME/WRITE; excepciones de conexión/sanciones cerradas, AUTH normal para refresh. Ownership, conocimiento, proyecciones, filtros y relaciones antes de devolver datos; revalidación de mutaciones bajo locks. No acceso a resultados idempotentes tras pérdida de permisos. Estado público amplía representación con minimumGameClientBuild, recommendedGameClientBuild, minimumAdminClientBuild; build no autentica cliente. [Autorización](security/07-authorization.md) · [HTTP](security/08-http-browser-security.md).
+

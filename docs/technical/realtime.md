@@ -40,3 +40,8 @@ Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 adminis
 ## Seguridad integrada en diseño T11.6 (v0.32.0)
 
 [Documento](security/06-websocket-security.md): plugin ^2.1, WSS y Origin exacto, ticket/proof separados, cookie excluida del proxy WS, modo estricto JSON, correlación, autorización contextual y resultados detallados. WS-S01–04 publicadas, WS-S05 aplazada. T07 cerrado, cifras antiguas históricas; integración real pendiente T13 y capacidad T12. No cambio de 5 acciones/58 acontecimientos/3 controles. No implementación.
+
+## Precisión T11.7–9 (v0.33.0)
+
+Audiencia contextual actual, fallo cerrado, relación/propiedad/proyección coherentes; no ampliar canales/acciones. Ticket HMAC versionado, máximo2048/1024, clave específica, rotación90d objetivo y margen120s tras cese confirmado de emisiones antiguas, revocación inmediata ante compromiso; sesión deslizante sin corte WS. [Autorización](security/07-authorization.md) · [Criptografía](security/09-cryptography-secrets.md).
+

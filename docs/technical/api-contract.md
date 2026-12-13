@@ -182,3 +182,8 @@ Nombre de personaje mínimo 6 caracteres después de trim exterior; espacios int
 ## Precisión T08.6–10 (v0.23.0)
 
 [T08.6–7](frontend.md): meta.serverTime al preparar respuesta, estimación cliente no autoridad; Accept-Language para consultas localizadas, es fallback, Vary: Accept-Language en públicas cacheables, privadas no-store; Content-Language según contenido real, detallar fallback parcial. IDs/códigos/cantidades invariantes, proyecciones localizadas no equivalentes por mera igualdad de revisión. No campos físicos ni endpoints nuevos.
+
+## Precisiones T11.7–9 (v0.33.0)
+
+Denegación por defecto por método/ruta y autorización de campos; recuperar idempotencia solo bajo autorización actual, sin reejecutar efectos ni devolver proyecciones ya no visibles. No exigir saldo previo para recuperar una compra confirmada. 401/403/404/409/422/503 según catálogo, no revelar recurso ajeno. `SortDirection::Ascending` y `SortDirection::Descending` nativos PHP8.6 en backend; mapear entrada contractual a enum y luego `ASC`/`DESC` mediante match; columna/operador desde registro cerrado, valores parametrizados, sin cambiar JSON/TS ni introducir polyfill. [Manual PHP](https://www.php.net/manual/es/enum.sortdirection.php). JSON original estricto, tipos/duplicados/origen antes de ODTO, sin regex para duplicados; limits T11.8. Añadir a estado público campos candidatos aprobados minimumGameClientBuild, recommendedGameClientBuild, minimumAdminClientBuild, enteros crecientes independientes de TDD; X-Void-Client-Build en peticiones privadas según ámbito y CORS. No autenticación por build; política de transición T14. Sin nuevos endpoints. [T11.7](security/07-authorization.md) · [T11.8](security/08-http-browser-security.md).
+

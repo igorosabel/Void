@@ -39,3 +39,8 @@ Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas
 ## Precisión T11.1–3
 
 [Modelo de amenazas](security/01-architecture-threat-model.md) confirma contratos públicos juego/admin/AsyncAPI, no reabrir decisión de exposición admin pese a pendiente histórico T10. T11.8 concretará controles, T14 despliegue. [Plugin 2.1.0](websocket-v2.1.0.md) publicado; las dos librerías cliente siguen plan separado. Mantener repos públicos y juego restringido, cinco proyectos principales, no secretos ni fixtures reales.
+
+## Precisión T11.8–9 (v0.33.0)
+
+Contratos JSON públicos sin credenciales, CORS * únicamente para recursos verdaderamente públicos, no-cache/revalidación; no consola administrativa pública conectada a operaciones reales inicialmente. Código y fórmulas públicos; secretos/semillas reales/configuración/estado privado excluidos. Entornos separados: candidatos void-dev.osumi.es, voidadmin-dev.osumi.es, apivoid-dev.osumi.es; sin afirmar DNS ni despliegue; gating infraestructura VPN/red privada/lista de acceso a concretar T14 y registro deshabilitado. Landing independiente pública. Secret scanning, auditorías dependencias, fixtures sintéticos y lockfiles; ante filtración revocar/rotar, no solo borrar commit. [HTTP](security/08-http-browser-security.md) · [Criptografía](security/09-cryptography-secrets.md).
+

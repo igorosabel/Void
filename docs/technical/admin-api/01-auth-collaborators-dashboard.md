@@ -22,19 +22,19 @@ Prefijo común `/api/v1`. Nombres de componentes y servicios candidatos; DTO de 
 | POST | `/admin/auth/reauthenticate` | ReauthenticateAdminComponent | ADMIN + ambos factores | 200 ventana de autenticación reciente |
 | POST | `/admin/auth/password/reset-request` | RequestAdminPasswordResetComponent | APUB | 202 genérico |
 | POST | `/admin/auth/password/reset` | ResetAdminPasswordComponent | APUB | Cambio con token |
-| POST | `/admin/auth/password/change` | ChangeAdminPasswordComponent | ADMIN | Cambio propio |
-| POST | `/admin/auth/email/change-request` | RequestAdminEmailChangeComponent | ADMIN | Solicitud de cambio |
-| POST | `/admin/auth/email/change` | ChangeAdminEmailComponent | ADMIN | Confirmar cambio |
+| POST | `/admin/auth/password/change` | ChangeAdminPasswordComponent | ADMIN + reauth reciente | Cambio propio |
+| POST | `/admin/auth/email/change-request` | RequestAdminEmailChangeComponent | ADMIN + reauth reciente | Solicitud de cambio |
+| POST | `/admin/auth/email/change` | ChangeAdminEmailComponent | ADMIN + reauth reciente | Confirmar cambio |
 | GET | `/admin/auth/sessions` | GetAdminSessionsComponent | ADMIN | 200 lista propia |
 | DELETE | `/admin/auth/sessions/:sessionId` | RevokeAdminSessionComponent | ADMIN | Revocar propia |
 | GET | `/admin/collaborators` | GetCollaboratorsComponent | OWNER | 200 lista |
 | GET | `/admin/collaborators/:adminId` | GetCollaboratorComponent | OWNER | 200 ficha |
-| POST | `/admin/collaborators` | CreateCollaboratorComponent | OWNER | 201 creación |
-| PUT | `/admin/collaborators/:adminId` | UpdateCollaboratorComponent | OWNER | 200 modificación |
-| POST | `/admin/collaborators/:adminId/disable` | DisableCollaboratorComponent | OWNER | Deshabilitación |
-| POST | `/admin/collaborators/:adminId/enable` | EnableCollaboratorComponent | OWNER | Reactivación |
-| POST | `/admin/collaborators/:adminId/resend-invitation` | ResendCollaboratorInvitationComponent | OWNER | Nueva invitación |
-| POST | `/admin/collaborators/:adminId/revoke-sessions` | RevokeCollaboratorSessionsComponent | OWNER | Revocación |
+| POST | `/admin/collaborators` | CreateCollaboratorComponent | OWNER + reauth reciente | 201 creación |
+| PUT | `/admin/collaborators/:adminId` | UpdateCollaboratorComponent | OWNER + reauth reciente | 200 modificación |
+| POST | `/admin/collaborators/:adminId/disable` | DisableCollaboratorComponent | OWNER + reauth reciente | Deshabilitación |
+| POST | `/admin/collaborators/:adminId/enable` | EnableCollaboratorComponent | OWNER + reauth reciente | Reactivación |
+| POST | `/admin/collaborators/:adminId/resend-invitation` | ResendCollaboratorInvitationComponent | OWNER + reauth reciente | Nueva invitación |
+| POST | `/admin/collaborators/:adminId/revoke-sessions` | RevokeCollaboratorSessionsComponent | OWNER + reauth reciente | Revocación |
 | POST | `/admin/collaborators/:adminId/reset-authentication` | ResetCollaboratorAuthenticationComponent | OWNER + reauth reciente | Recuperación excepcional |
 | PUT | `/admin/profile` | UpdateAdminProfileComponent | AWRITE | 200 perfil propio |
 | GET | `/admin/bootstrap` | GetAdminBootstrapComponent | ADMIN | 200 inicio |
@@ -77,3 +77,8 @@ Errores candidatos: INVALID_CREDENTIALS/ADMIN_SESSION_EXPIRED 401; ADMIN_ACCOUNT
 - Reset authentication colaborador POST: OWNER + reauth reciente, {reason,expectedRevision}, confirmación e idempotencia de negocio; revoca credenciales, cambia a pendiente y emite invitación al correo verificado, auditoría junto a commit, correo después, no afectar ID/autoría, no principal ni deshabilitado. Sin originales en respuesta.
 
 Reset password por correo mantiene TOTP; cambios password/email sensibles según T11.5; reauth no sustituye currentPassword donde ya requerido. Revocaciones de T11.3 y T11.5 prevalecen. Reautenticar no repite automáticamente mutación. Origen estricto admin y X-Void-Client: admin, sesión8h/30min, no refresh. T11.7 clasificación exhaustiva. Recuperación del principal solo CLI, no ruta. Sin código ni tests.
+
+## Precisión T11.7 (v0.33.0)
+
+Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
+

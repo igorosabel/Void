@@ -333,3 +333,8 @@ El usuario aprueba [Void Utils](void-utils.md): quinto proyecto principal, libre
 ## Actualización v0.31.0
 
 [Plugin 2.1.0](websocket-v2.1.0.md) es la referencia vigente (`^2.1` prevista), sustituye la inicial 2.0.0 sin cambiar arquitectura monolítica, procesos, seguridad de conexión ni responsabilidades. [T11.1](security/01-architecture-threat-model.md) define límites de confianza y defensa en profundidad. Cinco proyectos principales según T10, no incorporar reglas de negocio al plugin.
+
+## Precisión T11.7–9 (v0.33.0)
+
+Mismos cinco proyectos y monolito modular. Perímetros navegador/proxy/API, registro cerrado de autorización y 15 middlewares candidatos, PHP8.6/64bits obligatorio, Sodium, SortDirection nativo; OConfig con secretos fuera del repo/public. Cuatro familias separadas, RNG privado servidor, visual independiente Void Utils. Entornos y backups T14, no infraestructura adicional decidida. [Seguridad](security.md).
+

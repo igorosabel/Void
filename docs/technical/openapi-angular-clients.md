@@ -144,3 +144,8 @@ T07 aprueba AsyncAPI 3.1.0 JSON independiente en ApiVoid/public/websocket/asynca
 ## T11.4–6 — Ampliación de contratos (v0.32.0)
 
 377 REST, 209 juego/168 admin. Nuevas rutas refresh juego y cinco MFA/reauth/reset colaborador, entradas login y activate admin ampliadas, perfil MFA, detalles en catálogos T04.5.1/T04.6.1. OpenAPI apiKey in cookie separado por ámbito, no secretos; interceptores Angular gestionan withCredentials/cabecera exacta, no requiere cambio swagger-to-angular1.4.0 inicialmente. Contratos publicados siguen públicos, ninguna credencial en ejemplos reales. No generación ni tests ejecutados.
+
+## Precisión T11.7–8 (v0.33.0)
+
+Contratos públicos sin credenciales, CORS * solo estáticos, no-cache, ejemplos sintéticos. Cookie auth por ámbito y headers X-Void-Client/X-Void-Client-Build/Idempotency-Key/proof según política; campos de estado mínimo/recomendado build. Documentar 28 rutas admin con reauth reciente sin sustituir sus políticas previas. DTO de ordenación REST sin cambio; mapear a SortDirection PHP8.6 en servidor. No nueva ruta, no modificar swagger-to-angular por esta precisión. [Seguridad](security.md).
+

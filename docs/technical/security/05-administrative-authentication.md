@@ -44,3 +44,8 @@ Login oscuro con correo/password/código; recuperación enlace separado. Activac
 ## Validación
 
 MFA-01 vectores RFC; 02 ceros; 03 expiración; 04 tolerancia; 05 replay; 06 concurrencia OTP; 07 login sin TOTP; 08 activación incompleta; 09 enrollment vencido; 10 abandono sustitución; 11 recovery válido; 12 código usado; 13 recuperaciones concurrentes; 14 regeneración; 15 reset password conserva MFA; 16 sesiones revocadas al sustituir; 17 step-up vencido; 18 OWNER obligatorio; 19 principal no recuperable REST; 20 unicidad inicialización; 21 CLI; 22 clave ausente/incorrecta; 23 pérdida respuesta códigos; 24 logs sin secretos. T13 pruebas reales, T11.9 cifrado, T11.10 límites, T11.11 retención, T14 operación. No código ni DDL ni pruebas de integración ejecutadas.
+
+## Precisión T11.7–9 (v0.33.0)
+
+[Matriz](07-authorization.md) de 28 rutas con reauth reciente, ventana estricta5min y revalidación definitiva. Cifrado XChaCha20-Poly1305 IETF Sodium, 61 bytes version+nonce+ciphertext/tag, AAD ligado a cuenta/contexto/key_id, recifrar enrollment al confirmar. Rotación ordinaria anual objetivo, clave anterior mientras datos/backups la necesiten; compromiso de clave y ciphertext obliga sustituir autenticadores. [Formato y procedimientos](09-cryptography-secrets.md). CLI confirma disponibilidad Sodium, no pruebas FPM ni integración.
+
