@@ -121,3 +121,10 @@ No asignar sin acuerdo a 10.0, 10.1, 10.2 o 10.3. El roadmap OFW independiente s
 
 17 propuestas acumuladas. S15 alta, especialmente para coherencia ORM/PDO y procesos persistentes de ApiVoid; S16 y S17 media, generalizables. S17 no bloquea Void. Evaluar primero funcionalidades reales de OFW10 y coordinar con S04/S07, no asignar release sin acuerdo. El usuario aprueba incorporar S15/S16 y S17 al backlog independiente; no implementadas ni validadas por este checkpoint.
 
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+## OFW-S18 — Configuración de entorno estricta opcional (media)
+
+Propuesta aceptada por el usuario para backlog independiente, no implementación ni requisito de release. OConfig OFW v9.12.1 carga Config.json y overlay Config_<environment>.json si existe; en su ausencia puede caer a común. Proponer un modo opt-in, p. ej. `require_environment_config: true`, que al especificar perfil no permita inicializar la aplicación si el archivo requerido falta o es inválido. Mantener comportamiento compatible por defecto y errores explícitos sin secretos. Pruebas independientes: perfil presente/válido, ausente, inválido, sin modo estricto; no cambiar config tras iniciar dependencias. Revisar OFW10 actual antes de implementar, no afirmar ausencia de función equivalente. T13.2 ApiVoid debe comprobar su propio perfil, tuple/DB efectiva y permisos incluso con S18. No usar variables de entorno por obligación. Prioridad media, no bloqueante. 18 sugerencias acumuladas; S15–17 permanecen. [T13.2](testing/02-environments-fixtures.md).

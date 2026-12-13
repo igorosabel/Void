@@ -33,3 +33,8 @@ Pruebas pendientes MariaDB: natal, offline, distinta ubicación, interrupción/e
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.4](../realtime/04-presence.md): vigencia por instancia min REST/WS/sesión/servidor, agregado max válido, frontera exclusiva, normal y generación vigente. Ataque revalida autoridad bajo lock jugador; caducidad anterior impide ataque aunque worker atrasado. Cierre de pestaña con otra válida no desconecta. Combate contratado continúa.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md): velocidad de pulso de referencia fija versionada 0,20 UA/s, iniciativa en unidad común y precisión9, empate persistido. Nul relativa preservada. Snapshot de consumo/velocidad y referencia no cambia durante combate.

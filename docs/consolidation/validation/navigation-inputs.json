@@ -1,0 +1,61 @@
+{
+  "source": "docs/technical/universe-generation/validation/balance/balance-results.json",
+  "source_blob": "1f54ff68af714a074ef843b0ad2374b0fec3a562",
+  "assumption": "Conservative distance upper bounds transcribed from published T05.8D; one nanounit margin per leg is a reference hypothesis, not a proven bound of the production trigonometric implementation.",
+  "systems": [
+    {
+      "race": "humans",
+      "system": "Sol",
+      "homeworld": "Tierra",
+      "outer_round_trip_upper_bound_au": "62.118",
+      "entry_distance_max_au": "31.559",
+      "moon": "Luna",
+      "moon_radius_au": ".006"
+    },
+    {
+      "race": "nexari",
+      "system": "Axiom",
+      "homeworld": "Nexum",
+      "outer_round_trip_upper_bound_au": "33.348",
+      "entry_distance_max_au": "17.174",
+      "moon": "Cyron",
+      "moon_radius_au": ".006"
+    },
+    {
+      "race": "varkhan",
+      "system": "Kharos",
+      "homeworld": "Varkara",
+      "outer_round_trip_upper_bound_au": "33.844",
+      "entry_distance_max_au": "17.422",
+      "moon": "Khar",
+      "moon_radius_au": ".006"
+    },
+    {
+      "race": "aqualis",
+      "system": "Thalassa",
+      "homeworld": "Neridia",
+      "outer_round_trip_upper_bound_au": "38.048",
+      "entry_distance_max_au": "19.524",
+      "moon": "Nerea",
+      "moon_radius_au": ".015"
+    },
+    {
+      "race": "elyth",
+      "system": "Aetheris",
+      "homeworld": "Elyria",
+      "outer_round_trip_upper_bound_au": "47.224",
+      "entry_distance_max_au": "24.112",
+      "moon": "Lythe",
+      "moon_radius_au": ".008"
+    },
+    {
+      "race": "kryon",
+      "system": "Litharis",
+      "homeworld": "Krysal",
+      "outer_round_trip_upper_bound_au": "37.124",
+      "entry_distance_max_au": "19.062",
+      "moon": "Quartzis",
+      "moon_radius_au": ".006"
+    }
+  ]
+}

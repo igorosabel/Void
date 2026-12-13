@@ -130,3 +130,8 @@ Historial ordinario de actividad de 90 días, contadores acumulados permanentes 
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta listado agrupado, filtros, selector común de cantidades, carga especial, capacidad y transferencias con dos inventarios sin drag obligatorio. No mostrar cantidades exactas o deducibles de reserva de extracción oculta; no cambiar validaciones, descarte ni recuperación.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[Catálogos aprobados](consolidation/02-components.md) mantienen ocupaciones, 158 unidades un conjunto completo sin instalar, módulos I–V 100/200/350/550/800; capacidad efectiva según [R01.1](consolidation/01-ships-races.md), floor una sola vez. Depósitos no bodega, no afectados por carga/raza. No cambiar orden de recuperación ni reglas de reserva/transferencia.

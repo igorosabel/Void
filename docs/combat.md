@@ -166,3 +166,8 @@ Véase [social.md](social.md). Amistad o bloqueo social no alteran las reglas de
 ## Precisión técnica T06.6–7C (v0.18.0)
 
 [T06.7A](technical/action-engine/07a-combat-start.md), [T06.7B](technical/action-engine/07b-combat-turns.md) y [T06.7C](technical/action-engine/07c-combat-outcomes.md) precisan admisión, snapshots, iniciativa, ventana diplomática de 24h por autorizado, daños a seis decimales, precedencias, huidas, presencia Nul, muestreo uniforme, pérdidas y rescate. Conservan reglas y catálogo funcional. [Referencias matemáticas](technical/action-engine/validation/README.md), no prueba de producción.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Se preservan los 35 componentes y cinco Nul recuperados. [Perfiles jugables/raza](consolidation/01-ships-races.md), [componentes](consolidation/02-components.md). [R01.3](consolidation/03-navigation-recovery.md) fija referencias versionadas velocidad0,20, consumo1,50, depósito120; relativa velocidad/0,20 y huida 6×consumo/1,50 ceil micro. Siete escenarios contra Specter reproducidos ([referencia](consolidation/validation/README.md)), no certificado balance II–V. Rescate ordinario no es derrota, política nueva aprobada en R01.3.

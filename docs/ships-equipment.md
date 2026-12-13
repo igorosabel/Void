@@ -124,3 +124,8 @@ Sin requisitos de nivel/experiencia ni profesión personal; se permite adquirir 
 ## Integración de interfaz (bloque 15)
 
 [Interfaz](interface-ux.md) concreta ficha de nave, diez tarjetas, desglose de prestaciones, comparador y consecuencias de sustitución/compra/venta. Software por civilización del personaje, marcos geométricos por fabricante de activa. [Arte](interface-art.md) deja componentes no bélicos pendientes del catálogo definitivo; no fijar estadísticas por ejemplos.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Prevalecen las tablas aprobadas de [R01.1](consolidation/01-ships-races.md) y [R01.2](consolidation/02-components.md): 36 perfiles, 5 Nul, 93 componentes, precios/ocupaciones/estadísticas/nombres/códigos y 10 I iniciales. Seis multipropósito neutras; treinta con variación de fabricante incluida en el modelo persistido. Relay III–V, 58 no bélicos pendientes de ilustrar. No nuevas mecánicas. [Navegación](consolidation/03-navigation-recovery.md).

@@ -54,3 +54,8 @@ Distribución de variantes de motores por categoría pendiente. Mantener compati
 Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia.
 
 Fases A y B cerradas. Siguiente bloque 16 — Administración y equilibrio. Fase C tras catálogo funcional definitivo. No iniciar código hasta acordar diseño y planificación.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Fase C delimitada y aprobada [R01.2](consolidation/02-components.md): 58 WebP pendientes, doce familias (once ×5 + Relay III–V ×3), tecnología universal, estilo de combate. 330 publicados actuales; 388 proyección, no generado ni subido. Preparar prompts, geometrías, rutas y revisión en R01.8. No alterar arte publicado ni generar variantes por raza.

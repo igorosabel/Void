@@ -230,3 +230,8 @@ Identidad básica de NPC conocido consultable remotamente, saludo/opciones y di�
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [Natales](technical/universe-generation/06e-homeworlds.md): 48 NPC, 36 exclusivos y 12 adicionales manuales con retratos reutilizables; informador comparte centro de misiones. Diálogos y revisión visual de adicionales pendientes. No generar misiones personales con sistema.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](consolidation/03-navigation-recovery.md) conserva MIS-07 saldo total <500, asistencia 500/600s, reconciliación +10/ciclo, sin alterar límites. Rescate ordinario conserva carga especial salvo caducidad/abandono, no completa transporte ni da premios. R01.4 revisa balance y escenarios de recuperación, no declarar liveness garantizada.

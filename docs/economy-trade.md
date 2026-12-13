@@ -196,3 +196,8 @@ Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones ef
 ## Precisión técnica T05.7–8 (v0.16.0)
 
 [T05.7](technical/universe-generation/07-materialization.md): premio global uniforme reproducible, misma transacción de llegada/exploración, correlación única; [T05.8](technical/universe-generation/08-validation.md) conserva coeficientes/recursos natales y analiza rentabilidad, asistencia/reconciliación y suministro emergencia. No garantizar recuperación universal ni cambiar tarifas.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.1](consolidation/01-ships-races.md) conserva precios base por clase y estructura inicial; [R01.2](consolidation/02-components.md) conserva precios por tipo/categoría, equipo I 22.000. [R01.3](consolidation/03-navigation-recovery.md) fija autonomía y política especial ECO-15, no tarifa libre. Cierra condiciones conceptuales de rescate ordinario. La garantía de liveness bajo stock/ingresos/compromisos y prevención de abuso, versionado de estructura, rentabilidad y balance quedan R01.4/6. No alterar márgenes ni reglas de pujas/asistencia. No prueba de economía integrada.

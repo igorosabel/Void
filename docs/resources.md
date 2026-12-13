@@ -213,3 +213,8 @@ Contabilizar cantidades efectivamente obtenidas por extracción propia completad
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [Abundancias y esterilidad](technical/universe-generation/06d-abundance-distribution.md) · [Yacimientos natales](technical/universe-generation/06e-homeworlds.md): 442 yacimientos (270 minerales, 172 gases), capacidad 2627629, 6 estériles, 6 recursos/47500 unidades en cada planeta natal. No cambios de compatibilidad ni dificultad. Bases privadas no permitidas en natales.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.1](consolidation/01-ships-races.md) y [R01.2](consolidation/02-components.md): extractores I–V ×1/1,25/1,50/2/2,50, modelo y raza multiplicativos de cantidad únicamente, no duración. Nexari mineral y Aqualis gas ×1,10. Sorteo exacto, orden, mínimo positivo y redondeo RES-03 pendientes R01.4, no convertir hipótesis de T05.8D en regla. Reservas T06.6 conservadas.

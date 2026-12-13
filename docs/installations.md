@@ -143,3 +143,8 @@ Ampliaciones y base son progresión patrimonial sin XP; no modificar capacidades
 ## Precisión técnica T05.7–8 (v0.16.0)
 
 [T05.8](technical/universe-generation/08-validation.md): 2748 centros de abastecimiento en muestra de 7273 sistemas no Nul; no garantiza ruta real. Déficits mínimos de suministro de emergencia calculados por servidor, no selección libre; T06 precisa elegibilidad, repetibilidad y retorno. No modificar reservas/servicios ni prohibición de bases en natales.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.2](consolidation/02-components.md): taller natal I 18 modelos ×5 = 90 unidades (540 seis talleres); Relay solo III–V, conservar selectores de secundarios, pesos, reset y stock finito. [R01.3](consolidation/03-navigation-recovery.md) precisa suministro de emergencia, rutas y déficit, tarifa min500, sin stock/diplomacia, directamente depósitos, no compra libre. Liveness y revalidación R01.4/6, no prometer recuperación inmediata ante agotamiento.

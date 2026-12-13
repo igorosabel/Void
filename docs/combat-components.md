@@ -36,3 +36,8 @@ Proceso realizado: prompts por familia, generación y aprobación por el usuario
 | shield-reinforced | [01](equipment/combat/shield-reinforced/shield-reinforced-01.webp) | [02](equipment/combat/shield-reinforced/shield-reinforced-02.webp) | [03](equipment/combat/shield-reinforced/shield-reinforced-03.webp) | [04](equipment/combat/shield-reinforced/shield-reinforced-04.webp) | [05](equipment/combat/shield-reinforced/shield-reinforced-05.webp) |
 | shield-rapid | [01](equipment/combat/shield-rapid/shield-rapid-01.webp) | [02](equipment/combat/shield-rapid/shield-rapid-02.webp) | [03](equipment/combat/shield-rapid/shield-rapid-03.webp) | [04](equipment/combat/shield-rapid/shield-rapid-04.webp) | [05](equipment/combat/shield-rapid/shield-rapid-05.webp) |
 | armor | [01](equipment/combat/armor/armor-01.webp) | [02](equipment/combat/armor/armor-02.webp) | [03](equipment/combat/armor/armor-03.webp) | [04](equipment/combat/armor/armor-04.webp) | [05](equipment/combat/armor/armor-05.webp) |
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.2](consolidation/02-components.md) fija nombres comerciales Equinox/Flare/Titan/Aegis/Bulwark/Renew/Carapace I–V con códigos de prefijos gráficos existentes; conserva 35 estadísticas e imágenes. 58 no bélicos fase C separados. [JSON](catalogs/components.json).

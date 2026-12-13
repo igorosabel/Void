@@ -297,3 +297,23 @@ COM-01–06: [T06.7B](action-engine/07b-combat-turns.md) y [T06.7A](action-engin
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.8–10](action-engine.md): ciclo 03 UTC y precedencias, trade expiry, regen escudo por tramos, reintentos y RNG privado v1 con rechazo no sesgado. Sin nuevos identificadores numerados; conservar los 119 anteriores y RNG procedural T05.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Conservar 119 IDs históricos y etiquetas; esta precisión prevalece para los puntos expresamente cerrados. No asignar ID nuevo ni eliminar históricos. Auditoría unificada fila por fila R01.9, no considerar todos los P originales aún pendientes.
+
+| ID | Precisión vigente R01 |
+|---|---|
+| SHIP-01/02 | [Perfiles y modificadores](../consolidation/01-ships-races.md), [catálogo](../consolidation/02-components.md); componente × modelo × raza, no doble clase/fabricante; diez huecos. |
+| INV-07 y capacidad | Módulos 100/200/350/550/800, floor después de modelo y raza; depósitos independientes. |
+| NAV-01/02/03/04 | [R01.3](../consolidation/03-navigation-recovery.md): distancias 9 decimales, conexión mitad arriba, sumar enlaces de una acción, duración ceil ms mín1000, combustible ceil micro mín1. Prestaciones 9 decimales; no redondeo prematuro; trigonometry/tolerancia T13. |
+| NAV-05 | Exploración 100 km/s, clamp 5–180 s, gratis, no modificadores. |
+| NAV-06 | Solar <10 %, 600 s, 10 % capacidad, limitado hueco, 12/20/32/48/70 u. |
+| NAV-07 | Rescate ordinario gratis 3600s, no cancelable, tránsito protegido, conserva bienes sin reparar/repostar, elegibilidad acotada; derrota sin cambios. |
+| COM-01/04 | Referencia velocidad0,20/consumo1,50/depósito120; relativa v/0,20; huida ceil(clamp(20/vrel,10,40)×1000) ms y ceil(6×consumoEfectivo/1,50×1e6) micro. |
+| ECO-09/10 y estructura | Precios equipados y estructura inicial fijados, versionado económico R01.4. |
+| ECO-15 | Déficit mínimo de ruta local/interestelar, precio min500 ceil(5QV+20QA), sin stock/diplomacia, directo depósitos; detalle y riesgos R01.3, R01.4/6. |
+| RES-03 | Multiplicadores de extractor/modelo/raza definidos; sorteo, mínimo y redondeo exactos pendientes R01.4. |
+
+[T13.3 propuesta](testing/03-unit-calculation-tests.md) preserva 16 UNIT candidatos; [validación matemática](../consolidation/validation/README.md) no equivale a prueba del motor.

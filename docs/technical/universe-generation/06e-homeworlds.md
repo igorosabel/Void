@@ -44,3 +44,8 @@ La recuperación mediante extracción en origen puede evitar viajes si hay reser
 ## Límites del checkpoint
 
 No se generan las posiciones reservadas del circuito/corredores ni semilla maestra; quedan lagunas T05.1–3 de v0.13.0. Semillas visuales/versiones/parámetros gráficos T09; diálogos y catálogo de componentes pendientes. No DDL, no registros de MariaDB ni implementación hasta T15. T05.7 siguiente: materialización/persistencia/integración; T05.8 simulaciones y validación. 208 tablas, 2122 columnas, 370 endpoints, 119 IDs de cálculo previos conservados.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[Catálogo R01.2](../../catalogs/components.json) resuelve 18 ofertas I×5 y diez componentes iniciales, depósitos120/80, seis selectores secundarios preservados. No modificar JSON históricos ni IDs físicos; mapeo explícito de selectores y datos a seeds T15. [Autonomía](../../consolidation/03-navigation-recovery.md); liveness y balance R01.4/5/6.

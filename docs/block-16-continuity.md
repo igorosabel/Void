@@ -13,3 +13,8 @@ El usuario ha aprobado la parte 6/6 y el cierre de toda la definición funcional
 ## Próximo paso: diseño técnico
 
 Discutir, sin implementar todavía, arquitectura y separación de aplicaciones, tecnologías y versiones, modelo de datos, API, concurrencia, tiempo persistente, seguridad, pruebas, despliegue y fases de implementación. Repositorios existentes: `igorosabel/Void` y `igorosabel/ApiVoid`. El usuario realiza los commits y publicaciones; el asistente prepara entregables. No se ha modificado GitHub.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+El plan extraordinario [R01](design-consolidation.md) sustituye la expectativa de recuperar literalmente las tablas perdidas cuando no estén accesibles. R01.1–3 aprobados: [naves/raza](consolidation/01-ships-races.md), [componentes](consolidation/02-components.md), [navegación/recuperación](consolidation/03-navigation-recovery.md). Los acuerdos nuevos se identifican como reconstruidos/aprobados, no como originales. GDD 0.33.1 parcial, aún faltan R01.4–9; TDD 0.38.0. No se ha recuperado el texto original íntegro. Próximo R01.4; no iniciar código.

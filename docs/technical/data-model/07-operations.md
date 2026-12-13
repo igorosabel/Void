@@ -471,3 +471,8 @@ Reintento administrativo solo requires_review, un intento explícito con reclama
 
 Idempotencia bajo autorización actual, recuperar únicamente proyección permitida sin repetir efectos; no volver a exigir condiciones de negocio previas al efecto ya confirmado. `operations.rng_seed` inmutable, privada; no cambia en rotación de raíz. Eventos independientes usan columna nueva en diccionario 12, no nueva tabla. [T11.7](../security/07-authorization.md) · [T11.9](../security/09-cryptography-secrets.md).
 
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md): distancias canónicas9, consumo ceil micro mín1, duración ceil ms mín1000, exploración tasa100 mín5 máx180, rescate ordinario precio0 duración3600000, hull_restore_pct NULL, no cancelable, destino natal, conserva carga, protegido en tránsito. No cambio de columnas, revisar persistencia del contrato/revalidación de rescate y suministro/auditoría en R01.6; precisión real T13.

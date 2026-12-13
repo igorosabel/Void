@@ -95,3 +95,8 @@ Comisión inmutable por publicación, `bazaar_listings.commission_rate` DECIMAL(
 ## Precisión T08.1–5 (v0.22.0)
 
 [T08.3](../frontend/03-state-management.md): WalletSummary/WalletDetail, mismos campos existentes. Revisión común sólo permite comparar representaciones equivalentes; detalle obsoleto se invalida, no se pierden reservas por resumen. WalletState nombre de servicio Angular. No nueva ruta.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md) precisa emergency-fuel: ruta de referencia, déficit disponible, tarifa min500, directo depósitos, fracciones, sin cantidad libre, solo propio natal, sin stock ni diplomacia, verificar alternativa ordinaria/ingresos. No nuevos endpoints, no reserva de trayectos ni revelar instalación/afiliación/stock privado. DTO/auditoría exacta, concurrencia, liveness y prevención de abuso R01.4/6/T13. RES-03 pendiente R01.4.

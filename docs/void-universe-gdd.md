@@ -4,10 +4,10 @@
 
 | Campo | Valor |
 |---|---|
-| Versión del documento | 0.32.1 |
-| Fecha | 8 de diciembre de 2026 |
+| Versión del documento | 0.33.1 (recuperación parcial) |
+| Fecha | 13 de diciembre de 2026 |
 | Estado | Borrador de diseño conceptual |
-| Bloque actual | 15 cerrado conceptualmente y fases gráficas A/B publicadas; siguiente 16 — Administración y equilibrio |
+| Bloque actual | Bloque 16 aprobado; recuperación extraordinaria R01.1–3; siguiente R01.4 |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
@@ -518,3 +518,10 @@ Se adopta la nomenclatura S#X#Y (ejemplo S#-32#14) y se remite a [T05](technical
 ## Precisión técnica T05.6D–E (v0.15.0)
 
 [TDD v0.15.0](technical-design.md) · [T05.6D–E](technical/universe-generation/06e-homeworlds.md): distribución y contenido de seis sistemas consolidados. No cambia versión funcional ni elimina pendientes del bloque 16.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Checkpoint 13 de diciembre de 2026: GDD v0.33.1 parcial (recuperación del bloque 16, no cierre documental completo), TDD v0.38.0. [R01](design-consolidation.md) 3/9 aprobados, siguiente R01.4 — Economía, extracción y equilibrio. [T13](technical/testing.md) 2/12 aprobados, T13.3 presentado y preservado como propuesta sin confirmación expresa; retomar después de R01.9. Funcional 15/15 aprobado (recuperación parcial), técnico T01–12 12/15 (80 %). Mantener los 119 IDs y precisiones hasta auditoría R01.9. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 22 SEC, 15 middlewares, 5 familias claves, 28 rutas reauth, 330 recursos publicados (325 WebP/5 PNG), 58 WebP no bélicos pendientes, 41 naves, 93 componentes, 16 modificadores, 18 sugerencias OFW10 (S18 propuesta aceptada para backlog, no implementada), 5 plugin WS (4 publicadas 2.1.0, S05 aplazada), investigación backpressure sin ID, 18 índices candidatos, 105 escenarios rendimiento previstos, 12 TESTENV aprobados y 16 UNIT propuestos (28 previstos), 0 pruebas sobre las aplicaciones. [Catálogos](catalogs/ship-stats.json), [componentes](catalogs/components.json), [raza](catalogs/race-modifiers.json) y [referencia matemática](consolidation/validation/README.md): 7128 combinaciones propulsión, 7 Specter y 6+6 garantías de autonomía bajo cotas. No DDL, código de producción ni rutas nuevas.
+
+Mantener pendientes explícitos del checkpoint anterior excepto lo concretado en R01.1–3. R01.4 extracción RES-03, precios/versionado, misiones, recuperación/abuso y equilibrio; R01.5 topología/ámbitos RNG/catálogos; R01.6 locks/causalidad/identidades/correlaciones/transiciones/JSON estricto/idempotencia; R01.7 T09.1–5 parcial; R01.8 arte C y revisión 50 vestigios; R01.9 consolidación. R01.3 fija política de rescate y suministro, no garantiza liveness: comprobar oportunidades remotas circulares, ingresos suficientes, saldo comprometido, DTO/auditoría/locks; T13 probar. T07 presencia/autorización/Outbox, T08 navegador/PWA, T11 seguridad/privacidad/cierre cuenta/FK/retención/aceptación términos versionados y páginas /terms /privacy, revisión jurídica, recuperación y registro independiente, T14 Plesk/cgroups/FPM/HTTPS/CSP/secretos/restauración/operación, T15 planificación de cinco proyectos y landing pública primer hito; pruebas privadas 5–10 usuarios, posible reset comunicado, sin compromiso de conservar universo. No iniciar implementación hasta T15 aprobado. El usuario aplica, revisa y publica; no escribir GitHub directamente. Siguiente pausa documental tras R01.6 o antes si volumen elevado. Prevalece este checkpoint sobre resúmenes históricos sin borrar acuerdos/evidencias.

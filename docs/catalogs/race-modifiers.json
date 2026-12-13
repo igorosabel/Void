@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "design_revision": "R01.1",
+  "definitions": [
+    {
+      "code": "trade_bonus",
+      "neutral": "0.000000",
+      "unit": "fraction_additive"
+    },
+    {
+      "code": "repair_cost_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "pulse_speed_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "pulse_consumption_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "warp_speed_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "warp_consumption_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "cargo_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "mineral_extraction_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "gas_extraction_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "attack_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "shield_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    },
+    {
+      "code": "armor_multiplier",
+      "neutral": "1.000000",
+      "unit": "multiplier"
+    }
+  ],
+  "modifiers": [
+    {
+      "race_code": "humans",
+      "modifier_code": "trade_bonus",
+      "value": "0.050000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "humans",
+      "modifier_code": "pulse_consumption_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "humans",
+      "modifier_code": "warp_consumption_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "nexari",
+      "modifier_code": "repair_cost_multiplier",
+      "value": "1.100000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "nexari",
+      "modifier_code": "mineral_extraction_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "varkhan",
+      "modifier_code": "trade_bonus",
+      "value": "-0.050000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "varkhan",
+      "modifier_code": "attack_multiplier",
+      "value": "1.100000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "aqualis",
+      "modifier_code": "gas_extraction_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "aqualis",
+      "modifier_code": "attack_multiplier",
+      "value": "0.900000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "elyth",
+      "modifier_code": "pulse_speed_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "elyth",
+      "modifier_code": "warp_speed_multiplier",
+      "value": "1.100000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "elyth",
+      "modifier_code": "cargo_multiplier",
+      "value": "0.900000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "kryon",
+      "modifier_code": "shield_multiplier",
+      "value": "1.100000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "kryon",
+      "modifier_code": "armor_multiplier",
+      "value": "1.100000",
+      "provenance": "recovered"
+    },
+    {
+      "race_code": "kryon",
+      "modifier_code": "pulse_speed_multiplier",
+      "value": "0.900000",
+      "provenance": "reconstructed"
+    },
+    {
+      "race_code": "kryon",
+      "modifier_code": "warp_speed_multiplier",
+      "value": "0.900000",
+      "provenance": "reconstructed"
+    }
+  ]
+}

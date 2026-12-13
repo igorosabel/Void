@@ -144,3 +144,8 @@ Redactar en español, un modelo por turno. Incluir: videojuego Void Universe, c�
 ## 10. Integración de combate (v0.28.0)
 
 [Combat.md](combat.md#4-pve-nul) fija estadísticas iniciales de los cinco modelos Nul, velocidad, arma, dificultad por sistema y valores económicos de referencia. Los 36 modelos jugables conservan catálogo, arte y equivalencia de multipropósitos iniciales; casco y multiplicadores exactos pendientes de balance. No se modifican imágenes ni nombres.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Nombres/códigos/arte preservados. [R01.1](consolidation/01-ships-races.md) aporta los 36 perfiles jugables reconstruidos y aprobados, 5 Nul recuperados, precios y modificadores; [JSON](catalogs/ship-stats.json). No nuevas imágenes.

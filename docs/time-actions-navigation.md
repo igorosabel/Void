@@ -187,3 +187,8 @@ Construir/ampliar base 10/20/30 min, acción principal cancelable, persiste offl
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.1](technical/action-engine/01-clock.md): DATETIME(3), UTC ms, ceil de duración y mínimo técnico 1000ms para acciones temporales, no instantáneas; al vencimiento se pierde cancelabilidad. [T06.2](technical/action-engine/02-operation-lifecycle.md): seis estados, ocupación, offline, cancelación sin resultado parcial, revisión conserva compromisos y rescate por derrota atómico. Rescate ordinario pendiente. [T06.4](technical/action-engine/04-transactions-causality.md): finalización ordinaria prevalece sobre ataque simultáneo, autoría efectiva por fecha/ID, barrera de admisión y resolución; reglas específicas combate/reset pendientes. No alterar prestaciones de equipamiento.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](consolidation/03-navigation-recovery.md) prevalece sobre pendientes históricos: distancias a 9 decimales, duración ceil ms mínimo1000, consumo ceil micro mínimo1, exploración 100 km/s 5–180s, recarga solar conservada, rescate ordinario gratuito/no cancelable/protegido en tránsito/60min sin reparación ni combustible, elegibilidad local acotada, abastecimiento especial y límites. [Motores y depósitos](consolidation/02-components.md) y [validación](consolidation/validation/README.md). Cotas individuales sí; itinerario combinado Sol puede requerir repostaje. Trigonometría real, liveness y antiexplotación pendientes de R01.4/6 y T13.

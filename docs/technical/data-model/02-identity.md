@@ -327,3 +327,8 @@ T11: normalización definitiva, protocolo de sesiones/credenciales, privacidad y
 
 ## T11.11 — cierre y minimización (v0.34.0)
 accounts: active/pending_verification exigen email/email_normalized/password_hash no nulos, closed los tres NULL; UNIQUE admite varios NULL; no revivir closed ni autenticar por referencia. deleted_at cierre UTC; retirar email_verified_at/last_login_at si innecesarios según política. Eliminar pending_verification a 30d desde creación bajo lock si sin personaje ni conservación justificada. players: deleted_at, nombre/normalizado reservado no reutilizable como nombre activo (ej. Personaje retirado #48, etiqueta localizada en proyección), mantener ID, raza y FK históricas. Liberar correo y nombre anteriores, sin lista permanente automática. Nunca cascada destructiva de libro/descubrimientos/compromisos. Conservar IDs como datos potencialmente personales. Resolutores autorizados acceden a referencias retiradas sin reactivarlas; prueba ORM T13. [Privacidad](../security/11-privacy-retention.md).
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.1](../../consolidation/01-ships-races.md) y [catálogo racial](../../catalogs/race-modifiers.json): 12 códigos reconocidos, 16 filas no neutras. `trade_bonus` fracción aditiva neutral0, demás multiplicadores neutral1. Códigos desconocidos inválidos. Sin nueva columna. Rangos y transiciones administrativas a cerrar por fórmula R01.4/6.

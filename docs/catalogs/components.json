@@ -1,0 +1,1678 @@
+{
+  "schema_version": 1,
+  "design_revision": "R01.2",
+  "status": "approved_design_initial_balance",
+  "type_codes_note": "Logical mapping; existing common.json selectors preserved; standard maps null single-variant selector. No physical SQL IDs assigned. Planned non-combat image paths are proposals.",
+  "types": [
+    {
+      "code": "pulse_engine",
+      "base_price_tier_I": "2000",
+      "cargo_units": 18
+    },
+    {
+      "code": "warp_engine",
+      "base_price_tier_I": "4000",
+      "cargo_units": 20
+    },
+    {
+      "code": "veltrio_tank",
+      "base_price_tier_I": "1000",
+      "cargo_units": 12
+    },
+    {
+      "code": "astralio_tank",
+      "base_price_tier_I": "2000",
+      "cargo_units": 14
+    },
+    {
+      "code": "storage",
+      "base_price_tier_I": "3000",
+      "cargo_units": 25
+    },
+    {
+      "code": "mineral_extractor",
+      "base_price_tier_I": "2000",
+      "cargo_units": 10
+    },
+    {
+      "code": "gas_extractor",
+      "base_price_tier_I": "2000",
+      "cargo_units": 8
+    },
+    {
+      "code": "weapon",
+      "base_price_tier_I": "2000",
+      "cargo_units": 16
+    },
+    {
+      "code": "shield_generator",
+      "base_price_tier_I": "1500",
+      "cargo_units": 5
+    },
+    {
+      "code": "armor",
+      "base_price_tier_I": "2500",
+      "cargo_units": 30
+    }
+  ],
+  "price_multipliers": [
+    1,
+    3,
+    8,
+    20,
+    50
+  ],
+  "components": [
+    {
+      "code": "pulse-balanced-01",
+      "name": "Impulse I",
+      "component_type_code": "pulse_engine",
+      "variant_code": "balanced",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.200000000",
+        "fuel_consumption": "1.500000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "pulse-balanced-02",
+      "name": "Impulse II",
+      "component_type_code": "pulse_engine",
+      "variant_code": "balanced",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.250000000",
+        "fuel_consumption": "1.350000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-balanced-03",
+      "name": "Impulse III",
+      "component_type_code": "pulse_engine",
+      "variant_code": "balanced",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.320000000",
+        "fuel_consumption": "1.200000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-balanced-04",
+      "name": "Impulse IV",
+      "component_type_code": "pulse_engine",
+      "variant_code": "balanced",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.400000000",
+        "fuel_consumption": "1.050000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-balanced-05",
+      "name": "Impulse V",
+      "component_type_code": "pulse_engine",
+      "variant_code": "balanced",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.500000000",
+        "fuel_consumption": "0.900000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-fast-01",
+      "name": "Surge I",
+      "component_type_code": "pulse_engine",
+      "variant_code": "fast",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.250000000",
+        "fuel_consumption": "1.800000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-01.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-fast-02",
+      "name": "Surge II",
+      "component_type_code": "pulse_engine",
+      "variant_code": "fast",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.312500000",
+        "fuel_consumption": "1.620000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-fast-03",
+      "name": "Surge III",
+      "component_type_code": "pulse_engine",
+      "variant_code": "fast",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.400000000",
+        "fuel_consumption": "1.440000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-fast-04",
+      "name": "Surge IV",
+      "component_type_code": "pulse_engine",
+      "variant_code": "fast",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.500000000",
+        "fuel_consumption": "1.260000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-fast-05",
+      "name": "Surge V",
+      "component_type_code": "pulse_engine",
+      "variant_code": "fast",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.625000000",
+        "fuel_consumption": "1.080000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-efficient-01",
+      "name": "Glide I",
+      "component_type_code": "pulse_engine",
+      "variant_code": "efficient",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.180000000",
+        "fuel_consumption": "1.125000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-01.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-efficient-02",
+      "name": "Glide II",
+      "component_type_code": "pulse_engine",
+      "variant_code": "efficient",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.225000000",
+        "fuel_consumption": "1.012500000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-efficient-03",
+      "name": "Glide III",
+      "component_type_code": "pulse_engine",
+      "variant_code": "efficient",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.288000000",
+        "fuel_consumption": "0.900000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-efficient-04",
+      "name": "Glide IV",
+      "component_type_code": "pulse_engine",
+      "variant_code": "efficient",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.360000000",
+        "fuel_consumption": "0.787500000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "pulse-efficient-05",
+      "name": "Glide V",
+      "component_type_code": "pulse_engine",
+      "variant_code": "efficient",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 18,
+      "stats": {
+        "speed": "0.450000000",
+        "fuel_consumption": "0.675000000",
+        "max_jump_connections": null
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-balanced-01",
+      "name": "Transit I",
+      "component_type_code": "warp_engine",
+      "variant_code": "balanced",
+      "tier": 1,
+      "base_price": "4000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.250000000",
+        "fuel_consumption": "1.000000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "warp-balanced-02",
+      "name": "Transit II",
+      "component_type_code": "warp_engine",
+      "variant_code": "balanced",
+      "tier": 2,
+      "base_price": "12000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.320000000",
+        "fuel_consumption": "0.900000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-balanced-03",
+      "name": "Transit III",
+      "component_type_code": "warp_engine",
+      "variant_code": "balanced",
+      "tier": 3,
+      "base_price": "32000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.400000000",
+        "fuel_consumption": "0.800000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-balanced-04",
+      "name": "Transit IV",
+      "component_type_code": "warp_engine",
+      "variant_code": "balanced",
+      "tier": 4,
+      "base_price": "80000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.500000000",
+        "fuel_consumption": "0.700000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-balanced-05",
+      "name": "Transit V",
+      "component_type_code": "warp_engine",
+      "variant_code": "balanced",
+      "tier": 5,
+      "base_price": "200000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.650000000",
+        "fuel_consumption": "0.600000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-fast-01",
+      "name": "Velocity I",
+      "component_type_code": "warp_engine",
+      "variant_code": "fast",
+      "tier": 1,
+      "base_price": "4000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.312500000",
+        "fuel_consumption": "1.200000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-01.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-fast-02",
+      "name": "Velocity II",
+      "component_type_code": "warp_engine",
+      "variant_code": "fast",
+      "tier": 2,
+      "base_price": "12000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.400000000",
+        "fuel_consumption": "1.080000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-fast-03",
+      "name": "Velocity III",
+      "component_type_code": "warp_engine",
+      "variant_code": "fast",
+      "tier": 3,
+      "base_price": "32000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.500000000",
+        "fuel_consumption": "0.960000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-fast-04",
+      "name": "Velocity IV",
+      "component_type_code": "warp_engine",
+      "variant_code": "fast",
+      "tier": 4,
+      "base_price": "80000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.625000000",
+        "fuel_consumption": "0.840000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-fast-05",
+      "name": "Velocity V",
+      "component_type_code": "warp_engine",
+      "variant_code": "fast",
+      "tier": 5,
+      "base_price": "200000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.812500000",
+        "fuel_consumption": "0.720000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-efficient-01",
+      "name": "Horizon I",
+      "component_type_code": "warp_engine",
+      "variant_code": "efficient",
+      "tier": 1,
+      "base_price": "4000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.225000000",
+        "fuel_consumption": "0.750000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-01.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-efficient-02",
+      "name": "Horizon II",
+      "component_type_code": "warp_engine",
+      "variant_code": "efficient",
+      "tier": 2,
+      "base_price": "12000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.288000000",
+        "fuel_consumption": "0.675000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-efficient-03",
+      "name": "Horizon III",
+      "component_type_code": "warp_engine",
+      "variant_code": "efficient",
+      "tier": 3,
+      "base_price": "32000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.360000000",
+        "fuel_consumption": "0.600000000",
+        "max_jump_connections": 1
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-efficient-04",
+      "name": "Horizon IV",
+      "component_type_code": "warp_engine",
+      "variant_code": "efficient",
+      "tier": 4,
+      "base_price": "80000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.450000000",
+        "fuel_consumption": "0.525000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-efficient-05",
+      "name": "Horizon V",
+      "component_type_code": "warp_engine",
+      "variant_code": "efficient",
+      "tier": 5,
+      "base_price": "200000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.585000000",
+        "fuel_consumption": "0.450000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-multi-03",
+      "name": "Relay III",
+      "component_type_code": "warp_engine",
+      "variant_code": "multi",
+      "tier": 3,
+      "base_price": "32000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.340000000",
+        "fuel_consumption": "0.920000000",
+        "max_jump_connections": 2
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-multi-04",
+      "name": "Relay IV",
+      "component_type_code": "warp_engine",
+      "variant_code": "multi",
+      "tier": 4,
+      "base_price": "80000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.425000000",
+        "fuel_consumption": "0.805000000",
+        "max_jump_connections": 3
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "warp-multi-05",
+      "name": "Relay V",
+      "component_type_code": "warp_engine",
+      "variant_code": "multi",
+      "tier": 5,
+      "base_price": "200000",
+      "cargo_units": 20,
+      "stats": {
+        "speed": "0.552500000",
+        "fuel_consumption": "0.690000000",
+        "max_jump_connections": 3
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "veltrio-01",
+      "name": "V-Cell I",
+      "component_type_code": "veltrio_tank",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "1000",
+      "cargo_units": 12,
+      "stats": {
+        "capacity": "120.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "veltrio-02",
+      "name": "V-Cell II",
+      "component_type_code": "veltrio_tank",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "3000",
+      "cargo_units": 12,
+      "stats": {
+        "capacity": "200.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "veltrio-03",
+      "name": "V-Cell III",
+      "component_type_code": "veltrio_tank",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "8000",
+      "cargo_units": 12,
+      "stats": {
+        "capacity": "320.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "veltrio-04",
+      "name": "V-Cell IV",
+      "component_type_code": "veltrio_tank",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "20000",
+      "cargo_units": 12,
+      "stats": {
+        "capacity": "480.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "veltrio-05",
+      "name": "V-Cell V",
+      "component_type_code": "veltrio_tank",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "50000",
+      "cargo_units": 12,
+      "stats": {
+        "capacity": "700.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "astralio-01",
+      "name": "A-Cell I",
+      "component_type_code": "astralio_tank",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 14,
+      "stats": {
+        "capacity": "80.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "astralio-02",
+      "name": "A-Cell II",
+      "component_type_code": "astralio_tank",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 14,
+      "stats": {
+        "capacity": "140.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "astralio-03",
+      "name": "A-Cell III",
+      "component_type_code": "astralio_tank",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 14,
+      "stats": {
+        "capacity": "220.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "astralio-04",
+      "name": "A-Cell IV",
+      "component_type_code": "astralio_tank",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 14,
+      "stats": {
+        "capacity": "340.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "astralio-05",
+      "name": "A-Cell V",
+      "component_type_code": "astralio_tank",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 14,
+      "stats": {
+        "capacity": "500.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "storage-01",
+      "name": "CargoGrid I",
+      "component_type_code": "storage",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "3000",
+      "cargo_units": 25,
+      "stats": {
+        "capacity": "100.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/storage/storage-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "storage-02",
+      "name": "CargoGrid II",
+      "component_type_code": "storage",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "9000",
+      "cargo_units": 25,
+      "stats": {
+        "capacity": "200.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/storage/storage-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "storage-03",
+      "name": "CargoGrid III",
+      "component_type_code": "storage",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "24000",
+      "cargo_units": 25,
+      "stats": {
+        "capacity": "350.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/storage/storage-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "storage-04",
+      "name": "CargoGrid IV",
+      "component_type_code": "storage",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "60000",
+      "cargo_units": 25,
+      "stats": {
+        "capacity": "550.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/storage/storage-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "storage-05",
+      "name": "CargoGrid V",
+      "component_type_code": "storage",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "150000",
+      "cargo_units": 25,
+      "stats": {
+        "capacity": "800.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/storage/storage-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "mineral-01",
+      "name": "Litho I",
+      "component_type_code": "mineral_extractor",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 10,
+      "stats": {
+        "yield_multiplier": "1.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "mineral-02",
+      "name": "Litho II",
+      "component_type_code": "mineral_extractor",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 10,
+      "stats": {
+        "yield_multiplier": "1.250000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "mineral-03",
+      "name": "Litho III",
+      "component_type_code": "mineral_extractor",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 10,
+      "stats": {
+        "yield_multiplier": "1.500000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "mineral-04",
+      "name": "Litho IV",
+      "component_type_code": "mineral_extractor",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 10,
+      "stats": {
+        "yield_multiplier": "2.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "mineral-05",
+      "name": "Litho V",
+      "component_type_code": "mineral_extractor",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 10,
+      "stats": {
+        "yield_multiplier": "2.500000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "gas-01",
+      "name": "Aero I",
+      "component_type_code": "gas_extractor",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 8,
+      "stats": {
+        "yield_multiplier": "1.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/gas/gas-01.webp",
+      "initial_equipment": true
+    },
+    {
+      "code": "gas-02",
+      "name": "Aero II",
+      "component_type_code": "gas_extractor",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 8,
+      "stats": {
+        "yield_multiplier": "1.250000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/gas/gas-02.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "gas-03",
+      "name": "Aero III",
+      "component_type_code": "gas_extractor",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 8,
+      "stats": {
+        "yield_multiplier": "1.500000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/gas/gas-03.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "gas-04",
+      "name": "Aero IV",
+      "component_type_code": "gas_extractor",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 8,
+      "stats": {
+        "yield_multiplier": "2.000000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/gas/gas-04.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "gas-05",
+      "name": "Aero V",
+      "component_type_code": "gas_extractor",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 8,
+      "stats": {
+        "yield_multiplier": "2.500000"
+      },
+      "art_status": "pending",
+      "image_path": null,
+      "planned_image_path": "docs/equipment/non-combat/gas/gas-05.webp",
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-balanced-01",
+      "name": "Equinox I",
+      "component_type_code": "weapon",
+      "variant_code": "balanced",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "120.000000",
+        "shield_damage_factor": "1.000000",
+        "hull_damage_factor": "1.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-balanced/weapon-balanced-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": true
+    },
+    {
+      "code": "weapon-balanced-02",
+      "name": "Equinox II",
+      "component_type_code": "weapon",
+      "variant_code": "balanced",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "180.000000",
+        "shield_damage_factor": "1.000000",
+        "hull_damage_factor": "1.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-balanced/weapon-balanced-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-balanced-03",
+      "name": "Equinox III",
+      "component_type_code": "weapon",
+      "variant_code": "balanced",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "260.000000",
+        "shield_damage_factor": "1.000000",
+        "hull_damage_factor": "1.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-balanced/weapon-balanced-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-balanced-04",
+      "name": "Equinox IV",
+      "component_type_code": "weapon",
+      "variant_code": "balanced",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "380.000000",
+        "shield_damage_factor": "1.000000",
+        "hull_damage_factor": "1.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-balanced/weapon-balanced-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-balanced-05",
+      "name": "Equinox V",
+      "component_type_code": "weapon",
+      "variant_code": "balanced",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "540.000000",
+        "shield_damage_factor": "1.000000",
+        "hull_damage_factor": "1.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-balanced/weapon-balanced-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-rapid-01",
+      "name": "Flare I",
+      "component_type_code": "weapon",
+      "variant_code": "rapid",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "120.000000",
+        "shield_damage_factor": "1.200000",
+        "hull_damage_factor": "0.900000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-rapid/weapon-rapid-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-rapid-02",
+      "name": "Flare II",
+      "component_type_code": "weapon",
+      "variant_code": "rapid",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "180.000000",
+        "shield_damage_factor": "1.200000",
+        "hull_damage_factor": "0.900000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-rapid/weapon-rapid-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-rapid-03",
+      "name": "Flare III",
+      "component_type_code": "weapon",
+      "variant_code": "rapid",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "260.000000",
+        "shield_damage_factor": "1.200000",
+        "hull_damage_factor": "0.900000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-rapid/weapon-rapid-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-rapid-04",
+      "name": "Flare IV",
+      "component_type_code": "weapon",
+      "variant_code": "rapid",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "380.000000",
+        "shield_damage_factor": "1.200000",
+        "hull_damage_factor": "0.900000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-rapid/weapon-rapid-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-rapid-05",
+      "name": "Flare V",
+      "component_type_code": "weapon",
+      "variant_code": "rapid",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "540.000000",
+        "shield_damage_factor": "1.200000",
+        "hull_damage_factor": "0.900000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-rapid/weapon-rapid-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-heavy-01",
+      "name": "Titan I",
+      "component_type_code": "weapon",
+      "variant_code": "heavy",
+      "tier": 1,
+      "base_price": "2000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "120.000000",
+        "shield_damage_factor": "0.900000",
+        "hull_damage_factor": "1.200000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-heavy/weapon-heavy-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-heavy-02",
+      "name": "Titan II",
+      "component_type_code": "weapon",
+      "variant_code": "heavy",
+      "tier": 2,
+      "base_price": "6000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "180.000000",
+        "shield_damage_factor": "0.900000",
+        "hull_damage_factor": "1.200000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-heavy/weapon-heavy-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-heavy-03",
+      "name": "Titan III",
+      "component_type_code": "weapon",
+      "variant_code": "heavy",
+      "tier": 3,
+      "base_price": "16000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "260.000000",
+        "shield_damage_factor": "0.900000",
+        "hull_damage_factor": "1.200000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-heavy/weapon-heavy-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-heavy-04",
+      "name": "Titan IV",
+      "component_type_code": "weapon",
+      "variant_code": "heavy",
+      "tier": 4,
+      "base_price": "40000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "380.000000",
+        "shield_damage_factor": "0.900000",
+        "hull_damage_factor": "1.200000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-heavy/weapon-heavy-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "weapon-heavy-05",
+      "name": "Titan V",
+      "component_type_code": "weapon",
+      "variant_code": "heavy",
+      "tier": 5,
+      "base_price": "100000",
+      "cargo_units": 16,
+      "stats": {
+        "base_attack": "540.000000",
+        "shield_damage_factor": "0.900000",
+        "hull_damage_factor": "1.200000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/weapon-heavy/weapon-heavy-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-balanced-01",
+      "name": "Aegis I",
+      "component_type_code": "shield_generator",
+      "variant_code": "balanced",
+      "tier": 1,
+      "base_price": "1500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "500.000000",
+        "regeneration_pct_per_minute": "10.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-balanced/shield-balanced-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": true
+    },
+    {
+      "code": "shield-balanced-02",
+      "name": "Aegis II",
+      "component_type_code": "shield_generator",
+      "variant_code": "balanced",
+      "tier": 2,
+      "base_price": "4500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "750.000000",
+        "regeneration_pct_per_minute": "10.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-balanced/shield-balanced-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-balanced-03",
+      "name": "Aegis III",
+      "component_type_code": "shield_generator",
+      "variant_code": "balanced",
+      "tier": 3,
+      "base_price": "12000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "1100.000000",
+        "regeneration_pct_per_minute": "10.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-balanced/shield-balanced-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-balanced-04",
+      "name": "Aegis IV",
+      "component_type_code": "shield_generator",
+      "variant_code": "balanced",
+      "tier": 4,
+      "base_price": "30000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "1600.000000",
+        "regeneration_pct_per_minute": "10.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-balanced/shield-balanced-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-balanced-05",
+      "name": "Aegis V",
+      "component_type_code": "shield_generator",
+      "variant_code": "balanced",
+      "tier": 5,
+      "base_price": "75000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "2300.000000",
+        "regeneration_pct_per_minute": "10.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-balanced/shield-balanced-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-reinforced-01",
+      "name": "Bulwark I",
+      "component_type_code": "shield_generator",
+      "variant_code": "reinforced",
+      "tier": 1,
+      "base_price": "1500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "650.000000",
+        "regeneration_pct_per_minute": "7.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-reinforced/shield-reinforced-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-reinforced-02",
+      "name": "Bulwark II",
+      "component_type_code": "shield_generator",
+      "variant_code": "reinforced",
+      "tier": 2,
+      "base_price": "4500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "975.000000",
+        "regeneration_pct_per_minute": "7.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-reinforced/shield-reinforced-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-reinforced-03",
+      "name": "Bulwark III",
+      "component_type_code": "shield_generator",
+      "variant_code": "reinforced",
+      "tier": 3,
+      "base_price": "12000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "1430.000000",
+        "regeneration_pct_per_minute": "7.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-reinforced/shield-reinforced-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-reinforced-04",
+      "name": "Bulwark IV",
+      "component_type_code": "shield_generator",
+      "variant_code": "reinforced",
+      "tier": 4,
+      "base_price": "30000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "2080.000000",
+        "regeneration_pct_per_minute": "7.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-reinforced/shield-reinforced-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-reinforced-05",
+      "name": "Bulwark V",
+      "component_type_code": "shield_generator",
+      "variant_code": "reinforced",
+      "tier": 5,
+      "base_price": "75000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "2990.000000",
+        "regeneration_pct_per_minute": "7.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-reinforced/shield-reinforced-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-rapid-01",
+      "name": "Renew I",
+      "component_type_code": "shield_generator",
+      "variant_code": "rapid",
+      "tier": 1,
+      "base_price": "1500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "400.000000",
+        "regeneration_pct_per_minute": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-rapid/shield-rapid-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-rapid-02",
+      "name": "Renew II",
+      "component_type_code": "shield_generator",
+      "variant_code": "rapid",
+      "tier": 2,
+      "base_price": "4500",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "600.000000",
+        "regeneration_pct_per_minute": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-rapid/shield-rapid-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-rapid-03",
+      "name": "Renew III",
+      "component_type_code": "shield_generator",
+      "variant_code": "rapid",
+      "tier": 3,
+      "base_price": "12000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "880.000000",
+        "regeneration_pct_per_minute": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-rapid/shield-rapid-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-rapid-04",
+      "name": "Renew IV",
+      "component_type_code": "shield_generator",
+      "variant_code": "rapid",
+      "tier": 4,
+      "base_price": "30000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "1280.000000",
+        "regeneration_pct_per_minute": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-rapid/shield-rapid-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "shield-rapid-05",
+      "name": "Renew V",
+      "component_type_code": "shield_generator",
+      "variant_code": "rapid",
+      "tier": 5,
+      "base_price": "75000",
+      "cargo_units": 5,
+      "stats": {
+        "base_capacity": "1840.000000",
+        "regeneration_pct_per_minute": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/shield-rapid/shield-rapid-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "armor-01",
+      "name": "Carapace I",
+      "component_type_code": "armor",
+      "variant_code": "standard",
+      "tier": 1,
+      "base_price": "2500",
+      "cargo_units": 30,
+      "stats": {
+        "damage_reduction_pct": "15.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/armor/armor-01.webp",
+      "planned_image_path": null,
+      "initial_equipment": true
+    },
+    {
+      "code": "armor-02",
+      "name": "Carapace II",
+      "component_type_code": "armor",
+      "variant_code": "standard",
+      "tier": 2,
+      "base_price": "7500",
+      "cargo_units": 30,
+      "stats": {
+        "damage_reduction_pct": "25.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/armor/armor-02.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "armor-03",
+      "name": "Carapace III",
+      "component_type_code": "armor",
+      "variant_code": "standard",
+      "tier": 3,
+      "base_price": "20000",
+      "cargo_units": 30,
+      "stats": {
+        "damage_reduction_pct": "35.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/armor/armor-03.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "armor-04",
+      "name": "Carapace IV",
+      "component_type_code": "armor",
+      "variant_code": "standard",
+      "tier": 4,
+      "base_price": "50000",
+      "cargo_units": 30,
+      "stats": {
+        "damage_reduction_pct": "45.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/armor/armor-04.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    },
+    {
+      "code": "armor-05",
+      "name": "Carapace V",
+      "component_type_code": "armor",
+      "variant_code": "standard",
+      "tier": 5,
+      "base_price": "125000",
+      "cargo_units": 30,
+      "stats": {
+        "damage_reduction_pct": "55.000000"
+      },
+      "art_status": "published",
+      "image_path": "docs/equipment/combat/armor/armor-05.webp",
+      "planned_image_path": null,
+      "initial_equipment": false
+    }
+  ],
+  "starter_components": {
+    "pulse_engine": "pulse-balanced-01",
+    "warp_engine": "warp-balanced-01",
+    "veltrio_tank": "veltrio-01",
+    "astralio_tank": "astralio-01",
+    "storage": "storage-01",
+    "mineral_extractor": "mineral-01",
+    "gas_extractor": "gas-01",
+    "weapon": "weapon-balanced-01",
+    "shield_generator": "shield-balanced-01",
+    "armor": "armor-01"
+  }
+}

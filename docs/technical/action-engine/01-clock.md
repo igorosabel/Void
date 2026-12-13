@@ -40,3 +40,8 @@ Ciclo diario = fechaUTC(now - 3 horas), reset a 03:00:00.000 UTC; antes sigue ci
 ## Pruebas previstas
 
 TestClock: avanzar 44999 ms de una acción 45 s, no vencida; +1 ms, vencida; resolver una vez y repetir, sin duplicados. Probar cancelación -1/0/+1 ms, ciclos a 02:59:59.999 y 03:00:00.000, UTC, duraciones fraccionales, salto de reloj, retraso worker y reinicio. No pruebas MariaDB ejecutadas en este apartado.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md) concreta cuantización de distancias/prestaciones9, ceil ms mín1000, ceil combustible micro mín1. Mantiene reloj y causalidad T06.1; precisión trigonométrica y edición futura >9 decimales a validar. No cambio de fecha/estado.

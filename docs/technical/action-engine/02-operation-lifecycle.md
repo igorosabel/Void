@@ -51,3 +51,8 @@ Fallo recuperable conserva contrato, reservas, sorteo, fecha efectiva; retry_cou
 ## Servicios y cliente
 
 `OperationService`, `OperationResolverService`, `OperationResolverInterface`, resolutores bajo Service/Operation/Resolver (nombres orientativos). Registro cerrado tipo→resolutor, no clase arbitraria desde BD. DTO jugador: curso/finalizando/revisión como vistas derivadas, no estados nuevos; no token, actor técnico, trazas ni cantidad oculta. Admin sólo información autorizada y saneada. Revisiones detectan obsolescencia, no sustituyen locks. Pruebas previstas: dos dispositivos, desconexión, límite temporal, cancelación 99%, combate y rollback, derrota→rescate, retry sin sorteo nuevo, revisión/aborto, cambio reglas, terminal repetido. No código implementado.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+Rescate ordinario aprobado [R01.3](../../consolidation/03-navigation-recovery.md): no cancelable, gratis, 60 min, offline, tránsito protegido tras contratación válida, reconciliar ataque efectivo anterior/simultáneo elegible. No repara/reposta ni pierde bienes por rescate, conserva carga especial según vencimientos. No habilitar abortos técnicos genéricos. Precisión locks y elegibilidad R01.6; no ejecución integrada.

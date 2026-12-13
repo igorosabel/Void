@@ -23,3 +23,8 @@ Próximo efectivo=min(próximo turno, huidas activas, límite); `next_run_at` di
 ## Validación
 
 Referencia Python 3.10+ sin dependencias: 30 comprobaciones específicas y 1680 combinaciones numéricas, reproducidas. Iniciativa proporcionada como dato; combustible sintético, no valores definitivos, no persistencia/concurrencia, presencia, economía ni equilibrio 36 modelos. Ver [resultados](validation/combat-turns/results.json). Casos límite: absorción exacta, daño mínimo/cap, precisión, empate huida/impacto letal/no letal, omisión, mutual_flee, límite, combustible insuficiente, automatismos, cancelación y recuperación atrasada. Producción PHP debe reproducir referencia y pasar integración MariaDB; no DDL ni código de producción.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md) fija referencias versionadas pulso0,20 UA/s, consumo1,50, capacidad120; relativa=v/0,20, coste huida ceil(6*c/1,50*1e6) micro, duración previa intacta. No depender de depósito instalado ni cambios comerciales de Impulse I. [Siete escenarios Specter](../../consolidation/validation/README.md) exactos, no alteran referencia histórica T06.

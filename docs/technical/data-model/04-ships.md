@@ -522,3 +522,8 @@ Pendientes: catálogo exacto de equilibrio, fórmula de estructura versionada, i
 ## Precisión técnica T06.8–10 (v0.19.0)
 
 [T06.9](../action-engine/09-maintenance-recovery.md): escudo por tramos de reglas, aumento máximos sin reparación/combustible gratuitos; reducción casco/depósito bloqueada si transición insegura; snapshot combate inmutable.
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[Naves](../../consolidation/01-ships-races.md) y [componentes](../../consolidation/02-components.md): 36 ship_model_stats, 5 nul_ship_stats, 10 tipos, 93 modelos y 93 estadísticas especializadas (33/15/10/15/15/5), 10 starter_components. Códigos comerciales aprobados, mapeo lógico a IDs/tipos/clases/variantes T15; no guardar segunda multiplicación por clase. Versionado económico de estructura R01.4. No DDL/tabla/columna nueva.

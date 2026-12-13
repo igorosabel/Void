@@ -85,3 +85,8 @@ Routes/GameUniverse.php,GameExploration.php,GameNavigation.php,GameOperations.ph
 ## Integración T04.5.4–6
 
 La consulta de yacimientos devuelve bodyResourceId y resourceId; los datos naturales exactos y el intervalo de rendimiento permanecen ocultos. Las previsualizaciones de viaje y extracción pueden advertir sobre vencimiento Nul; no bloquear únicamente por duración mayor a alerta. [Economía](04-resources-economy-trade.md) · [Combate](06-combat.md).
+
+
+## Consolidación R01.1–3 y T13 — v0.38.0
+
+[R01.3](../../consolidation/03-navigation-recovery.md) cierra política conceptual de los dos endpoints rescues (gratis, 3600s, no cancelable, tránsito protegido, elegibilidad acotada, no destino libre), precisión viaje, exploración y aviso de retorno. Previews 200, revalidación WRITE/I, RESCUE_NOT_AVAILABLE existente, sin fuga de stock remoto ni datos desconocidos. Motivos de elegibilidad/DTO y locks R01.6, no añadir endpoint. No cambiar precedencia ni protección de derrota.
