@@ -166,3 +166,8 @@ Sesión deslizante solo si vigente, revocaciones/last_used_at atómicos; MFA un 
 
 ## Cierre T11.10–11 (v0.34.0)
 security_rate_limits UNIQUE(policy_code,subject_hash), índice expires_at, cuota recuperada entera y atómica independiente de negocio; HMAC seudónimo, sin FK polimórfica. accounts campos email/email_normalized/password_hash NULL exclusivamente closed, admin_accounts exclusivamente retired; demás estados no nulos, UNIQUE nullable, CHECK coherencia pendiente DDL; retired terminal colaborador únicamente. FK históricas/PK preservadas, no cascada destructiva. Cierre/revocación atómicos, no nuevas operaciones, liquidación según contrato; no borrar referencias necesarias a efectos. Matriz de purga T13 (conexión antes de sesión/instancia, destinos antes de Outbox padre, auditoría/evidencia/operaciones), no FK desactivadas; privacidad/bloqueo legal fuera de app. 213/2186; no DDL ejecutado.
+
+## Precisión T12.3 — v0.35.0
+
+[Registro de índices](performance/index-registry.md) y [política SQL](performance/03-database-indexes.md): mantener PK/FK/UNIQUE por integridad y justificar índices secundarios por patrón real. No duplicar prefijos sin necesidad; comprobar dependencias de FK antes de eliminar. Conservar causalidad, locks, fencing y permisos; selección de candidatos no implica autorización ni reclamación. EXPLAIN con datos sintéticos representativos, ANALYZE FORMAT=JSON ejecuta la sentencia: SELECT en pruebas, no DML sobre producción. Revisar filas estimadas/reales, ordenación, esperas, coste escritura y espacio, no prohibir filesort/ALL en tablas pequeñas. Cursores conforme contrato, sin inferir orden de commit de autoincremental. No DDL nuevo, no cambio de recuentos. Matriz FK y registro exhaustivo pendientes T13/migraciones.
+

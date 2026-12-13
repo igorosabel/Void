@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
-**Versión técnica:** TDD 0.34.0 · 13 de diciembre de 2026  
+**Versión técnica:** TDD 0.35.0 · 13 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12); 213 tablas y 2186 columnas tras T11. T03 cerrado como diseño.  
-**Siguiente:** T12 — Rendimiento, caché y escalabilidad (T11 cerrado 12/12).  
+**Siguiente:** T12.4 — Rendimiento de la API REST (T12.1–3 aprobados).  
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -237,3 +237,8 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 
 ## Cierre T11 — v0.34.0
 213 tablas/2186 columnas. Parte 12: 25 tablas/296 columnas (24/288 en v0.33.0; +1/+8 security_rate_limits). Parte 2: mismos recuentos, tres campos de accounts nullable; parte 12 otros tres de admin_accounts nullable y estado retired. Sin nuevas columnas para cierre ni aceptación legal (T15 pendiente). 378 REST (210 juego,168 admin). Recuentos anteriores históricos. [T11.10](security/10-abuse-prevention.md), [T11.11](security/11-privacy-retention.md).
+
+## Precisión T12.3 — v0.35.0
+
+213 tablas/2186 columnas, sin cambios. [Registro de índices](performance/index-registry.md) inicia patrones prioritarios (operaciones, leases, eventos, Outbox, conocimiento, ubicación, economía, comunicaciones y cuotas). No equivale al listado físico definitivo de los índices ni al registro completo de FK/locks. Mantener índices únicos de integridad, validar candidatos secundarios y posibles prefijos redundantes con planes de ejecución y coste de escritura. Sin particiones ni réplicas iniciales. Histórico y retención T11 intactos. [T12.3](performance/03-database-indexes.md).
+

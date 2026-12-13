@@ -62,3 +62,8 @@ Cinco puertas obligatorias antes del registro público: (1) identidad/acceso/rec
 
 ## Balance
 Desde209/2149/371: +4 tablas (MFA3/27 columnas y rate_limits1/8), +2 columnas existentes (reauthenticated_at y event_resolution_runs.rng_seed), total+37 columnas, +7 REST (refresh, close, enrollment, confirm, regenerate, reauth, reset-authentication). Vigente213 tablas/2186 columnas/378 REST (210 juego,168 admin), 6 columnas existentes nullable, retired admin terminal; 15 middlewares distintos; 119 cálculos previos,5 acciones WS,58 eventos públicos,3 controles internos,32 notificaciones,22 SEC,28 reauth,5 familias claves,14 sugerencias OFW10,5 mejoras plugin (4 publicadas/1 aplazada),330 recursos gráficos,5 proyectos principales. No nuevas fórmulas/mecánicas fuera de aprobadas. Recuento de términos pendiente. Cierre de diseño, no implementación.
+
+## Continuación T12.1–3 (v0.35.0)
+
+Objetivo de la infraestructura actual: desarrollo e implantación privada de 5–10 usuarios; eventual lanzamiento público requiere decisión nueva de infraestructura/dominio y las cinco puertas T11.12 verificadas. No se relajan controles de seguridad/privacidad durante pruebas privadas. [Baseline](../performance/validation/server-baseline.md) no demuestra capacidad, FPM efectivo ni cgroup global; no se han ejecutado pruebas SEC/SECINT. Mantener dos trabajos Argon2id simultáneos como candidato, sin locks BD durante hash; mecanismo compartido, fracciones/overflow/reloj de cuotas y mediciones pendientes. No modificar durabilidad ni permisos por rendimiento. Todas las obligaciones sobre términos, privacidad, retención y backups siguen pendientes de implementación/operación.
+

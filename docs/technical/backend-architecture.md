@@ -130,3 +130,8 @@ GDD/TDD general en Void; ApiVoid docs propias: README, development, database, ta
 ## Fuentes y pendientes
 
 Revisión estática de [OFW 9.12.1](https://github.com/osumionline/framework/tree/v9.12.1): OCore, OModel, OService, Tools/functions.php; ejemplo [ApiKromoak](https://github.com/igorosabel/ApiKromoak). No reutilizar código antiguo de Void. Comprobar versión real al implementar, PSR-4, inyección en CLI/FPM, mapeo plural, nombres de rutas y tareas, compatibilidad del ORM. No código, pruebas ejecutadas ni modificaciones remotas en esta fase.
+
+## Precisión T12.1–3 — rendimiento
+
+[T12](performance.md) mantiene monolito modular, procesos actuales y BD autoritativa. Seleccionar por patrones de acceso, proyecciones explícitas autorizadas, paginación según contrato, índices registrados y consultas parametrizadas. Usar SortDirection nativo para ordenación dinámica, whitelist de columnas. Instrumentación ligera candidata por identificador estable de consulta/servicio y duración, sin parámetros privados; 100/500ms SQL y 1000ms transacción son señales, no timeouts. Medir CPU y tiempo de pared por separado, latencias P50/P95/P99, filas examinadas y esperas. Sin ajustes globales ni carga artificial del servidor compartido. T12.4 detalle de ORM, hidratación y consultas especializadas pendiente.
+
