@@ -11,7 +11,7 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 | 1 | GET `/public/status` | GetPublicStatusComponent | SystemService | PUB/N | — | 200 GameServiceState público |
 | 2 | GET `/public/languages` | GetLanguagesComponent | LanguageService | PUB/N | — | 200 LanguageSummary[] |
 | 3 | POST `/auth/register` | RegisterComponent | AccountService | PUB/N | email, password | 202 status accepted |
-| 4 | POST `/auth/email/verify` | VerifyEmailComponent | AccountTokenService | PUB/N | token | 200 emailVerified |
+| 4 | POST `/auth/email/verify` | VerifyEmailComponent | AccountTokenService | PUB/N | token, password | 200 emailVerified |
 | 5 | POST `/auth/email/resend-verification` | ResendVerificationComponent | AccountTokenService | PUB/N | email | 202 accepted |
 | 6 | POST `/auth/login` | LoginComponent | AuthenticationService | PUB/N | email, password | 200 SessionState |
 | 7 | GET `/auth/session` | GetSessionComponent | AccountSessionService | AUTH/N | — | 200 SessionState |
@@ -110,3 +110,7 @@ Contratos de conexión concretados arriba, sin aumentar 31 endpoints de la parte
 ## Precisión T08.1–5 (v0.22.0)
 
 [T08](../frontend.md): estados por dominio, bootstrap sin completar iniciación, rutas frontend y guards no sustituyen autorización; cartera Summary (detalle reservas mediante GET wallet). Entrada inicial contextual, alertas durante partida no fuerzan terminal, reconexión conserva vista compatible. Sin nuevas rutas REST.
+
+## Precisión aprobada T11.3 (v0.31.0)
+
+Verificación inicial POST `/auth/email/verify` requiere token y password elegida durante registro; no consumir/activar ante contraseña incorrecta, revalidar bajo lock. Mantener 200 emailVerified, no login automático. Registro existente no sobrescribe; reset pendiente conserva estado y emite verificación nueva. Cambio/reset contraseña revoca todas sesiones y tokens aplicables; cambio correo conserva únicamente sesión confirmante válida, revoca demás y reset antiguos. [Política completa y plazos](../security/03-account-lifecycle.md), [normalización](../security/02-identity-passwords.md). No nuevos endpoints ni cambios de scope sanctions_only. Transporte sesión pendiente T11.4.

@@ -35,3 +35,7 @@ Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-w
 ## Precisión T09.4 (v0.24.0)
 
 Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas, textos recuperados y corrección de generación procedural. Preview independiente, sin backend ni juego operativo; primer hito T15. No se han publicado cambios. Los textos no recuperados quedan pendientes de revisión editorial.
+
+## Precisión T11.1–3
+
+[Modelo de amenazas](security/01-architecture-threat-model.md) confirma contratos públicos juego/admin/AsyncAPI, no reabrir decisión de exposición admin pese a pendiente histórico T10. T11.8 concretará controles, T14 despliegue. [Plugin 2.1.0](websocket-v2.1.0.md) publicado; las dos librerías cliente siguen plan separado. Mantener repos públicos y juego restringido, cinco proyectos principales, no secretos ni fixtures reales.

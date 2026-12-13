@@ -99,3 +99,7 @@ Pruebas mínimas: intercalar evento/respuesta, varias solicitudes, IDs erróneos
 ## 9. Estado y continuación
 
 Diseño T07.9 aprobado por usuario; T07.10 en revisión final. Primer paso en conversación independiente: leer este documento y versión vigente del TDD, confirmar repositorio/workspace y dependencias, revisar estado actual de plugin/OFW y publicar plan técnico L01 antes de código. No confundir referencias Python de T07 con pruebas de la librería real. Mantener plan completo y requisitos enlazados a Void para evitar pérdida de contexto. Decisiones de nombres, compatibilidad, Ajv, CLI y estructuras son candidatos de diseño hasta demostrar funcionamiento; las cinco mejoras se realizarán según plan y pruebas, S05 no bloquea cliente manual.
+
+## Actualización de dependencia (v0.31.0)
+
+[Plugin 2.1.0 publicado](websocket-v2.1.0.md), WS-S01–04 completas; WS-S05 sigue pendiente. L01–L10 conservados. Revisar contratos reales 2.1.0: errores nativos meta.requestId cuando correlacionables, JSON estricto opcional, envíos detallados y autorización contextual; no asumir correlación universal ni entrega/replay. No se declara publicación de las dos librerías ni se alteran nombres o alcance candidatos.

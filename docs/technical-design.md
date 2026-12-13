@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.30.0 · 12 de diciembre de 2026  
-**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); siguiente T11 — Autenticación y seguridad. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.31.0 · 13 de diciembre de 2026  
+**Estado:** T01–T10 cerrados como diseño (10/15, 66,7 %); T10.1–11 aprobados (11/11); T11.1–3 aprobados (3/12); siguiente T11.4 — Sesiones HTTP y gestión de credenciales. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -37,7 +37,7 @@ VoidAdmin está creado, vacío y con certificado SSL configurado según el usuar
 - Backend único y autoritativo, organizado en dominios, servicios y motores de cálculo. Componentes HTTP ligeros. Reutilizar mecanismos nativos de OFW, ORM y SQL especializado cuando esté justificado.
 - Comenzar con OFW 9.12.1 como base acordada y migrar a OFW 10 tras su publicación y validación. Objetivo de compatibilidad sin cambios en la lógica de negocio; no dar por garantizada la compatibilidad hasta probarla.
 - REST para consultas y operaciones; WSS para eventos y presencia. Ambos son necesarios para considerar conectado al jugador. No hay modo de juego degradado solo REST.
-- Plugin WebSocket independiente `osumionline/plugin-websocket`, 2.0.0 publicado, validado en PHP 8.5/8.6 y OFW 9.12.1 según informe aportado. Adaptador propio de ApiVoid para futura sustitución por el soporte nativo de OFW. Compatibilidad declarada con OFW 10 pendiente; no forzar Composer. Véase [informe](technical/websocket-v2.0.0.md).
+- Plugin WebSocket independiente `osumionline/plugin-websocket`, 2.1.0 publicado (`^2.1` previsto), 322 tests/2015 aserciones en PHP 8.5/8.6 y OFW 9.12.1 según informe publicado. WS-S01–04 disponibles; WS-S05 posterior. Adaptador propio de ApiVoid para futura sustitución por el soporte nativo de OFW. Compatibilidad declarada con OFW 10 pendiente; no forzar Composer. Véase [informe vigente](technical/websocket-v2.1.0.md) y [histórico](technical/websocket-v2.0.0.md).
 - Transactional Outbox en MariaDB, no Redis inicialmente. Presencia efectiva compartida y caducable; canales autorizados por el servidor; resincronización REST y eventos versionados.
 - Un Game Worker permanente independiente del servidor WebSocket, más tasks periódicas. Estado persistente, planificación por fechas, procesamiento bajo demanda donde sea válido, atomicidad, idempotencia y recuperación.
 - Intervalos iniciales de desarrollo: Game Worker 5 s; consumidor Outbox 5 s. Configuración separada por proceso y entorno, ambos modificables según necesidades. Un worker y un consumidor iniciales. Lotes iniciales de hasta 100 como punto de partida configurable, no benchmark.
@@ -138,7 +138,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T08 | [Arquitectura del frontend](technical/frontend.md) | Cerrado (10/10) |
 | T09 | [Componentes gráficos y sistema de interfaz](technical/interface.md) | Cerrado (10/10) |
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
-| T11 | Autenticación y seguridad | Siguiente |
+| T11 | [Autenticación y seguridad](technical/security.md) | En curso (3/12); siguiente T11.4 |
 | T12 | Rendimiento, caché y escalabilidad | Pendiente |
 | T13 | Tests y simulaciones | Pendiente |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
@@ -212,3 +212,7 @@ T10.10–11 aprobados: mantenimiento y barrera de modo, comunicaciones globales/
 | 0.28.0 | 2026-12-12 | T10.4–6 aprobados (6/11); jugadores, universo, catálogos y borradores; Void Utils independiente y tree shaking. Siguiente T10.7. Sin cambios de cifras ni implementación. |
 | 0.29.0 | 2026-12-12 | T10.7–9 aprobados (9/11); estadísticas y Balance Lab, moderación, operaciones/incidencias e integridad/correcciones. Siguiente T10.10. Sin cambios de cifras ni implementación. |
 | 0.30.0 | 2026-12-12 | T10.10–11 aprobados; cierre T10 (11/11), 10/15 bloques técnicos; sistema, auditoría, validación y vui-diff-viewer. Siguiente T11. Sin cambios de cifras ni implementación. |
+
+## Consolidación T11.1–3 — v0.31.0
+
+T11.1–3 aprobados (3/12), T01–T10 cerrados como diseño (10/15, 66,7 %); siguiente T11.4 — Sesiones HTTP y gestión de credenciales. 209 tablas, 2149 columnas, 371 REST (208 juego, 163 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 14 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), 22 amenazas SEC. Argon2id 64 MiB/3/1 verificado por usuario en PHP CLI 8.6.0 (72,53 ms/66,63 ms), intl/mbstring/pcre OK, ICU 76.1; FPM y concurrencia pendientes. Verificación jugador exige token y password, única ampliación de entrada, sin rutas ni columnas nuevas. Plugin 2.1.0 publicado, integración T13 pendiente; contrato admin público ya aprobado. No código/DDL/pruebas reales de aplicación. Cinco proyectos principales, landing primer hito T15. Mantener pendientes de GDD v0.33.0 parcial, T05/T06/T07/T08/T09, rescate ordinario, fase gráfica C y revisión de vestigios; T12–15 intactos. [Detalle T11](technical/security.md).

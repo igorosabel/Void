@@ -104,3 +104,7 @@ AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.3–4](realtime/03-authentication.md): prepare emite ticket temporal, confirm usa proof y renueva REST, DELETE cierre de conexión propia; GAME/WRITE requieren sesión + X-Game-Connection-Id y X-Game-Connection-Proof de misma instancia vigente. Excepciones técnicas no requieren conexión previa. CORS/no-cache/secretos T11. Middleware no renueva automáticamente cada llamada. Readonly conexión técnica sin presencia jugable; normal revalidar bajo locks.
+
+## Precisión T11.1–3 (v0.31.0)
+
+[Seguridad](security.md) añade política de fallo seguro y clasificación; no altera pipeline ni middleware aprobados. Verificación inicial jugador requiere token/password; POST explícito, no GET con efectos, no-store, errores genéricos y logs sin credenciales. Política HTTP sesión T11.4 y CORS/CSRF/canonicalización/DTO T11.8 pendientes. Plugin 2.1.0 resuelve capacidad estricta WS, no REST.

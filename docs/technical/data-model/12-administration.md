@@ -553,3 +553,7 @@ Ver schema-integrity.md para cambios de campos previos, unicidad condicional, in
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.4](../realtime/04-presence.md): heartbeat de instancia15s/60s, distinto REST/WS de jugador15s/45s y ping/pong transporte30s/60s. Instancia vencida no recupera antiguas conexiones, nueva identidad. Invalida por instancia y revalida antes de ataque. service_instances relevantes en jerarquía antes de cuentas/jugadores. VoidAdmin REST independiente; sin cambio columnas en esta parte.
+
+## Precisión T11.2–3 (v0.31.0)
+
+[Identidad](../security/02-identity-passwords.md) y [ciclo de cuentas](../security/03-account-lifecycle.md): Argon2id común, ámbitos separados; display_name 1–100 sin unicidad, NFC; tokens 32 bytes y SHA-256, UNIQUE por tabla y único vigente por finalidad bajo lock. Invitación 48h, reset 15min, cambio correo 30min, verificación 24h si procede. Activación incluye verificación; no nuevas rutas/tablas/columnas. MFA y recuperación excepcional T11.5; retención T11.11.

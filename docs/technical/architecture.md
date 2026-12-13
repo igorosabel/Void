@@ -329,3 +329,7 @@ T01 no incluye benchmarks ejecutados ni garantías de capacidad. La versión fun
 ## Ampliación T10.5 — Void Utils (v0.28.0)
 
 El usuario aprueba [Void Utils](void-utils.md): quinto proyecto principal, librería TypeScript independiente de Angular, tree shakeable, para código de presentación/dominio puro compartido por Void y VoidAdmin (generador visual/orbital primero). No sustituye ApiVoid, no secretos ni semilla privada, no dependencia de Void UI, no duplicar motores. Repositorio y paquete propuestos osumionline/void-utils y @osumi/void-utils, aún no creados. Incorporar en T15; no cambia topología de despliegue del backend.
+
+## Actualización v0.31.0
+
+[Plugin 2.1.0](websocket-v2.1.0.md) es la referencia vigente (`^2.1` prevista), sustituye la inicial 2.0.0 sin cambiar arquitectura monolítica, procesos, seguridad de conexión ni responsabilidades. [T11.1](security/01-architecture-threat-model.md) define límites de confianza y defensa en profundidad. Cinco proyectos principales según T10, no incorporar reglas de negocio al plugin.

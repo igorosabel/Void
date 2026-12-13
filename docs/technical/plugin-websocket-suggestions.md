@@ -1,6 +1,6 @@
 # Sugerencias para osumionline/plugin-websocket
 
-**Origen:** Void Universe, T07.2 y T07.5 · 12 de diciembre de 2026. **Referencia:** tag v2.0.0. Plan de mejoras confirmado por el usuario, sin cambios implementados ni versión de publicación comprometida. Consolidado en TDD v0.21.0. WS-S01–04 previstos para integración definitiva; WS-S05 automatización posterior no bloqueante. Evitar workarounds permanentes. Revisar la versión disponible antes de abordar cada propuesta.
+**Origen:** Void Universe, T07.2 y T07.5 · 12 de diciembre de 2026. **Referencia de origen:** tag v2.0.0. **Estado vigente:** v2.1.0 publicada el 13/12/2026; WS-S01–04 cerradas en plugin, WS-S05 pendiente. El plan original se conserva como histórico. Consolidado en TDD v0.21.0. WS-S01–04 previstos para integración definitiva; WS-S05 automatización posterior no bloqueante. Evitar workarounds permanentes. Revisar la versión disponible antes de abordar cada propuesta.
 
 ## WS-S01 — Correlación de errores del dispatcher (alta)
 
@@ -47,3 +47,7 @@ Asignar identificadores WS-SNN a nuevas propuestas; mantener origen, prioridad, 
 ### Precisión T07.7–10
 
 WS-S03 resultado candidato candidates/authorized/accepted/denied/transportFailures/authorizationFailures/aborted; retorno no prueba recepción. WS-S01–04 se abordarán como mejoras genéricas antes de integración definitiva; revisar versiones publicadas, tests/benchmarks y migración. S05 posterior. Las cinco propuestas se mantienen separadas de las 14 sugerencias OFW10.
+
+## Estado actualizado v0.31.0
+
+[Plugin 2.1.0](websocket-v2.1.0.md) cumple WS-S01–04; cerradas como desarrollo/publicación, no integración. WS-S05 pendiente no bloqueante. Propuestas y soluciones provisionales anteriores son históricas: usar correlación nativa, modo JSON estricto, distribución detallada y contexto explícito en integración definitiva; conservar recuperación de errores no correlacionados, autorización de negocio, límites y resync. T12 rendimiento, T13 integración/Outbox. No modificar OFW-S13 ni los 14 IDs OFW10.

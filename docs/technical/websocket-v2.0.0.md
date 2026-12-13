@@ -27,3 +27,7 @@ Este documento registra la dependencia disponible y sus contratos; no altera el 
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.1–5](realtime.md) aprovecha directamente tag v2.0.0. [Backlog plugin](plugin-websocket-suggestions.md) WS-S01 correlación errores, WS-S02 validación original estricta opcional, WS-S03 resultado protegido detallado. No cambios al plugin ni nueva versión comprometida; alternativas provisionales y pruebas descritas.
+
+## Nota histórica v0.31.0
+
+Esta evidencia de 2.0.0 se conserva sin alterar sus resultados. Referencia inicial vigente: [2.1.0](websocket-v2.1.0.md), publicada 13/12/2026, WS-S01–04 disponibles; integración real pendiente.

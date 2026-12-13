@@ -11,3 +11,7 @@ Referencia Python3.10+ sin dependencias: 33 checks nombrados, 16384 combinacione
 ## Estado y dependencias
 
 209 tablas/2149 columnas (T07 +3: ws_ticket_hash,rest_proof_hash,public_uuid), 371 REST (208 juego,163 admin),119 cálculos,5 acciones WS,58 eventos públicos,3 controles internos,32 tipos de notificaciones,14 sugerencias OFW10,5 plugin. Sin DDL ni código de producción. [Plan de las dos librerías](../asyncapi-to-angular-development-plan.md) para conversación separada. Usuario confirma abordar mejoras genéricas: evitar workarounds permanentes; no inventar releases ya publicados. S01–04 previstas antes de integración definitiva, S05 automatización posterior no bloqueante. Versiones definitivas y secuencia T15. T08 estado/rutas/DI, T09 UI/alertas/avisos, T10 supervisión y recuperación administrativa concreta, T11 sesión/criptografía/JSON estricto/retención, T12 SQL/loop/carga, T13 pruebas integración, T14 despliegue, T15 plan dependencias. Mantener pendientes previos T05/T06, rescate ordinario y GDD cierre parcial. No empezar producción hasta T15.
+
+## Actualización v0.31.0
+
+[Plugin 2.1.0](../websocket-v2.1.0.md) cumple WS-S01–04; WS-S05 no bloqueante. No certificar pruebas de integración de Void por suite del plugin. T11.6/T11.7 seguridad, T12 rendimiento, T13 integración y recuperación Outbox; referencias y recuentos T07 conservados.

@@ -14,7 +14,7 @@ Las versiones son referencias iniciales, no versiones congeladas hasta v1. Los n
 |---|---|
 | PHP | 8.6.x, mínimo 8.6.0; misma rama en FPM, CLI y desarrollo |
 | OFW | 9.12.1 inicialmente (`^9.12.1`); migrar a 10 estable tras validar |
-| Plugin WebSocket | 2.0.0 publicado; `^2.0` inicialmente |
+| Plugin WebSocket | 2.1.0 publicado; `^2.1` inicialmente |
 | Composer | 2.x |
 | PHPUnit | `^13.4`, dependencia de desarrollo |
 | MariaDB | 12.3.3, versión instalada por el usuario |
@@ -173,3 +173,7 @@ VoidAdmin usa únicamente tema oscuro, sin selector ni adaptación al sistema; V
 ## Precisión T10.4–6 — Void Utils (v0.28.0)
 
 [Void Utils](void-utils.md) aprobada: TypeScript estricto, ESM y exportaciones acotadas, tree shaking comprobable con builds de consumidores, sideEffects false sólo si veraz, Vitest, sin Angular ni dependencia de UI, MIT y v0.1.0 propuestos. No instalar paquetes ni crear repo todavía. Cartografía y monitor comparten geometría/visual, motor real en ApiVoid. T10.6 editores tipados y simulaciones aisladas, sin librería gráfica adicional ni cambios de API. T12/T13/T15 mediciones y planificación.
+
+## Actualización v0.31.0
+
+[Plugin 2.1.0](websocket-v2.1.0.md) sustituye 2.0.0 como versión inicial; requisitos Composer sin cambios, 322 tests/2015 aserciones según publicación, OFW10-dev experimental. [T11.2](security/02-identity-passwords.md): Argon2id, intl, mbstring y pcre requeridos; prueba PHP CLI 8.6.0 del usuario OK con ICU 76.1. FPM y carga concurrente pendientes. No otras versiones redefinidas.

@@ -38,3 +38,7 @@ Service/Realtime/{PresenceService,SubscriptionService,RealtimeAuthorizationServi
 ## Consolidación T07 (v0.21.0)
 
 [Catálogo](06-event-catalog.md) y [Outbox](07-outbox-distribution.md) cierran códigos y audiencia contextual. WS-S03–04 mejoras previstas; v2.0.0 provisional. [Resync](08-resynchronization.md) define subscription.sync y recuperación de canal activo; no exponer IDs internos de pertenencia. Readonly sistema y privado compatible con consulta, sin L/C.
+
+## Actualización v0.31.0
+
+[Plugin 2.1.0](../websocket-v2.1.0.md) publica WS-S03/04: distribución detallada y política contextual Join/Send. No usar contexto global temporal ni primitivas históricas sin contexto al activar política contextual. Reglas de canal/audiencia y revalidación T07 intactas. Resultado aceptado no es recepción; recuperación Outbox T13. Integración y pruebas pendientes.

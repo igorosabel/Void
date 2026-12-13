@@ -4,7 +4,7 @@
 **Estado:** T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend.
 **Alcance:** diseño; sin implementación, DDL, contratos ejecutables ni pruebas de integración.
 
-[Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [T06](action-engine.md) · [Plugin 2.0.0](websocket-v2.0.0.md) · [Sugerencias plugin](plugin-websocket-suggestions.md) · [API](api-contract.md)
+[Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [T06](action-engine.md) · [Plugin 2.1.0](websocket-v2.1.0.md) ([histórico 2.0.0](websocket-v2.0.0.md)) · [Sugerencias plugin](plugin-websocket-suggestions.md) · [API](api-contract.md)
 
 | Apartado | Estado |
 |---|---|
@@ -21,7 +21,7 @@
 
 ## Decisiones transversales
 
-REST comandos y consultas de negocio; WSS autenticación de conexión, presencia, suscripciones y acontecimientos. Mismo monolito modular ApiVoid, procesos FPM, WS CLI (consumidor Outbox integrado inicialmente), Game Worker y tasks separados. MariaDB autoritativa; canales efímeros. Plugin OFW 2.0.0 como base histórica; WS-S01–04 mejoras previstas antes de integración definitiva, S05 posterior. VoidAdmin REST independiente. Estado y Outbox atómicos; no red en transacciones de negocio. No exactamente una vez ni acuse de recepción del navegador por retorno de transporte.
+REST comandos y consultas de negocio; WSS autenticación de conexión, presencia, suscripciones y acontecimientos. Mismo monolito modular ApiVoid, procesos FPM, WS CLI (consumidor Outbox integrado inicialmente), Game Worker y tasks separados. MariaDB autoritativa; canales efímeros. Plugin OFW 2.1.0 como referencia vigente; WS-S01–04 publicadas, integración definitiva pendiente, S05 posterior. VoidAdmin REST independiente. Estado y Outbox atómicos; no red en transacciones de negocio. No exactamente una vez ni acuse de recepción del navegador por retorno de transporte.
 
 Conexión por instancia: sesión HTTP, ticket WS temporal de admisión, prueba REST privada; UUID no es credencial. En normal presencia jugable si existe alguna conexión conjunta vigente. En readonly conexión técnica para consulta, sin presencia jugable. Generación global invalida conexiones y negociaciones anteriores; presencia personal controla transición Nul y trade. No reactivar conexiones/instancias vencidas. Ataques comparten bloqueo de personaje y comprueban vigencia real.
 
@@ -32,3 +32,7 @@ Protocolo v1 sobre action/data del plugin, UUID correlación dentro de data; res
 209 tablas, 2149 columnas, 371 endpoints REST (208 juego, 163 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 tipos de notificaciones, 14 sugerencias OFW 10 y 5 mejoras plugin WebSocket. +1 public_uuid en outbox_events. Sin DDL. [Plan de las dos librerías](asyncapi-to-angular-development-plan.md) · [Referencia reproducible](realtime/validation/README.md).
 
 Sin implementación ni DDL. Pendientes: T08 estado frontend, T09 UI, T10 administración/recuperación Outbox, T11 sesión/criptografía/JSON estricto, T12 rendimiento, T13 integración concurrente, T14 despliegue, T15 dependencias y plan. Preservar pendientes T05/T06, rescate ordinario y GDD v0.33.0 parcial. Referencia T07 reducida, no certificación de producción.
+
+## Actualización de dependencia v0.31.0
+
+[Plugin 2.1.0](websocket-v2.1.0.md), WS-S01–04 disponibles. Sustituye workarounds 2.0.0 de T07; no altera las cinco acciones, 58 eventos, tres controles, tickets, presencia ni contratos aprobados. Correlación `meta.requestId` de errores nativos si válido; mantener errores sin correlación. JSON estricto y validación propia; envíos detallados con autorización contextual. S05 pendiente; T11.6–7, T12 y T13 integración/Outbox pendientes. T07 histórico permanece aprobado.
