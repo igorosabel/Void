@@ -190,3 +190,8 @@ Denegación por defecto por método/ruta y autorización de campos; recuperar id
 
 ## Cierre T11.10–12 (v0.34.0)
 Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secreto) a contratos privados autenticados con sesión conocida; discrepancia rechaza y exige revalidación, código definitivo pendiente T13. GET session bootstrap/login/flujos sin sesión no requieren ID previo; no mutaciones con excepción implícita. 429 RATE_LIMIT_EXCEEDED + Retry-After si determinable + no-store; error técnico si cuota obligatoria no verificable. Replay sujeto a autorización/retención actuales, no devolver datos vencidos. POST /auth/account/close AUTH normal, `{currentPassword,confirmClosure:true}`, 204, sin cuerpo de salida ni almacenamiento genérico de respuesta/secreto. Retirada definitiva y scopes T11.11. Términos versionados/aceptación futura pendiente T15 sin cambios actuales de registro. [Cierre](security/12-validation-closure.md).
+
+## Precisión T12.4 — v0.36.0
+
+[REST rendimiento](performance/04-rest-performance.md): proyecciones tipadas explícitas, no serializar modelo entero, agrupación de consultas y lotes candidatos100 IDs internos, límites contractuales vigentes. `limit+1` sólo donde no se exige contador exacto; conservar orden/desempate/cursor y autorización. Objetivos JSON antes de compresión: estado2KiB, resumen5KiB, listado50KiB, bootstrap100KiB, región250KiB; orientativos, no límites nuevos ni truncamiento. Compresión proxy T14 sólo clases apropiadas, excluir secretos y revisar mezcla con input controlado. Sin endpoint múltiple ni GraphQL; bootstrap T07/T08 intacto. Instrumentación saneada sin contenido ni parámetros.
+

@@ -44,3 +44,8 @@ Guards y canExecute son UX, nunca autoridad; DTOs específicos por relación/con
 
 ## Cierre T11.10–12 (v0.34.0)
 429/Retry-After por acción, no reenvío automático mutaciones ni logout; reconexión 1,2,4,8,16,30s base+jitter, ticket nuevo, respetar espera superior. `X-Void-Expected-Session-Id` desde estado autenticado, nunca leer cookie; bootstrap sin ID previo, limpiar identidad previa y revalidar al discrepar, descartar resultados antiguos y no repetir mutación. Cierre cuenta irreversible en preferencias, contraseña y confirmación explícita, sin GAME; limpiar todo al éxito; scope restringido conserva tres rutas y canal privacidad externo. Páginas públicas `/terms` y `/privacy` con i18n/versión/fecha, enlaces landing/registro/preferencias; aceptación de términos versionada pendiente T15. [Cierre](security/12-validation-closure.md).
+
+## Precisión T12.4–5 — v0.36.0
+
+[REST](performance/04-rest-performance.md) y [caché](performance/05-cache-strategies.md): bootstrap conforme T07/T08 y terminales adicionales bajo demanda; compartir lecturas en curso sólo si recurso/parámetros/ámbito/generación de identidad coinciden, no comandos. Eventos y resincronización REST según contratos; no poll general de terminales, no degradar privacidad ni recuperar proyecciones obsoletas de otro actor. Traducciones estáticas por idioma/dominio, catálogos por versión/revisión realmente aplicable. Privado sólo memoria temporal y no-store, limpieza al cambiar identidad; PWA estática sin caché de API privada ni replay offline. Recursos públicos hash e immutable, protegidos siguen autorizados. No cambios de endpoints ni librerías.
+

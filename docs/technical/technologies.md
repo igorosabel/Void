@@ -187,3 +187,8 @@ PHP 8.6.0 mínimo obligatorio para ApiVoid (rama 8.6.x inicialmente en CLI/FPM/d
 
 [T12](performance.md): no escalar anticipadamente. Servidor de desarrollo y pruebas privadas 5–10 usuarios, posible infraestructura/dominio propio sólo tras evaluación. LXC, dos CPU lógicas visibles (cuota efectiva global pendiente), 4 GiB RAM, 30 GiB asignados. Baseline pasiva, sin estrés. Mantener MariaDB/InnoDB, un worker/WS, sin Redis. Presupuesto orientativo 512–768 MiB incrementales, 2 GiB disco; FPM ApiVoid candidato ondemand/max_children3/idle30s/max_requests500, memory_limit128M; no aplicar ahora. PHP CLI OPcache disponible pero desactivado en CLI; FPM efectivo pendiente. No aumentar buffer pool128MiB ni max_connections151 sin mediciones. Durabilidad innodb_flush_log_at_trx_commit=1; log_bin OFF observado, recuperación T14. [Evidencia](performance/validation/server-baseline.md). No extrapolar benchmark plugin ni medias históricas a capacidad del juego.
 
+
+## Precisión T12.4–6 — v0.36.0
+
+Mantener OFW compatible disponible, PHP8.6, PDO/ODB y ORM; propuestas OFW-S15–17 elevan backlog a17. No editar vendor. Resultados ORM desactivados en ApiVoid cuando opción validada; hasta entonces SQL fresco para lecturas mutables autoritativas; conservar metadatos. Instrumentación SQL opcional sin secretos y cobertura explícita. OCache nativa candidata para datos regenerables no privados, con pruebas; mejora S17 no bloqueante. Sin Redis. Worker permanente CLI único, intervalos5s/1s/250ms según perfil, espera adaptativa, lotes100/1000ms y refresh250ms candidato; no ajustes efectivos ahora. [T12](performance.md).
+
