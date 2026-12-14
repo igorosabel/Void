@@ -77,3 +77,7 @@ Candidatos: interstellar_travels(destination_node_id,operation_id), exploration_
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../../consolidation/06-engine-consistency.md) consolida14 niveles (0–13) incluyendo service_instances antes de cuentas/jugadores. [Registro](../../consolidation/07-engine-registry.md): padres y locks por dominio, precursores, replan y desempates. Mantener GET_LOCK/compartido global, READ COMMITTED, reintentos y presupuestos. No matriz física exhaustiva ni prueba concurrente hasta T13/T15.
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.7 aprobado](../testing/07-concurrency-recovery.md). T13.7: 24 CONC +14 REC aprobados/previstos; MariaDB real, conexiones/procesos independientes, barreras de prueba y fallos controlados, ambos órdenes, estado final e invariantes. Conservar 14 niveles/LockPlan, fechas efectivas, reservas, fencing, commit incierto, reintentos por paso y caída infra diferenciada, recuperaciones administrativas existentes. Matriz física por tabla/ordinal/FK/índice e identidades de efecto pendientes T15 antes de implementar cada dominio. No pruebas reales ejecutadas.

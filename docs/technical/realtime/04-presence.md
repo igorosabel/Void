@@ -42,3 +42,7 @@ Heartbeat enriquecido y reconciliación de suscripciones, [resync](08-resynchron
 ## Consolidación T11.4/6 (v0.32.0)
 
 expires_at de sesión normal es deslizante7d, actividad REST admitida (incl. heartbeat REST) actualiza last_used_at/expires_at máximo60s. Refresh cookie no actividad, WS/pong no renuevan sesión HTTP; peticiones ordinarias HTTP no renuevan vigencia REST de conexión (solo confirm/heartbeat). Mantener V de T07 y fronteras exclusivas; no revivir conexión vencida. Sin cambios en presencia, Nul o combate. [T11.4](../security/04-http-sessions.md) · [T11.6](../security/06-websocket-security.md).
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.6](../testing/06-websocket-integration.md) y [T13.7](../testing/07-concurrency-recovery.md) aprobados. Identidad TTL de vencimiento agregado aprobada T13.7: `ev1:presence:ttl:<playerId>:<gameplayEpoch>:<connectionEpoch>:<revision>:<effectiveAt>`, decimal canónico positivo, fecha UTC ms, ASCII case-sensitive, máximo112 bytes con INT UNSIGNED + tres BIGINT positivos y fecha24; límite128. Candidato, no prueba de desconexión; revalidar y conservar hueco histórico real, no descartar por revisión mayor sin comprobar. Cierres/revocación/generación no se fuerzan a este formato, identidades adicionales pendientes si requieren registro. No nueva columna ni cambio de elegibilidad.

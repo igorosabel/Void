@@ -60,3 +60,7 @@ Pruebas futuras: barrera modo concurrente, conexiones viejas, trades invalidados
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../../consolidation/06-engine-consistency.md) fija seis políticas (inmediata/nuevas operaciones/ciclo/reserva procedural/transición/estructural), conservar snapshot y compromisos; escudo integrado por versión/fecha; transiciones depósito/casco requieren diseño específico. [Registro](../../consolidation/07-engine-registry.md) claves event_key; identidad exacta presencia y framing fuera de operaciones pendientes. No ruta nueva admin Outbox. [R01.4](../../consolidation/04-economy-extraction.md) y R01.6 recuperación local/remote no veto, crédito/depósito atómicos.
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.7 aprobado](../testing/07-concurrency-recovery.md). T13.7: 24 CONC +14 REC aprobados/previstos; MariaDB real, conexiones/procesos independientes, barreras de prueba y fallos controlados, ambos órdenes, estado final e invariantes. Conservar 14 niveles/LockPlan, fechas efectivas, reservas, fencing, commit incierto, reintentos por paso y caída infra diferenciada, recuperaciones administrativas existentes. Matriz física por tabla/ordinal/FK/índice e identidades de efecto pendientes T15 antes de implementar cada dominio. No pruebas reales ejecutadas. No confundir recuperación administrativa de operaciones/eventos/tasks con CLI Outbox T13.6.

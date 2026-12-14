@@ -17,3 +17,7 @@ Ocho encargos disponibles desde creación, recomendados sin orden obligatorio gl
 
 ## Vestigios
 50 IDs y títulos conservados, dos ajustes VH-037/038 ya autorizados, resto intacto. Temas 6 por raza y Nul +8 comunes. Sólo textos poseídos enviados al cliente; archivo histórico, emblemas oficiales sólo autorizados, casillas adaptables a objetivos táctiles, no ilustraciones adicionales. 1% por extracción válida completada, elegir uniforme no poseído, sin duplicados. E[extracciones hasta k éxitos]=k/p, completar50 media5000; E[min(Bin(n,p),50)] y P(Bin(n,p)>=50) no confundir con garantía ni con 50 poseídos de media en n=5000. Ver referencia de validación. No cambiar probabilidad. No implementación de misiones ni cambios de esquema.
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.8 aprobado](../technical/testing/08-simulations-balance.md). T13.8: 32 SIM aprobados/previstos; seis corredores integrados desde natales reales, políticas de exploración, tamaños candidatos1000/10000/100000 resueltos condicionados a coste, cinco perfiles×seis civilizaciones, horizontes1/5/10/25/50h y poblaciones1/6/30/100/500 agentes. Tiempo natural/conectado/activo, sólo conocimiento legítimo, no bots reales. Invariantes estrictos vs distribución estadística vs experiencia humana; economía/escasez, autonomía y recuperación, arbitraje, misiones/vestigios, combate, comparación versionada. No cambio automático ni garantía universal de recuperación/equilibrio; simulación integrada pendiente. Referencias aisladas v0.42.0 no pruebas de aplicación ni carga.

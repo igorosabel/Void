@@ -92,3 +92,7 @@ Pruebas: distancia diminuta, exacta y una micro menos, cambio orbital supera má
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 R01.9: preview puede descontar combustible propio utilizable B, pero confirmar tras repostaje manual con déficit real max(0,R−F). No consumo automático ni sustituir bienes propios utilizables por especial. Revalidación R01.4/6 intacta; [auditoría](12-final-audit.md).
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.8 aprobado](../technical/testing/08-simulations-balance.md). T13.8: 32 SIM aprobados/previstos; seis corredores integrados desde natales reales, políticas de exploración, tamaños candidatos1000/10000/100000 resueltos condicionados a coste, cinco perfiles×seis civilizaciones, horizontes1/5/10/25/50h y poblaciones1/6/30/100/500 agentes. Tiempo natural/conectado/activo, sólo conocimiento legítimo, no bots reales. Invariantes estrictos vs distribución estadística vs experiencia humana; economía/escasez, autonomía y recuperación, arbitraje, misiones/vestigios, combate, comparación versionada. No cambio automático ni garantía universal de recuperación/equilibrio; simulación integrada pendiente. Referencias aisladas v0.42.0 no pruebas de aplicación ni carga.

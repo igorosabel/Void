@@ -137,3 +137,7 @@ Semilla maestra privada permanente 32 bytes, respaldada fuera del repo; T05.8B p
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.5](../consolidation/05-procedural-generation.md) y [ámbitos](../consolidation/07-engine-registry.md): completan planificación conjunta, anillo2516, grado condicionado, scopes, serialización y taller93. Preservar todos los paquetes T05.8; nuevos 300 nodos resueltos sintéticos/5000 talleres reales comprobados aislados, no grafo integrado ni DB. NPC/editorial R01.8, pruebas T13.8.
+
+## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
+
+[T13.8 aprobado](testing/08-simulations-balance.md). T13.8: 32 SIM aprobados/previstos; seis corredores integrados desde natales reales, políticas de exploración, tamaños candidatos1000/10000/100000 resueltos condicionados a coste, cinco perfiles×seis civilizaciones, horizontes1/5/10/25/50h y poblaciones1/6/30/100/500 agentes. Tiempo natural/conectado/activo, sólo conocimiento legítimo, no bots reales. Invariantes estrictos vs distribución estadística vs experiencia humana; economía/escasez, autonomía y recuperación, arbitraje, misiones/vestigios, combate, comparación versionada. No cambio automático ni garantía universal de recuperación/equilibrio; simulación integrada pendiente. Referencias aisladas v0.42.0 no pruebas de aplicación ni carga.
