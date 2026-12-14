@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.50.0 · 14 de diciembre de 2026  
-**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 en curso (6/12 apartados aprobados; [plan](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.51.0 · 14 de diciembre de 2026  
+**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 en curso (9/12 apartados aprobados; [plan](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -148,13 +148,13 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | Aprobado (10/10) |
 | T13 | [Pruebas, integración y calidad](technical/testing.md) | Cerrado 12/12 |
 | T14 | [Infraestructura, despliegue y monitorización](technical/infrastructure.md) | Cerrado (12/12; T14.9 delegado) |
-| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | En curso; T15.1–6 aprobados (6/12), siguiente T15.7 |
+| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | En curso; T15.1–9 aprobados (9/12), siguiente T15.10 |
 
 El progreso por bloques (14/15, 93,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T15 — Plan de implementación, fases e hitos. [T15.1–6 aprobados](technical/implementation-plan.md); siguiente T15.7 — A1: Primera vertical jugable. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
+T15 — Plan de implementación, fases e hitos. [T15.1–9 aprobados](technical/implementation-plan.md); siguiente T15.10 — A2: Implantación y pruebas privadas. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -399,8 +399,14 @@ T15.1–3 aprobados (3/12, 25 %): metodología vertical, proyectos/dependencias 
 
 [Metodología](technical/implementation/01-methodology.md) · [Dependencias](technical/implementation/02-projects-dependencies.md) · [A0](technical/implementation/03-a0-landing.md).
 
-## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+## Checkpoint histórico v0.50.0 — T15.4–6 (14/12/2026)
 
 T15.1–6 aprobados (6/12, 50 %); siguiente T15.7 — A1: Primera vertical jugable. T01–T14 cerrados (14/15, 93,3 %); GDD v0.33.4, R01 9/9, arte 388/388. T15.4 añade account_terms_acceptances (8 columnas), system_runtime_state.required_terms_version (+1) y POST /api/v1/auth/terms/accept (+1 REST juego), más ampliaciones de registro/status/SessionState/admin detalle. 214 tablas/2195 columnas/379 REST (211 juego,168 admin); 119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos,32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG),288 T13 (0 ejecutados en apps),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente (no fallo demostrado). T15.5 migraciones/manifest/seed/fixtures/grafo por vertical; T15.6 FT-01–10 y dependencias de cierre. No DDL, código, cambios de reglas funcionales, arte, pruebas reales ni despliegue. Mantener todos los pendientes previos de T05–T14/R01 y T15.4 (invalidación provisional/reset, evidencia de activación CLI, revisión jurídica/retención); contacto Gmail por confirmar. A0 primero tras aprobar T15 completo, A1 alcance por definir, A2 private5–10 capacidad no demostrada, A3 decisión expresa futura. Usuario aplica commits, no modificación directa. Próxima pausa ordinaria tras T15.9, v0.51.0 candidata.
 
 [Plan](technical/implementation-plan.md) · [Términos](technical/implementation/04-legal-terms.md) · [Modelo físico](technical/implementation/05-physical-schema.md) · [Fundamentos](technical/implementation/06-cross-cutting-foundations.md).
+
+## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
+
+T15.1–9 aprobados (9/12, 75 %); siguiente T15.10 — A2: Implantación y pruebas privadas. T01–T14 cerrados (14/15, 93,3 %); GDD v0.33.4, funcional15/15, R01 9/9, fase C 388/388. A0 landing primero tras T15 completo; A1 navegación intrasistema real, seis razas/natales, dotación completa, ocho misiones inicializadas/dos realizables, cuentas sintéticas y autenticación real, sin SMTP real, cinco proyectos y dos librerías WS integrados, VoidAdmin MFA/inspección/operación inicial. V01–12 después A1 y antes A2, expansión libre condicionada a Nul V09, recuperación antes de expansión y bloqueos antes de comercio, efectos progresivos desde origen, admin paralelo y operación T14. A2 private5–10 capacidad no demostrada ni continuidad de progreso garantizada; A3 decisión futura. Inventario sin cambios desde T15.4: 214 tablas/2195 columnas/379 REST (211 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos,32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG),288 T13 (0 ejecutados en apps),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente (no fallo demostrado). No código, DDL, cambio de reglas/contratos/arte/infra, pruebas de aplicación ni despliegue. Mantener todos los pendientes previos T05–T14/R01, T15.4–6 (reset provisional términos, evidencia CLI, revisión jurídica/retención, contacto Gmail, FK/locks, RNG/AAD/canonicalización, cuotas/reloj, evidencia independiente restore, etc.). Usuario aplica cambios y commits, no modificación directa. Próxima pausa ordinaria tras T15.12, v0.52.0 candidata.
+
+[A1](technical/implementation/07-a1-first-playable.md) · [V01–12](technical/implementation/08-development-verticals.md) · [Administración y operación](technical/implementation/09-administration-operations.md).

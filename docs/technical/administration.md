@@ -45,3 +45,7 @@ T10.10–11 aprobados: mantenimiento y barrera de modo, comunicaciones globales/
 ## Seguridad T11.4–5 (v0.32.0)
 
 T10 cerrado; [T11.5](security/05-administrative-authentication.md) amplía acceso a TOTP obligatorio, recovery, step-up y acciones colaborador. 168 REST admin tras +5; datos 212 tablas/2177 columnas globales. Recuentos históricos T10 no cambian. Sin implementación, clasificación final de rutas T11.7.
+
+## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
+
+[T15.9 aprobado](implementation/09-administration-operations.md): VoidAdmin desde A1, MFA real y capacidades incrementales de inspección, recuperación y configuración/corrección (no roles). Catálogos/borradores desde V03, Generation Lab V05, Balance Lab incremental, moderación y efectos desde origen, REST suficiente. 168 endpoints admin sin cambios; 214 tablas/2195 columnas/379 REST globales vigentes. No CRUD/shell ni monitor de servidor. [A1](implementation/07-a1-first-playable.md) · [V01–12](implementation/08-development-verticals.md).

@@ -86,3 +86,7 @@ T14 cerrado; A0 landing primero tras T15 aprobado, /terms y /privacy sin API/DB/
 ## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
 
 [T15.4](implementation/04-legal-terms.md) documentos legales estáticos con fuente `docs/legal`, versiones/idiomas/hash, rutas históricas, revisión legal y contacto real. A0 sólo información aplicable a landing sin aceptación/API; juego aceptación expresa al registrar y actualizar términos, privacidad no consentimiento universal. No editor admin ni fecha de lanzamiento. Implementación pendiente.
+
+## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
+
+A1 aprobado con cuentas sintéticas verificadas mediante fixtures autorizados, autenticación real, seis razas/natales, navegación intrasistema persistente, sin correo real ni registro público; A0 independiente. [T15.7](implementation/07-a1-first-playable.md). [V01–12](implementation/08-development-verticals.md) y [admin paralelo](implementation/09-administration-operations.md) antes de A2, no admitir usuarios reales sin barreras y evidencia de seguridad/recuperación/privacidad. A2 y A3 aún pendientes T15.10–11.

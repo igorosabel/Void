@@ -7,7 +7,7 @@
 | Versión del documento | 0.33.4 (cierre gráfico, sin cambio de reglas) |
 | Fecha | 14 de diciembre de 2026 |
 | Estado | Diseño funcional v1 aprobado (15/15); R01 9/9 y fase gráfica C cerradas; no implementación ni validación integral |
-| Bloque actual | Diseño funcional cerrado; T01–T14 cerrados; T15.1–6 aprobados (6/12), siguiente T15.7 en [plan técnico](technical/implementation-plan.md) |
+| Bloque actual | Diseño funcional cerrado; T01–T14 cerrados; T15.1–9 aprobados (9/12), siguiente T15.10 en [plan técnico](technical/implementation-plan.md) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 

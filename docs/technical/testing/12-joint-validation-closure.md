@@ -36,7 +36,7 @@ Ocho condiciones por funcionalidad cuando aplicables: comportamiento aprobado; m
 | Nivel | Condición de aceptación |
 |---|---|
 | A0 Landing pública | Primer hito T15, preview independiente sin backend/DB/WS/libs pendientes ni código jugable/SW; siete secciones editoriales, seis razas, cuatro pilares, enlaces, /terms /privacy aplicables, revisión contenido, accesibilidad, responsive, seguridad y rendimiento propios. Sin registro jugable. |
-| A1 Hito funcional | Alcance vertical explícito, definición de terminado, evidencia P0/P1 aplicable y dependencias, sin declarar terminado lo no implementado. |
+| A1 Hito funcional | Alcance aprobado [T15.7](../implementation/07-a1-first-playable.md): navegación intrasistema, seis razas y dotación, cuentas sintéticas, autenticación real/WS/worker/Outbox/admin; DoD y evidencia P0/P1 aplicable. No correo real ni funciones fuera de alcance. |
 | A2 Universo privado | Integridad/autorización/privacidad, REST+WS y recuperación, carga5–10, sin backlog sostenido ni crecimiento injustificado, ordenador/móvil, restauración probada y entornos separados; información de participación y posible reinicio. No decidir continuidad de progreso hacia v1. No relajar protección por ser privado. |
 | A3 Lanzamiento público v1 | Alcance v1 completo aprobado, recorridos aplicables superados, equilibrio evaluado, infraestructura elegida/capacidad sostenible/margen demostrados, recuperación y cinco puertas T11.12 verificadas, revisión de riesgos residuales y legal. Decisión explícita, no automatismo por CI. |
 
@@ -51,3 +51,7 @@ T14: Debian/Plesk/Nginx/FPM/TLS, cgroups efectivos, WS/worker/tasks, entornos OC
 ## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
 
 [T14.12](../infrastructure/12-operational-validation-closure.md): checklist operativo distribuido A0–A3, no añadir casos a 288 T13 ni considerar ejecutados. A0 landing autónoma con páginas legales y contacto confirmado; A1 vertical; A2 private5–10 capacidad pendiente y recuperación segura antes de cuentas reales; A3 decisión futura cinco puertas0/5 y revisión legal/capacidad. T15 siguiente.
+
+## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
+
+T15.7–9 aprobados: [A1](../implementation/07-a1-first-playable.md), [V01–12](../implementation/08-development-verticals.md), [administración y operación](../implementation/09-administration-operations.md). Casos A1 y de verticales como variantes trazables, no nuevas familias. 288 T13, 0 ejecutados en aplicaciones; 105 PERF y 22 SEC independientes. Inventario vigente 379 REST (211 juego/168 admin) tras T15.4; recuentos anteriores históricos. Pruebas de SMTP real y ciclo completo de cuenta antes de reales; A1 sintético no sustituye evidencia A2. A0 independiente, A3 sólo decisión expresa tras cinco puertas verificadas (0/5 actuales).

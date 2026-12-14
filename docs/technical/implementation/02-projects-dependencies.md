@@ -31,7 +31,7 @@ Void/VoidAdmin independientes Angular 22.x, Node 26.15.0, TS 6.0.x, SCSS, ngx-tr
 | SMTP validado | Flujos reales de correo |
 | OFW10, WS-S05, Void UI/Utils 1.0.0 | No bloqueantes |
 
-Orden orientativo: cierre T15 → A0 (Void solo) → fundamentos ApiVoid/REST → Void UI y VoidAdmin → bibliotecas WS → Void Utils (puede adelantarse/paralelizarse) → A1 integrada → verticales. No secuencia rígida: dependencias reales mandan, tareas independientes en conversaciones separadas. A1 alcance por T15.7; correo según alcance, sin posponer controles de cuentas reales. No cliente WS provisional destinado a desecharse. No introducir módulos vacíos o dependencias no usadas.
+Orden orientativo: cierre T15 → A0 (Void solo) → fundamentos ApiVoid/REST → Void UI y VoidAdmin → bibliotecas WS → Void Utils (puede adelantarse/paralelizarse) → A1 integrada → verticales. No secuencia rígida: dependencias reales mandan, tareas independientes en conversaciones separadas. [A1 aprobado](07-a1-first-playable.md): navegación intrasistema, cuentas sintéticas sin SMTP real; correo antes de flujos reales, sin posponer controles de cuentas reales. No cliente WS provisional destinado a desecharse. No introducir módulos vacíos o dependencias no usadas.
 
 ## Bibliotecas propias
 
