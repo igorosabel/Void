@@ -23,3 +23,8 @@
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 R01.1–6 aprobados, siguiente R01.7; T13 permanece interrumpido, 2/12 aprobados, T13.3 propuesta pendiente. [Nuevas referencias](../consolidation/validation/r01-4-6/README.md) economía/planificador/taller/engine reproducidas; no nuevas IDs de escenario, no sumar a105 PERF ni28 T13, cero ejecutadas contra juego. T13.4/5/6/7/8/9 deberán contrastar locks, canonicalización, Outbox, recovery, economía/privacidad reales y vectores históricos. Mantener T13.10–12/T14/T15.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01 9/9 cerrado; fase gráfica C inmediata, después retomar T13.3 propuesta preservada; T13.1–2 aprobados, no aprobar T13.3 implícitamente. [119 reglas vigentes](calculation-rules-current.md) y [auditoría](../consolidation/12-final-audit.md), [nuevas referencias](../consolidation/validation/r01-7-9/README.md). Plan T13.4–12 intacto.

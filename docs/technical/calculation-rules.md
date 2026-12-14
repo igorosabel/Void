@@ -1,6 +1,6 @@
 # Void Universe — Catálogo de fórmulas y reglas de cálculo
 
-**TDD v0.11.0 · 11 de diciembre de 2026 · Séptima edición (T03, T04.5 y T04.6 completo). 119 reglas.**
+**Registro histórico TDD v0.11.0 y ampliaciones hasta v0.40.0.** Para implementación y pruebas consultar el [registro vigente de las 119 reglas](calculation-rules-current.md).
 
 [Índice técnico](../technical-design.md) · [Modelo de datos](data-model.md) · [GDD](../void-universe-gdd.md) · [Pendientes de equilibrio](../block-16-continuity.md)
 
@@ -334,3 +334,8 @@ Vigencia complementaria a los 119 IDs originales; no crear IDs nuevos ni editar 
 | ADM/RT/transversal | Seis políticas de publicación, no reescribir contratos; jerarquía14 niveles, causalidad, idempotencia y claves lógicas; ver registro, no duplicar fórmulas. |
 
 Referencias nuevas separadas [validación](../consolidation/validation/r01-4-6/README.md). R01.9 auditará cada fila/estado A/D/P frente a precisiones posteriores; no declarar todos los pendientes históricos resueltos.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+El [registro vigente único](calculation-rules-current.md) contiene las 119 entradas reconstruidas desde las filas históricas y sus precisiones aprobadas. Este documento conserva íntegramente el historial (119 IDs originales y ampliaciones; las etiquetas P anteriores no son estado vigente). Consultar [auditoría](../consolidation/12-final-audit.md) y [T13](testing.md). Ningún identificador nuevo. No confundir definición y prueba.

@@ -87,3 +87,8 @@ Pruebas: distancia diminuta, exacta y una micro menos, cambio orbital supera má
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [Precisiones aprobadas R01.4](04-economy-extraction.md) y [R01.6](06-engine-consistency.md) prevalecen donde modifican elegibilidad: oportunidad remota de abastecimiento o ingreso futuro por extracción no constituyen veto absoluto. Regreso directo viable, compra local demostrable y combustible/solar realmente utilizables sí; no obligar a desplazamientos circulares ni revelar stock remoto. Mantener saldo total<500 para asistencia, compromisos legítimos, no asumir toda puja cancelable. Abastecimiento especial recalcular bajo locks ruta, déficit, reservas y coste, no consumir bodega automáticamente, revalidar stock local/posibilidad ordinaria/saldo; si ya suficiente no entregar. Efectos atómicos, identidad HTTP y correlaciones permanentes. Conservar demás parámetros aprobados. Liveness, abuso, DTO/auditoría exacta y pruebas reales pendientes. No se modifican catálogos ni validador histórico R01.1–3.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.9: preview puede descontar combustible propio utilizable B, pero confirmar tras repostaje manual con déficit real max(0,R−F). No consumo automático ni sustituir bienes propios utilizables por especial. Revalidación R01.4/6 intacta; [auditoría](12-final-audit.md).

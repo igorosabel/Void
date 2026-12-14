@@ -113,3 +113,8 @@ Un viaje múltiple suma un viaje y N conexiones; distancia suma pasos, récord p
 ## Precisiones aprobadas T04.6.5–7 (TDD v0.11.0)
 
 Compensaciones administrativas no cuentan como extracción, ingreso comercial, repostaje, combate o misión ni generan récord artificial. Recuperación original legítima registra progreso una sola vez. Reconstruir estadísticas únicamente con evidencia suficiente, no inferir ausencia histórica=0. Reconocer hito omitido si acreditado. Logros legítimos permanentes, rectificación solo error/fraude, limpiar destacado al revocar; restauración justificada de la fila única e historial de auditoría, no reconcesión automática de logro fraudulento. [Correcciones](technical/admin-api/06-operations-incidents-corrections.md). Estadísticas internas separadas de progreso y rankings, sin exposición pública adicional. [Estadísticas](technical/admin-api/07-statistics-balance-analysis.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.8](consolidation/10-content-missions.md) ratifica 42 logros y seis clasificaciones, colecciones y condiciones históricas fijas; insignia vectorial y colores. Iniciación [JSON](catalogs/mission-generation.json) 5000CR, sin XP ni huecos. No recompensas de logros.

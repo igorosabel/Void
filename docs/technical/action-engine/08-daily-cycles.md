@@ -46,3 +46,8 @@ scheduled_task_runs UNIQUE(task_code,run_key); ciclos YYYY-MM-DD, horas YYYY-MM-
 ## Aceptación
 
 Pruebas: mismo ciclo dos veces, frontera -1/0/+1ms, reserva atravesando ciclo, bloqueo local por review, stock no habitual y NULL, task parcial/reinicio, ciclos omitidos con/sin acontecimientos, concurrencia REST/task, materialización histórica, caducidad bazar con pujas/compra al límite, trade replay, misión entrega y carga en nave inactiva, generación concurrente catálogo, ranking omitido y exclusión, fencing. Modelos aislados en T06.10; integración MariaDB y rendimiento pendientes.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.8–9](../../consolidation/10-content-missions.md): catálogo diario objetivo5, garantía I si viable, categoría antes de alternativas, catálogo reducido incluso vacío definitivo sólo falta real de candidatos; fallo técnico rollback. Guardar durante ciclo y referencias aceptadas. No modificar 03 UTC ni precedencias.

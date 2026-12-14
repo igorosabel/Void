@@ -32,3 +32,8 @@ El usuario aprueba incorporar progresivamente `vui-line-chart`, `vui-bar-chart`,
 ## Ampliación aprobada en T10.10–11 (v0.30.0)
 
 Incorporar progresivamente `vui-diff-viewer`: comparador genérico de valores añadidos/modificados/retirados/sin cambios, etiquetas/unidades aportadas por consumidor, distinguir ausente/null/cero, presentación accesible anterior/posterior, responsive, sin valoración por color, sin peticiones, datos privados automáticos ni reglas de juego. Usos: auditoría, versiones, rebase y preview correcciones. API tipada y pruebas pendientes. No ampliar alcance obligatorio v0.1.0; diez componentes identificados (cuatro iniciales y seis ampliaciones, no catálogo exhaustivo). Mantener plan independiente UI, sin modificar repo ni publicar en esta pausa. [T10.10](../administration/10-system-audit.md) · [Cierre T10](../administration/11-validation-closure.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.7](../../consolidation/08-interface-design.md) y [catálogo visual](../../catalogs/visual-design.json): 4 componentes iniciales,49 candidatos, variantes/colores/tamaños y contrato. Ratificar API VUI-00 en repo independiente, sin bloquear landing.

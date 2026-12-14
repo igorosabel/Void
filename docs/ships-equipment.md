@@ -129,3 +129,8 @@ Sin requisitos de nivel/experiencia ni profesión personal; se permite adquirir 
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 Prevalecen las tablas aprobadas de [R01.1](consolidation/01-ships-races.md) y [R01.2](consolidation/02-components.md): 36 perfiles, 5 Nul, 93 componentes, precios/ocupaciones/estadísticas/nombres/códigos y 10 I iniciales. Seis multipropósito neutras; treinta con variación de fabricante incluida en el modelo persistido. Relay III–V, 58 no bélicos pendientes de ilustrar. No nuevas mecánicas. [Navegación](consolidation/03-navigation-recovery.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[Fase gráfica C](consolidation/11-equipment-art-phase-c.md) y [manifiesto](catalogs/equipment-art-phase-c.json): 58 ilustraciones no bélicas,12 lienzos 3×2; no alterar estadísticas ni marcar arte publicado sin archivo comprobado. Próximo trabajo inmediato.

@@ -37,3 +37,8 @@ Resoluciones de referencia en píxeles CSS: 320×568, 390×844, 844×390, 768×1
 ## Pendientes
 
 No se recuperó el detalle completo de posiciones y comportamiento del modo intermedio, tamaños de navegación inferior, tratamiento específico de cada terminal ni tabla íntegra de casos de prueba. No establecer valores nuevos como aprobados. Confirmar los detalles cuando se necesiten; reanudar T09.6 mapa interestelar.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.7](../../consolidation/08-interface-design.md) y [dimensiones JSON](../../catalogs/visual-design.json) fijan <768,768–1023,1024–1439,>=1440; altura<480, safe areas, objetivo táctil44, Container Queries, barra actividad, sidebar preferencia y ocho terminales. Sin reinstanciar estado por resize.

@@ -147,3 +147,8 @@ Modo manual auditado con previsualización, readonly cancela comercio directo pe
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.4](consolidation/04-economy-extraction.md) precisa extracción, valor estructural/versiones, métricas emisión/retirada y progresión; [R01.5](consolidation/05-procedural-generation.md) planificación/versionado procedural; [R01.6](consolidation/06-engine-consistency.md) seis políticas de publicación, auditoría, transiciones controladas, no recorte silencioso ni retroactividad. Conserva precios natales, reglas y modelo. 18 sugerencias OFW; balance poblado y transiciones específicas por probar.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[Cierre R01](consolidation/12-final-audit.md): catálogos, economía, transiciones y reglas consolidadas; conservar acuerdos históricos. Capacidad natural menor a reservas o reducción de depósito/casco incompatible bloquea publicación hasta transición validada; no cambio hora ciclo sin estrategia probada. [Registro vigente](technical/calculation-rules-current.md). No garantía de balance ni implementación.

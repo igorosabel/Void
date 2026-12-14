@@ -1,0 +1,531 @@
+{
+  "version": "0.40.0",
+  "status": "planned",
+  "existing_assets": 330,
+  "pending_assets": 58,
+  "target_assets": 388,
+  "target_tile_px": [
+    512,
+    512
+  ],
+  "sheets": [
+    {
+      "sheet": "C01",
+      "family": "Impulse",
+      "prefix": "pulse-balanced",
+      "description_es": "Propulsor modular convencional, cámara de emisión compacta y núcleo azul.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "pulse-balanced-01",
+          "path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "pulse-balanced-02",
+          "path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "pulse-balanced-03",
+          "path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "pulse-balanced-04",
+          "path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "pulse-balanced-05",
+          "path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C02",
+      "family": "Surge",
+      "prefix": "pulse-fast",
+      "description_es": "Tobera pronunciada, conductos de alto rendimiento y estructura orientada a potencia.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "pulse-fast-01",
+          "path": "docs/equipment/non-combat/pulse-fast/pulse-fast-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "pulse-fast-02",
+          "path": "docs/equipment/non-combat/pulse-fast/pulse-fast-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "pulse-fast-03",
+          "path": "docs/equipment/non-combat/pulse-fast/pulse-fast-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "pulse-fast-04",
+          "path": "docs/equipment/non-combat/pulse-fast/pulse-fast-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "pulse-fast-05",
+          "path": "docs/equipment/non-combat/pulse-fast/pulse-fast-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C03",
+      "family": "Glide",
+      "prefix": "pulse-efficient",
+      "description_es": "Propulsor compacto con disipación, recuperación energética y circuitos verdes.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "pulse-efficient-01",
+          "path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "pulse-efficient-02",
+          "path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "pulse-efficient-03",
+          "path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "pulse-efficient-04",
+          "path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "pulse-efficient-05",
+          "path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C04",
+      "family": "Transit",
+      "prefix": "warp-balanced",
+      "description_es": "Núcleo hiperlumínico convencional rodeado de anillos de campo.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "warp-balanced-01",
+          "path": "docs/equipment/non-combat/warp-balanced/warp-balanced-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "warp-balanced-02",
+          "path": "docs/equipment/non-combat/warp-balanced/warp-balanced-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "warp-balanced-03",
+          "path": "docs/equipment/non-combat/warp-balanced/warp-balanced-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "warp-balanced-04",
+          "path": "docs/equipment/non-combat/warp-balanced/warp-balanced-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "warp-balanced-05",
+          "path": "docs/equipment/non-combat/warp-balanced/warp-balanced-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C05",
+      "family": "Velocity",
+      "prefix": "warp-fast",
+      "description_es": "Acelerador hiperlumínico con bobinas y anillos robustos.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "warp-fast-01",
+          "path": "docs/equipment/non-combat/warp-fast/warp-fast-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "warp-fast-02",
+          "path": "docs/equipment/non-combat/warp-fast/warp-fast-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "warp-fast-03",
+          "path": "docs/equipment/non-combat/warp-fast/warp-fast-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "warp-fast-04",
+          "path": "docs/equipment/non-combat/warp-fast/warp-fast-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "warp-fast-05",
+          "path": "docs/equipment/non-combat/warp-fast/warp-fast-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C06",
+      "family": "Horizon",
+      "prefix": "warp-efficient",
+      "description_es": "Núcleo de campo compacto, aislamiento y recuperación energética.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "warp-efficient-01",
+          "path": "docs/equipment/non-combat/warp-efficient/warp-efficient-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "warp-efficient-02",
+          "path": "docs/equipment/non-combat/warp-efficient/warp-efficient-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "warp-efficient-03",
+          "path": "docs/equipment/non-combat/warp-efficient/warp-efficient-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "warp-efficient-04",
+          "path": "docs/equipment/non-combat/warp-efficient/warp-efficient-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "warp-efficient-05",
+          "path": "docs/equipment/non-combat/warp-efficient/warp-efficient-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C07",
+      "family": "Relay",
+      "prefix": "warp-multi",
+      "description_es": "Múltiples anillos de campo sincronizados, arquitectura de salto múltiple.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 3,
+          "code": "warp-multi-03",
+          "path": "docs/equipment/non-combat/warp-multi/warp-multi-03.webp"
+        },
+        {
+          "index": 1,
+          "tier": 4,
+          "code": "warp-multi-04",
+          "path": "docs/equipment/non-combat/warp-multi/warp-multi-04.webp"
+        },
+        {
+          "index": 2,
+          "tier": 5,
+          "code": "warp-multi-05",
+          "path": "docs/equipment/non-combat/warp-multi/warp-multi-05.webp"
+        }
+      ],
+      "empty_cells": [
+        3,
+        4,
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C08",
+      "family": "V-Cell",
+      "prefix": "veltrio",
+      "description_es": "Depósito presurizado modular con identificación energética azul.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "veltrio-01",
+          "path": "docs/equipment/non-combat/veltrio/veltrio-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "veltrio-02",
+          "path": "docs/equipment/non-combat/veltrio/veltrio-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "veltrio-03",
+          "path": "docs/equipment/non-combat/veltrio/veltrio-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "veltrio-04",
+          "path": "docs/equipment/non-combat/veltrio/veltrio-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "veltrio-05",
+          "path": "docs/equipment/non-combat/veltrio/veltrio-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C09",
+      "family": "A-Cell",
+      "prefix": "astralio",
+      "description_es": "Contenedor energético aislado, núcleo violeta y estructura de contención.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "astralio-01",
+          "path": "docs/equipment/non-combat/astralio/astralio-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "astralio-02",
+          "path": "docs/equipment/non-combat/astralio/astralio-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "astralio-03",
+          "path": "docs/equipment/non-combat/astralio/astralio-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "astralio-04",
+          "path": "docs/equipment/non-combat/astralio/astralio-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "astralio-05",
+          "path": "docs/equipment/non-combat/astralio/astralio-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C10",
+      "family": "CargoGrid",
+      "prefix": "storage",
+      "description_es": "Contenedores y compartimentos modulares de almacenamiento, sin emisión energética dominante.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "storage-01",
+          "path": "docs/equipment/non-combat/storage/storage-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "storage-02",
+          "path": "docs/equipment/non-combat/storage/storage-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "storage-03",
+          "path": "docs/equipment/non-combat/storage/storage-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "storage-04",
+          "path": "docs/equipment/non-combat/storage/storage-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "storage-05",
+          "path": "docs/equipment/non-combat/storage/storage-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C11",
+      "family": "Litho",
+      "prefix": "mineral",
+      "description_es": "Cabezal de extracción mineral, estructura robusta y mecanismos de procesamiento.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "mineral-01",
+          "path": "docs/equipment/non-combat/mineral/mineral-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "mineral-02",
+          "path": "docs/equipment/non-combat/mineral/mineral-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "mineral-03",
+          "path": "docs/equipment/non-combat/mineral/mineral-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "mineral-04",
+          "path": "docs/equipment/non-combat/mineral/mineral-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "mineral-05",
+          "path": "docs/equipment/non-combat/mineral/mineral-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    },
+    {
+      "sheet": "C12",
+      "family": "Aero",
+      "prefix": "gas",
+      "description_es": "Colectores atmosféricos, conductos, filtros y cámaras de separación gaseosa.",
+      "rows": 2,
+      "columns": 3,
+      "cells": [
+        {
+          "index": 0,
+          "tier": 1,
+          "code": "gas-01",
+          "path": "docs/equipment/non-combat/gas/gas-01.webp"
+        },
+        {
+          "index": 1,
+          "tier": 2,
+          "code": "gas-02",
+          "path": "docs/equipment/non-combat/gas/gas-02.webp"
+        },
+        {
+          "index": 2,
+          "tier": 3,
+          "code": "gas-03",
+          "path": "docs/equipment/non-combat/gas/gas-03.webp"
+        },
+        {
+          "index": 3,
+          "tier": 4,
+          "code": "gas-04",
+          "path": "docs/equipment/non-combat/gas/gas-04.webp"
+        },
+        {
+          "index": 4,
+          "tier": 5,
+          "code": "gas-05",
+          "path": "docs/equipment/non-combat/gas/gas-05.webp"
+        }
+      ],
+      "empty_cells": [
+        5
+      ],
+      "status": "pending"
+    }
+  ]
+}

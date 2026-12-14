@@ -70,3 +70,8 @@ En abastecimiento especial, una alternativa ordinaria **comprobable** (saldo dis
 ## Métricas y simulaciones futuras
 
 Libro monetario distingue emisión (dotación, ventas NPC, misiones, descubrimientos, victoria Nul), retirada (compras NPC, reparaciones, mejoras, comisión, derrota PvE) y transferencias (PvP y comercio entre jugadores conservan suma excepto comisión). Medir emisión/retirada por actividad y neta diaria, CR/h actividad (diferenciar tiempo conectado), primera mejora y segunda nave, agotamiento, precios efectivos bazar, rescates, asistencia y suministro especial. Sin cambio automático de precios. T13.8 simular extractor local, explorador, comerciante, combatiente y multipropósito a 1/5/10/25/50h sintéticas, con reglas, semillas y supuestos; no bots en universo real. Comparar competencia, stock, progresión, reparaciones/derrotas, recursos y oportunidades. Referencia nueva independiente exacta en `validation/r01-4-6/economy.py`; no economía poblada ni validación integral. No nueva tabla, endpoint, cálculo numerado ni propuesta OFW/WS.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.9 precisa déficit real post-repostaje manual y no garantía liveness; [auditoría](12-final-audit.md). Conservar simulaciones y cifras derivadas de v0.39.0.

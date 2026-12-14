@@ -23,3 +23,8 @@ Conservar referencias históricas T05 RNG 1080 vectores incluidos32 errores, 800
 Tests/Unit por dominio (Universe, Navigation, Economy, Inventory, Combat…), nombres candidatos. Comentar `Design rule: ECO-08` o describe `Orbital position — UNI-07`, código y comentarios en inglés. No clase por ID obligatoria. Matriz relaciona regla con prueba principal y complementaria (UNI-07 PHP/TS + render; NAV-06 umbral + temporal; ECO-08 redondeo + venta; INV-07 capacidad + locks; COM-03 daños + resolución; SOC-05 plazas + concurrencia; ADM-09 media + SQL). Aserciones específicas y esperados independientes; assertNotNull no verifica importe; assertSame(24,resultado) sí. Filosofía mutation testing: detectar <=, inversión, umbral erróneo, no instalar herramienta inicialmente; valorar T13.11. 16 UNIT candidatos, pendientes de aprobar. No nuevas fórmulas ni dependencias, no pruebas de producción ejecutadas.
 
 **Actualización de contexto R01.1–3:** los catálogos y NAV-01/02/03/05/06/07, COM-01/04, ECO-15 ahora tienen acuerdos recuperados y reconstruidos; vincular al catálogo vigente tras R01.9. Referencia R01 se ha ejecutado como prueba matemática, independiente del registro T13 aún previsto.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01 cerrado; [registro vigente](../calculation-rules-current.md) sustituye consulta dispersa del histórico, conserva 119 IDs. [Auditoría](../../consolidation/12-final-audit.md) y [referencia R01.7–9](../../consolidation/validation/r01-7-9/README.md). T13.3 aún propuesta; no confundir con 119 pruebas ejecutadas.

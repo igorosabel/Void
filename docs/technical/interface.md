@@ -42,3 +42,8 @@ T09 permanece cerrado 10/10. [T10](administration.md) define VoidAdmin independi
 ## Precisión T12.8 — v0.37.0
 
 [Rendimiento Angular y gráficos](performance/08-frontend-performance.md): mantener SVG, LOD y proyección exacta; optimizar culling y carga regional antes de evaluar Canvas. Geometría procedural reutilizable, movimiento por transformación, 10Hz orbital visible candidato, 60/30 FPS objetivos no medidos. Recursos WebP/PNG bajo demanda y variantes según uso, no nueva colección obligatoria. Movimiento reducido, liberación de recursos, medición laboratorios y dispositivos modernos. Mantener recuperación parcial T09.1–5, arte fase C y pendientes visuales.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.7](../consolidation/08-interface-design.md) cierra los detalles T09.1–5; [tokens](../catalogs/visual-design.json), [landing](../consolidation/09-landing-copy.md). No repetir recuperación. T09.6–10 intactos; PRNG visual/perfiles, LOD y pruebas reales pendientes.

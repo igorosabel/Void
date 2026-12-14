@@ -240,3 +240,8 @@ Identidad básica de NPC conocido consultable remotamente, saludo/opciones y di�
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.4](consolidation/04-economy-extraction.md): recompensa ordinaria/asistencia uniforme entera inclusiva fijada en oferta, visible antes aceptar, sin resorteo. Conservar importes/plazos, compensación suministro120% según snapshot aceptar, extracción conserva mercancías. Asistencia económica especial saldo total<500, contrato fija500. [R01.5–6](consolidation/07-engine-registry.md): generación permanente NPC distinta de catálogo diario personal, ámbitos de misión/nombre/biografía/diálogo pendientes R01.8; caducidad prevalece empate, identidades de recompensa únicas.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.8–9](consolidation/10-content-missions.md) cierra algoritmo diario, pesos de subtipos/entorno, garantías, 16 plantillas, RNG y condiciones de iniciación; [parámetros](catalogs/mission-generation.json), [editorial NPC](catalogs/npc-editorial-es.json). Objetivo5, catálogo reducido/0 definitivo si falta real; fallo rollback. Mantener tablas de cantidades, plazos, reputación y carga. No regenerar mismo ciclo.

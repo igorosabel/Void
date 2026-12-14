@@ -23,3 +23,8 @@ El plan extraordinario [R01](design-consolidation.md) sustituye la expectativa d
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 Avance parcial GDD0.33.2/TDD0.39.0: R01.1–6 aprobados. [R01](design-consolidation.md) completa naves/componentes, navegación, economía, procedural y consistencia mediante recuperaciones y nuevas propuestas aprobadas (no tablas originales reconstruidas literalmente). Quedan R01.7 interfaz, R01.8 contenido/arte y R01.9 auditoría119 IDs. No declarar recuperado texto completo del bloque16 ni validada implementación.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01 aprobado 9/9; véase [auditoría](consolidation/12-final-audit.md). Cierre por reconstrucción aprobada, no recuperar literalmente el chat. Las advertencias anteriores son históricas. GDD v0.33.3/TDD v0.40.0; fase gráfica C inmediata, T13.3 después. No implementación.

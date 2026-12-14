@@ -1,0 +1,279 @@
+{
+  "version": "0.40.0",
+  "status": "approved-design",
+  "category_weights": {
+    "supply": 25,
+    "extraction": 20,
+    "exploration": 15,
+    "cartography": 10,
+    "transport": 10,
+    "combat": 10,
+    "research": 5,
+    "assistance": 5
+  },
+  "difficulty_weights": [
+    35,
+    30,
+    20,
+    10,
+    5
+  ],
+  "preferences": {
+    "human": [
+      "supply",
+      "transport"
+    ],
+    "nexari": [
+      "supply.mineral",
+      "extraction.mineral"
+    ],
+    "varkhan": [
+      "combat",
+      "transport"
+    ],
+    "aqualis": [
+      "supply.gas",
+      "extraction.gas"
+    ],
+    "elyth": [
+      "exploration",
+      "cartography"
+    ],
+    "kryon": [
+      "research",
+      "extraction.mineral"
+    ],
+    "neutral": []
+  },
+  "preference_multiplier": 2,
+  "environment_multiplier": 2,
+  "catalog_target": 5,
+  "templates": [
+    {
+      "code": "supply-mineral",
+      "category": "supply",
+      "title_es": "Suministro de minerales"
+    },
+    {
+      "code": "supply-gas",
+      "category": "supply",
+      "title_es": "Suministro de gases"
+    },
+    {
+      "code": "supply-mixed",
+      "category": "supply",
+      "title_es": "Suministro combinado"
+    },
+    {
+      "code": "extract-mineral",
+      "category": "extraction",
+      "title_es": "Extracción mineral"
+    },
+    {
+      "code": "extract-gas",
+      "category": "extraction",
+      "title_es": "Extracción gaseosa"
+    },
+    {
+      "code": "explore-bodies",
+      "category": "exploration",
+      "title_es": "Explorar cuerpos nuevos"
+    },
+    {
+      "code": "explore-type",
+      "category": "exploration",
+      "title_es": "Explorar cuerpos de un tipo determinado"
+    },
+    {
+      "code": "explore-system",
+      "category": "exploration",
+      "title_es": "Completar exploraciones pendientes de un sistema conocido"
+    },
+    {
+      "code": "map-systems",
+      "category": "cartography",
+      "title_es": "Visitar sistemas nuevos"
+    },
+    {
+      "code": "map-connections",
+      "category": "cartography",
+      "title_es": "Descubrir conexiones nuevas"
+    },
+    {
+      "code": "transport-cargo",
+      "category": "transport",
+      "title_es": "Transportar carga especial"
+    },
+    {
+      "code": "combat-nul",
+      "category": "combat",
+      "title_es": "Derrotar naves Nul de un modelo"
+    },
+    {
+      "code": "research-resource",
+      "category": "research",
+      "title_es": "Descubrir un cuerpo con un recurso determinado"
+    },
+    {
+      "code": "research-body",
+      "category": "research",
+      "title_es": "Descubrir un cuerpo con determinadas características"
+    },
+    {
+      "code": "research-system",
+      "category": "research",
+      "title_es": "Descubrir un sistema de características determinadas"
+    },
+    {
+      "code": "assist-installation",
+      "category": "assistance",
+      "title_es": "Prestar asistencia presencial"
+    }
+  ],
+  "connection_discovery_intervals": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      3
+    ],
+    [
+      3,
+      5
+    ],
+    [
+      5,
+      8
+    ],
+    [
+      8,
+      12
+    ]
+  ],
+  "reward_intervals": [
+    [
+      500,
+      1500
+    ],
+    [
+      1500,
+      3500
+    ],
+    [
+      3500,
+      7500
+    ],
+    [
+      7500,
+      15000
+    ],
+    [
+      15000,
+      30000
+    ]
+  ],
+  "deadline_hours": [
+    24,
+    48,
+    72,
+    120,
+    168
+  ],
+  "assistance_duration_min": [
+    5,
+    10,
+    20,
+    30,
+    45
+  ],
+  "assistance_reward_intervals": [
+    [
+      250,
+      500
+    ],
+    [
+      500,
+      1000
+    ],
+    [
+      1000,
+      2000
+    ],
+    [
+      2000,
+      3000
+    ],
+    [
+      3000,
+      4500
+    ]
+  ],
+  "initiation": [
+    {
+      "index": 1,
+      "title_es": "Un nuevo comienzo",
+      "reward": 250,
+      "condition_es": "Consultar personalmente nave e instalaciones natales; no bootstrap automático."
+    },
+    {
+      "index": 2,
+      "title_es": "Más allá de casa",
+      "reward": 500,
+      "condition_es": "Completar viaje a otro cuerpo del natal."
+    },
+    {
+      "index": 3,
+      "title_es": "Lo desconocido",
+      "reward": 500,
+      "condition_es": "Completar exploración personal."
+    },
+    {
+      "index": 4,
+      "title_es": "Los recursos del universo",
+      "reward": 750,
+      "condition_es": "Completar extracción positiva."
+    },
+    {
+      "index": 5,
+      "title_es": "Primeros negocios",
+      "reward": 500,
+      "condition_es": "Vender mercancía ordinaria a NPC."
+    },
+    {
+      "index": 6,
+      "title_es": "Preparando el viaje",
+      "reward": 250,
+      "condition_es": "Repostar cantidad positiva en centro; no solar."
+    },
+    {
+      "index": 7,
+      "title_es": "Nuevos horizontes",
+      "reward": 1500,
+      "condition_es": "Escanear y completar posteriormente viaje a otro sistema."
+    },
+    {
+      "index": 8,
+      "title_es": "Un hogar entre las estrellas",
+      "reward": 750,
+      "condition_es": "Regresar al planeta natal tras expedición interestelar y transferir mercancía al almacén privado; no rescate como viaje."
+    }
+  ],
+  "rng_identity": [
+    "mission.daily",
+    "player_id",
+    "installation_id",
+    "cycle_date"
+  ],
+  "rng_scopes": [
+    "mission.offer.i.category",
+    "mission.offer.i.difficulty",
+    "mission.offer.i.template",
+    "mission.offer.i.objective.j.resource",
+    "mission.offer.i.objective.j.quantity",
+    "mission.offer.i.objective.j.target",
+    "mission.offer.i.reward",
+    "mission.offer.i.narrative"
+  ]
+}

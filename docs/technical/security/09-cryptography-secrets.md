@@ -42,3 +42,8 @@ CRYPTO-01 CSPRNG/longitudes; 02 Base64URL canónico; 03 separación claves; 04 c
 
 ## Quinta familia criptográfica T11.10 (v0.34.0)
 `security_rate_limit_key` 32 bytes independientes para HMAC-SHA256 de sujetos canónicos con ámbito/política, seudonimización no anonimato. OConfig privado, sin originales IP/correo en contador, sustitución coordinada con cuotas vigentes (no reinicio ni rotación periódica automática). Total cinco familias; demás algoritmos/rotación sin cambios. T14 recuperación reconcilia cierres/supresiones y revocaciones con registro independiente de restauración DB, no reabrir sin evidencia. [Abuso](10-abuse-prevention.md) · [Privacidad](11-privacy-retention.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.8–9](../../consolidation/10-content-missions.md) añade identidad diaria y externa con SHA256 de clave exacta, [vectores sintéticos](../../consolidation/validation/r01-7-9/results.json), no cambia framing/raíz/rotación T11.9. No usar raíz pública de test en producción.

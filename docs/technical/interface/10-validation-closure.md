@@ -74,3 +74,8 @@ Reutilizar componentes reales con fixtures sintéticos, sin cuenta, conexión Ap
 ## 9. Cierre y pendientes
 
 T09.1–10 aprobados, 10/10; T09.1–5 conservan advertencia de recuperación documental parcial; T09.6–10 consolidados desde conversación vigente. Pendientes: detalles perdidos de 1–5, paletas/curvas y geometrías definitivas de fabricante y software, contraste funcional/foco, tokens exactos, PRNG/esquema visual y perfiles congelados, calibración escalas y LOD, arte equipamiento no bélico diferido, UX exacta de margen de viaje interno, pruebas de producción. T10 VoidAdmin, T11 autenticación/seguridad/privacidad, T12 rendimiento/caché/escalabilidad, T13 integración, T14 infraestructura, T15 plan vertical y landing como primer hito. Preservar pendientes T05/T06/T07, rescate ordinario y cierre funcional v0.33.0 parcial. Sin DDL, código Angular, nuevos endpoints/tabla/columna, cambio funcional ni certificación. Siguiente T10 — Aplicación de administración; tras verificar commit v0.26.0, renovar conversación preventivamente y continuar desde docs/continuity.md. No repetir T09.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.7 recupera T09.1–5. [Validación R01.7–9](../../consolidation/validation/r01-7-9/README.md) contrasta valores opacos y recuentos. 108×8×2=1728 combinaciones teóricas, no pruebas browser. Fase C arte pendiente; T13.10/T15 visual PRNG/LOD, contraste contextual, teclado, lector, PWA, rendimiento.

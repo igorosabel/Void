@@ -52,3 +52,8 @@ Separar algoritmo, configuración procedural congelada al reservar y reglas acti
 ## Evidencia y límites
 
 Referencia opcional `topology.py`: grafo ordinario sintético inicial2 nodos, semilla pública bytes0..31, orden de resolución de fixture Random(508), RNG de decisiones HMAC v1. 300 resueltos,329 totales,364 aristas,29 pendientes,327 nuevos y36 enlaces opcionales a existentes, grados33/139/128. Comprueba conectividad, separación, simetría, grados y permanencia de resueltos; no corredores ni inicialización natal ni BD, no estimar frecuencia universal. `workshops.py`: pools leídos del JSON real, 1000 por categoría fijada,59601 productos,119449 unidades,465000 coeficientes; sin duplicados, categorías superiores ni falta de pieza máxima. Estos resultados reproducen los prototipos del apartado y no sustituyen T05.8C; semillas y orden de fixture sintéticos no son reglas de juego. T13.8: grafo creciente integrado con seis corredores, frontera, saturación, fallback/retroceso, extremos BIGINT, orden SQL, versiones, catálogo inválido, dos escaneos y rollback, privacidad, rutas de abastecimiento y economía. No pruebas MariaDB/PHP, ni nueva tabla/endpoint/dependencia/OFW.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.8](10-content-missions.md) añade nombres/diálogo y separa misiones diarias T06. [R01.9](12-final-audit.md) fija escapes canónicos y preserva RNG T05; pruebas PHP y generación integrada pendientes.

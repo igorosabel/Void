@@ -158,3 +158,8 @@ No precargar los endpoints deliberados de iniciación de nave/instalaciones nata
 ## Precisión T08.1–5 (v0.22.0)
 
 Landing pública como primer hito aprobado: logotipo, cuatro pilares, seis razas, Próximamente, enlaces a GitHub y contratos/documentación cuando publicados. Diseño concreto T09, implementación T15; preview sin código jugable ni backend. [Política](technical/public-development.md) · [T08](technical/frontend.md). No cambia mecánicas ni versión funcional; no nueva arte ni mockups definitivos.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.7](consolidation/08-interface-design.md) cierra tokens, geometrías, variantes, responsive y [landing](consolidation/09-landing-copy.md); [datos visuales](catalogs/visual-design.json). Mantener T09.6–10. Pruebas reales T13.10; no certificar WCAG.

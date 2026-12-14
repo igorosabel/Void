@@ -1,0 +1,71 @@
+{
+  "art_pending": 58,
+  "art_sheets": 12,
+  "candidate_ui": 49,
+  "canonical_example": {
+    "sha256": "3e8644debbb5d37762766440c2b419139457f092a35e6282a66915f905f68ce6",
+    "utf8_hex": "7b22636f6e74726f6c223a225c75303030305c625c745c6e5c665c725c7530303166222c2271756f7465223a225c225c5c222c22756e69636f6465223a22c3b12fe280a8e280a9227d",
+    "value": {
+      "control": "\u0000\b\t\n\f\r\u001f",
+      "quote": "\"\\",
+      "unicode": "ñ/  "
+    }
+  },
+  "greetings": 36,
+  "initial_ui": 4,
+  "initiation_credits": 5000,
+  "minimum_contrasts": {
+    "border-color": 1.271061,
+    "border-functional": 3.20318,
+    "danger": 5.057074,
+    "focus-color": 6.698715,
+    "info": 6.698715,
+    "success": 6.847765,
+    "text": 11.666424,
+    "text-muted": 6.374955,
+    "warning": 7.765202
+  },
+  "mission_templates": 16,
+  "name_combinations": 3048,
+  "name_entries": 168,
+  "racial_minimum_contrasts": {
+    "aqualis": 5.231866,
+    "elyth": 4.590821,
+    "human": 4.962053,
+    "kryon": 5.801526,
+    "nexari": 5.262245,
+    "varkhan": 4.984402
+  },
+  "racial_solid_text_contrasts": {
+    "aqualis": 6.973248,
+    "elyth": 6.118837,
+    "human": 6.61363,
+    "kryon": 7.732514,
+    "nexari": 7.013738,
+    "varkhan": 6.643418
+  },
+  "rng": {
+    "daily_fields": [
+      "mission.daily",
+      "24",
+      "482",
+      "2026-12-14"
+    ],
+    "daily_seed": "4cc4578135ac49cd358f1f2e5e30b8bb80148df0e8ab6819a0942053af63fb43",
+    "event_fields": [
+      "event",
+      "trade",
+      "sha256:cf8cb1b0236df45464b9220d0a9b47b170827f8356a2f24aea46afc7452e88b2"
+    ],
+    "event_key": "ev1:trade:482:2026-12-14T12:05:00.000Z",
+    "event_seed": "108dd6f4628679266f3bd055c7aa59b74a39e02313d56265fe67d7c25e1c1785",
+    "root_hex": "000102030405060708090a0b0c0d0e0f101112131415161718191a1b1c1d1e1f"
+  },
+  "scope": "independent design only",
+  "vestiges": {
+    "expected_extractions_to_50": 5000,
+    "mean_owned_at_5000": 47.197866787,
+    "prob_complete_at_5000": 0.519091587
+  },
+  "visual_combinations": 1728
+}

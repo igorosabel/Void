@@ -74,3 +74,8 @@ Abastecimiento especial en natal propio: revalidar ruta/versión/stock local/dip
 ## Organización y pruebas
 
 Clases candidatas Infrastructure/Database: TransactionManager, TransactionContext, LockManager, LockPlan, TransactionRetryPolicy; Infrastructure/Http: StrictJsonDecoder, RequestFingerprint; Infrastructure/Random: GameRandomGenerator; Service/Operation, Inventory, Economy, Navigation, Combat, Realtime; Domain calculadores. Nombres/carga OFW en T15, no producción escrita. ODB::getInstance(), OConfig; compartir PDO real; no commits anidados. OFW-S04/12/13 se amplían (18 propuestas siguen), no S19 ni WS-S06. Validadores nuevos `engine.py` prueban 128000 casos reservas (rangos0..39 tres magnitudes y dos órdenes),120 permutaciones de objeto,24 de objetivos,6 JSON inválidos, longitudes de muestras; no concurrency real. Preservar pruebas históricas T05/T06/T07, no sumar a105 rendimiento ni28 T13. T13.3 sigue propuesta pendiente. Antes de implementar/desplegar completar locks/FK por tabla, dependencias exactas y pruebas intercaladas, identidades detalladas presencia/catálogos, parser PHP, correlaciones por efecto, transiciones de capacidades y retención, cierre cuenta, recuperación Outbox, T14/T15. No nueva tabla/columna/endpoint ni dependencia. No considerar cerrados los pendientes expresos por aprobar esta consolidación.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.9: canonicalización exacta, déficit real tras repostaje, transición natural/deposito/casco incompatible bloquea publicación; [auditoría](12-final-audit.md). Identidades RNG externas y diarias [R01.8](10-content-missions.md), no modificar framing. Matriz física, presencia, Outbox y pruebas reales siguen pendientes.

@@ -129,3 +129,8 @@ T06.10 conserva framing F(s) uint32BE longitud + ASCII [a-z0-9._:-] 1..256, raí
 | Versiones | Contratos históricos inmutables |
 
 Validar en servicios locales y tasks por lotes, no full scan por petición ni clamp para ocultar error. Incidencia/corrección específica autorizada, auditada, compensatoria. R01.9 rastrea fórmulas y pendientes; T13/14/15 validación real y esquema. No nuevos IDs de cálculo, tablas ni endpoints.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.8–9 resuelve incompatibilidad T/Z: RNG externo campos event,eventType,sha256:<hex de event_key exacta>; catálogo mission.daily,playerId,installationId,cycleDate. No pasar fecha UTC con mayúsculas literalmente a framing. [Contenido](10-content-missions.md), [vectores](validation/r01-7-9/results.json). Rotación según T11.9, pendientes presencia/registro físico en auditoría.

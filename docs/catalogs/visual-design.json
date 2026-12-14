@@ -1,0 +1,347 @@
+{
+  "version": "0.40.0",
+  "status": "approved-design-not-implementation",
+  "semantic_colors": {
+    "--vui-background": "#090E16",
+    "--vui-surface-navigation": "#101823",
+    "--vui-surface": "#151E2B",
+    "--vui-surface-elevated": "#1E2A3A",
+    "--vui-text": "#E2E7ED",
+    "--vui-text-muted": "#A1ADBD",
+    "--vui-border-color": "#2C3B4D",
+    "--vui-border-functional": "#65788F",
+    "--vui-primary": "#659BD3",
+    "--vui-on-primary": "#090E16",
+    "--vui-success": "#53C69A",
+    "--vui-warning": "#E7B65B",
+    "--vui-danger": "#EF7272",
+    "--vui-info": "#7EB5EB",
+    "--vui-disabled": "#8893A2",
+    "--vui-focus-color": "#7EB5EB"
+  },
+  "software_themes": {
+    "human": {
+      "primary": "#659BD3",
+      "secondary": "#E2E7ED"
+    },
+    "nexari": {
+      "primary": "#8C9EAE",
+      "secondary": "#DCE5EC"
+    },
+    "varkhan": {
+      "primary": "#CE8753",
+      "secondary": "#854B35"
+    },
+    "aqualis": {
+      "primary": "#4DAAA0",
+      "secondary": "#A6D9D3"
+    },
+    "elyth": {
+      "primary": "#A283CB",
+      "secondary": "#DED2EF"
+    },
+    "kryon": {
+      "primary": "#C0A054",
+      "secondary": "#E5D2A0"
+    }
+  },
+  "cockpit_profiles": {
+    "human": {
+      "background": "#353D48",
+      "edge": "#536477",
+      "geometry": "industrial modular",
+      "radius_px": 8,
+      "chamfer_px": 0,
+      "visual_thickness_px": 10
+    },
+    "nexari": {
+      "background": "#232A32",
+      "edge": "#647482",
+      "geometry": "rectilínea precisa",
+      "radius_px": 2,
+      "chamfer_px": 0,
+      "visual_thickness_px": 8
+    },
+    "varkhan": {
+      "background": "#302820",
+      "edge": "#854B35",
+      "geometry": "chaflanes robustos",
+      "radius_px": 0,
+      "chamfer_px": 16,
+      "visual_thickness_px": 12
+    },
+    "aqualis": {
+      "background": "#173C49",
+      "edge": "#437B80",
+      "geometry": "suave y orgánica",
+      "radius_px": 16,
+      "chamfer_px": 0,
+      "visual_thickness_px": 10
+    },
+    "elyth": {
+      "background": "#352A49",
+      "edge": "#76638F",
+      "geometry": "ligera y estilizada",
+      "radius_px": 4,
+      "chamfer_px": 12,
+      "visual_thickness_px": 8
+    },
+    "kryon": {
+      "background": "#514333",
+      "edge": "#8A744B",
+      "geometry": "facetas cristalinas",
+      "radius_px": 0,
+      "chamfer_px": 16,
+      "visual_thickness_px": 12
+    }
+  },
+  "lighting": {
+    "normal": "manufacturer.edge",
+    "alert": "#E7B65B",
+    "combat": "#EF7272"
+  },
+  "fonts": {
+    "identity": "Orbitron",
+    "body": "Inter",
+    "weights": [
+      400,
+      500,
+      600,
+      700
+    ],
+    "scale": {
+      "xs": {
+        "rem": "0.75",
+        "line_height": "1.5"
+      },
+      "sm": {
+        "rem": "0.875",
+        "line_height": "1.5"
+      },
+      "md": {
+        "rem": "1",
+        "line_height": "1.5"
+      },
+      "lg": {
+        "rem": "1.125",
+        "line_height": "1.4"
+      },
+      "xl": {
+        "rem": "1.25",
+        "line_height": "1.4"
+      },
+      "2xl": {
+        "rem": "1.5",
+        "line_height": "1.3"
+      },
+      "3xl": {
+        "rem": "2",
+        "line_height": "1.2"
+      }
+    }
+  },
+  "space_px": [
+    4,
+    8,
+    12,
+    16,
+    20,
+    24,
+    32,
+    40,
+    48,
+    64
+  ],
+  "radii_px": {
+    "none": 0,
+    "xs": 2,
+    "sm": 4,
+    "md": 8,
+    "lg": 12,
+    "xl": 16
+  },
+  "shadows": {
+    "none": "none",
+    "sm": "0 2px 6px rgb(0 0 0 / 20%)",
+    "md": "0 6px 18px rgb(0 0 0 / 30%)",
+    "lg": "0 12px 32px rgb(0 0 0 / 40%)"
+  },
+  "motion_ms": {
+    "fast": 100,
+    "normal": 180,
+    "slow": 300
+  },
+  "focus": {
+    "width_px": 2,
+    "offset_px": 2
+  },
+  "controls_px": {
+    "sm": 32,
+    "md": 40,
+    "lg": 44,
+    "xl": 48
+  },
+  "touch_min_px": 44,
+  "breakpoints_px": [
+    768,
+    1024,
+    1440
+  ],
+  "short_height_below_px": 480,
+  "dimensions_px": {
+    "header": 64,
+    "header_mobile": 56,
+    "header_short": 48,
+    "sidebar_expanded": 240,
+    "sidebar_compact": 64,
+    "bottom_nav": 64,
+    "activity_active": 56,
+    "activity_idle": 40,
+    "gap": 12,
+    "frame_mobile": 8,
+    "frame_desktop": 12,
+    "context_min": 280,
+    "context_max": 400,
+    "landing_max": 1280
+  },
+  "initial_components": [
+    "Button",
+    "IconButton",
+    "Panel",
+    "Card"
+  ],
+  "candidate_families": {
+    "foundations": [
+      "Button",
+      "IconButton",
+      "ButtonGroup",
+      "Panel",
+      "Card"
+    ],
+    "forms": [
+      "Input",
+      "Password",
+      "Textarea",
+      "Checkbox",
+      "Radio",
+      "Switch",
+      "Select"
+    ],
+    "interaction": [
+      "Dialog",
+      "Tooltip",
+      "Popover",
+      "Alert",
+      "Toast"
+    ],
+    "navigation": [
+      "Tabs",
+      "Menu",
+      "Sidebar",
+      "Breadcrumb",
+      "Accordion"
+    ],
+    "data": [
+      "Table",
+      "Pagination",
+      "Badge",
+      "Tag",
+      "EmptyState",
+      "Sort",
+      "Filter",
+      "DiffViewer"
+    ],
+    "indicators": [
+      "ProgressBar",
+      "Gauge",
+      "Spinner",
+      "Skeleton"
+    ],
+    "advanced": [
+      "Autocomplete",
+      "MultiSelect",
+      "DatePicker",
+      "TimePicker",
+      "NumberInput"
+    ],
+    "utilities": [
+      "FileUpload",
+      "Tree",
+      "Drawer",
+      "ImagePreview",
+      "Avatar",
+      "Divider"
+    ],
+    "charts": [
+      "LineChart",
+      "BarChart",
+      "DonutChart",
+      "Sparkline"
+    ]
+  },
+  "button": {
+    "variant": [
+      "solid",
+      "outline",
+      "ghost"
+    ],
+    "color": [
+      "primary",
+      "neutral",
+      "danger",
+      "success"
+    ],
+    "size": [
+      "sm",
+      "md",
+      "lg",
+      "xl"
+    ],
+    "type": [
+      "button",
+      "submit",
+      "reset"
+    ]
+  },
+  "viewports": [
+    [
+      320,
+      568
+    ],
+    [
+      390,
+      844
+    ],
+    [
+      844,
+      390
+    ],
+    [
+      768,
+      1024
+    ],
+    [
+      1024,
+      768
+    ],
+    [
+      1280,
+      720
+    ],
+    [
+      1920,
+      1080
+    ],
+    [
+      2560,
+      1440
+    ]
+  ],
+  "dev_labs": [
+    "cockpit",
+    "celestial",
+    "universe",
+    "components",
+    "feedback"
+  ]
+}

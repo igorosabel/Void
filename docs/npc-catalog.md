@@ -8,13 +8,13 @@
 
 | Civilización | Planeta | Ficha | Natales individuales | Procedurales individuales | Láminas aprobadas |
 |---|---|---|---:|---:|---:|
-| Humanos | Tierra | [NPC](races/humans/npcs.md) | 6/6 | 0/12 | 3/3 |
-| Nexari | Nexum | [NPC](races/nexari/npcs.md) | 0/6 | 0/12 | 3/3 |
-| Varkhan | Varkara | [NPC](races/varkhan/npcs.md) | 0/6 | 0/12 | 3/3 |
-| Aqualis | Neridia | [NPC](races/aqualis/npcs.md) | 0/6 | 0/12 | 3/3 |
-| Elyth | Elyria | [NPC](races/elyth/npcs.md) | 0/6 | 0/12 | 3/3 |
-| Kryon | Krysal | [NPC](races/kryon/npcs.md) | 0/6 | 0/12 | 3/3 |
-| **Total** | | | **6/36** | **0/72** | **18/18** |
+| Humanos | Tierra | [NPC](races/humans/npcs.md) | 6/6 | 12/12 | 3/3 |
+| Nexari | Nexum | [NPC](races/nexari/npcs.md) | 6/6 | 12/12 | 3/3 |
+| Varkhan | Varkara | [NPC](races/varkhan/npcs.md) | 6/6 | 12/12 | 3/3 |
+| Aqualis | Neridia | [NPC](races/aqualis/npcs.md) | 6/6 | 12/12 | 3/3 |
+| Elyth | Elyria | [NPC](races/elyth/npcs.md) | 6/6 | 12/12 | 3/3 |
+| Kryon | Krysal | [NPC](races/kryon/npcs.md) | 6/6 | 12/12 | 3/3 |
+| **Total** | | | **36/36** | **72/72** | **18/18** |
 
 Nul no tienen NPC de estos perfiles ni retratos de NPC comerciales/diplomáticos. El bazar no tiene NPC específico. El catálogo global alcanza 307 diseños individuales publicados, incluidos los 108 de este bloque.
 
@@ -44,3 +44,8 @@ Las fichas raciales registran los 18 retratos individuales de cada raza jugable.
 ## Integración del bloque 12 (v0.29.0)
 
 Los seis NPC natales por civilización mantienen identidad y retrato. El informador comparte centro de misiones con agente, garantizado natal y 50 % procedural; en santuario arquitectura y raza del NPC son independientes, afiliación neutral. No altera catálogo ni estado de imágenes. Véase [instalaciones](installations.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[Catálogo editorial ES](catalogs/npc-editorial-es.json) añade 168 entradas,36 saludos,6 perfiles y6 biografías; preservar 36 identidades y 108 retratos. [R01.8](consolidation/10-content-missions.md). Diálogos adicionales producción editorial; sin resorteo ni impacto mecánico.

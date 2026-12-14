@@ -28,3 +28,8 @@ GameLayoutComponent
 ## Pendientes
 
 No se recuperó el detalle completo de las seis geometrías/temas, nombres exactos de archivos y propiedades ni precedencia exhaustiva entre alertas simultáneas. Consultar el GDD y recuperar/confirmar antes de fijarlos. No se han creado componentes, SVG ni pruebas visuales.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[R01.7](../../consolidation/08-interface-design.md) concreta software/fabricante/iluminación independientes, geometrías, paletas, marco fijo por modo y Cockpit Lab; [perfiles JSON](../../catalogs/visual-design.json). 108 combinaciones de identidad.

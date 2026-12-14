@@ -85,3 +85,8 @@ Referencia principal: [ficha racial](race.md) y sus imágenes y avatares ya apro
 | Procedural 2 | Inferior derecha | `npcs/procedural/npc-12.webp` | Publicado (ruta verificada) |
 
 **Láminas:** 3/3 generadas y aprobadas; originales de trabajo retirados del repositorio tras el recorte. 18/18 imágenes individuales presentes, con rutas y tamaños verificados en main el 7 de diciembre de 2026. No se han comprobado dimensiones ni contenido binario.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.8: saludos particulares aprobados de los seis NPC natales en [catálogo editorial ES](../../catalogs/npc-editorial-es.json) y reglas en [contenido](../../consolidation/10-content-missions.md). Conservar nombres, personalidades, biografías y retratos. Las menciones anteriores a saludos pendientes son históricas; los restantes diálogos particulares siguen como producción editorial. Informador natal comparte centro de misiones (bloque12), no ubicación por definir.

@@ -42,3 +42,8 @@ No se han recuperado los nombres completos de tokens, asignación individual de 
 ## Precisión T09.9–10 (v0.26.0)
 
 Ver [feedback](09-motion-feedback.md) para duraciones 100/180/300 ms, curvas y política de movimiento reducido. [Contraste calculado](10-validation-closure.md#2-contraste-calculado): los seis colores de texto/estado superan 4.5:1 sobre las cuatro superficies opacas; #2c3b4d sólo 1.27–1.69:1, mantener para separación decorativa, definir tokens separados de borde funcional y foco visible con contraste adecuado (3:1 cuando corresponda). Hex definitivos y combinación de paletas pendientes de validar; no certificación WCAG.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[Datos visuales aprobados](../../catalogs/visual-design.json) y [R01.7](../../consolidation/08-interface-design.md): borde funcional #65788F, foco #7EB5EB 2px/offset2px, escala rem/pesos, radios, sombras y SCSS. Contraste mínimo borde3,20318 y foco6,698715; no certificación.

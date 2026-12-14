@@ -38,3 +38,8 @@ No se recuperaron íntegramente los textos de historia, restantes pilares, civil
 
 ## Entregables legales T11.11–12 (v0.34.0)
 Incluir páginas públicas `/terms` (términos y condiciones) y `/privacy` (política de privacidad) en Void: sin login/backend/WS, tema oscuro, responsive, i18n, versión y fecha, enlaces pie landing/registro/preferencias. Términos cubren participación, cuentas, conducta, bots, colusión, sanciones, propiedad virtual, cierre y disponibilidad. Privacidad cubre datos, finalidades/bases, retención, cookies, proveedores, seguridad y derechos; no consentimiento universal. Landing debe tener información legal aplicable desde publicación. Textos revisados antes del registro público; T14 responsable/proveedores/menores/cookies/buzón candidato privacy@void.osumi.es, derechos/bloqueo/incidentes; T15 diseñar aceptación expresa de versión de términos y evidencia/persistencia/contrato, sin añadir esquema/rutas aún. Sin afirmar buzón, páginas o textos publicados. [Privacidad](../security/11-privacy-retention.md) · [Cierre](../security/12-validation-closure.md).
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+[Textos ES y siete secciones aprobados](../../consolidation/09-landing-copy.md); [R01.7](../../consolidation/08-interface-design.md). Próximamente estado, enlaces funcionales y arte existente. /terms /privacy y aceptación pendientes, primer hito T15.

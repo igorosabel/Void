@@ -85,8 +85,8 @@ Distribución aprobada: 6 por cada civilización (incluidos Nul, total 42), 8 de
 
 | ID | Título | Época | Texto desbloqueado |
 |---|---|---|---|
-| VH-037 | Advertencia de los exploradores | Gran Ruptura | «No responden. No negocian. No se detienen». |
-| VH-038 | Registro Nexari | Gran Ruptura | «La estructura dañada comenzó a recomponerse sin asistencia externa; no encontramos indicios de un piloto». |
+| VH-037 | Advertencia de los exploradores | Gran Ruptura | «No responden. No negocian. No se detienen». Fragmento atribuido a una expedición de la Gran Ruptura. |
+| VH-038 | Registro Nexari | Gran Ruptura | «La estructura dañada comenzó a recomponerse sin asistencia externa. Nuestros instrumentos no identificaron indicios de un piloto». Extracto de un registro Nexari incompleto. |
 | VH-039 | Rutas interrumpidas | Gran Ruptura | Los testimonios de expediciones supervivientes atribuyeron numerosos ataques a naves desconocidas que ocupaban ciertos sistemas. |
 | VH-040 | Fechas contradictorias | Gran Ruptura | «Dos copias de un mismo mapa sitúan el primer contacto en épocas diferentes; no podemos determinar cuál es auténtica». |
 | VH-041 | Una hipótesis industrial | Silencio | «Mi hipótesis es que fueron diseñados para proteger algo», anotó un investigador Nexari sin pruebas concluyentes. |
@@ -105,3 +105,8 @@ Distribución aprobada: 6 por cada civilización (incluidos Nul, total 42), 8 de
 | VH-049 | Conocer no es llegar | Silencio | Recordar que otros pueblos existían no era suficiente para encontrar rutas seguras hacia sus mundos. |
 | VH-050 | Era del Redescubrimiento | Redescubrimiento | Los nuevos exploradores vuelven a trazar el mapa interestelar y a establecer contactos que durante generaciones solo fueron recuerdos. |
 
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+Revisión editorial R01.8 aprobada: 50 IDs/títulos intactos; VH-037/038 precisados como testimonios atribuidos, otros 48 textos preservados. [Contenido y probabilidad](../consolidation/10-content-missions.md), 1% sin duplicados. 5000 media de espera, no garantía. Sólo devolver vestigios poseídos.

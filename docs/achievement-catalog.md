@@ -98,3 +98,8 @@ No exigir civilización enemiga ni alterar fórmula diplomática. Excluir civili
 ## 8. Presentación y ampliación
 
 42/42, seis por categoría; plantilla vectorial común y color identificativo por categoría. Iconos sugeridos en el diseño conceptual: exploración (brújula, cohete, planeta, luna), extracción (pico, montaña, gema, nube), economía (monedas, tienda), combate (espadas, escudo), patrimonio (herramienta, nave, hangar), misiones (lista, objetivo), historia/diplomacia (libro, pergamino, bandera). No nuevos archivos de ilustración ni paleta definitiva hasta bloque 15. Los nombres, condiciones y cantidades de las tablas son los acuerdos iniciales; los códigos son una decisión editorial para identificarlos, no rutas, clases ni IDs persistentes ya implementados. Los logros de saldo, propiedad, reputación, instalación y construcción necesitan evidencia del hito histórico para retroactividad, no inferirlo de datos insuficientes. Conservar fechas de concesión y aplicar correcciones administrativas justificadas solo con reglas y auditoría del bloque 16.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.8 ratifica los 42 logros originales sin nuevos umbrales, condiciones AND ni recompensas modificadas. Conjuntos iniciales fijos; [insignias y colecciones](consolidation/10-content-missions.md).

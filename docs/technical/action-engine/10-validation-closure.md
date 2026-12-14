@@ -37,3 +37,8 @@ Sin modificar contrato RNG privado v1 ni vectores: raíz independiente de genera
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../../consolidation/06-engine-consistency.md) y [registro](../../consolidation/07-engine-registry.md) preservan framing,13 ámbitos y semillas históricas; familias de nuevas identidades, fecha event_key T/Z incompatible si se pasa literalmente a F(s) minúscula, resolver representación separada/vectores R01.8–9, no cambiar v1. Nuevos validadores aislados separados, no reemplazan 79 comprobaciones T06 ni demuestran concurrencia.
+
+
+## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
+
+R01.8–9 resuelve identidad RNG externa/diaria y escapes canónicos sin cambiar v1; [contenido](../../consolidation/10-content-missions.md), [auditoría](../../consolidation/12-final-audit.md), [vectores](../../consolidation/validation/r01-7-9/results.json). Pendientes T13–15 siguen explícitos, no certificar motor.
