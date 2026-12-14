@@ -65,11 +65,13 @@ def models():
 def docs(root):
     d=root/'docs'; testing=d/'technical/testing'
     rows=re.findall(r'^\| ([A-Z]+-\d\d) \|.*\| Aprobado / previsto \|$',(testing/'validation-registry.md').read_text(encoding='utf-8'),re.M)
+    # v0.44.0: retain the historical eleven families as the registry grows.
+    rows=[x for x in rows if x.split('-')[0] in EXPECTED]
     assert len(rows)==len(set(rows))==260
     assert Counter(x.split('-')[0] for x in rows)==EXPECTED
     for p,n in EXPECTED.items(): assert {x for x in rows if x.startswith(p+'-')}=={f'{p}-{i:02}' for i in range(1,n+1)}
     idx=(d/'technical/testing.md').read_text(encoding='utf-8')
-    assert 'T13.1–11 aprobados (11/12)' in idx and 'siguiente T13.12' in idx
+    assert ('T13.1–11 aprobados (11/12)' in idx or 'T13.1–11 aprobados (11/12, 91,7 %)' in idx) and 'siguiente T13.12' in idx
     for name in ('09-security-privacy-abuse.md','10-frontend-ui-pwa.md','11-quality-coverage-ci.md'):
         assert f'(testing/{name}) | Aprobado |' in idx and (testing/name).is_file()
     assert 'TDD v0.43.0' in (d/'continuity.md').read_text(encoding='utf-8')

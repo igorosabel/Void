@@ -1,0 +1,5 @@
+# Referencia independiente v0.44.0 — cierre T13
+
+Desde raíz Void: `python3 docs/technical/testing/validation-v044/validate-reference.py` (Python 3.10+, no -O); `--standalone` ejecuta modelos sin árbol documental. Sin red, BD ni navegador. Enumeración de 6^5=7776 combinaciones de estados de cinco puertas (sólo todas superadas satisfacen este requisito); 10000 importes enteros de bazar (1..10000 CR, comisión floor2%, conservación); ejemplos sintéticos comercio/extracción y ocho valores de capacidad/margen. Son comprobaciones aritméticas y lógicas reducidas, no pruebas de autorización, resolución, E2E ni capacidad. Registro 288 IDs únicos/12 familias, 105 PERF y 22 SEC separados; 0 ejecutados sobre aplicaciones. No sumar como cobertura.
+
+Los modelos/resultados de v0.41.0–0.43.0 permanecen intactos. v0.43.0 valida sus once prefijos históricos (260 IDs), y acepta el texto de su checkpoint histórico en el índice; v0.42.0 y v0.41.0 no requieren cambios. Referencias T05/T06/R01 conservadas. T13 cerrado 12/12 como diseño, no producto aceptado.

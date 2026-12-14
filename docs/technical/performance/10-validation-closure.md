@@ -55,3 +55,7 @@ Disponibles diagnóstico server (snapshot, init.scope no contenedor), PHP8.6 CLI
 | PERFINT-06 | Recuperación de operaciones tras una parada |
 | PERFINT-07 | Actividad jugable durante limpieza y estadísticas |
 | PERFINT-08 | Estabilidad prolongada backend y frontend |
+
+## Checkpoint v0.44.0 — cierre T13 (14/12/2026)
+
+[T13.12](../testing/12-joint-validation-closure.md). T13.12: 28 E2E previstos; pila real y manifiesto por versión, contextos independientes, reloj test aislado, invariantes y autorización además de UI. A0 landing, A1 hito vertical, A2 privado5–10 (capacidad no probada), A3 lanzamiento v1 con cinco puertas T11 superadas (actualmente0/5), revisión legal, capacidad y margen medidos. Definición de terminado 8 condiciones aplicables, P0 bloqueante, P1 bloqueante para alcance, no concluir skip/flaky ni trasladar evidencia automáticamente. 105 PERF preservados, no SLA ni estrés servidor compartido; conservar referencias históricas. T14 infraestructura, operación, secretos, restore reconciliado y privacidad; T15 plan vertical, orden físico FK/locks, contratos y pendientes, aceptación términos versionada y landing primero.

@@ -1,6 +1,6 @@
 # Registro de validación T13
 
-**TDD 0.43.0.** 260 escenarios aprobados/previstos. ID transversal, no método ni cobertura de líneas. Estados previsto/preparado/bloqueado/superado/fallido/no concluyente; evidencia por versión y entorno; 0 ejecutados sobre las aplicaciones. Prioridades P0/P1/P2/P3 T13.1, afinar al implementar. Referencias R01/T05–08 independientes, no sumar a 105 PERF ni SEC/SES/HTTPSEC. Skip no superado.
+**TDD 0.44.0.** 288 escenarios aprobados/previstos. ID transversal, no método ni cobertura de líneas. Estados previsto/preparado/bloqueado/superado/fallido/no concluyente; evidencia por versión y entorno; 0 ejecutados sobre las aplicaciones. Prioridades P0/P1/P2/P3 T13.1, afinar al implementar. Referencias R01/T05–08 independientes, no sumar a 105 PERF ni SEC/SES/HTTPSEC. Skip no superado.
 
 | ID | Escenario / esperado | Fase y fuente | Estado diseño / evidencia |
 |---|---|---|---|
@@ -264,5 +264,35 @@
 | QAVAL-14 | Paquetes compilados y consumidores | T13.11 | Aprobado / previsto |
 | QAVAL-15 | Releases y publicación deliberada | T13.11 | Aprobado / previsto |
 | QAVAL-16 | Separación de validación y despliegue | T13.11 | Aprobado / previsto |
+| E2E-01 | Landing pública y páginas legales | T13.12 | Aprobado / previsto |
+| E2E-02 | Registro, correo y autenticación | T13.12 | Aprobado / previsto |
+| E2E-03 | Creación de personaje en las seis civilizaciones | T13.12 | Aprobado / previsto |
+| E2E-04 | Admisión conjunta REST/WS y bootstrap | T13.12 | Aprobado / previsto |
+| E2E-05 | Misiones de iniciación y recompensas | T13.12 | Aprobado / previsto |
+| E2E-06 | Escaneo, cartografía y expansión procedural | T13.12 | Aprobado / previsto |
+| E2E-07 | Itinerarios, viajes y consumo de combustible | T13.12 | Aprobado / previsto |
+| E2E-08 | Llegadas simultáneas y primeros descubrimientos | T13.12 | Aprobado / previsto |
+| E2E-09 | Exploración de cuerpos y conocimiento personal | T13.12 | Aprobado / previsto |
+| E2E-10 | Extracción, reservas, reposición y entrega | T13.12 | Aprobado / previsto |
+| E2E-11 | Compra y venta de recursos a NPC | T13.12 | Aprobado / previsto |
+| E2E-12 | Compra de naves, equipamiento y reparaciones | T13.12 | Aprobado / previsto |
+| E2E-13 | Hangares, inventarios, bases e instalaciones | T13.12 | Aprobado / previsto |
+| E2E-14 | Comercio directo entre jugadores | T13.12 | Aprobado / previsto |
+| E2E-15 | Bazar, pujas, ventas, custodia y recogidas | T13.12 | Aprobado / previsto |
+| E2E-16 | Combate PvP, presencia y consecuencias | T13.12 | Aprobado / previsto |
+| E2E-17 | Encuentros y combate Nul | T13.12 | Aprobado / previsto |
+| E2E-18 | Rescate y recuperación económica | T13.12 | Aprobado / previsto |
+| E2E-19 | Misiones procedurales y vencimientos | T13.12 | Aprobado / previsto |
+| E2E-20 | Logros, estadísticas, rankings y vestigios | T13.12 | Aprobado / previsto |
+| E2E-21 | Amistades, mensajes, bloqueos y notificaciones | T13.12 | Aprobado / previsto |
+| E2E-22 | Desconexión, respuesta perdida y resincronización | T13.12 | Aprobado / previsto |
+| E2E-23 | PWA, suspensión y actualización | T13.12 | Aprobado / previsto |
+| E2E-24 | MFA, moderación, revocación y cierre de cuenta | T13.12 | Aprobado / previsto |
+| E2E-25 | Correcciones administrativas y recuperación de incidencias | T13.12 | Aprobado / previsto |
+| E2E-26 | Publicación de reglas, modos y contratos anteriores | T13.12 | Aprobado / previsto |
+| E2E-27 | Reinicio, recuperación y restauración segura | T13.12 | Aprobado / previsto |
+| E2E-28 | Estabilidad y aceptación conjunta del universo | T13.12 | Aprobado / previsto |
 
 Evidencia futura: proyecto, test/fixture, precondición, esperado, prioridad, fase, SHA, entorno, versiones, fecha y resultado, con motivo si no concluyente; enlazar informes no duplicar. R01.3 lista pruebas de recuperación a clasificar en R01.9/T13.4–12, no asignar IDs sin revisar. T13.12 criterios de aceptación; no declarar éxito por skip.
+
+T13 cerrado 12/12; criterios A0–A3 y definición de terminado en [T13.12](12-joint-validation-closure.md). No ejecución sobre aplicaciones.
