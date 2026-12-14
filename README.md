@@ -36,6 +36,18 @@ Website: https://void.osumi.es
 The application uses standalone Angular components and strict,
 explicit TypeScript typing.
 
+## Coding conventions
+
+- Strict and explicit TypeScript typing.
+- Files exporting a single element use `export default`.
+- Files exporting multiple elements use named exports only.
+- Internal application imports use the `@app/*` path alias.
+- Code and identifiers are written in English.
+- Code formatting follows the repository Prettier configuration.
+
+See the [implementation records](docs/implementation/README.md)
+for additional development conventions.
+
 ## Getting started
 
 Install the Node.js version specified in `.nvmrc`.

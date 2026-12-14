@@ -1,6 +1,6 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 14 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · R01 9/9; fase C cerrada; T13, T14 y T15 cerrados 12/12; diseño técnico 15/15; siguiente [A0.1 — inicialización Angular](implementation/milestones/a0.md) según [plan](technical/implementation-plan.md). [Infraestructura](technical/infrastructure.md).
+**Punto de recuperación:** 14 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Diseño cerrado · Void 0.1.0 de desarrollo · A0.1 completada, A0 1/9 · Siguiente [A0.2 — Identidad, estilos y recursos gráficos](implementation/milestones/a0.md).
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
@@ -8,11 +8,35 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-**Checkpoint vigente v0.52.0 (14/12/2026):** GDD v0.33.4; T01–T15 cerrados como diseño (15/15, 100 %), T13, T14 y T15 12/12 (T14.9 delegado al proveedor); funcional 15/15, R01 9/9, fase C 388/388 (383 WebP + 5 PNG), revisión editorial de los 50 vestigios aprobada. Diseño cerrado, implementación nueva no iniciada. Siguiente A0.1 — inicialización Angular de Void. [Registro vivo](implementation/README.md) · [Roadmap](implementation/roadmap.md) · [Pendientes](implementation/pending.md) · [Ficha A0](implementation/milestones/a0.md).
+**Checkpoint de implementación A0.1 — 14/12/2026.**
+
+Void inicializado con Angular 22.3.3, CLI 22.3.1,
+Node 26.15.0, npm 11.21.3 y TypeScript 6.0.3.
+Configuración SCSS, ESLint, ngx-translate, Vitest y
+Playwright. Perfil preview independiente.
+
+Commit de código verificado:
+`72315366f36098998831a91ac75fc3c7c7074e2f`.
+
+A0.1 completada; siguiente A0.2.
+Documentación, gráficos y scripts originales preservados.
+Sin release ni despliegue.
+
+Convenciones nuevas: alias @app/*, export default obligatorio
+si el archivo exporta un único elemento; exportaciones
+nombradas exclusivamente si exporta varios.
+
+Consultar las [convenciones de desarrollo](implementation/README.md)
+y la [ficha A0](implementation/milestones/a0.md) antes de continuar.
+
+El checkpoint v0.52.0 siguiente se conserva como cierre
+histórico del diseño, no como estado de implementación actual.
+
+**Checkpoint de cierre del diseño v0.52.0 (14/12/2026):** GDD v0.33.4; T01–T15 cerrados como diseño (15/15, 100 %), T13, T14 y T15 12/12 (T14.9 delegado al proveedor); funcional 15/15, R01 9/9, fase C 388/388 (383 WebP + 5 PNG), revisión editorial de los 50 vestigios aprobada. Diseño cerrado, implementación nueva no iniciada. Siguiente A0.1 — inicialización Angular de Void. [Registro vivo](implementation/README.md) · [Roadmap](implementation/roadmap.md) · [Pendientes](implementation/pending.md) · [Ficha A0](implementation/milestones/a0.md).
 
 **Inventario vigente tras T15.4:** 214 tablas, 2195 columnas, 379 REST (211 juego, 168 admin), 119 identificadores de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores; 18 sugerencias OFW, 5 WS (S01–04 publicadas, S05 aplazada), 5 SMTP pendientes y comprobación de concurrencia OLog (no fallo reproducido ni sugerencia adicional). 288 escenarios T13 diseñados, 0 ejecutados en las aplicaciones; 105 PERF, 22 amenazas SEC, 130 decisiones INF; cinco puertas T11: 0/5 verificadas.
 
-Cinco proyectos principales (Void, ApiVoid, VoidAdmin, Void UI y Void Utils prevista), más bibliotecas auxiliares independientes. Código/documentación públicos; juego restringido hasta autorización expresa de lanzamiento. [Desarrollo público](technical/public-development.md) · [Cierre T14](technical/infrastructure/12-operational-validation-closure.md). Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. 
+Cinco proyectos principales (Void, ApiVoid, VoidAdmin, Void UI y Void Utils prevista), más bibliotecas auxiliares independientes. Código/documentación públicos; juego restringido hasta autorización expresa de lanzamiento. [Desarrollo público](technical/public-development.md) · [Cierre T14](technical/infrastructure/12-operational-validation-closure.md). Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación.
 
 Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la revisión anterior). Bloque 06 cerrado conceptualmente y gráficamente: reglas y valores iniciales aprobados y 25/25 ilustraciones de recursos aprobadas y subidas según confirmación del usuario. Los 50 vestigios tienen reglas, reparto y revisión editorial aprobados en R01.8. El bloque 07 está cerrado conceptualmente. El bloque 08 también está cerrado conceptualmente. El **bloque 10 — NPC y misiones está cerrado en diseño conceptual y generación gráfica**: 18/18 láminas aprobadas, 108/108 retratos generados. En GitHub están los 108 retratos WebP individuales. Bloques 11 y 12 también cerrados conceptual y gráficamente. Bloque 13 cerrado conceptualmente en cinco partes, sin nuevo arte. Bloque 14 cerrado conceptualmente en cuatro partes, sin nuevo arte. Bloque 15 cerrado conceptualmente en seis partes; fases gráficas A, B y C cerradas. 388 recursos gráficos aprobados y publicados: 383 WebP (307 anteriores, 18 cabeceras y 58 componentes no bélicos) y cinco PNG de identidad corporativa. Cero recortes pendientes. La comprobación de 330 del 8 de diciembre que sigue es histórica. Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia. El bloque 09 queda fuera de v1.
 
@@ -25,24 +49,24 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 
 ## 2. Fuentes de verdad y estado de bloques
 
-| Bloque | Estado y documento |
-|---|---|
-| 01 Jugador y civilizaciones | Cerrado conceptualmente y gráficamente. [GDD](void-universe-gdd.md), fichas raciales e [historia](lore/history.md). |
-| 02 Universo y generación procedural | Cerrado conceptualmente. [Universo](universe.md). |
-| 03 Estrellas, planetas y lunas | Cerrado conceptualmente. [Cuerpos celestes](celestial-bodies.md). |
-| 04 Tiempo, acciones y navegación | Cerrado conceptualmente. [Navegación](time-actions-navigation.md). |
-| 05 Naves y equipamiento | Cerrado conceptual y gráficamente. [Reglas](ships-equipment.md) y [catálogo](ship-catalog.md). |
-| 06 Recursos y extracción | Cerrado conceptual y gráficamente (25/25); revisión editorial de vestigios aprobada en R01.8. [Recursos](resources.md). |
-| 07 Inventarios y almacenamiento | Cerrado conceptualmente. [Inventarios](inventory-storage.md). |
-| 08 Economía y comercio | Cerrado conceptualmente. [Economía](economy-trade.md). |
-| 09 Refinado y fabricación | Fuera de v1; posible ampliación posterior, sin renumerar. |
-| 10 NPC y misiones | Cerrado conceptual y gráficamente; 108/108 retratos, 18/18 láminas; 108/108 individuales WebP publicados. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md). |
-| 11 Combate | Cerrado conceptual y gráficamente. [Reglas](combat.md) · [Catálogo](combat-components.md), 35/35 diseños, 7/7 láminas aprobadas, 35/35 individuales WebP publicados. |
-| 12 Instalaciones, bases y construcción | Cerrado conceptual y gráficamente. [Reglas](installations.md) · [Catálogo](installation-catalog.md), 48/48 diseños individuales WebP, 8/8 láminas aprobadas. |
-| 13 Interacción social | Cerrado conceptualmente. [Reglas](social.md) · [Ideas futuras](future-versions.md). |
-| 14 Progresión y objetivos | Cerrado conceptualmente; [reglas](progression.md) · [42 logros](achievement-catalog.md). |
-| 15 Interfaz y experiencia de usuario | Cerrado conceptualmente; [interfaz](interface-ux.md), [arte A/B/C aprobado y publicado](interface-art.md). |
-| 16 Administración y equilibrio | Aprobado; [documentación con reconstrucción R01](administration-balance.md) · [cierre histórico](block-16-continuity.md). |
+| Bloque                                 | Estado y documento                                                                                                                                                   |
+| -------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 01 Jugador y civilizaciones            | Cerrado conceptualmente y gráficamente. [GDD](void-universe-gdd.md), fichas raciales e [historia](lore/history.md).                                                  |
+| 02 Universo y generación procedural    | Cerrado conceptualmente. [Universo](universe.md).                                                                                                                    |
+| 03 Estrellas, planetas y lunas         | Cerrado conceptualmente. [Cuerpos celestes](celestial-bodies.md).                                                                                                    |
+| 04 Tiempo, acciones y navegación       | Cerrado conceptualmente. [Navegación](time-actions-navigation.md).                                                                                                   |
+| 05 Naves y equipamiento                | Cerrado conceptual y gráficamente. [Reglas](ships-equipment.md) y [catálogo](ship-catalog.md).                                                                       |
+| 06 Recursos y extracción               | Cerrado conceptual y gráficamente (25/25); revisión editorial de vestigios aprobada en R01.8. [Recursos](resources.md).                                              |
+| 07 Inventarios y almacenamiento        | Cerrado conceptualmente. [Inventarios](inventory-storage.md).                                                                                                        |
+| 08 Economía y comercio                 | Cerrado conceptualmente. [Economía](economy-trade.md).                                                                                                               |
+| 09 Refinado y fabricación              | Fuera de v1; posible ampliación posterior, sin renumerar.                                                                                                            |
+| 10 NPC y misiones                      | Cerrado conceptual y gráficamente; 108/108 retratos, 18/18 láminas; 108/108 individuales WebP publicados. [Reglas](npcs-missions.md) · [Catálogo](npc-catalog.md).   |
+| 11 Combate                             | Cerrado conceptual y gráficamente. [Reglas](combat.md) · [Catálogo](combat-components.md), 35/35 diseños, 7/7 láminas aprobadas, 35/35 individuales WebP publicados. |
+| 12 Instalaciones, bases y construcción | Cerrado conceptual y gráficamente. [Reglas](installations.md) · [Catálogo](installation-catalog.md), 48/48 diseños individuales WebP, 8/8 láminas aprobadas.         |
+| 13 Interacción social                  | Cerrado conceptualmente. [Reglas](social.md) · [Ideas futuras](future-versions.md).                                                                                  |
+| 14 Progresión y objetivos              | Cerrado conceptualmente; [reglas](progression.md) · [42 logros](achievement-catalog.md).                                                                             |
+| 15 Interfaz y experiencia de usuario   | Cerrado conceptualmente; [interfaz](interface-ux.md), [arte A/B/C aprobado y publicado](interface-art.md).                                                           |
+| 16 Administración y equilibrio         | Aprobado; [documentación con reconstrucción R01](administration-balance.md) · [cierre histórico](block-16-continuity.md).                                            |
 
 15/15 bloques funcionales de v1 aprobados (100 %), R01 9/9 y fase C 388/388. Diseño técnico T01–T15 15/15 (100 %); T15 cerrado 12/12. El progreso por bloques no mide esfuerzo ni avance de implementación. Los 214/2195/379 son recuentos de diseño, no objetos implementados.
 
@@ -75,10 +99,6 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 - **Operación:** permisos y aislamiento, TLS/CORS, configuración/OPcache, systemd, SMTP y rotación OLog; restauración reconciliada y evidencia independiente de cierres/revocaciones antes de cuentas reales; liquidación física de compromisos. Backups diarios/semanales delegados al proveedor, sin sistema propio.
 - **Publicación y privacidad:** contacto Gmail real por confirmar, revisión jurídica por fase, términos versionados y persistencia/contrato aprobados en T15.4, implementación y precisiones pendientes; capacidad privada no demostrada, A3 decisión expresa futura.
 - **Trazabilidad:** conservar los pendientes específicos de cada dominio en sus documentos, la [auditoría R01](consolidation/12-final-audit.md), los cierres [T11](technical/security/12-validation-closure.md), [T13](technical/testing/12-joint-validation-closure.md) y [T14](technical/infrastructure/12-operational-validation-closure.md). La lista anterior agrupa pendientes, no sustituye ni declara resuelto ningún requisito sin evidencia.
-
-
-
-
 
 ## 5. Repositorios, recursos y procedimiento (incluye comprobaciones históricas)
 
@@ -226,7 +246,6 @@ T11.1–9 aprobados (9/12, 75 %); T01–T10 cerrados como diseño (10/15, 66,7 %
 
 Conservar pendientes: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración real de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C arte equipo no combate y revisión editorial de vestigios. T11.10 cuotas y abuso; T11.11 privacidad/retención; T11.12 cierre; T12 rendimiento/índices/capacidad; T13 pruebas reales, recuperación, cobertura de rutas y vectores; T14 despliegue, Plesk, HTTPS, CSP, configuración privada, backups y rotación/recuperación; T15 plan incremental. No reemplazar contratos RNG ni resolver por inferencia los pendientes. Próxima pausa tras T11.12, TDD v0.34.0.
 
-
 ## Checkpoint técnico v0.34.0 — cierre T11
 
 T01–T11 cerrados como diseño (11/15, 73,3 %); T11.1–12 aprobados (12/12). Siguiente T12 — Rendimiento, caché y escalabilidad. 213 tablas, 2186 columnas, 378 endpoints REST (210 juego, 168 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC con controles diseñados (no verificados), 28 rutas de reauth, 5 familias criptográficas, 14 sugerencias OFW10 y 5 mejoras plugin (4 publicadas, 1 aplazada). T11 añade 4 tablas/37 columnas/7 REST desde v0.31.0; respecto a v0.33.0 +1 tabla `security_rate_limits` (8 columnas), +1 REST cierre cuenta, 6 columnas existentes pasan a nullable y estado admin `retired`. 15 middlewares distintos: en T11.10 se amplía RateLimitMiddleware ya incluido en los 14 de T04, no se duplica; la cifra 16 de la propuesta oral contabilizaba dos veces el mismo middleware. No DDL, código de producción ni pruebas de integración. [Cierre T11](technical/security/12-validation-closure.md).
@@ -241,7 +260,6 @@ Decisión expresa: servidor actual para desarrollo, primera implantación y prue
 
 Mantener todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C gráfica y revisión editorial de50 vestigios. T11 seguridad, privacidad, cierre de cuenta, aceptación/versionado de términos, páginas /terms y /privacy, revisión legal y recuperación siguen pendientes de implementación y validación. T12.4 REST, T12.5 caché, T12.6 worker, pausa v0.36.0; T12.7 WS/Outbox, T12.8 frontend, T12.9 crecimiento, T12.10 cierre y v0.37.0. T13 pruebas reales, T14 Plesk/cgroups/operación/secretos/restauración, T15 planificación de cinco proyectos y landing. No iniciar implementación hasta plan aprobado. Prevalece este checkpoint sobre resúmenes históricos sin alterar sus evidencias.
 
-
 ## Checkpoint técnico v0.36.0 — T12.4–6
 
 T01–T11 cerrados como diseño (11/15, 73,3 %); T12.1–6 aprobados (6/10, 60 %). Siguiente T12.7 — WebSocket, presencia y Outbox. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 119 cálculos previos, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC, 15 middlewares distintos, 5 familias criptográficas, 28 rutas de reauth, 17 sugerencias OFW10 (+3), 5 mejoras plugin (4 publicadas, 1 aplazada), 330 recursos gráficos y 5 proyectos principales. 18 índices candidatos registrados en v0.35.0 intactos. Sin cambios de esquema, API, dependencias, configuración ni código de producción. [T12](technical/performance.md).
@@ -252,7 +270,6 @@ Servidor actual OVH/Plesk para desarrollo, primera implantación y pruebas priva
 
 Mantener todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas numéricas), T09.1–5 recuperación parcial, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración de autorización y recuperación Outbox, T08 validación de navegador/PWA, fase C gráfica y revisión editorial de50 vestigios. T11 seguridad, privacidad, cierre de cuenta, aceptación/versionado de términos, páginas /terms y /privacy, revisión legal y recuperación siguen pendientes de implementación y validación. T12.7 WS/Outbox, T12.8 frontend, T12.9 crecimiento, T12.10 cierre y v0.37.0. T13 pruebas reales, T14 Plesk/cgroups/operación/secretos/restauración, T15 planificación de cinco proyectos y landing. No iniciar implementación hasta plan aprobado. Prevalece este checkpoint sobre resúmenes históricos sin alterar sus evidencias.
 
-
 ## Checkpoint técnico v0.37.0 — cierre T12
 
 T01–T12 cerrados como diseño (12/15, 80 %); T12.1–10 aprobados (10/10); siguiente T13 — Tests y simulaciones (pruebas, integración y calidad). Diseño funcional 15/15, conservando recuperación parcial GDD v0.33.0. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 119 identificadores previos de cálculo, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 22 amenazas SEC, 15 middlewares distintos, 5 familias de claves, 28 rutas de reauth, 330 activos gráficos (325 WebP y 5 PNG), cinco proyectos principales. 17 sugerencias OFW10, 5 mejoras plugin (4 publicadas, 1 aplazada), investigación de backpressure sin contabilizar WS-S06. 18 índices candidatos y 105 escenarios de rendimiento previstos, ninguno ejecutado sobre ApiVoid. Sin DDL, código de producción, nuevas dependencias, tablas, columnas ni rutas.
@@ -261,7 +278,6 @@ T01–T12 cerrados como diseño (12/15, 80 %); T12.1–10 aprobados (10/10); sig
 
 Preservar pendientes anteriores: bloque16 y tablas numéricas GDD parcial, recuperación T09.1–5, T05 topología/ámbitos/catálogos/autonomía/recuperación/balance, rescate ordinario, T06 locks/dependencias/identidades/canonicalización/transiciones, T07 integración autorización y recuperación Outbox, T08 navegador/PWA, fase C gráfica y revisión editorial 50 vestigios, T11 seguridad/privacidad/cierre de cuenta/términos y páginas /terms y /privacy, revisión jurídica, recuperación y registro independiente. T13 pruebas y contratos, T14 Plesk/cgroups/operación/secretos/restauración, T15 planificación de cinco proyectos y landing pública primer hito. Prevalece este checkpoint sin borrar evidencias históricas.
 
-
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 Checkpoint 13 de diciembre de 2026: GDD v0.33.1 parcial (recuperación del bloque 16, no cierre documental completo), TDD v0.38.0. [R01](design-consolidation.md) 3/9 aprobados, siguiente R01.4 — Economía, extracción y equilibrio. [T13](technical/testing.md) 2/12 aprobados, T13.3 presentado y preservado como propuesta sin confirmación expresa; retomar después de R01.9. Funcional 15/15 aprobado (recuperación parcial), técnico T01–12 12/15 (80 %). Mantener los 119 IDs y precisiones hasta auditoría R01.9. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 22 SEC, 15 middlewares, 5 familias claves, 28 rutas reauth, 330 recursos publicados (325 WebP/5 PNG), 58 WebP no bélicos pendientes, 41 naves, 93 componentes, 16 modificadores, 18 sugerencias OFW10 (S18 propuesta aceptada para backlog, no implementada), 5 plugin WS (4 publicadas 2.1.0, S05 aplazada), investigación backpressure sin ID, 18 índices candidatos, 105 escenarios rendimiento previstos, 12 TESTENV aprobados y 16 UNIT propuestos (28 previstos), 0 pruebas sobre las aplicaciones. [Catálogos](catalogs/ship-stats.json), [componentes](catalogs/components.json), [raza](catalogs/race-modifiers.json) y [referencia matemática](consolidation/validation/README.md): 7128 combinaciones propulsión, 7 Specter y 6+6 garantías de autonomía bajo cotas. No DDL, código de producción ni rutas nuevas.
@@ -269,7 +285,6 @@ Checkpoint 13 de diciembre de 2026: GDD v0.33.1 parcial (recuperación del bloqu
 Mantener pendientes explícitos del checkpoint anterior excepto lo concretado en R01.1–3. R01.4 extracción RES-03, precios/versionado, misiones, recuperación/abuso y equilibrio; R01.5 topología/ámbitos RNG/catálogos; R01.6 locks/causalidad/identidades/correlaciones/transiciones/JSON estricto/idempotencia; R01.7 T09.1–5 parcial; R01.8 arte C y revisión 50 vestigios; R01.9 consolidación. R01.3 fija política de rescate y suministro, no garantiza liveness: comprobar oportunidades remotas circulares, ingresos suficientes, saldo comprometido, DTO/auditoría/locks; T13 probar. T07 presencia/autorización/Outbox, T08 navegador/PWA, T11 seguridad/privacidad/cierre cuenta/FK/retención/aceptación términos versionados y páginas /terms /privacy, revisión jurídica, recuperación y registro independiente, T14 Plesk/cgroups/FPM/HTTPS/CSP/secretos/restauración/operación, T15 planificación de cinco proyectos y landing pública primer hito; pruebas privadas 5–10 usuarios, posible reset comunicado, sin compromiso de conservar universo. No iniciar implementación hasta T15 aprobado. El usuario aplica, revisa y publica; no escribir GitHub directamente. Siguiente pausa documental tras R01.6 o antes si volumen elevado. Prevalece este checkpoint sobre resúmenes históricos sin borrar acuerdos/evidencias.
 
 Método de trabajo: un apartado cada vez, propuesta explícita y confirmación; distinguir valores recuperados, reconstruidos, ilustrativos y evidencia ejecutada; explicar matemáticas/concurrencia; no sustituir reglas aprobadas sin pedir decisión. Código inglés tipado estricto, SQL comentarios español, OFW OConfig/ODB::getInstance(), conservar separación de repos, sin librerías UI externas. Antes de actualización verificar head, preparar ZIP con instalador --check, guardas de hashes, pruebas reproducibles e idempotencia. Usuario confirma subida antes de continuar. No presentar resultado futuro ni marcar T13.3 aprobado por silencio.
-
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
@@ -280,7 +295,6 @@ Método de trabajo: un apartado cada vez, propuesta explícita y confirmación; 
 Magnitudes vigentes: 213 tablas,2186 columnas,378 REST (210 juego,168 admin),119 IDs cálculo históricos,5 acciones WS,58 eventos públicos,3 controles internos,32 notificaciones,22 amenazas SEC (7 críticas/15 altas diseñadas),15 middlewares,5 familias de claves,28 rutas reauth,41 naves (36+5),93 componentes,16 modificadores,19 familias componentes,25 recursos,330 gráficos (325 WebP/5 PNG),58 WebP pendientes,18 sugerencias OFW10 (ampliar S04/12/13; no S19),5 plugin WS (S01–04 publicadas2.1.0, S05 aplazada), investigación backpressure sin ID,18 índices candidatos,105 escenarios rendimiento previstos y28 T13 (12 TESTENV aprobados/16 UNIT propuestos),0 pruebas sobre aplicaciones. Nuevas referencias aisladas reproducidas: 6 economías natales,9 hangares,46500 compraventas mismo coeficiente,300 nodos resueltos,5000 talleres/59601 productos/119449 stock/465000 coeficientes,128000 combinaciones de reservas,120 permutaciones de JSON,24 de locks,6 inválidos. Sin DDL, nuevos endpoints/tablas/columnas/dependencias o IDs cálculo.
 
 Pendientes reales: T09.1–5 tokens/UI/fabricantes/landing/responsive R01.7; 58 imágenes no bélicas, NPC nombres/biografías/diálogo, 50 vestigios revisión editorial, catálogos de misión/progresión R01.8; R01.9 revisión fila a fila119 IDs, estados históricos, consistencia y huecos. R01.5/6 no declaran exhaustivos los ámbitos ni la matriz física de locks/FK, identidad presencia, framing RNG fuera de operations (gramática minúscula y fechas T/Z deben conciliarse sin modificar contrato), efectos permanentes por dominio, parser PHP, transiciones específicas, DTO/auditoría emergencia, cierre cuenta/retención, recuperación Outbox/admin. T13 pruebas reales, T14 Plesk/cgroups/FPM/HTTPS/CSP/secretos/restauración/operación, T15 planificación de cinco proyectos y landing pública /terms /privacy primer hito, aceptación términos versionados y revisión jurídica. Sin garantía demostrada de liveness/ausencia de abuso ni equilibrio integral. Conservar supuestos y evidencia, distinguir diseño de implementación. Usuario aplica/revisa/publica, no escribir GitHub directamente. Próxima pausa tras R01.9 o antes por volumen. Método: un apartado cada vez con aprobación, continuidad y ZIP preflight/--check, código inglés estricto, SQL comentarios español, OConfig/ODB, sin librerías UI externas.
-
 
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 

@@ -1,15 +1,76 @@
 # Void Universe — Registro de implementación
 
-**Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.** Diseño aprobado, implementación nueva no iniciada. No confundir código legacy o bibliotecas publicadas con funcionalidades de v1 validadas.
+**Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
+Diseño aprobado e implementación en desarrollo.
+Void 0.1.0 de desarrollo; A0.1 completada.
+No confundir código legacy o bibliotecas publicadas
+con funcionalidades de v1 validadas.
 
 [Continuidad](../continuity.md) · [GDD](../void-universe-gdd.md) · [TDD](../technical-design.md) · [T15](../technical/implementation-plan.md) · [Roadmap vivo](roadmap.md) · [Pendientes](pending.md) · [A0](milestones/a0.md) · [Registro T13](../technical/testing/validation-registry.md).
 
-## Estado inicial
+## Estado actual
 
-Siguiente tarea: A0.1 — inicialización Angular del repositorio Void. 0/9 tareas A0 completadas, 0/288 escenarios T13 ejecutados en aplicaciones, 0/5 puertas T11 verificadas. No release ni despliegue A0. A1/V01–12/A2/A3 pendientes de implementación; A3 además condicionado a decisión futura. No fechas ni estimaciones artificiales.
+Siguiente tarea: A0.2 — identidad, estilos y recursos gráficos.
+1/9 tareas A0 completadas. Primer código Angular publicado.
+Sin release ni despliegue A0.
+
+288 escenarios T13 diseñados, todavía sin resultados
+formales de implementación registrados en T13.
+0/5 puertas T11 verificadas.
+
+A1/V01–12/A2/A3 pendientes de implementación; A3 además
+condicionado a decisión futura.
+
+Último checkpoint de código:
+`72315366f36098998831a91ac75fc3c7c7074e2f`.
 
 ## Uso
 
 Estados de implementación: Pendiente, Preparada, En desarrollo, En validación, Bloqueada, Completada. Separados de estados T13 y de aprobación de diseño. [Metodología](../technical/implementation/01-methodology.md) y [cierre T15](../technical/implementation/12-final-audit-roadmap.md). Cada ficha registra alcance/dependencias, repos/rutas, cambios, criterios aplicables, resultados (incluidas fallidas/no concluyentes), versión/commit exactos, pendientes y siguiente tarea. No declarar completo sin DoD y evidencia; P0/P1 aplicables bloquean. Justificar no aplicabilidad. Manifest por hito y regresiones según T13.11/12; conservar historia y revisar evidencia al cambiar código/reglas/entorno. Evidencia saneada, sin secretos ni datos reales. No duplicar contratos/reglas.
 
 `milestones/` fichas A0–A3 cuando comiencen; `verticals/` fichas V01–12 cuando comiencen; `validation/` manifiestos/evidencia cuando existan (no crear directorios vacíos ni resultados simulados). `roadmap.md` estados, `pending.md` índice de dependencias con fuente y límite; `../continuity.md` checkpoint y siguiente tarea. El usuario aplica y publica cambios; asistente revisa GitHub y entrega instrucciones, no modifica repos directamente. Actualizar estado al confirmar trabajo real, no al proponerlo.
+
+## Convenciones generales de desarrollo
+
+### TypeScript
+
+Acuerdos expresos del usuario, 14/12/2026, durante A0.1.
+
+- Tipado explícito incluso cuando el tipo es inferible.
+- Tipos de parámetros, propiedades, variables y retornos
+  explícitos, incluidos callbacks y funciones privadas.
+- Código, identificadores y comentarios técnicos en inglés.
+- Si un archivo exporta un único elemento, utilizar
+  export default.
+- Si exporta varios elementos, utilizar exclusivamente
+  exportaciones nombradas, sin export default.
+- Los archivos sin exportaciones permanecen sin ellas.
+- Aplicable a componentes, servicios, interfaces, tipos,
+  enumeraciones, funciones, constantes y demás elementos.
+- Las importaciones deben corresponder al tipo de
+  exportación del archivo.
+- Aplicar estas convenciones a Void, VoidAdmin, Void UI,
+  Void Utils y bibliotecas TypeScript propias.
+- No modificar contratos de exportación de código generado
+  automáticamente ni de terceros.
+
+### Imports y alias
+
+Void utiliza @app/* como alias de ./src/app/*.
+
+Utilizarlo para las importaciones internas de la aplicación.
+Introducir otros alias sólo cuando exista una necesidad real.
+Cada proyecto o biblioteca mantiene sus propios alias
+compatibles con su compilación y distribución.
+
+### Formato y herramientas
+
+Prettier en VSCode, configuración del repositorio,
+100 caracteres por línea y comillas simples en TypeScript.
+
+No imponer manualmente un orden de imports incompatible
+con el formateo automático del entorno del usuario.
+
+Las nuevas convenciones de exportación y alias se comprobarán
+en las revisiones de código. No se introduce por ahora
+una regla ESLint personalizada para ellas.

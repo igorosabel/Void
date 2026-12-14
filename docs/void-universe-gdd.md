@@ -2,14 +2,14 @@
 
 ## Game Design Document (GDD)
 
-| Campo | Valor |
-|---|---|
-| Versión del documento | 0.33.4 (cierre gráfico, sin cambio de reglas) |
-| Fecha | 14 de diciembre de 2026 |
-| Estado | Diseño funcional v1 aprobado (15/15); R01 9/9 y fase gráfica C cerradas; no implementación ni validación integral |
-| Bloque actual | Diseño funcional y técnico cerrados; T01–T15 15/15 y T15.1–12 aprobados (12/12), [TDD v0.52.0](technical-design.md), siguiente [A0.1](implementation/milestones/a0.md) según [plan técnico](technical/implementation-plan.md) |
-| Repositorio frontend | https://github.com/igorosabel/Void |
-| Repositorio backend | https://github.com/igorosabel/ApiVoid |
+| Campo                 | Valor                                                                                                                                                                                                                         |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Versión del documento | 0.33.4 (cierre gráfico, sin cambio de reglas)                                                                                                                                                                                 |
+| Fecha                 | 14 de diciembre de 2026                                                                                                                                                                                                       |
+| Estado                | Estado: diseño cerrado, implementación iniciada, sin validación integral. Bloque actual: A0.2.                                                                                                                                |
+| Bloque actual         | Diseño funcional y técnico cerrados; T01–T15 15/15 y T15.1–12 aprobados (12/12), [TDD v0.52.0](technical-design.md), siguiente [A0.1](implementation/milestones/a0.md) según [plan técnico](technical/implementation-plan.md) |
+| Repositorio frontend  | https://github.com/igorosabel/Void                                                                                                                                                                                            |
+| Repositorio backend   | https://github.com/igorosabel/ApiVoid                                                                                                                                                                                         |
 
 Este documento es la fuente de continuidad del diseño de Void Universe. Se actualizará a medida que se acuerden nuevas decisiones. No constituye todavía una especificación completa ni un plan de implementación. Para retomar el trabajo en otra conversación, véase [Continuidad del proyecto](continuity.md).
 
@@ -61,18 +61,18 @@ Reglas confirmadas:
 
 Inventario conceptual de propiedades, sin definir todavía modelos de datos ni campos técnicos:
 
-| Propiedad | Regla o estado |
-|---|---|
-| Identidad interna | Identificador permanente independiente del nombre público, confirmado en bloque 13 |
-| Nombre público | Único, visible y modificable |
-| Raza | Elegida al registrarse; irreversible |
-| Avatar | Modificable dentro de la raza |
-| Créditos | Saldo económico del personaje |
-| Naves en propiedad | Una o varias |
-| Nave activa | Seleccionable por el jugador |
-| Reputación | Personal e independiente para cada raza, con consecuencias cruzadas |
-| Ubicación | Sistema, punto de entrada, planeta, luna o viaje en curso (véase [bloque 04](time-actions-navigation.md)) |
-| Fecha de incorporación | Propuesta de dato informativo |
+| Propiedad              | Regla o estado                                                                                            |
+| ---------------------- | --------------------------------------------------------------------------------------------------------- |
+| Identidad interna      | Identificador permanente independiente del nombre público, confirmado en bloque 13                        |
+| Nombre público         | Único, visible y modificable                                                                              |
+| Raza                   | Elegida al registrarse; irreversible                                                                      |
+| Avatar                 | Modificable dentro de la raza                                                                             |
+| Créditos               | Saldo económico del personaje                                                                             |
+| Naves en propiedad     | Una o varias                                                                                              |
+| Nave activa            | Seleccionable por el jugador                                                                              |
+| Reputación             | Personal e independiente para cada raza, con consecuencias cruzadas                                       |
+| Ubicación              | Sistema, punto de entrada, planeta, luna o viaje en curso (véase [bloque 04](time-actions-navigation.md)) |
+| Fecha de incorporación | Propuesta de dato informativo                                                                             |
 
 Decisión expresa del usuario (10 de diciembre de 2026, cierre T04.5): nombre público mínimo seis caracteres después de trim exterior, espacios interiores permitidos, sin emojis (ejemplo Sir Lancelot); máximo 32 según el modelo técnico vigente, unicidad global sin distinción de mayúsculas/minúsculas. Quedan pendientes repertorio exacto de caracteres, normalización Unicode, reutilización de nombres anteriores y comportamiento frente a abusos (T11). No se incorporarán niveles, atributos personales progresivos, árbol de habilidades ni experiencia de personaje (bloque 14).
 
@@ -86,14 +86,14 @@ Cada raza jugable tendrá una descripción, trasfondo narrativo, ventajas y desv
 
 Los arquetipos y nombres están confirmados; las especializaciones y penalizaciones de esta tabla son propuestas de trabajo, pendientes de especificar y equilibrar.
 
-| Raza | Arquetipo aprobado | Ventaja propuesta | Desventaja propuesta |
-|---|---|---|---|
-| Humanos | Humanos | Comercio | Eficiencia energética |
-| Nexari | Sintéticos, robots conscientes | Extracción de minerales | Eficiencia de reparaciones |
-| Varkhan | Reptilianos | Capacidad ofensiva | Capacidad comercial |
-| Aqualis | Anfibios | Extracción de gases | Capacidad ofensiva |
-| Elyth | Nómadas exploradores | Velocidad de navegación | Capacidad de carga |
-| Kryon | Seres cristalinos | Capacidad defensiva | Velocidad de navegación |
+| Raza    | Arquetipo aprobado             | Ventaja propuesta       | Desventaja propuesta       |
+| ------- | ------------------------------ | ----------------------- | -------------------------- |
+| Humanos | Humanos                        | Comercio                | Eficiencia energética      |
+| Nexari  | Sintéticos, robots conscientes | Extracción de minerales | Eficiencia de reparaciones |
+| Varkhan | Reptilianos                    | Capacidad ofensiva      | Capacidad comercial        |
+| Aqualis | Anfibios                       | Extracción de gases     | Capacidad ofensiva         |
+| Elyth   | Nómadas exploradores           | Velocidad de navegación | Capacidad de carga         |
+| Kryon   | Seres cristalinos              | Capacidad defensiva     | Velocidad de navegación    |
 
 Los modificadores comerciales se concretan en bloque 08 y los de combate en [bloque 11](combat.md): Varkhan ataque ×1,10, Aqualis ×0,90, Kryon escudo y blindaje ×1,10 relativo, Nexari coste de reparación ×1,10. Otros valores pendientes según bloque correspondiente.
 
@@ -107,14 +107,14 @@ La afinidad racial describe la relación preestablecida entre dos razas. No camb
 
 Entre las seis razas jugables, la estructura inicial aprobada es una raza aliada, una enemiga y tres neutrales por cada raza, además de la relación con la propia especie. Los Nul son enemigos de las seis y constituyen una relación hostil adicional; no sustituyen a ninguna de las enemistades de la matriz. La siguiente distribución es la base acordada en el diseño, simétrica en su configuración inicial:
 
-| Raza | Humanos | Nexari | Varkhan | Aqualis | Elyth | Kryon |
-|---|---|---|---|---|---|---|
-| Humanos | Propia | Aliada | Neutral | Enemiga | Neutral | Neutral |
-| Nexari | Aliada | Propia | Neutral | Neutral | Enemiga | Neutral |
-| Varkhan | Neutral | Neutral | Propia | Aliada | Neutral | Enemiga |
-| Aqualis | Enemiga | Neutral | Aliada | Propia | Neutral | Neutral |
-| Elyth | Neutral | Enemiga | Neutral | Neutral | Propia | Aliada |
-| Kryon | Neutral | Neutral | Enemiga | Neutral | Aliada | Propia |
+| Raza    | Humanos | Nexari  | Varkhan | Aqualis | Elyth   | Kryon   |
+| ------- | ------- | ------- | ------- | ------- | ------- | ------- |
+| Humanos | Propia  | Aliada  | Neutral | Enemiga | Neutral | Neutral |
+| Nexari  | Aliada  | Propia  | Neutral | Neutral | Enemiga | Neutral |
+| Varkhan | Neutral | Neutral | Propia  | Aliada  | Neutral | Enemiga |
+| Aqualis | Enemiga | Neutral | Aliada  | Propia  | Neutral | Neutral |
+| Elyth   | Neutral | Enemiga | Neutral | Neutral | Propia  | Aliada  |
+| Kryon   | Neutral | Neutral | Enemiga | Neutral | Aliada  | Propia  |
 
 Las alianzas iniciales son Humanos–Nexari, Varkhan–Aqualis y Elyth–Kryon. Las enemistades iniciales son Humanos–Aqualis, Nexari–Elyth y Varkhan–Kryon.
 
@@ -228,12 +228,12 @@ Los sistemas natales, ordinarios y Nul tienen pertenencia racial fija; los santu
 
 Clasificación confirmada de sistemas:
 
-| Tipo | Pertenencia | Seguridad |
-|---|---|---|
-| Natal | Raza jugable de origen | Sin combates |
-| Santuario | Ninguna (neutral) | Sin combates |
-| Ordinario | Una raza jugable | PvP según reglas |
-| Hostil | Nul | Ataques automáticos PvE y PvP según reglas |
+| Tipo      | Pertenencia            | Seguridad                                  |
+| --------- | ---------------------- | ------------------------------------------ |
+| Natal     | Raza jugable de origen | Sin combates                               |
+| Santuario | Ninguna (neutral)      | Sin combates                               |
+| Ordinario | Una raza jugable       | PvP según reglas                           |
+| Hostil    | Nul                    | Ataques automáticos PvE y PvP según reglas |
 
 Los santuarios se generan proceduralmente. Se excluyen los Nul de los vecinos directos de cualquier sistema natal. Las probabilidades de generación serán configurables sin alterar sistemas existentes. Su valor concreto y radio de influencia, la identificación por colores, los recursos y otros servicios quedan pendientes; la neutralidad de NPC y misiones se concreta en [bloque 10](npcs-missions.md). No habrá estaciones espaciales jugables: las instalaciones y servicios se localizarán explorando planetas y lunas.
 
@@ -263,29 +263,29 @@ Las imágenes de referencia y las propuestas descartadas no son recursos oficial
 
 Se confirma que cada raza tendrá una paleta cromática propia, aplicable a diálogos, menús y otros elementos de la interfaz. Se propone extenderla a fichas, mapas, emblemas y recursos gráficos de cada civilización, utilizando también nombres y símbolos para no depender exclusivamente del color. La asignación general de colores se acepta como base de trabajo; los códigos exactos de las paletas siguientes son orientativos y podrán ajustarse por legibilidad, contraste y coherencia visual.
 
-| Raza | Color principal | Secundario | Base oscura |
-|---|---|---|---|
-| Humanos | Azul `#659BD3` | Blanco `#E2E7ED` | Grafito `#353D48` |
-| Nexari | Gris metálico `#8C9EAE` | Plata clara `#DCE5EC` | Grafito oscuro `#232A32` |
-| Varkhan | Naranja `#CE8753` | Cobre `#854B35` | Marrón oscuro `#302820` |
-| Aqualis | Turquesa `#4DAAA0` | Aguamarina `#A6D9D3` | Azul profundo `#173C49` |
-| Elyth | Violeta `#A283CB` | Lavanda `#DED2EF` | Violeta oscuro `#352A49` |
-| Kryon | Dorado `#C0A054` | Arena clara `#E5D2A0` | Mineral oscuro `#514333` |
-| Nul | Rojo `#D35A55` | Granate `#842F39` | Negro `#14151B` |
+| Raza    | Color principal         | Secundario            | Base oscura              |
+| ------- | ----------------------- | --------------------- | ------------------------ |
+| Humanos | Azul `#659BD3`          | Blanco `#E2E7ED`      | Grafito `#353D48`        |
+| Nexari  | Gris metálico `#8C9EAE` | Plata clara `#DCE5EC` | Grafito oscuro `#232A32` |
+| Varkhan | Naranja `#CE8753`       | Cobre `#854B35`       | Marrón oscuro `#302820`  |
+| Aqualis | Turquesa `#4DAAA0`      | Aguamarina `#A6D9D3`  | Azul profundo `#173C49`  |
+| Elyth   | Violeta `#A283CB`       | Lavanda `#DED2EF`     | Violeta oscuro `#352A49` |
+| Kryon   | Dorado `#C0A054`        | Arena clara `#E5D2A0` | Mineral oscuro `#514333` |
+| Nul     | Rojo `#D35A55`          | Granate `#842F39`     | Negro `#14151B`          |
 
 Se propone, por ejemplo, que la ventana de diálogo de un NPC utilice la identidad de su raza con independencia de la raza del jugador. La aplicación exacta en la interfaz queda pendiente. El estilo artístico común aprobado es ciencia ficción semirrealista, detallada y cinematográfica, con identidad cromática y anatómica propia para cada civilización.
 
 ### 3.2. Catálogo de civilizaciones
 
-| Civilización | Sistema natal | Planeta de origen | Especialización conceptual | Ficha |
-|---|---|---|---|---|
-| Humanos | Sol | Tierra | Comercio | [Ver ficha](races/humans/race.md) |
-| Nexari | Axiom | Nexum | Minería | [Ver ficha](races/nexari/race.md) |
-| Varkhan | Kharos | Varkara | Ataque | [Ver ficha](races/varkhan/race.md) |
-| Aqualis | Thalassa | Neridia | Gases | [Ver ficha](races/aqualis/race.md) |
-| Elyth | Aetheris | Elyria | Navegación | [Ver ficha](races/elyth/race.md) |
-| Kryon | Litharis | Krysal | Defensa | [Ver ficha](races/kryon/race.md) |
-| Nul | No existe | Desconocido | Amenaza PvE | [Ver ficha](races/_nul/race.md) |
+| Civilización | Sistema natal | Planeta de origen | Especialización conceptual | Ficha                              |
+| ------------ | ------------- | ----------------- | -------------------------- | ---------------------------------- |
+| Humanos      | Sol           | Tierra            | Comercio                   | [Ver ficha](races/humans/race.md)  |
+| Nexari       | Axiom         | Nexum             | Minería                    | [Ver ficha](races/nexari/race.md)  |
+| Varkhan      | Kharos        | Varkara           | Ataque                     | [Ver ficha](races/varkhan/race.md) |
+| Aqualis      | Thalassa      | Neridia           | Gases                      | [Ver ficha](races/aqualis/race.md) |
+| Elyth        | Aetheris      | Elyria            | Navegación                 | [Ver ficha](races/elyth/race.md)   |
+| Kryon        | Litharis      | Krysal            | Defensa                    | [Ver ficha](races/kryon/race.md)   |
+| Nul          | No existe     | Desconocido       | Amenaza PvE                | [Ver ficha](races/_nul/race.md)    |
 
 Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y desventajas son orientaciones de equilibrio, no cifras definitivas. Las fichas raciales enlazan al [catálogo único de vestigios](lore/fragments.md); los recursos naturales se documentan en [resources.md](resources.md).
 
@@ -295,12 +295,12 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 ### 3.4. Catálogo gráfico inicial aprobado
 
-| Recurso | Cantidad aprobada | Convención de archivo |
-|---|---:|---|
-| Emblemas raciales | 7 | `images/emblem.webp` |
-| Ilustraciones representativas | 7 | `images/civilization.webp` |
-| Avatares seleccionables | 36 | `avatars/avatar-01.webp` a `avatars/avatar-06.webp` |
-| Total | 50 | |
+| Recurso                       | Cantidad aprobada | Convención de archivo                               |
+| ----------------------------- | ----------------: | --------------------------------------------------- |
+| Emblemas raciales             |                 7 | `images/emblem.webp`                                |
+| Ilustraciones representativas |                 7 | `images/civilization.webp`                          |
+| Avatares seleccionables       |                36 | `avatars/avatar-01.webp` a `avatars/avatar-06.webp` |
+| Total                         |                50 |                                                     |
 
 - Emblemas: WebP cuadrados con fondo transparente. Se descartan los SVG reconstruidos manualmente porque no conservan fielmente los diseños aprobados.
 - Ilustraciones representativas: WebP panorámicos de proporción 16:9, incluida la civilización Nul. Su emblema es una señal de identificación atribuida a las demás civilizaciones; no presupone que los Nul lo utilicen.
@@ -345,24 +345,24 @@ Las siete fichas están aprobadas a nivel conceptual. Las tablas de ventajas y d
 
 La siguiente organización es una propuesta de trabajo, no una lista cerrada de funcionalidades aprobadas ni de hitos de implementación.
 
-| Bloque | Temática | Estado |
-|---|---|---|
-| 01 | Jugador y civilizaciones | Cerrado a nivel conceptual y gráfico; recortes terminados, equilibrio diferido |
-| 02 | [Universo y generación procedural](universe.md) | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos |
-| 03 | [Estrellas, planetas y lunas](celestial-bodies.md) | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos |
-| 04 | [Tiempo, acciones y navegación](time-actions-navigation.md) | Cerrado a nivel conceptual |
-| 05 | [Naves y equipamiento](ships-equipment.md) | Cerrado conceptual y gráficamente; [catálogo](ship-catalog.md) 41/41; equilibrio pendiente |
-| 06 | [Recursos y extracción](resources.md) | Cerrado conceptual y gráficamente; imágenes 25/25; revisión editorial de vestigios pendiente |
-| 07 | [Inventarios y almacenamiento](inventory-storage.md) | Cerrado conceptualmente |
-| 08 | [Economía y comercio](economy-trade.md) | Cerrado conceptualmente; equilibrio inicial aprobado |
-| 09 | Refinado y fabricación | Excluido de la versión 1; reservado para posible versión posterior |
-| 10 | [NPC y misiones](npcs-missions.md) | Cerrado conceptual y gráficamente; [catálogo gráfico](npc-catalog.md) 108/108 individuales WebP |
-| 11 | [Combate](combat.md) | Cerrado conceptual y gráficamente; [35/35 individuales WebP](combat-components.md), 7/7 láminas aprobadas |
-| 12 | [Instalaciones, bases y construcción](installations.md) | Cerrado conceptual y gráficamente; [48/48 individuales WebP](installation-catalog.md), 8/8 láminas aprobadas |
-| 13 | [Interacción social](social.md) | Cerrado conceptualmente; alcance básico, sin nuevo arte |
-| 14 | [Progresión y objetivos](progression.md) | Cerrado conceptualmente; [42 logros](achievement-catalog.md), estadísticas y rankings; sin nuevo arte |
-| 15 | [Interfaz y experiencia de usuario](interface-ux.md) | Cerrado conceptualmente; [arte A/B publicado; C pendiente](interface-art.md) |
-| 16 | Administración y equilibrio | Pendiente |
+| Bloque | Temática                                                    | Estado                                                                                                       |
+| ------ | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------ |
+| 01     | Jugador y civilizaciones                                    | Cerrado a nivel conceptual y gráfico; recortes terminados, equilibrio diferido                               |
+| 02     | [Universo y generación procedural](universe.md)             | Cerrado a nivel conceptual; implementación y parámetros de equilibrio diferidos                              |
+| 03     | [Estrellas, planetas y lunas](celestial-bodies.md)          | Cerrado a nivel conceptual; categorías de lunas revisables y detalles técnicos diferidos                     |
+| 04     | [Tiempo, acciones y navegación](time-actions-navigation.md) | Cerrado a nivel conceptual                                                                                   |
+| 05     | [Naves y equipamiento](ships-equipment.md)                  | Cerrado conceptual y gráficamente; [catálogo](ship-catalog.md) 41/41; equilibrio pendiente                   |
+| 06     | [Recursos y extracción](resources.md)                       | Cerrado conceptual y gráficamente; imágenes 25/25; revisión editorial de vestigios pendiente                 |
+| 07     | [Inventarios y almacenamiento](inventory-storage.md)        | Cerrado conceptualmente                                                                                      |
+| 08     | [Economía y comercio](economy-trade.md)                     | Cerrado conceptualmente; equilibrio inicial aprobado                                                         |
+| 09     | Refinado y fabricación                                      | Excluido de la versión 1; reservado para posible versión posterior                                           |
+| 10     | [NPC y misiones](npcs-missions.md)                          | Cerrado conceptual y gráficamente; [catálogo gráfico](npc-catalog.md) 108/108 individuales WebP              |
+| 11     | [Combate](combat.md)                                        | Cerrado conceptual y gráficamente; [35/35 individuales WebP](combat-components.md), 7/7 láminas aprobadas    |
+| 12     | [Instalaciones, bases y construcción](installations.md)     | Cerrado conceptual y gráficamente; [48/48 individuales WebP](installation-catalog.md), 8/8 láminas aprobadas |
+| 13     | [Interacción social](social.md)                             | Cerrado conceptualmente; alcance básico, sin nuevo arte                                                      |
+| 14     | [Progresión y objetivos](progression.md)                    | Cerrado conceptualmente; [42 logros](achievement-catalog.md), estadísticas y rankings; sin nuevo arte        |
+| 15     | [Interfaz y experiencia de usuario](interface-ux.md)        | Cerrado conceptualmente; [arte A/B publicado; C pendiente](interface-art.md)                                 |
+| 16     | Administración y equilibrio                                 | Pendiente                                                                                                    |
 
 Las reglas originales de Void relativas a grafos de tres conexiones, viajes de 30 segundos, regeneración nocturna y combates automáticos por rondas no se incorporan automáticamente. Se recupera expresamente la reposición nocturna de existencias finitas de talleres (bloque 05) y se aprueba el reseteo diario de reservas de recursos (bloque 06); el bloque 08 confirma reset completo de inventarios comerciales NPC. El bloque 11 aprueba expresamente combates automáticos por rondas alternas, sin importar otros elementos antiguos. El nuevo diseño confirma entre una y tres conexiones por sistema (tres en los natales), no tres obligatorias en todos.
 
@@ -464,35 +464,35 @@ El bloque 04 tiene aprobados tiempo persistente, acciones individuales sin colas
 
 Las entradas siguientes documentan el estado de cada versión en su fecha, no las tareas vigentes.
 
-| Versión | Fecha | Cambios |
-|---|---|---|
-| 0.1.0 | 2026-12-04 | Creación del GDD. Visión del juego, reglas del personaje, seis razas, diplomacia y reputación, protección offline, sistemas natales y santuarios, condiciones iniciales, propiedad de naves, índice de bloques y flujo documental. |
-| 0.2.0 | 2026-12-04 | Gran Ruptura como trasfondo; incorporación de los Nul, territorios fijos, descubrimiento y marcado de sistemas hostiles, recursos exclusivos, PvE con alerta y autorreparación, pertenencia racial de sistemas y cuestiones de equilibrio pendientes. |
-| 0.3.0 | 2026-12-04 | Temporizadores Nul individuales y reinicio completo por reconexión o reentrada; dificultad variable y recompensas en recursos; propuesta de cronología narrativa, origen de las alianzas y enemistades y misterio Nul. |
-| 0.4.0 | 2026-12-04 | Aprobación de las cinco épocas, las relaciones históricas y el origen humano de los Nexari; origen Nul deliberadamente misterioso con rumores e hipótesis contradictorias de NPC; propuesta de paleta racial y primera ficha de Humanos. |
-| 0.5.0 | 2026-12-04 | Aprobación conceptual de Humanos y de Sol/Tierra con planetas reales y selección de lunas; paletas raciales para la interfaz; propuesta de inventario del sistema solar y ficha de Nexari (Axiom/Nexum). |
-| 0.6.0 | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores. |
-| 0.7.0 | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario. |
-| 0.8.0 | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario. |
-| 0.9.0 | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario. |
-| 0.10.0 | 2026-12-04 | Aprobación conceptual de Kryon, Litharis y Krysal; propuesta de ficha Nul, estética, símbolo de advertencia y ejemplos de vestigios históricos. Preferencia por carpetas documentales y gráficas por raza; reorganización aplazada hasta validar Nul. Constancia de la subida del GDD v0.9.0 comunicada por el usuario. |
-| 0.11.0 | 2026-12-04 | Aprobación conceptual de los Nul y reorganización del GDD: historia común, siete fichas y siete catálogos de vestigios independientes, directorios de recursos, enlaces relativos e índice documental. Sin cambios en reglas de juego ni valores de equilibrio. |
-| 0.12.0 | 2026-12-05 | Cierre del bloque 01; aprobación de 50 diseños gráficos (7 emblemas PNG, 7 ilustraciones y 36 avatares), convenciones de archivos y estado del recorte de lienzos; actualización de fichas y enlaces a `_nul`; siguiente bloque 02. Sin cambios en reglas de juego ni valores de equilibrio. |
-| 0.13.0 | 2026-12-05 | Inicio del bloque 02: universo bidimensional sin límites visibles, seis sistemas natales, objetivo de 20–30 saltos, descubrimiento y renombrado, escáner, conexiones de 1–3 sistemas, mapas personales e intercambio completo, zonas de influencia y presencia Nul progresiva. Nuevo documento de diseño del universo, con propuestas y pendientes identificados. Incluye la actualización v0.12.0 sin necesidad de aplicarla previamente. |
-| 0.14.0 | 2026-12-05 | Cierre conceptual del bloque 02: coordenadas enteras en años luz, distancias de 10–30 al, tiempo distancia/velocidad, disposición natal hexagonal con 20–30 saltos entre vecinos, protección inicial frente a Nul, santuarios neutrales, ausencia de estaciones espaciales jugables, escaneo gratuito e instantáneo, reserva de destinos y generación a la primera llegada, probabilidades de conexiones 15/45/40 y destinos nuevos/existentes 85/15, configuración administrativa y garantías de expansión. Próximo bloque: estrellas, planetas y lunas. |
-| 0.15.0 | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04. |
-| 0.16.0 | 2026-12-05 | Avance del bloque 04: tiempo real persistente, acciones individuales sin colas, barra global, navegación interestelar e interna con velocidades independientes, exploración por radio con límites configurables, órbitas circulares dinámicas, duración de viaje fijada al inicio, pantalla Sistema con tres niveles, panel contextual, migas de pan, indicador de nave y escala visual relativa. Nuevo time-actions-navigation.md y actualización de reglas transversales. Bloque 04 en curso. |
-| 0.17.0 | 2026-12-05 | Acuerdos finales del bloque 04 sobre depósitos y combustibles independientes, compra y comercio sin fabricación, emergencia solo de pulso, trabajos indivisibles, rutas manuales, saltos múltiples y Nul, notificaciones y recompensas automáticas; coherencia astronómica durante generación y estética posterior; fabricación/refinado fuera de v1. Pendiente garantía de movilidad y nombres de combustibles. Actualizado estado de avatares Aqualis según el usuario. |
-| 0.18.0 | 2026-12-05 | Cierre conceptual del bloque 04: nombres Veltrio y Astralio; rescate de emergencia de una hora al planeta natal sin combustible. Revisión del repositorio y corrección de referencias desactualizadas; quedan diferidas las condiciones detalladas de rescate y la validación del abastecimiento natal. Siguiente bloque 05. |
-| 0.19.0 | 2026-12-06 | Avance del bloque 05: seis clases y 36 modelos raciales; tecnología universal sin fabricantes raciales de componentes; diez huecos comunes, multiplicadores de modelo, cinco categorías, hangar natal ilimitado y taller personal, compraventa y excepciones al cambio de nave, sin daño individual de componentes. Nuevo ships-equipment.md; transacciones y catálogo pendientes. |
-| 0.20.0 | 2026-12-06 | Avance del bloque 05: instalación instantánea y gratuita; depósitos llenos en naves nuevas; transporte instantáneo con coste incluido en compra; traslado inmediato al vender nave activa; inventarios individuales y almacén natal limitado con recuperación de carga y pérdida del exceso al vender; venta con componentes instalados y prohibición de reducir capacidad bajo el contenido actual. Catálogos y precisiones pendientes. |
-| 0.21.0 | 2026-12-06 | Avance del bloque 05: hangar ampliable en diez niveles, nave activa incluida en capacidad, ampliación presencial instantánea por créditos y recursos; estética racial y bloqueo de compras sin plaza. Consulta remota de almacén, transferencias presenciales, recuperación ordenada de carga y venta con combustible en depósitos, sustitución sin espacio y exención de transporte natal. Confirmación de diez huecos, armamento único, escudo antes del blindaje/casco, variantes y disponibilidad variable; catálogo funcional propuesto, valores pendientes. |
-| 0.22.0 | 2026-12-06 | Validación del catálogo funcional: componentes sencillos sin variantes, motores especializados, equipamiento básico universal idéntico, cinco categorías de talleres, existencias finitas y reposición nocturna, sin desgaste. Catálogo de naves con diferencias moderadas por fabricante, códigos, imágenes estáticas y sin personalización v1. Humanos 6/6 en GitHub; Nexari nombres 6/6 aprobados e imagen Nexus aprobada (7/36 total). Nuevo catálogo gráfico y guía de continuidad; próxima imagen NX-02 Vector. Copia completa de los Markdown, sin imágenes ni cambios en GitHub. |
-| 0.23.0 | 2026-12-06 | Cierre del bloque 05: 36 naves jugables y 5 Nul, 41 PNG aprobados y presentes en GitHub. Bloque 06: catálogo de 25 recursos, rareza, dificultad, reservas compartidas, reset diario, extracción aleatoria oculta con reserva y máximo cinco minutos; parámetros iniciales aprobados. Archivo personal de 50 vestigios, 1 % sin repetidos, sin carga ni recompensas adicionales; textos redactados para revisión. Nuevo resources.md y lore/fragments.md, actualización de continuidad; imágenes de recursos pendientes. ZIP acumulativo con 26 Markdown. |
-| 0.24.0 | 2026-12-06 | Cierre conceptual y gráfico del bloque 06: 25/25 ilustraciones aprobadas, 15 minerales y 10 gases con recipiente universal. Subida confirmada por el usuario; sin comprobación individual remota de PNG. Identidad gráfica documentada, sin cambios de mecánicas. Revisión editorial de vestigios pendiente; siguiente bloque 07. Actualización de cuatro Markdown. |
-| 0.25.0 | 2026-12-07 | Cierre del bloque 07: unidades abstractas, ocupación diferenciada por tipo, módulos y multiplicadores de carga, diez niveles y costes/materiales del hangar, consumo solo del almacén, transferencias, descarte, repostaje, recuperación de carga, historial e interfaz. 36 avatares individuales confirmados (116 diseños aprobados). Nuevo inventory-storage.md; siguiente bloque 08. |
-| 0.26.0 | 2026-12-07 | Cierre del bloque 08: créditos, valores base, mercados NPC y reset íntegro, generación local, combustibles, reputación visible por denominación, comercio directo, cartografía limitada a sistemas/conexiones, bazar universal natal, precios de naves y componentes, transporte, reparación, recompensas y emergencia. Nuevo economy-trade.md; siguiente bloque 10. ZIP acumulativo sobre v0.24.0 que incorpora v0.25.0. |
-| 0.27.0 | 2026-12-07 | Cierre conceptual del bloque 10: NPC, misiones personales con renovación nocturna diferida, ocho categorías, cinco dificultades, recompensas, diplomacia, iniciación, carga especial, historial y catálogo de 36 NPC natales y 72 retratos procedurales. Documentación antes de imágenes; 18 láminas pendientes. |
+| Versión | Fecha      | Cambios                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| ------- | ---------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 0.1.0   | 2026-12-04 | Creación del GDD. Visión del juego, reglas del personaje, seis razas, diplomacia y reputación, protección offline, sistemas natales y santuarios, condiciones iniciales, propiedad de naves, índice de bloques y flujo documental.                                                                                                                                                                                                                                                                                                                                                       |
+| 0.2.0   | 2026-12-04 | Gran Ruptura como trasfondo; incorporación de los Nul, territorios fijos, descubrimiento y marcado de sistemas hostiles, recursos exclusivos, PvE con alerta y autorreparación, pertenencia racial de sistemas y cuestiones de equilibrio pendientes.                                                                                                                                                                                                                                                                                                                                    |
+| 0.3.0   | 2026-12-04 | Temporizadores Nul individuales y reinicio completo por reconexión o reentrada; dificultad variable y recompensas en recursos; propuesta de cronología narrativa, origen de las alianzas y enemistades y misterio Nul.                                                                                                                                                                                                                                                                                                                                                                   |
+| 0.4.0   | 2026-12-04 | Aprobación de las cinco épocas, las relaciones históricas y el origen humano de los Nexari; origen Nul deliberadamente misterioso con rumores e hipótesis contradictorias de NPC; propuesta de paleta racial y primera ficha de Humanos.                                                                                                                                                                                                                                                                                                                                                 |
+| 0.5.0   | 2026-12-04 | Aprobación conceptual de Humanos y de Sol/Tierra con planetas reales y selección de lunas; paletas raciales para la interfaz; propuesta de inventario del sistema solar y ficha de Nexari (Axiom/Nexum).                                                                                                                                                                                                                                                                                                                                                                                 |
+| 0.6.0   | 2026-12-04 | Aprobación conceptual de Nexari, Axiom y Nexum; propuesta de ficha Varkhan (Kharos/Varkara), historia de los clanes, cultura, estética y modificadores.                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| 0.7.0   | 2026-12-04 | Aprobación conceptual de Varkhan, Kharos y Varkara; propuesta de ficha Aqualis (Thalassa/Neridia), historia oceánica, cultura, estética y modificadores. Constancia de la subida del GDD v0.6.0 comunicada por el usuario.                                                                                                                                                                                                                                                                                                                                                               |
+| 0.8.0   | 2026-12-04 | Aprobación conceptual de Aqualis, Thalassa y Neridia; propuesta de ficha Elyth (Aetheris/Elyria), Gran Archivo, cultura nómada, estética y modificadores. Constancia de la subida del GDD v0.7.0 comunicada por el usuario.                                                                                                                                                                                                                                                                                                                                                              |
+| 0.9.0   | 2026-12-04 | Aprobación conceptual de Elyth, Aetheris y Elyria; propuesta de ficha Kryon (Litharis/Krysal), Custodios de la Memoria, cultura, estética y modificadores. Incorporación del concepto de vestigios históricos y acuerdo de abordar la división documental tras las siete fichas. Constancia de la subida del GDD v0.8.0 comunicada por el usuario.                                                                                                                                                                                                                                       |
+| 0.10.0  | 2026-12-04 | Aprobación conceptual de Kryon, Litharis y Krysal; propuesta de ficha Nul, estética, símbolo de advertencia y ejemplos de vestigios históricos. Preferencia por carpetas documentales y gráficas por raza; reorganización aplazada hasta validar Nul. Constancia de la subida del GDD v0.9.0 comunicada por el usuario.                                                                                                                                                                                                                                                                  |
+| 0.11.0  | 2026-12-04 | Aprobación conceptual de los Nul y reorganización del GDD: historia común, siete fichas y siete catálogos de vestigios independientes, directorios de recursos, enlaces relativos e índice documental. Sin cambios en reglas de juego ni valores de equilibrio.                                                                                                                                                                                                                                                                                                                          |
+| 0.12.0  | 2026-12-05 | Cierre del bloque 01; aprobación de 50 diseños gráficos (7 emblemas PNG, 7 ilustraciones y 36 avatares), convenciones de archivos y estado del recorte de lienzos; actualización de fichas y enlaces a `_nul`; siguiente bloque 02. Sin cambios en reglas de juego ni valores de equilibrio.                                                                                                                                                                                                                                                                                             |
+| 0.13.0  | 2026-12-05 | Inicio del bloque 02: universo bidimensional sin límites visibles, seis sistemas natales, objetivo de 20–30 saltos, descubrimiento y renombrado, escáner, conexiones de 1–3 sistemas, mapas personales e intercambio completo, zonas de influencia y presencia Nul progresiva. Nuevo documento de diseño del universo, con propuestas y pendientes identificados. Incluye la actualización v0.12.0 sin necesidad de aplicarla previamente.                                                                                                                                               |
+| 0.14.0  | 2026-12-05 | Cierre conceptual del bloque 02: coordenadas enteras en años luz, distancias de 10–30 al, tiempo distancia/velocidad, disposición natal hexagonal con 20–30 saltos entre vecinos, protección inicial frente a Nul, santuarios neutrales, ausencia de estaciones espaciales jugables, escaneo gratuito e instantáneo, reserva de destinos y generación a la primera llegada, probabilidades de conexiones 15/45/40 y destinos nuevos/existentes 85/15, configuración administrativa y garantías de expansión. Próximo bloque: estrellas, planetas y lunas.                                |
+| 0.15.0  | 2026-12-05 | Cierre conceptual del bloque 03: catálogo y probabilidades estelares y planetarias, composición y nombres de sistemas natales, exploración individual gratuita con duración dependiente del tamaño, recursos e instalaciones ocultos y fijos, cartografía completa, recompensas sistema > planeta > luna, renombrado exclusivo del descubridor del sistema, ausencia de supervivencia ambiental y gráficos SVG procedurales comunes. Nuevo celestial-bodies.md; categorías de lunas asignadas para revisión. Siguiente bloque 04.                                                        |
+| 0.16.0  | 2026-12-05 | Avance del bloque 04: tiempo real persistente, acciones individuales sin colas, barra global, navegación interestelar e interna con velocidades independientes, exploración por radio con límites configurables, órbitas circulares dinámicas, duración de viaje fijada al inicio, pantalla Sistema con tres niveles, panel contextual, migas de pan, indicador de nave y escala visual relativa. Nuevo time-actions-navigation.md y actualización de reglas transversales. Bloque 04 en curso.                                                                                          |
+| 0.17.0  | 2026-12-05 | Acuerdos finales del bloque 04 sobre depósitos y combustibles independientes, compra y comercio sin fabricación, emergencia solo de pulso, trabajos indivisibles, rutas manuales, saltos múltiples y Nul, notificaciones y recompensas automáticas; coherencia astronómica durante generación y estética posterior; fabricación/refinado fuera de v1. Pendiente garantía de movilidad y nombres de combustibles. Actualizado estado de avatares Aqualis según el usuario.                                                                                                                |
+| 0.18.0  | 2026-12-05 | Cierre conceptual del bloque 04: nombres Veltrio y Astralio; rescate de emergencia de una hora al planeta natal sin combustible. Revisión del repositorio y corrección de referencias desactualizadas; quedan diferidas las condiciones detalladas de rescate y la validación del abastecimiento natal. Siguiente bloque 05.                                                                                                                                                                                                                                                             |
+| 0.19.0  | 2026-12-06 | Avance del bloque 05: seis clases y 36 modelos raciales; tecnología universal sin fabricantes raciales de componentes; diez huecos comunes, multiplicadores de modelo, cinco categorías, hangar natal ilimitado y taller personal, compraventa y excepciones al cambio de nave, sin daño individual de componentes. Nuevo ships-equipment.md; transacciones y catálogo pendientes.                                                                                                                                                                                                       |
+| 0.20.0  | 2026-12-06 | Avance del bloque 05: instalación instantánea y gratuita; depósitos llenos en naves nuevas; transporte instantáneo con coste incluido en compra; traslado inmediato al vender nave activa; inventarios individuales y almacén natal limitado con recuperación de carga y pérdida del exceso al vender; venta con componentes instalados y prohibición de reducir capacidad bajo el contenido actual. Catálogos y precisiones pendientes.                                                                                                                                                 |
+| 0.21.0  | 2026-12-06 | Avance del bloque 05: hangar ampliable en diez niveles, nave activa incluida en capacidad, ampliación presencial instantánea por créditos y recursos; estética racial y bloqueo de compras sin plaza. Consulta remota de almacén, transferencias presenciales, recuperación ordenada de carga y venta con combustible en depósitos, sustitución sin espacio y exención de transporte natal. Confirmación de diez huecos, armamento único, escudo antes del blindaje/casco, variantes y disponibilidad variable; catálogo funcional propuesto, valores pendientes.                        |
+| 0.22.0  | 2026-12-06 | Validación del catálogo funcional: componentes sencillos sin variantes, motores especializados, equipamiento básico universal idéntico, cinco categorías de talleres, existencias finitas y reposición nocturna, sin desgaste. Catálogo de naves con diferencias moderadas por fabricante, códigos, imágenes estáticas y sin personalización v1. Humanos 6/6 en GitHub; Nexari nombres 6/6 aprobados e imagen Nexus aprobada (7/36 total). Nuevo catálogo gráfico y guía de continuidad; próxima imagen NX-02 Vector. Copia completa de los Markdown, sin imágenes ni cambios en GitHub. |
+| 0.23.0  | 2026-12-06 | Cierre del bloque 05: 36 naves jugables y 5 Nul, 41 PNG aprobados y presentes en GitHub. Bloque 06: catálogo de 25 recursos, rareza, dificultad, reservas compartidas, reset diario, extracción aleatoria oculta con reserva y máximo cinco minutos; parámetros iniciales aprobados. Archivo personal de 50 vestigios, 1 % sin repetidos, sin carga ni recompensas adicionales; textos redactados para revisión. Nuevo resources.md y lore/fragments.md, actualización de continuidad; imágenes de recursos pendientes. ZIP acumulativo con 26 Markdown.                                 |
+| 0.24.0  | 2026-12-06 | Cierre conceptual y gráfico del bloque 06: 25/25 ilustraciones aprobadas, 15 minerales y 10 gases con recipiente universal. Subida confirmada por el usuario; sin comprobación individual remota de PNG. Identidad gráfica documentada, sin cambios de mecánicas. Revisión editorial de vestigios pendiente; siguiente bloque 07. Actualización de cuatro Markdown.                                                                                                                                                                                                                      |
+| 0.25.0  | 2026-12-07 | Cierre del bloque 07: unidades abstractas, ocupación diferenciada por tipo, módulos y multiplicadores de carga, diez niveles y costes/materiales del hangar, consumo solo del almacén, transferencias, descarte, repostaje, recuperación de carga, historial e interfaz. 36 avatares individuales confirmados (116 diseños aprobados). Nuevo inventory-storage.md; siguiente bloque 08.                                                                                                                                                                                                  |
+| 0.26.0  | 2026-12-07 | Cierre del bloque 08: créditos, valores base, mercados NPC y reset íntegro, generación local, combustibles, reputación visible por denominación, comercio directo, cartografía limitada a sistemas/conexiones, bazar universal natal, precios de naves y componentes, transporte, reparación, recompensas y emergencia. Nuevo economy-trade.md; siguiente bloque 10. ZIP acumulativo sobre v0.24.0 que incorpora v0.25.0.                                                                                                                                                                |
+| 0.27.0  | 2026-12-07 | Cierre conceptual del bloque 10: NPC, misiones personales con renovación nocturna diferida, ocho categorías, cinco dificultades, recompensas, diplomacia, iniciación, carga especial, historial y catálogo de 36 NPC natales y 72 retratos procedurales. Documentación antes de imágenes; 18 láminas pendientes.                                                                                                                                                                                                                                                                         |
 
 | 0.27.1 | 2026-12-07 | Cierre de generación gráfica del bloque 10: 18 láminas, 108 retratos aprobados; árbol GitHub con 17 lienzos y 6 individuales humanos. 102 recortes pendientes no bloqueantes; 224 diseños totales aprobados. Hangares diferidos al bloque 12. Siguiente bloque 11. Sin cambios de mecánicas. |
 
@@ -521,13 +521,11 @@ Se adopta la nomenclatura S#X#Y (ejemplo S#-32#14) y se remite a [T05](technical
 
 [TDD v0.15.0](technical-design.md) · [T05.6D–E](technical/universe-generation/06e-homeworlds.md): distribución y contenido de seis sistemas consolidados. No cambia versión funcional ni elimina pendientes del bloque 16.
 
-
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 Checkpoint 13 de diciembre de 2026: GDD v0.33.1 parcial (recuperación del bloque 16, no cierre documental completo), TDD v0.38.0. [R01](design-consolidation.md) 3/9 aprobados, siguiente R01.4 — Economía, extracción y equilibrio. [T13](technical/testing.md) 2/12 aprobados, T13.3 presentado y preservado como propuesta sin confirmación expresa; retomar después de R01.9. Funcional 15/15 aprobado (recuperación parcial), técnico T01–12 12/15 (80 %). Mantener los 119 IDs y precisiones hasta auditoría R01.9. 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 22 SEC, 15 middlewares, 5 familias claves, 28 rutas reauth, 330 recursos publicados (325 WebP/5 PNG), 58 WebP no bélicos pendientes, 41 naves, 93 componentes, 16 modificadores, 18 sugerencias OFW10 (S18 propuesta aceptada para backlog, no implementada), 5 plugin WS (4 publicadas 2.1.0, S05 aplazada), investigación backpressure sin ID, 18 índices candidatos, 105 escenarios rendimiento previstos, 12 TESTENV aprobados y 16 UNIT propuestos (28 previstos), 0 pruebas sobre las aplicaciones. [Catálogos](catalogs/ship-stats.json), [componentes](catalogs/components.json), [raza](catalogs/race-modifiers.json) y [referencia matemática](consolidation/validation/README.md): 7128 combinaciones propulsión, 7 Specter y 6+6 garantías de autonomía bajo cotas. No DDL, código de producción ni rutas nuevas.
 
 Mantener pendientes explícitos del checkpoint anterior excepto lo concretado en R01.1–3. R01.4 extracción RES-03, precios/versionado, misiones, recuperación/abuso y equilibrio; R01.5 topología/ámbitos RNG/catálogos; R01.6 locks/causalidad/identidades/correlaciones/transiciones/JSON estricto/idempotencia; R01.7 T09.1–5 parcial; R01.8 arte C y revisión 50 vestigios; R01.9 consolidación. R01.3 fija política de rescate y suministro, no garantiza liveness: comprobar oportunidades remotas circulares, ingresos suficientes, saldo comprometido, DTO/auditoría/locks; T13 probar. T07 presencia/autorización/Outbox, T08 navegador/PWA, T11 seguridad/privacidad/cierre cuenta/FK/retención/aceptación términos versionados y páginas /terms /privacy, revisión jurídica, recuperación y registro independiente, T14 Plesk/cgroups/FPM/HTTPS/CSP/secretos/restauración/operación, T15 planificación de cinco proyectos y landing pública primer hito; pruebas privadas 5–10 usuarios, posible reset comunicado, sin compromiso de conservar universo. No iniciar implementación hasta T15 aprobado. El usuario aplica, revisa y publica; no escribir GitHub directamente. Siguiente pausa documental tras R01.6 o antes si volumen elevado. Prevalece este checkpoint sobre resúmenes históricos sin borrar acuerdos/evidencias.
-
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
@@ -538,7 +536,6 @@ Mantener pendientes explícitos del checkpoint anterior excepto lo concretado en
 Magnitudes vigentes: 213 tablas,2186 columnas,378 REST (210 juego,168 admin),119 IDs cálculo históricos,5 acciones WS,58 eventos públicos,3 controles internos,32 notificaciones,22 amenazas SEC (7 críticas/15 altas diseñadas),15 middlewares,5 familias de claves,28 rutas reauth,41 naves (36+5),93 componentes,16 modificadores,19 familias componentes,25 recursos,330 gráficos (325 WebP/5 PNG),58 WebP pendientes,18 sugerencias OFW10 (ampliar S04/12/13; no S19),5 plugin WS (S01–04 publicadas2.1.0, S05 aplazada), investigación backpressure sin ID,18 índices candidatos,105 escenarios rendimiento previstos y28 T13 (12 TESTENV aprobados/16 UNIT propuestos),0 pruebas sobre aplicaciones. Nuevas referencias aisladas reproducidas: 6 economías natales,9 hangares,46500 compraventas mismo coeficiente,300 nodos resueltos,5000 talleres/59601 productos/119449 stock/465000 coeficientes,128000 combinaciones de reservas,120 permutaciones de JSON,24 de locks,6 inválidos. Sin DDL, nuevos endpoints/tablas/columnas/dependencias o IDs cálculo.
 
 Pendientes reales: T09.1–5 tokens/UI/fabricantes/landing/responsive R01.7; 58 imágenes no bélicas, NPC nombres/biografías/diálogo, 50 vestigios revisión editorial, catálogos de misión/progresión R01.8; R01.9 revisión fila a fila119 IDs, estados históricos, consistencia y huecos. R01.5/6 no declaran exhaustivos los ámbitos ni la matriz física de locks/FK, identidad presencia, framing RNG fuera de operations (gramática minúscula y fechas T/Z deben conciliarse sin modificar contrato), efectos permanentes por dominio, parser PHP, transiciones específicas, DTO/auditoría emergencia, cierre cuenta/retención, recuperación Outbox/admin. T13 pruebas reales, T14 Plesk/cgroups/FPM/HTTPS/CSP/secretos/restauración/operación, T15 planificación de cinco proyectos y landing pública /terms /privacy primer hito, aceptación términos versionados y revisión jurídica. Sin garantía demostrada de liveness/ausencia de abuso ni equilibrio integral. Conservar supuestos y evidencia, distinguir diseño de implementación. Usuario aplica/revisa/publica, no escribir GitHub directamente. Próxima pausa tras R01.9 o antes por volumen. Método: un apartado cada vez con aprobación, continuidad y ZIP preflight/--check, código inglés estricto, SQL comentarios español, OConfig/ODB, sin librerías UI externas.
-
 
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
