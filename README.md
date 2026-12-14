@@ -26,6 +26,7 @@ Website: https://void.osumi.es
 - npm 11.21.3
 - TypeScript 6
 - SCSS
+- Fontsource (local Inter and Orbitron fonts, OFL-1.1)
 - RxJS
 - ngx-translate
 - ESLint

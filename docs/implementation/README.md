@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 completada.
+Void 0.1.0 de desarrollo; A0.1 y A0.2.A completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,7 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.2 — identidad, estilos y recursos gráficos.
+Siguiente tarea: A0.2.B — Recursos gráficos optimizados.
+A0.2 en desarrollo; fundamentos visuales completados.
 1/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -22,13 +23,31 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`72315366f36098998831a91ac75fc3c7c7074e2f`.
+`d433372eb1ae1bce5a8f3f98d81caa7b4a5ea63b`.
 
 ## Uso
 
 Estados de implementación: Pendiente, Preparada, En desarrollo, En validación, Bloqueada, Completada. Separados de estados T13 y de aprobación de diseño. [Metodología](../technical/implementation/01-methodology.md) y [cierre T15](../technical/implementation/12-final-audit-roadmap.md). Cada ficha registra alcance/dependencias, repos/rutas, cambios, criterios aplicables, resultados (incluidas fallidas/no concluyentes), versión/commit exactos, pendientes y siguiente tarea. No declarar completo sin DoD y evidencia; P0/P1 aplicables bloquean. Justificar no aplicabilidad. Manifest por hito y regresiones según T13.11/12; conservar historia y revisar evidencia al cambiar código/reglas/entorno. Evidencia saneada, sin secretos ni datos reales. No duplicar contratos/reglas.
 
 `milestones/` fichas A0–A3 cuando comiencen; `verticals/` fichas V01–12 cuando comiencen; `validation/` manifiestos/evidencia cuando existan (no crear directorios vacíos ni resultados simulados). `roadmap.md` estados, `pending.md` índice de dependencias con fuente y límite; `../continuity.md` checkpoint y siguiente tarea. El usuario aplica y publica cambios; asistente revisa GitHub y entrega instrucciones, no modifica repos directamente. Actualizar estado al confirmar trabajo real, no al proponerlo.
+
+## Actualizaciones documentales
+
+Acuerdo del usuario durante A0.2.A (14/12/2026): después de cada
+apartado de implementación, el usuario aplica el código, ejecuta las
+pruebas y publica los cambios; el asistente revisa el commit publicado
+y prepara un script Python que actualiza los registros y las referencias
+vigentes que correspondan. No pedir al usuario que edite manualmente
+los documentos uno por uno como procedimiento habitual.
+
+Los scripts deben ofrecer preflight `--check`, ser idempotentes, detectar
+conflictos y preservar los cambios locales, fuentes de diseño, versiones
+históricas y evidencias. No modificar código, dependencias, recursos
+originales ni repositorios remotos en una actualización documental.
+El usuario ejecuta, revisa el diff, realiza el commit y lo publica.
+Los scripts pueden entregarse como un archivo Python independiente;
+no es necesario incorporarlos al repositorio ni generar ZIP salvo
+que el tamaño o los archivos adicionales lo justifiquen.
 
 ## Convenciones generales de desarrollo
 
