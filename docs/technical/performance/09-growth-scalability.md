@@ -39,3 +39,7 @@ URLs centralizadas, adaptar DNS/TLS/CORS/CSP, REST/WSS, contratos públicos, cor
 | SCALE-10 | Conservación de semillas y versiones |
 | SCALE-11 | Cambio de dominio, cookies y PWA |
 | SCALE-12 | Prevención de escritores simultáneos durante migración |
+
+## Cierre T15 v0.52.0 — preferencia de continuidad
+
+[A2](../implementation/10-a2-private-testing.md): private limpio, 1–2/5/10 autorizados condicionados, carga/concurrencia distintas, sin estrés host compartido; margen floor(0.7*C) con C demostrado. [A3](../implementation/11-a3-public-launch.md): preferencia por universo nuevo en dominio propio/servidor dedicado y Osumi para pruebas privadas continuadas. No decisión irreversible, sin transferencia de patrimonio ni datos experimentales; si se elige traslado conservar garantías anteriores. No dimensionamiento ni compra, no capacidad demostrada. [Cierre T15](../implementation/12-final-audit-roadmap.md).

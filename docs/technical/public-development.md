@@ -90,3 +90,7 @@ T14 cerrado; A0 landing primero tras T15 aprobado, /terms y /privacy sin API/DB/
 ## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
 
 A1 aprobado con cuentas sintéticas verificadas mediante fixtures autorizados, autenticación real, seis razas/natales, navegación intrasistema persistente, sin correo real ni registro público; A0 independiente. [T15.7](implementation/07-a1-first-playable.md). [V01–12](implementation/08-development-verticals.md) y [admin paralelo](implementation/09-administration-operations.md) antes de A2, no admitir usuarios reales sin barreras y evidencia de seguridad/recuperación/privacidad. A2 y A3 aún pendientes T15.10–11.
+
+## Checkpoint de cierre v0.52.0 — A2/A3
+
+[T15.10](implementation/10-a2-private-testing.md) · [T15.11](implementation/11-a3-public-launch.md). Juego privado con doble barrera y registro real restringido a correos autorizados en OConfig privado, sin nuevo endpoint/tabla; 1–2/5/10 participantes condicionado a evidencia. Tras eventual lanzamiento con dominio propio y servidor dedicado, preferencia expresa del usuario por universo público nuevo y Osumi como entorno privado continuado de desarrollo, ideas y pruebas; no decisión irreversible, ni transferencia de patrimonio, ni apertura automática. Dominio/proveedor/correo definitivos por decidir. Código/documentación públicos, no datos reales. A0.1 siguiente; contacto real y revisión legal antes de publicar A0. [Continuidad](../continuity.md).

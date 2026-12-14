@@ -44,3 +44,7 @@ Plan incremental de proyectos y dependencias, orden FK/DDL/índices/locks/identi
 ## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
 
 [T15.9](../implementation/09-administration-operations.md) asigna operación y diagnóstico desde A1, dos procesos permanentes y scheduler oneshot/timer, OLog concurrencia antes de uso simultáneo, Plesk servidor y VoidAdmin juego. No nuevo backup, monitor, daemon ni cola. Gmail pendiente, SMTP-S01–05 antes del flujo real. Recuperación independiente y barreras T14.10 verificadas antes de usuarios reales, no reapertura automática. 214 tablas/2195 columnas/379 REST globales tras T15.4; 130 INF intactas. A2/A3 pendientes T15.10–11, no pruebas reales ejecutadas.
+
+## Cierre T15 v0.52.0
+
+[A2](../implementation/10-a2-private-testing.md) y [A3](../implementation/11-a3-public-launch.md) aprobados como plan, no implantados. A2 1–2/5/10 participantes, barreras dobles, lista privada de correos, SMTP real, restore seguro y evidencia independiente antes de cuentas reales, capacidad/margen medidos. A3 decisión futura, preferencia nuevo universo público y Osumi privado continuo, separación efectiva y sin reset automático, cinco puertas verificadas antes de abrir. 130 INF intactas; proveedor backups existente, sin nuevo sistema. [Registro de pendientes](../../implementation/pending.md) y [cierre](../implementation/12-final-audit-roadmap.md), siguiente A0.1. No evidencia física nueva.

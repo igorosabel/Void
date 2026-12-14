@@ -52,3 +52,7 @@ INF-01–12 aprobadas con rectificaciones anteriores, INF-04 se refiere a separa
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 Plesk/herramientas existentes monitorizan servidor; VoidAdmin sólo juego. Proveedor ya realiza backups diarios/semanales, no gestión propia ni nuevos requisitos T14.9. Gmail dedicado dev/private permitido, no supone compartir credenciales del juego o datos; tests/CI sin correo real. [T14.7](07-game-monitoring.md) · [T14.8](08-logging-mail-alerts.md) · [T14.9](09-backups.md).
+
+## Precisión v0.52.0 — posible evolución posterior a A3
+
+[A2](../implementation/10-a2-private-testing.md) conserva transición única dev→private con separación efectiva y universo limpio, admisión progresiva y lista privada de correos más barrera infraestructura. [A3](../implementation/11-a3-public-launch.md): preferencia del usuario si v1 pública con dominio propio y servidor dedicado, universo público nuevo e instalación Osumi conservada como laboratorio privado de futuras funcionalidades. No nueva instalación obligatoria ahora, ni reset acordado; separación de estados, claves, datos y credenciales, sólo promover código/reglas validados. Distribución final de subdominios y tratamiento de datos/cuentas anteriores por decidir. No relajar aislamiento, seguridad, privacidad o restauración. 

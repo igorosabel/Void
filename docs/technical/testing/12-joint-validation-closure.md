@@ -55,3 +55,7 @@ T14: Debian/Plesk/Nginx/FPM/TLS, cgroups efectivos, WS/worker/tasks, entornos OC
 ## Checkpoint v0.51.0 — T15.7–9 (14/12/2026)
 
 T15.7–9 aprobados: [A1](../implementation/07-a1-first-playable.md), [V01–12](../implementation/08-development-verticals.md), [administración y operación](../implementation/09-administration-operations.md). Casos A1 y de verticales como variantes trazables, no nuevas familias. 288 T13, 0 ejecutados en aplicaciones; 105 PERF y 22 SEC independientes. Inventario vigente 379 REST (211 juego/168 admin) tras T15.4; recuentos anteriores históricos. Pruebas de SMTP real y ciclo completo de cuenta antes de reales; A1 sintético no sustituye evidencia A2. A0 independiente, A3 sólo decisión expresa tras cinco puertas verificadas (0/5 actuales).
+
+## Cierre T15 v0.52.0
+
+[T15.12](../implementation/12-final-audit-roadmap.md) cierra diseño; [registro vivo](../../implementation/README.md) separa estado de tareas y de pruebas. 288 T13 previstos/0 ejecutados en aplicaciones, 105 PERF y 22 SEC independientes, cobertura objetivo de 379 REST (211 juego/168 admin) tras T15.4, 119 cálculos, 5 WS/58 acontecimientos. [A2](../implementation/10-a2-private-testing.md) y [A3](../implementation/11-a3-public-launch.md) aprobados, no validados. Cinco puertas 0/5; no traslado automático de evidencia. Siguiente A0.1, sólo pruebas aplicables de A0. Preservar todos los criterios y pendientes originales.

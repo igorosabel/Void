@@ -78,3 +78,7 @@ Objetivo de la infraestructura actual: desarrollo e implantación privada de 5�
 ## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
 
 T14 cerrado como diseño, no aceptación: cinco puertas 0/5 verificadas. [Cierre T14](../infrastructure/12-operational-validation-closure.md), validación por A0–A3 y pendientes T15; registro independiente y barrera restore, legal por fase, SMTP, permisos, CORS/TLS y pruebas reales pendientes. Gmail contacto/SMTP único hasta producción, dirección no confirmada. No nuevos escenarios SEC.
+
+## Cierre T15 v0.52.0
+
+Cinco puertas T11 intactas 0/5 verificadas; 22 SEC y criterios originales intactos. T15.4 inventario vigente 214 tablas/2195 columnas/379 REST (211 juego/168 admin); [términos versionados](../implementation/04-legal-terms.md), invalidación provisional/reset, evidencia de activación CLI y revisión jurídica pendientes. [A2](../implementation/10-a2-private-testing.md) acceso doble y correo autorizado privado, sin rebajar controles, evidencia independiente/restore antes de reales. [A3](../implementation/11-a3-public-launch.md) apertura expresa tras puertas, capacidad y legal; preferencia universo público nuevo/Osumi laboratorio privado, no decisión irreversible. [Pendientes](../../implementation/pending.md). Sin pruebas de aplicación ni certificación.
