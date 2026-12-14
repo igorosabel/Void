@@ -45,3 +45,7 @@ INF-13–22 aprobadas. Sin nuevas sugerencias OFW/plugin, tablas, rutas, código
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 [Diagnóstico ampliado](validation/server-baseline.md): systemd PID1/257.13, gestor running, system.slice accounting CPU/Memory/Tasks yes, MariaDB activo, PHP CLI8.6.0 NTS PCNTL/POSIX/PDO MySQL disponibles. No root ni cambio de configuración, no delegación de controladores probada. [T14.4](04-runtime-processes.md): void.slice objetivo WS+Outbox96/Worker96/Scheduler64 =256MiB CLI, total768MiB con otros componentes; no cuota ni medición. PHP desarrollo directamente en OVH, Angular local, Composer/PHPUnit bajo demanda, no pruebas intensivas concurrentes con private, no CI runner/compilación Angular habitual en servidor. Atom habitual; Remote SSH opcional con coste de memoria, no asumir que es necesario. Preservar OOM histórico y diagnóstico T12/T14.2. T14.7/8 medir recursos y alertas.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Preservar baseline, presupuestos y OOM histórico como evidencia pasiva y criterios de pruebas. No convertir umbrales ni cgroups en monitor propio; Plesk y herramientas existentes gestionan métricas/avisos del servidor. void.slice candidato para agrupación, no sistema de recopilación. [T14.7](07-game-monitoring.md).

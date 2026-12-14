@@ -49,3 +49,7 @@ Argon2id: dos plazas compartidas candidatas mediante `flock(LOCK_EX|LOCK_NB)` so
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](../infrastructure.md). [Evidencia ampliada](../infrastructure/validation/server-baseline.md) raíz visible cgroup2, CPU6,8, max local y throttling0, ancestros no visibles, MemAvailable2546MiB, oom_kill1 histórico jerárquico raíz/system.slice. No nuevo OOM demostrado respecto a T12 (ámbito distinto). Mantener baseline T12 y presupuestos512–768MiB/2GiB; margen hipotético1778MiB tras768. Desarrollo local y una instalación private; Outbox integrado WS; void.slice candidato. FPM efectivo, MariaDB y permisos systemd pendientes, no carga ni cambios globales.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+T14.7 delega monitorización de host en Plesk/herramientas existentes. Baseline, objetivos, umbrales orientativos y límites de observación se mantienen como referencia de diagnóstico y pruebas; no colector nuevo ni gráficas host en VoidAdmin. [T14.7](../infrastructure/07-game-monitoring.md).

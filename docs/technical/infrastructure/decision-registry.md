@@ -1,6 +1,6 @@
 # Registro de decisiones de infraestructura (INF)
 
-**TDD v0.46.0 · 14/12/2026 · 86 decisiones aprobadas como diseño.** [T14](../infrastructure.md). Los identificadores son decisiones operativas, no escenarios de validación. No sumar a SEC, PERF ni T13. Los valores candidatos requieren comprobación efectiva. Historial de aprobaciones y rectificaciones preservado.
+**TDD v0.47.0 · 14/12/2026 · 106 decisiones aprobadas como diseño.** [T14](../infrastructure.md). Los identificadores son decisiones operativas, no escenarios de validación. No sumar a SEC, PERF ni T13. Los valores candidatos requieren comprobación efectiva. Historial de aprobaciones y rectificaciones preservado.
 
 | ID | Decisión vigente | Fuente |
 |---|---|---|
@@ -90,9 +90,33 @@
 | INF-84 | Migraciones progresivas compatibles cuando existan datos persistentes. | T14.6 |
 | INF-85 | Rollback diferenciado de código, esquema y datos. | T14.6 |
 | INF-86 | Publicaciones coordinadas según compatibilidad entre proyectos. | T14.6 |
+| INF-87 | Delegar monitorización de infraestructura en Plesk y herramientas existentes. | T14.7 rectificado |
+| INF-88 | Limitar VoidAdmin al diagnóstico específico del videojuego. | T14.7 rectificado |
+| INF-89 | Reutilizar heartbeats, registros y tablas existentes. | T14.7 rectificado |
+| INF-90 | Consultas de diagnóstico acotadas y sin efectos funcionales. | T14.7 rectificado |
+| INF-91 | Objetivos de rendimiento para pruebas y mediciones justificadas. | T14.7 rectificado |
+| INF-92 | No introducir monitores, servicios ni almacenamiento técnico redundante. | T14.7 rectificado |
+| INF-93 | Gmail para development y private, proveedor definitivo por decidir. | T14.8 |
+| INF-94 | Integrar osumionline/plugin-email-smtp mediante OConfig. | T14.8 |
+| INF-95 | MailService independiente del proveedor. | T14.8 |
+| INF-96 | Tests y benchmarks ordinarios sin envíos reales. | T14.8 |
+| INF-97 | Reutilizar OLog para registros de aplicación. | T14.8 |
+| INF-98 | Logs de infraestructura y administración en Plesk y systemd. | T14.8 |
+| INF-99 | Registrar acontecimientos relevantes, no polling ni heartbeats ordinarios. | T14.8 |
+| INF-100 | Sanear datos antes de escribir registros. | T14.8 |
+| INF-101 | Rotación, límites y conservación de logs conforme T11. | T14.8 |
+| INF-102 | Separar logs técnicos, incidencias y auditoría. | T14.8 |
+| INF-103 | Limitar alertas propias a problemas del videojuego, sin nuevo motor. | T14.8 |
+| INF-104 | Diagnóstico Angular local, sin telemetría externa. | T14.8 |
+| INF-105 | Copias diarias y semanales a cargo del proveedor; no implementar ni gestionar otro sistema. | T14.9 rectificado |
+| INF-106 | No administración de backups en VoidAdmin. | T14.9 rectificado |
 
 No se han aplicado configuraciones ni ejecutado validaciones de ApiVoid. Referencias de diseño: [T14.1](01-physical-environments.md), [T14.2](02-server-resources.md), [T14.3](03-web-services.md). INF-01/04 conservan ID y se precisan tras confirmación expresa del usuario (no renumerar). INF-17 no declara systemd/delegación comprobados; Outbox integrado inicialmente en WS conforme T07/T12.7. INF-30 no declara lista IP viable ni instalada.
 
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 INF-01/04/23 precisadas por decisión expresa posterior: Angular local, backend directamente en Plesk; no apivoid-dev obligatorio, un solo backend inicial. INF-53–70 incluyen rectificaciones 54/55/57/61/62, no se incorporan como obligatorias las propuestas descartadas de segunda instalación, releases PHP ni usuarios adicionales en desarrollo. La propuesta HTTPS local INF-56 queda candidata a comprobar. INF-39–52 aprobadas con evidencia pasiva systemd, INF-71–86 aprobadas. [T14.4](04-runtime-processes.md) · [T14.5](05-configuration-secrets-storage.md) · [T14.6](06-deployment-migrations-rollback.md). 86 IDs únicos, no tests ni evidencia de ejecución. La ruta/usuario Plesk son referencias de trabajo indicadas, no claves. El aislamiento de escritura no se puede afirmar si comparten UID. No se han aplicado configuraciones ni ejecutado despliegues.
+
+## Precisión vigente T14.7–9 — v0.47.0
+
+106 decisiones aprobadas/vigentes. INF-87–92 son la propuesta simplificada aprobada, no las 18 propuestas iniciales no aprobadas. INF-93–104 logs y Gmail aprobados. INF-105/106: usuario confirma backups diarios y semanales del proveedor, omite diseño y gestión propios; las propuestas INF-107–114 no se aprobaron ni se asignan. No crear tareas ni ampliar alcance por inferencia. Las obligaciones de recuperación segura previamente aprobadas se mantienen para T14.10. [T14.7](07-game-monitoring.md) · [T14.8](08-logging-mail-alerts.md) · [T14.9](09-backups.md) · [SMTP-S01–05](smtp-plugin-suggestions.md). No nuevas unidades, tablas ni rutas. Sugerencias SMTP no suman OFW ni INF.

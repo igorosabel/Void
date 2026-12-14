@@ -82,3 +82,7 @@ Pruebas: modos y excepciones, REST admin y público durante mantenimiento, conse
 
 Las rutas de esta parte marcadas `reauth reciente` requieren también AdminRecentAuthenticationMiddleware y revalidación definitiva bajo los locks pertinentes; no sustituyen ADMIN/AWRITE/OWNER, motivo, revisión, preview, confirmación ni auditoría. Ventana estricta de 5 minutos desde contraseña y TOTP. Las demás conservan su política explícita y los flujos de ambos factores directos de T11.5. [Matriz completa](../security/07-authorization.md).
 
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+T14.7 restringe alcance a salud del juego, dependencias REST/DB, instancias, tareas y Outbox; no API/series CPU/RAM/disco/Plesk, monitor externo propio ni nuevos contratos. Plesk/systemd para host; no visor de logs ni administración backups. [T14.7](../infrastructure/07-game-monitoring.md).

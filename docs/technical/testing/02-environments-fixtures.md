@@ -52,3 +52,7 @@ Evidencia SHA/dirty/lockfiles/versiones/config/fixture/semilla/UTC/recursos; mé
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 [T14.5](../infrastructure/05-configuration-secrets-storage.md). Rectificación usuario: Angular local, backend PHP remoto editado en carpeta destino Plesk con Git, test/bench temporal aislado o CI, mismo backend físico development y luego private con transición explícita y estado/claves/BD separados. Segunda instalación sólo si necesaria para simultaneidad, no dominio adicional obligatorio. Cinco barreras destructivas intactas, grants reales, no fixture/test clock en private, no credenciales de otro perfil. Si mismo UID no aislamiento efectivo de escritura, revisar permisos y riesgo. OConfig sin env de aplicación y overlay exacto, comprobar merge/ruta externa, OFW-S18 existente. HTTPS local candidato same-site/Strict, no autorizar origen local automáticamente private/prod. No pruebas intensivas en OVH con probadores.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Gmail para development/private mediante OEmailSMTP, test/CI y benchmark sin correo real, captura/simulación; pruebas SMTP reales controladas aparte. No compartir estado de juego/secretos de perfiles, buzón Gmail común posible y cuotas no aisladas. Proveedor backups diarios/semanales sin sistema propio, recuperación segura T14.10. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [T14.9](../infrastructure/09-backups.md).

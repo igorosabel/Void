@@ -80,3 +80,7 @@ PRIV-01 cuenta pendiente; 02 activa inactiva; 03 sesiones; 04 conexiones FK; 05 
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.9](../testing/09-security-privacy-abuse.md). T13.9: 36 SECVAL previstos, trazabilidad 22 SEC y familias T11, pruebas diferenciales privacidad, autorización por ruta/relación, retención y revocación, cierre irreversible/liquidación, restauración y registro protegido T14. AAD, nombres reservados y matriz física liquidación pendientes; cinco puertas T11 no verificadas; términos aceptación versionada T15, revisión jurídica pendiente. No modificar plazos de retención.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+T14.8 conserva retenciones30d/90d y saneamiento previo; OLog, Plesk/systemd, sin nuevo visor ni telemetría. Gmail dedicado dev/private requiere revisar tratamiento de correo y copias de enviados, sin cambio de tokens/privacidad. T14.9 backups proveedor diarios/semanales, no política nueva de copias ni gestión propia; no afirmar cobertura. Restauración sin resucitar cuentas/revocaciones/tokens permanece pendiente T14.10. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [T14.9](../infrastructure/09-backups.md).

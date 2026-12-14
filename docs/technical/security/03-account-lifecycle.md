@@ -57,3 +57,7 @@ Token correcto/manipulado/caducado/usado/revocado, finalidad/ámbito incorrectos
 
 ## Cierre T11.10–12
 Cuentas pendientes no verificadas30d desde creación, reenvío no extiende. Cuotas por identidad/IP y correo (60s mínimo,5 capacidad/1 cada4h48min), 202 genérico, no invalidar token por reenvío limitado. Cierre definitivo POST /auth/account/close con sesión normal, password/confirmación, revocación total y NULL credenciales; no WS ni modo normal obligatorio, sin acceso nuevo; scope sanctions_only canal privacidad independiente. Admin retired terminal distinto de disabled. [Abuso](10-abuse-prevention.md) · [Privacidad](11-privacy-retention.md). Aceptación versión términos pendiente T15.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Gmail dedicado para development/private, plugin OEmailSMTP, remitente autorizado explícito, credencial de aplicación con 2FA si disponible y OConfig privado. Proveedor producción pendiente; no envío real tests/bench; preservar token, post-commit, anti-enumeración, timeout y ausencia de secretos; validar antes de private. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [SMTP](../infrastructure/smtp-plugin-suggestions.md).

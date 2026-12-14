@@ -35,3 +35,7 @@ T12 cerrado como diseño, 10/10. 105 escenarios ([registro](performance/benchmar
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Desarrollo local, una instalación private OVH. [Diagnóstico ampliado](infrastructure/validation/server-baseline.md): cgroup raíz visible, 2 CPU lógicas, max cuota local, límites superiores desconocidos, MemAvailable2546MiB, oom_kill1 histórico jerárquico, no capacidad demostrada. Presupuestos512–768MiB y2GiB, umbrales T12 intactos, void.slice candidato; FPM y MariaDB efectivos pendientes. Outbox integrado WS. 105 PERF preservados.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+T14.7 simplificado: objetivos T12 y105 PERF intactos, medir en pruebas o diagnóstico justificado, no percentiles continuos obligatorios ni sistema paralelo de host. Plesk existente para infraestructura, VoidAdmin juego. [T14.7](infrastructure/07-game-monitoring.md).

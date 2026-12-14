@@ -102,3 +102,7 @@ WantedBy=void-runtime.target
 ## Recursos, local y pendientes
 
 Presupuesto incremental total512–768MiB: FPM+OPcache256, WS+Outbox96, worker96, MariaDB128, scheduler64, margen128; CLI slice objetivo agregado256MiB no cuota, no reserva. memory_limit128M, cachés explícitas32MiB candidatos en permanentes, muestreo memoria60s, distinguir PHP heap/RSS/PSS, descriptores/suscripciones, no reinicio preventivo diario. Desarrollo Angular local y PHP remoto en Plesk (rectificación T14.5/6); motores/tests no dependen de systemd ni PCNTL en Windows, integración señales Linux donde proceda. No imponer editor. Verificar inicio/fallo config, DB caída, SIGTERM, kill/commit incierto, restart WS/worker, límite arranques, scheduler solapamiento/recuperación, boot y restore bloqueado, métricas T14.7/8; no nuevos IDs T13/PERF. INF-39–52 aprobadas. Sin código ni DDL, nuevas sugerencias OFW/plugin o pruebas reales.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Seis unidades candidatas intactas. Sin monitor Python ni dos unidades nuevas; no obligación de muestreo continuo de host. Medición memoria/recursos cuando se justifique en pruebas/diagnóstico, supervisión systemd acordada. OLog app y journald ejecución, no duplicación; alertas infraestructura existentes. [T14.7](07-game-monitoring.md) · [T14.8](08-logging-mail-alerts.md).

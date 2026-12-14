@@ -43,3 +43,7 @@ Aprobada incorporación incremental de `vui-line-chart` (series), `vui-bar-chart
 ## 7. Organización y validación
 
 Candidatos `features/dashboard/pages/dashboard`, `components/{dashboard-service-mode,dashboard-summary,dashboard-attention,dashboard-population,dashboard-economy,dashboard-exploration,dashboard-health,dashboard-versions,dashboard-refresh}`, `services/dashboard-refresh.service.ts`, `interfaces/dashboard-view.interface.ts`. Tipado explícito, standalone, SCSS, i18n; no peticiones independientes por tarjeta. Probar universo sólo natal y cero jugadores, ausencia de métricas, porcentajes y grandes cantidades, series con huecos/errores/cobertura, fallo parcial, stale, modo y salud independientes, WS caído, polling visible/pausa/manual/single-flight, navegación/limpieza, respuestas antiguas, revocación, responsive/teclado/contraste. No pruebas reales ejecutadas. Sin nuevas tablas/columnas/endpoints. Próximo T10.4.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Rectificación T14.7: Dashboard salud específica del juego únicamente; REST/DB en cuanto dependencias de ApiVoid, no CPU/RAM/disco, API Plesk, monitor de host ni nuevo colector. Consultas existentes acotadas, 30s visible, stale/desconocido y sin efectos; Plesk/herramientas existentes para infraestructura. [T14.7](../infrastructure/07-game-monitoring.md).

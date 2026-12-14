@@ -48,3 +48,7 @@ INF-01–12 aprobadas con rectificaciones anteriores, INF-04 se refiere a separa
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 **Rectificación prevalente expresa del usuario:** Angular local ng serve/VSCode, PHP editado en servidor OVH por Atom SFTP con usuario Plesk osumi y repo en carpeta destino de apivoid.osumi.es, no desarrollo PHP local obligatorio. Backend único inicialmente: development antes de probadores; transición controlada a private con DB/credenciales/claves/estado separados, sin fixture ni reloj simulado, cambios sensibles con ventana; segunda instalación/apivoid-dev sólo si necesaria para desarrollo simultáneo. No estructura releases PHP obligatoria. Test/bench temporal aislado o CI, sin estrés host. Frontends GitHub Actions después de push y validación. [T14.5](05-configuration-secrets-storage.md) · [T14.6](06-deployment-migrations-rollback.md). Dominios de T14.3 intactos, sin verificar DNS/TLS; producción por decidir. Revisión aislamiento de UID y permisos antes de pruebas/público, no afirmar aislamiento físico por perfil. Preservar cinco perfiles y barreras destructivas.
+
+## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
+
+Plesk/herramientas existentes monitorizan servidor; VoidAdmin sólo juego. Proveedor ya realiza backups diarios/semanales, no gestión propia ni nuevos requisitos T14.9. Gmail dedicado dev/private permitido, no supone compartir credenciales del juego o datos; tests/CI sin correo real. [T14.7](07-game-monitoring.md) · [T14.8](08-logging-mail-alerts.md) · [T14.9](09-backups.md).
