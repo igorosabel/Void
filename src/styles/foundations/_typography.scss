@@ -1,0 +1,41 @@
+@font-face {
+    font-family: 'Inter Variable';
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url('/assets/fonts/inter/inter-latin-wght-normal.woff2') format('woff2');
+}
+
+@font-face {
+    font-family: 'Orbitron Variable';
+    font-style: normal;
+    font-weight: 400 900;
+    font-display: swap;
+    src: url('/assets/fonts/orbitron/orbitron-latin-wght-normal.woff2') format('woff2');
+}
+
+:root {
+    --vui-font-body: 'Inter Variable', system-ui, sans-serif;
+    --vui-font-identity: 'Orbitron Variable', system-ui, sans-serif;
+
+    --vui-font-weight-regular: 400;
+    --vui-font-weight-medium: 500;
+    --vui-font-weight-semibold: 600;
+    --vui-font-weight-bold: 700;
+
+    --vui-font-size-xs: 0.75rem;
+    --vui-font-size-sm: 0.875rem;
+    --vui-font-size-md: 1rem;
+    --vui-font-size-lg: 1.125rem;
+    --vui-font-size-xl: 1.25rem;
+    --vui-font-size-2xl: 1.5rem;
+    --vui-font-size-3xl: 2rem;
+
+    --vui-line-height-xs: 1.5;
+    --vui-line-height-sm: 1.5;
+    --vui-line-height-md: 1.5;
+    --vui-line-height-lg: 1.4;
+    --vui-line-height-xl: 1.4;
+    --vui-line-height-2xl: 1.3;
+    --vui-line-height-3xl: 1.2;
+}

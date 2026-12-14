@@ -1,0 +1,106 @@
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+html {
+    color-scheme: dark;
+    font-size: 100%;
+    background-color: var(--vui-background);
+    color: var(--vui-text);
+}
+
+body {
+    min-height: 100dvh;
+    margin: 0;
+    font-family: var(--vui-font-body);
+    font-size: var(--vui-font-size-md);
+    font-weight: var(--vui-font-weight-regular);
+    line-height: var(--vui-line-height-md);
+    font-variant-numeric: tabular-nums;
+}
+
+app-root {
+    display: block;
+    min-height: 100dvh;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    margin: 0;
+    font-family: var(--vui-font-identity);
+    font-weight: var(--vui-font-weight-semibold);
+    overflow-wrap: break-word;
+}
+
+h1 {
+    font-size: var(--vui-font-size-3xl);
+    line-height: var(--vui-line-height-3xl);
+}
+
+h2 {
+    font-size: var(--vui-font-size-2xl);
+    line-height: var(--vui-line-height-2xl);
+}
+
+h3 {
+    font-size: var(--vui-font-size-xl);
+    line-height: var(--vui-line-height-xl);
+}
+
+h4,
+h5,
+h6 {
+    font-size: var(--vui-font-size-lg);
+    line-height: var(--vui-line-height-lg);
+}
+
+p {
+    margin: 0;
+    overflow-wrap: break-word;
+}
+
+a {
+    color: var(--vui-primary);
+    text-underline-offset: 0.2em;
+
+    transition: color var(--vui-motion-fast) var(--vui-easing-standard);
+
+    &:hover {
+        color: var(--vui-info);
+    }
+}
+
+button,
+input,
+select,
+textarea {
+    font: inherit;
+}
+
+button:not(:disabled) {
+    cursor: pointer;
+}
+
+img,
+picture,
+svg,
+video {
+    display: block;
+    max-width: 100%;
+}
+
+img,
+video {
+    height: auto;
+}
+
+::selection {
+    color: var(--vui-on-primary);
+    background-color: var(--vui-primary);
+}

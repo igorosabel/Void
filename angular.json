@@ -28,9 +28,32 @@
               {
                 "glob": "**/*",
                 "input": "public"
+              },
+              {
+                "glob": "inter-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/inter/files",
+                "output": "/assets/fonts/inter"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/inter",
+                "output": "/assets/fonts/inter"
+              },
+              {
+                "glob": "orbitron-latin-wght-normal.woff2",
+                "input": "node_modules/@fontsource-variable/orbitron/files",
+                "output": "/assets/fonts/orbitron"
+              },
+              {
+                "glob": "LICENSE",
+                "input": "node_modules/@fontsource-variable/orbitron",
+                "output": "/assets/fonts/orbitron"
               }
             ],
-            "styles": ["src/styles.scss"]
+            "styles": ["src/styles.scss"],
+            "stylePreprocessorOptions": {
+              "includePaths": ["src"]
+            }
           },
           "configurations": {
             "production": {

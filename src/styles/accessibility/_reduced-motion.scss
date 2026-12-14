@@ -1,0 +1,11 @@
+@media (prefers-reduced-motion: reduce) {
+    :root {
+        --vui-motion-fast: 0ms;
+        --vui-motion-normal: 0ms;
+        --vui-motion-slow: 0ms;
+    }
+
+    html {
+        scroll-behavior: auto;
+    }
+}

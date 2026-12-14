@@ -1,0 +1,15 @@
+:host {
+    display: block;
+}
+
+main {
+    display: grid;
+    min-height: 100dvh;
+    padding: var(--vui-space-6);
+    place-content: center;
+    text-align: center;
+}
+
+h1 {
+    font-weight: var(--vui-font-weight-bold);
+}

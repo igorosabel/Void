@@ -1,0 +1,9 @@
+:root {
+    --vui-focus-width: 2px;
+    --vui-focus-offset: 2px;
+}
+
+:focus-visible {
+    outline: var(--vui-focus-width) solid var(--vui-focus-color);
+    outline-offset: var(--vui-focus-offset);
+}
