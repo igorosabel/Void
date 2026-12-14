@@ -174,3 +174,7 @@ security_rate_limits UNIQUE(policy_code,subject_hash), índice expires_at, cuota
 ## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
 
 [T13.4 aprobado](testing/04-database-integration.md): 20 DBINT previstos. Manifiesto independiente por hito, banco ORM/PDO y rollback, FK/constraints, DDL parcial, hashes y seeds. Grafo físico/exclusión T15/T14, no DDL ejecutado. Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4 FK account_terms_acceptances.account_id→accounts.id, UNIQUE(account_id,terms_version) collation exacta, hash/idioma/manifiesto y fecha UTC; no nueva FK a versión editorial estática, required_terms_version en runtime. RESTRICT candidato y limpieza hijo/retención, reset provisional pendiente de mecanismo. T15.5 grafo FK y matriz física exhaustiva por vertical, ciclos DDL/DML, manifest independiente e información_schema; T15.6 FT-02/06 locks e identidades. 214/2195, no DDL.

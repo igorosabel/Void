@@ -126,3 +126,7 @@ AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../consolidation/06-engine-consistency.md): tamaño/media/UTF8/profundidad, parsear preservando duplicidades/tipos, validar fuentes/campos, normalizar DTO, huella y servicio. Duplicados escapados/anidados se rechazan antes de ODTO; no regex ni vendor patch. S12/S13 ampliadas, parser real por probar. Conservar T11 seguridad y límites.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](implementation/04-legal-terms.md) amplía política de acceso existente para términos vigentes sin nuevo middleware obligatorio, validar registro/accept contrato cerrado, revalidar bajo lock, exceptions gestión cuenta/correctivo/sanciones. 15 candidatos T11.7 conservados. FT-03 parser y frontera errores pendientes, no nuevo router.

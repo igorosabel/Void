@@ -27,3 +27,7 @@ SQL versionados, schema_migrations existente 11 columnas, código único y SHA25
 ## Entornos y aceptación
 
 MariaDB real, no SQLite. Barreras T13.2: perfil test/benchmark autorizado, config explícita, tuple y conexión efectiva, grants sin private/prod; no fixtures reales/secretos. Rollback exterior solo pruebas simples compatibles, fixtures con commit real y limpieza explícita para servicios, esquema desechable DDL. No reconstruir todo por test ni paralelizar esquema común mutable. Evidencia SHA, OFW/PHP/MariaDB, migraciones, fixtures/entorno, resultado real; skip no superado. 20 DBINT aprobados/previstos, ver registro, 0 ejecutados en aplicaciones. T15 grafo/manifest y banco ORM; T14 permisos/recuperación física. No nuevas dependencias.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+Inventario vigente 214 tablas/2195 columnas tras T15.4; manifiesto esperado independiente por hito, 20 DBINT sin incremento. [T15.5](../implementation/05-physical-schema.md): tasks candidatas, grafo FK/orden/seed/fixtures, lock exclusivo, banco ORM y bootstrap/DDL parcial. Incluir UNIQUE aceptación, replay, registro atómico y reset provisional (pendiente mecanismo) en familias existentes. 0 pruebas ejecutadas en aplicaciones.

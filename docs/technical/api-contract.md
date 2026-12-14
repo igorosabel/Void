@@ -208,3 +208,7 @@ Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secre
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.9](testing/09-security-privacy-abuse.md). Discrepancia de X-Void-Expected-Session-Id con sesión autenticada del ámbito: HTTP 409 SESSION_CONTEXT_CHANGED antes de efectos/entrega, sin datos de nueva identidad; limpiar contexto anterior, invalidar generaciones, consultar sesión sin ID anterior; no replay ni logout de sesión nueva. Bootstrap/login/flujos sin sesión no requieren valor previo, excepciones explícitas, no bypass en comandos.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](implementation/04-legal-terms.md) añade POST /auth/terms/accept AUTH normal/N, amplía register y SessionState/public status, detalle admin existente. Boolean true nativo, versión/idioma/hash exactos, fecha UTC servidor, no replay genérico ni cambio de fecha al repetir. 403 TERMS_ACCEPTANCE_REQUIRED, 409 TERMS_VERSION_CHANGED, 422 TERMS_DOCUMENT_INVALID; fallo técnico 503. Actualizar contratos y clientes al implementar, no duplicar JSON. FT-03/06 parser y canonicalización pendientes antes de uso. 379 REST de diseño, no ejecutables.

@@ -135,3 +135,6 @@ Revisión estática de [OFW 9.12.1](https://github.com/osumionline/framework/tre
 
 [T12](performance.md) mantiene monolito modular, procesos actuales y BD autoritativa. Seleccionar por patrones de acceso, proyecciones explícitas autorizadas, paginación según contrato, índices registrados y consultas parametrizadas. Usar SortDirection nativo para ordenación dinámica, whitelist de columnas. Instrumentación ligera candidata por identificador estable de consulta/servicio y duración, sin parámetros privados; 100/500ms SQL y 1000ms transacción son señales, no timeouts. Medir CPU y tiempo de pared por separado, latencias P50/P95/P99, filas examinadas y esperas. Sin ajustes globales ni carga artificial del servidor compartido. T12.4 detalle de ORM, hidratación y consultas especializadas pendiente.
 
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.5](implementation/05-physical-schema.md) añade database/schema; [T15.6](implementation/06-cross-cutting-foundations.md) FT-01–10, estructura T04.1 `Service/Task` singular, no carpetas vacías, rutas planas, DI acordada y ORM/SQL banco previo. No nuevo framework ni dependencias. 214 tablas tras T15.4, modelos según consumidor.

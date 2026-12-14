@@ -61,3 +61,7 @@ Conservar todos los pendientes previos: GDD v0.33.0 parcial (bloque16 y tablas n
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Orígenes privados juego void-dev.osumi.es, admin voidadmin.osumi.es, API apivoid.osumi.es, landing void.osumi.es sin sesión jugable; lista IP primera opción condicionada, auth/MFA y registro general deshabilitado. CORS, cookies, TLS, CSP y proxy WS según T14.3, sin verificación efectiva. Mantener cinco puertas 0/5 y restauración reconciliada T14.10; no cambios en amenazas ni reglas.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](implementation/04-legal-terms.md) cierra diseño de aceptación versionada (+1 tabla/+9 columnas/+1 REST juego) con precisiones pendientes reset provisional/actor CLI/retención/restauración. FT-04/05/06 según [T15.6](implementation/06-cross-cutting-foundations.md); cinco puertas 0/5, 22 SEC y 288 T13 sin cambios, no pruebas reales. Controles T11 vigentes.

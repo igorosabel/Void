@@ -6,7 +6,7 @@
 
 | Parte | Documento | Endpoints | Estado |
 |---|---|---:|---|
-| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 33 | Aprobada |
+| 5.1 | [Autenticación, personaje e inicialización](game-api/01-auth-player-bootstrap.md) | 34 | Aprobada; ampliación T15.4 |
 | 5.2 | [Universo, cartografía, exploración y navegación](game-api/02-universe-navigation.md) | 25 | Aprobada |
 | 5.3 | [Naves, equipamiento, hangares e inventarios](game-api/03-ships-inventory.md) | 29 | Aprobada |
 | 5.4 | [Recursos, extracción, economía y comercio](game-api/04-resources-economy-trade.md) | 43 | Aprobada |
@@ -15,7 +15,7 @@
 | 5.7 | [NPC y misiones](game-api/07-npcs-missions.md) | 20 | Aprobada |
 | 5.8 | [Progresión, estadísticas, logros y vestigios](game-api/08-progression.md) | 11 | Aprobada |
 | 5.9 | [Interacción social, mensajes y notificaciones](game-api/09-social-communications.md) | 23 | Aprobada |
-| **Total aprobado** | | **210** | 100 % de partes |
+| **Total aprobado** | | **211** | 100 % de partes |
 
 ## Convenciones
 
@@ -72,3 +72,7 @@ Los 207 endpoints de juego no cambian de número. T04.6.4 fija comisión bazar a
 
 ## Cierre T11.10–12 (v0.34.0)
 210 endpoints juego, 168 admin, 378 total. +1 POST /auth/account/close AUTH normal sin conexión jugable, también mantenimiento/readonly, contraseña y confirmación; 204. Scope sanctions_only conserva exactamente sus tres rutas. No nuevos endpoints por cuotas ni derechos legales. X-Void-Expected-Session-Id en privadas autenticadas que ya conocen la sesión; bootstrap/login y recuperación pública no exigen sesión esperada, no permitir replay automático tras discrepancia. Cuotas técnicas y privacidad prevalecen sobre respuestas idempotentes almacenadas. [Cierre](security/12-validation-closure.md).
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+211 REST juego (34 autenticación), 168 admin, 379 total. T15.4 nuevo POST /auth/terms/accept y ampliación registro/status/SessionState; [contrato](game-api/01-auth-player-bootstrap.md) · [T15.4](implementation/04-legal-terms.md). Recuentos anteriores históricos. No OpenAPI ejecutable ni prueba.

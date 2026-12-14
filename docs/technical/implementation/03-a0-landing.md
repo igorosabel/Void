@@ -102,3 +102,7 @@ T12.8 JS+CSS inicial sin compresión 350 KiB warning/500 KiB error, estilos comp
 - [ ] Versión y evidencias documentadas.
 
 Aplicar DoD T13.12, manifiesto del artefacto y rollback T14; P0/P1 bloqueantes aplicables, criterios no aplicables justificados. No duplicar 288 T13/105 PERF/22 SEC/130 INF. No contar aprobación de plan como release ni pruebas superadas. A0 primera versión pública de presentación, no lanzamiento v1 ni acceso jugable. Siguiente T15.4 antes de implementación.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](04-legal-terms.md) aprobado: originales legales versionados estáticos, /terms y /privacy y consulta histórica por versión; A0 sin aceptar participación ni API. Contacto y revisión legal aplicable pendientes; no adelantar código de juego.

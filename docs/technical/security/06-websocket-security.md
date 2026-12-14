@@ -57,3 +57,7 @@ Máximo inicial4 conexiones/sesión y8/cuenta incluidas provisionales admitidas 
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](../infrastructure.md). WSS candidato ya aprobado wss://apivoid.osumi.es/ws, Origin private exacto https://void-dev.osumi.es, admin/landing no autorizados, local propio. Nginx TLS y proxy loopback127.0.0.1:8080 candidato sujeto a disponibilidad, conserva Origin/Host, elimina Cookie y Authorization sólo hacia WS, proxy120s. Lista acceso condicionada, ticket/proof/heartbeat/quotas y autorización intactos. Outbox integrado WS. Sin verificación efectiva.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4: elegibilidad contractual vigente en prepare/authenticate/confirm, revalidación y continuidad; no permiso por ticket antiguo. Activar nueva versión exclusivamente maintenance, invalidación gameplay_epoch existente y nueva conexión tras aceptar. sanctions_only intacto, sin nuevo WS ni eventos. [T15.4](../implementation/04-legal-terms.md).

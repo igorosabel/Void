@@ -292,6 +292,7 @@ Campos no marcados NULL se interpretan NOT NULL, pendientes de validación físi
 | `public_message` | TEXT, NULL | — | Mensaje informativo para jugadores |
 | `revision` | BIGINT, NOT NULL | — | Revisión creciente |
 | `gameplay_epoch` | BIGINT, NOT NULL | — | Generación global de validez jugable de la entidad |
+| `required_terms_version` | VARCHAR(32), NULL | — | Versión de los términos y condiciones cuya aceptación se exige para acceder al videojuego |
 | `resolution_suspended` | TINYINT(1), NOT NULL | — | Suspensión técnica independiente de resolución y admisión sensibles |
 | `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
 | `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
@@ -646,3 +647,7 @@ admin_accounts: retired terminal solo colaborador, por procedimiento excepcional
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.9](../testing/09-security-privacy-abuse.md). Token Bucket MariaDB 1 petición cada T ms enteros: coste T unidades, capacidad B*T, 1 unidad/ms, incremento min(max(0,delta),capacidad-unidades), saturar, referencia no retrocede; aritmética exacta y validar overflow/productos, transacción independiente de negocio. No nueva columna; no aplicar a proxy/ventanas funcionales; transición de configuración/reloj T14 sin reinterpretar antiguos ni reset. SECVAL-23/24. Sin DDL ni modificación del diccionario.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+25 tablas, 297 columnas tras añadir required_terms_version. NULL sólo preparación técnica/sintética autorizada; no acceso real sin versión. Activación exclusiva maintenance y evidencia administrativa/independiente; pendiente atribución actor CLI y protocolo físico, no inventar fila ni campo. [T15.4](../implementation/04-legal-terms.md). schema_migrations 11 columnas sin cambio, tasks y manifest [T15.5](../implementation/05-physical-schema.md).

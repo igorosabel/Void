@@ -49,3 +49,7 @@ Sin cambio de vigencias ni avisos. Sesiones finalizadas jugador30d/admin90d, con
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.9](../testing/09-security-privacy-abuse.md). Discrepancia de X-Void-Expected-Session-Id con sesión autenticada del ámbito: HTTP 409 SESSION_CONTEXT_CHANGED antes de efectos/entrega, sin datos de nueva identidad; limpiar contexto anterior, invalidar generaciones, consultar sesión sin ID anterior; no replay ni logout de sesión nueva. Bootstrap/login/flujos sin sesión no requieren valor previo, excepciones explícitas, no bypass en comandos.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](../implementation/04-legal-terms.md): SessionState.terms y nextStep accept_terms tras suspended y rename_required. Sesión normal con aceptación pendiente permite gestión cuenta, aceptación, cierre, logout y sanciones según reglas; no acceso jugable, onboarding o WS. sanctions_only conserva tres endpoints, sin ampliación. Activación nueva versión en maintenance conserva HTTP vigente e invalida conexiones mediante gameplay_epoch existente. No modificar cookie/vigencias ni refresh por aceptación.

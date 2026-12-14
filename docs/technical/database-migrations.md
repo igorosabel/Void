@@ -75,3 +75,7 @@ Diseñar security_rate_limits 8 columnas (diccionario12), UNIQUE e índice; 6 co
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 [T14.6](infrastructure/06-deployment-migrations-rollback.md). Migraciones SQL, schema_migrations, hash/exclusión/preflight y recuperación parcial; DDL implicit commit no rollback universal. No editar migración aplicada, correctiva nueva, expand-and-contract con datos persistentes, no inversión automática ni of build/generate. Con jugadores barrera técnica y drenar REST+ejecutores antes de cambios incompatibles, copia consistente, validar y reabrir explícitamente. Rollback código no rollback datos; restore último recurso con reconciliación T14.10. OFW migraciones propias separadas. T15 grafo físico FK/locks, sin nuevo DDL ni cifras.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.5](implementation/05-physical-schema.md): `database/schema/` esperado por hito, tasks candidatas migrateStatus/migrate --check/migrate/seed --check/seed/schemaCheck, OConfig/ODB, lock exclusivo por destino físico/esquema, bootstrap sólo estado esperado, DDL parcial detiene/inspecciona, no rerun ciego ni down genérico. Seeds por códigos/origen/hash y no sobrescribir admin; fixtures aislados. T15.4 añade tabla 8 y columna runtime. No SQL ejecutado, 214/2195; preservar historia y FK por vertical. Service/Task singular T04.1 prevalece; no OFW build/generate ni copias nuevas.

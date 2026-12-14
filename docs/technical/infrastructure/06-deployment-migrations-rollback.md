@@ -72,3 +72,7 @@ Orden habitual si compatible: publicar sólo librerías requeridas con release d
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 T14.9 delegado expresamente: proveedor realiza backups diarios/semanales; no añadir procedimiento propio de copias ni tareas adicionales al usuario. Las referencias previas a copias antes de cambios no implican implementar/programar otro sistema ni imponer nuevas copias manuales por T14.9; conservar barreras de despliegue, compatibilidad y recuperación segura T14.10. No afirmar que las copias existentes hayan sido verificadas. [T14.9](09-backups.md).
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.5](../implementation/05-physical-schema.md) especifica migrador/seed/schemaCheck candidatos, manifiestos por hito, exclusión y recuperación parcial. 214 tablas/2195 columnas de diseño. T15.4 versión términos activada sólo maintenance con evidencia/restore; no reabrir por puntero restaurado sin reconciliar. Directorios OFW `src/Service` y `src/Task` singular conforme T04.1/T15.6 (prevalece sobre plural en esquemas anteriores). Backups proveedor sin cambios.

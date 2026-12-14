@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.49.0 · 14 de diciembre de 2026  
-**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 en curso (3/12 apartados aprobados; [plan](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.50.0 · 14 de diciembre de 2026  
+**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 en curso (6/12 apartados aprobados; [plan](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -12,7 +12,7 @@ El GDD define las reglas y experiencia del juego. El TDD define cómo se impleme
 
 El diseño funcional de v1 está aprobado (15/15 bloques incluidos; el bloque 09 queda fuera). La recuperación R01 queda aprobada 9/9 en GDD v0.33.3/TDD v0.40.0 mediante acuerdos reconstruidos y nuevas precisiones ratificadas, no recuperación literal de partes perdidas. Consultar [R01](design-consolidation.md) y [auditoría](consolidation/12-final-audit.md). La revisión editorial de vestigios está completada; fase gráfica C cerrada (388/388 recursos totales aprobados y publicados). No confundir cierre de recuperación con implementación o validación integral.
 
-**Inventario de diseño sin cambios:** 213 tablas, 2186 columnas, 378 REST (210 juego, 168 admin), 119 identificadores de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores; 18 sugerencias OFW, 5 WS (S01–04 publicadas, S05 aplazada), 5 SMTP pendientes y comprobación de concurrencia OLog (no fallo reproducido ni sugerencia adicional). 288 escenarios T13 diseñados, 0 ejecutados en las aplicaciones; 105 PERF, 22 amenazas SEC, 130 decisiones INF; cinco puertas T11: 0/5 verificadas.
+**Inventario vigente tras T15.4:** 214 tablas, 2195 columnas, 379 REST (211 juego, 168 admin), 119 identificadores de cálculo, 5 acciones WS, 58 acontecimientos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores; 18 sugerencias OFW, 5 WS (S01–04 publicadas, S05 aplazada), 5 SMTP pendientes y comprobación de concurrencia OLog (no fallo reproducido ni sugerencia adicional). 288 escenarios T13 diseñados, 0 ejecutados en las aplicaciones; 105 PERF, 22 amenazas SEC, 130 decisiones INF; cinco puertas T11: 0/5 verificadas.
 
 Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. [Saneamiento documental v0.48.1](technical/documentation-cleanup-v0481.md).
 
@@ -68,7 +68,7 @@ Detalle normativo de T02: [technical/technologies.md](technical/technologies.md)
 
 [Índice y convenciones T03](technical/data-model.md) · [Identidad y razas](technical/data-model/02-identity.md) · [Universo](technical/data-model/03-universe.md) · [Naves](technical/data-model/04-ships.md) · [Recursos e inventarios](technical/data-model/05-inventory.md) · [Economía](technical/data-model/06-economy.md) · [Operaciones y navegación](technical/data-model/07-operations.md) · [Combate](technical/data-model/08-combat.md) · [Instalaciones](technical/data-model/09-installations.md) · [NPC, misiones y progresión](technical/data-model/10-missions-progression.md) · [Fórmulas y reglas de cálculo](technical/calculation-rules.md).
 
-Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 en T05.2, recuento histórico; 213 vigentes tras T11) (14+14+24+20+17+18+15+15+37+13+20), incluida game_rule_drafts aprobada en T04.6.4. Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
+Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 en T05.2, recuento histórico; 213 tras T11, 214 vigentes tras T15.4) (14+14+24+20+17+18+15+15+37+13+20), incluida game_rule_drafts aprobada en T04.6.4. Todas con PK, created_at, updated_at y comentarios SQL de tabla y columna, conforme a revisión estática ORM 9.12.1; migraciones SQL como fuente física. Precisión UTC DATETIME(3) y tipos a validar. Catálogos por código, relaciones y restricciones, reservas, snapshots, una acción principal por jugador, idempotencia y reclamaciones temporales. Nodos reservados/materializados, conocimiento individual, inventarios comunes y libro monetario, stocks NPC y bazar separados, salto múltiple indivisible. Motor de combate común, turnos, huida, resultados y ciclos Nul, instalaciones públicas y bases privadas sin producción, NPC persistentes, misiones personales con generación diaria diferida, contribuciones idempotentes, estadísticas, logros y rankings diarios. Por petición del usuario, catálogo central de fórmulas con ejemplos y pendientes, distinguir parámetros aprobados de ilustrativos. Social, comunicaciones, Outbox y administración completos como diseño. [Social](technical/data-model/11-social-communications.md) · [Administración](technical/data-model/12-administration.md) · [Integridad](technical/schema-integrity.md) · [Migraciones](technical/database-migrations.md) · [Sugerencias OFW](technical/ofw-suggestions.md). No migraciones ejecutadas ni código iniciado.
 
 ## 5 ter. Cierre T04 — API y estructura del backend (7/7)
 
@@ -78,7 +78,7 @@ Partes 1–12 aprobadas: 207 tablas al cierre T04 (208 en T05.2, recuento histó
 | 2 | [Servicios, motores y persistencia](technical/backend-services.md) | Aprobada |
 | 3 | [Componentes, rutas y middleware](technical/http-pipeline.md) | Aprobada |
 | 4 | [DTO, validación, serialización y errores](technical/api-contract.md) | Aprobada |
-| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 210 endpoints tras T11.11 |
+| 5 | [Catálogo de endpoints del juego](technical/game-api.md) | Aprobado: 9/9, 211 endpoints tras T15.4 |
 | 6 | [Catálogo de endpoints administrativos](technical/admin-api.md) | Aprobado: 8/8, 168 endpoints tras T11.5 |
 | 7 | [OpenAPI, clientes e integración final](technical/openapi-angular-clients.md) | Aprobada |
 
@@ -136,7 +136,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 |---|---|---|
 | T01 | [Arquitectura general y separación de aplicaciones](technical/architecture.md) | Aprobado, cinco partes |
 | T02 | [Tecnologías, versiones y dependencias](technical/technologies.md) | Aprobado, cinco partes |
-| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 213 tablas/2186 columnas vigentes tras T11 |
+| T03 | [Modelo de datos y persistencia](technical/data-model.md) | Aprobado: 12/12 partes, 214 tablas/2195 columnas vigentes tras T15.4 |
 | T04 | Arquitectura del backend y API | Aprobado: 7/7 (100 %); T04.5 9/9, T04.6 8/8, T04.7 cerrado |
 | T05 | [Motor del universo y generación procedural](technical/universe-generation.md) | Cerrado como diseño: T05.1–8; referencias y pendientes en v0.16.0 |
 | T06 | [Motor de acciones, tiempo y concurrencia](technical/action-engine.md) | Aprobado: 10/10, cerrado |
@@ -148,13 +148,13 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | Aprobado (10/10) |
 | T13 | [Pruebas, integración y calidad](technical/testing.md) | Cerrado 12/12 |
 | T14 | [Infraestructura, despliegue y monitorización](technical/infrastructure.md) | Cerrado (12/12; T14.9 delegado) |
-| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | En curso; T15.1–3 aprobados (3/12), siguiente T15.4 |
+| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | En curso; T15.1–6 aprobados (6/12), siguiente T15.7 |
 
 El progreso por bloques (14/15, 93,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T15 — Plan de implementación, fases e hitos. [T15.1–3 aprobados](technical/implementation-plan.md); siguiente T15.4 — Aceptación versionada de términos y documentación legal. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
+T15 — Plan de implementación, fases e hitos. [T15.1–6 aprobados](technical/implementation-plan.md); siguiente T15.7 — A1: Primera vertical jugable. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -398,3 +398,9 @@ Método vigente v0.46.0 intacto: Angular local, backend directamente en Plesk `/
 T15.1–3 aprobados (3/12, 25 %): metodología vertical, proyectos/dependencias y A0 landing. Siguiente T15.4 — Aceptación versionada de términos y documentación legal. No iniciar código hasta aprobar T15 completo. GDD v0.33.4 sin cambios; 213 tablas/2186 columnas/378 REST (210 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos, 32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG), 288 T13 (0 ejecutados en aplicaciones),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente; sin cambio de reglas, esquema, contratos, código, dependencias, infra ni arte. A0 pendiente de implementación/publicación; contacto y revisión legal pendientes. Preservar todos los pendientes previos de T05–T14 y R01; no reabrir diseño ni dar pruebas por superadas.
 
 [Metodología](technical/implementation/01-methodology.md) · [Dependencias](technical/implementation/02-projects-dependencies.md) · [A0](technical/implementation/03-a0-landing.md).
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.1–6 aprobados (6/12, 50 %); siguiente T15.7 — A1: Primera vertical jugable. T01–T14 cerrados (14/15, 93,3 %); GDD v0.33.4, R01 9/9, arte 388/388. T15.4 añade account_terms_acceptances (8 columnas), system_runtime_state.required_terms_version (+1) y POST /api/v1/auth/terms/accept (+1 REST juego), más ampliaciones de registro/status/SessionState/admin detalle. 214 tablas/2195 columnas/379 REST (211 juego,168 admin); 119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos,32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG),288 T13 (0 ejecutados en apps),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente (no fallo demostrado). T15.5 migraciones/manifest/seed/fixtures/grafo por vertical; T15.6 FT-01–10 y dependencias de cierre. No DDL, código, cambios de reglas funcionales, arte, pruebas reales ni despliegue. Mantener todos los pendientes previos de T05–T14/R01 y T15.4 (invalidación provisional/reset, evidencia de activación CLI, revisión jurídica/retención); contacto Gmail por confirmar. A0 primero tras aprobar T15 completo, A1 alcance por definir, A2 private5–10 capacidad no demostrada, A3 decisión expresa futura. Usuario aplica commits, no modificación directa. Próxima pausa ordinaria tras T15.9, v0.51.0 candidata.
+
+[Plan](technical/implementation-plan.md) · [Términos](technical/implementation/04-legal-terms.md) · [Modelo físico](technical/implementation/05-physical-schema.md) · [Fundamentos](technical/implementation/06-cross-cutting-foundations.md).

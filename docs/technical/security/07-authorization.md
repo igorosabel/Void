@@ -81,3 +81,7 @@ AUTHZ-01 nave ajena; 02 propiedad indirecta; 03 ruta anidada incoherente; 04 ide
 
 ## Cierre T11.10–12
 Registro por ruta incorpora cuotas y cabecera de sesión esperada en privadas con sesión conocida, comparar contexto y no replay automático; bootstrap explícito. 28 rutas de reauth sin cambio. Cierre cuenta AUTH normal sin GAME; sanctions_only solo tres rutas, derechos por canal externo. Retired no reactivar, referencias históricas internas no acceso jugable. Idempotencia respeta autorización y retención vigentes. RateLimitMiddleware ya existente, 15 distintos. [Cierre](12-validation-closure.md).
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](../implementation/04-legal-terms.md): revalidar versión obligatoria y aceptación en backend, onboarding, acceso GAME/WRITE, prepare/auth/confirm WS y continuidad; autorizar sólo excepciones cuenta/gestión según contrato, conservar correctivo nombre y sanctions_only (tres rutas). No guard como autoridad ni nuevo scope; fallo técnico cerrado. POST accept AUTH normal, sesión esperada, cuota, Origin y lock compartido de runtime/cuenta. No ampliar privilegios ni cancelar compromisos persistentes.

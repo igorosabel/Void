@@ -74,6 +74,23 @@ Los campos indicados son especificaciones de diseño, no DDL ejecutable. `PK` in
 
 - FK accounts. Tipos email_verification, password_reset, email_change_verification; caducables, de un solo uso, no tokens ordinarios de sesión. T04.5.1: target_email obligatorio para email_change_verification, NULL para otros tipos; vincular al token y cuenta, revalidar unicidad al confirmar; normalización y retención T11.
 
+### `account_terms_acceptances`
+
+**Comentario SQL de tabla:** Registro de aceptación expresa de versiones de los términos y condiciones por las cuentas de jugadores.
+
+| Campo | Tipo MariaDB | Clave | Comentario SQL |
+|---|---|---|---|
+| `id` | BIGINT, NOT NULL | PK | Identificador único de la aceptación |
+| `account_id` | INT UNSIGNED, NOT NULL | — | Cuenta que realiza la aceptación |
+| `terms_version` | VARCHAR(32), NOT NULL | — | Identificador de la edición contractual aceptada |
+| `language_code` | VARCHAR(16), NOT NULL | — | Idioma del documento presentado al aceptar |
+| `content_sha256` | CHAR(64), NOT NULL | — | Huella SHA-256 de los bytes exactos del documento publicado |
+| `accepted_at` | DATETIME(3), NOT NULL | — | Fecha UTC de aceptación determinada por el servidor |
+| `created_at` | DATETIME(3), NOT NULL | — | Fecha UTC de creación del registro |
+| `updated_at` | DATETIME(3), NOT NULL | — | Fecha UTC de última modificación del registro |
+
+FK accounts.id; UNIQUE(account_id,terms_version), igualdad exacta de versión/hash, validar idioma/hash/manifiesto. Alta inmutable ordinaria, replay sin cambiar fecha, no almacenar IP/fingerprint. RESTRICT candidato; limpieza de pendientes y evidencia tras cierre según política legal, no cascada ciega. No atribuir aceptación provisional a quien recupera contraseña antes de verificar; mecanismo exacto de invalidación y reaceptación misma versión pendiente antes de cuentas reales. Ver [T15.4](../implementation/04-legal-terms.md). 8 columnas de diseño, sin DDL.
+
 ### `players`
 
 **Comentario SQL de tabla:** Personajes persistentes que participan en el universo compartido.
@@ -311,7 +328,7 @@ T11: normalización definitiva, protocolo de sesiones/credenciales, privacidad y
 
 ## Inventario de tablas
 
-**14 tablas**: `accounts`, `account_sessions`, `account_tokens`, `players`, `player_name_history`, `player_preferences`, `languages`, `races`, `race_translations`, `race_avatars`, `race_relations`, `race_modifiers`, `player_reputations`, `player_reputation_history`.
+**15 tablas tras T15.4**: `accounts`, `account_sessions`, `account_tokens`, `account_terms_acceptances`, `players`, `player_name_history`, `player_preferences`, `languages`, `races`, `race_translations`, `race_avatars`, `race_relations`, `race_modifiers`, `player_reputations`, `player_reputation_history`.
 
 ## Precisión técnica T07.1–5 (v0.20.0)
 
@@ -332,3 +349,7 @@ accounts: active/pending_verification exigen email/email_normalized/password_has
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [R01.1](../../consolidation/01-ships-races.md) y [catálogo racial](../../catalogs/race-modifiers.json): 12 códigos reconocidos, 16 filas no neutras. `trade_bonus` fracción aditiva neutral0, demás multiplicadores neutral1. Códigos desconocidos inválidos. Sin nueva columna. Rangos y transiciones administrativas a cerrar por fórmula R01.4/6.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+Nueva tabla de ocho columnas arriba. `accounts.status` no cambia, no scope nuevo, aceptación requerida derivada por versión vigente; `sanctions_only` conserva tres rutas. [T15.4](../implementation/04-legal-terms.md) prevalece en registro, reset provisional, retención y acceso; pruebas pendientes.

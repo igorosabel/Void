@@ -82,3 +82,7 @@ T14 cerrado; A0 landing primero tras T15 aprobado, /terms y /privacy sin API/DB/
 ## T15.3 — Plan A0 aprobado (v0.49.0)
 
 [A0: alcance, tareas y aceptación](implementation/03-a0-landing.md). Tres rutas públicas, siete secciones, textos R01.7, arte optimizado, ES inicial i18n, SEO y preview separado, GitHub Actions/Plesk; no registro, backend, WS, SW ni dependencias propias pendientes. Sin formularios/lista de espera/newsletter/analítica externa/publicidad. Contacto Gmail confirmado y revisión legal aplicable antes de publicación; aceptación de participación T15.4 separada. No publicar ejemplo de dirección ni contratos inexistentes. A0.1–9 tareas, no nuevos escenarios. No implementación hasta aprobar T15.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](implementation/04-legal-terms.md) documentos legales estáticos con fuente `docs/legal`, versiones/idiomas/hash, rutas históricas, revisión legal y contacto real. A0 sólo información aplicable a landing sin aceptación/API; juego aceptación expresa al registrar y actualizar términos, privacidad no consentimiento universal. No editor admin ni fecha de lanzamiento. Implementación pendiente.

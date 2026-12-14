@@ -1,8 +1,8 @@
 # T03 — Modelo de datos y persistencia
 
 **Versión técnica:** TDD 0.35.0 · 13 de diciembre de 2026  
-**Estado:** partes 1–12 aprobadas (12/12); 213 tablas y 2186 columnas tras T11. T03 cerrado como diseño.  
-**Continuidad global:** T15 pendiente; 213 tablas y 2186 columnas de diseño, sin cambios. [Punto de reanudación](../continuity.md).
+**Estado:** partes 1–12 aprobadas (12/12); 214 tablas y 2195 columnas tras T15.4. T03 cerrado como diseño.  
+**Continuidad global:** T15.1–6 aprobados; 214 tablas y 2195 columnas de diseño (+1 tabla/+9 columnas en T15.4). [Punto de reanudación](../continuity.md).
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)
@@ -12,7 +12,7 @@
 | Parte | Documento | Tablas | Estado |
 |---|---|---:|---|
 | 1 | Fundamentos y convenciones (este documento) | 0 | Aprobada |
-| 2 | [Cuentas, personajes y civilizaciones](data-model/02-identity.md) | 14 | Aprobada |
+| 2 | [Cuentas, personajes y civilizaciones](data-model/02-identity.md) | 15 | Aprobada; ampliación T15.4 |
 | 3 | [Universo y exploración](data-model/03-universe.md) | 15 | Aprobada; una ampliación T05.2 |
 | 4 | [Naves y equipamiento](data-model/04-ships.md) | 24 | Aprobada |
 | 5 | [Recursos e inventarios](data-model/05-inventory.md) | 20 | Aprobada |
@@ -23,7 +23,7 @@
 | 10 | [NPC, misiones y progresión](data-model/10-missions-progression.md) | 37 | Aprobada |
 | 11 | [Social y comunicaciones](data-model/11-social-communications.md) | 13 | Aprobada |
 | 12 | [Administración e integración final](data-model/12-administration.md) | 25 | Aprobada; ampliaciones T06/T11 |
-| **Total definido** | | **213** | **12/12** |
+| **Total definido** | | **214** | **12/12** |
 
 Esta pausa documental conserva los acuerdos del chat y las precisiones aprobadas después de las primeras propuestas. El progreso es por número de partes, no esfuerzo de desarrollo. T01–T03 cerrados (3/15). Las partes 11–12 completan el modelo de v1; validación física posterior. El GDD y documentos funcionales mantienen sus reglas; las propuestas numéricas de ejemplo, maquetas y estimaciones no constituyen nuevos parámetros de equilibrio. La consolidación funcional v0.33.0 sigue parcial: faltan los textos completos de partes 1–3 y tablas exactas de partes 4–5 del bloque 16, como indica [su continuidad](../block-16-continuity.md). Recuperarlas antes de fijar los valores pendientes o sembrar catálogos definitivos.
 
@@ -247,3 +247,7 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../consolidation/06-engine-consistency.md) y [registro](../consolidation/07-engine-registry.md) usan entidades existentes; jerarquía14 niveles, padres estables, correlation_key ≤100 ASCII aunque créditos/combustible128, event_key128. R01.5 snapshot canónico íntegro/digest, ECO-11 estructura por versión; exactitud de esquema/ordinales por tabla/FK, índices, DTO/auditoría y transiciones pendientes T13/T15. No nuevas tablas/columnas/endpoints: 213/2186/378.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4: account_terms_acceptances 8 columnas y system_runtime_state.required_terms_version +1. 214/2195; referencias previas a 213/2186 corresponden a checkpoints anteriores. T15.5: [modelo físico](implementation/05-physical-schema.md), matriz FK/orden/manifest/seed por vertical y banco ORM, no DDL. Retención y reset provisional según [T15.4](implementation/04-legal-terms.md), no resolver por inferencia.

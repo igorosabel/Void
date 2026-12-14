@@ -34,3 +34,6 @@ Checkpoint v0.11.0: 207 tablas/2114 columnas, 119 reglas, 14 sugerencias OFW ind
 
 168 endpoints sin cambios. 28 rutas por método y path requieren autenticación reciente adicional (5min) conservando ADMIN/AWRITE/OWNER y condiciones de dominio. Ver [matriz completa](security/07-authorization.md); las filas afectadas en los catálogos incluyen `reauth reciente`. Los flujos de autenticación directa de T11.5 y las consultas protegidas conservan requisitos específicos; no reauth para consultas ordinarias, edición de borrador, estadísticas ni inspección auditada de correo/inventario. Evidencias privadas: motivo, reauth y auditoría previa. No nuevos permisos dinámicos.
 
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4 amplía detalle de cuenta existente, sin nuevo REST admin (168); 211 juego/379 total. [Términos](implementation/04-legal-terms.md).

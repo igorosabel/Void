@@ -67,3 +67,7 @@ Routes AdminPlayerAccounts, AdminPlayers, AdminPlayerAssets, AdminPlayerProgress
 
 ## Cierre T11.11–12
 Inspecciones autorizadas deben contemplar referencias históricas de cuentas cerradas (email y hash retirados, nunca hash en DTO) y personajes retirados, sin reactivar ni otorgar acceso jugable. Patrimonio activo/retirado separado, no confiscación automática. Proyecciones minimizadas y acceso auditado, datos legalmente bloqueados fuera de API ordinaria. DTO nullable y filtros exactos a validar T13, sin rutas nuevas.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+GET /admin/accounts/:accountId (existente) amplía AdminPlayerAccountDetail con estado contractual e historial mínimo (versión, idioma, fecha, huella cuando necesaria para evidencia) según [T15.4](../implementation/04-legal-terms.md). Permisos/minimización/auditoría, no aceptar por jugador ni editar historial. 168 REST admin sin cambio, 379 total. No implementación.

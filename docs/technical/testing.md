@@ -58,3 +58,7 @@ DeadlineMonitorService: primera consulta tras vencimiento +2s turno/operación/N
 ## Precisión histórica T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Dev local, test local/CI, benchmark temporal autorizado, private único OVH; production por decidir. Separación de datos y seguridad T13 intactas. Modalidades local ordinaria e integración HTTPS; checklist web T14.3 no constituye nuevos IDs ni pruebas superadas. A0–A3 intactos, 288 previstos/0 ejecutados.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4–6: 214/2195/379 REST (211 juego/168 admin). Variantes de aceptación, migraciones/manifest y fundamentos se trazan a familias existentes (288 T13, 0 ejecutados), 105 PERF y 22 SEC sin incremento; puertas T11 0/5. [Términos](implementation/04-legal-terms.md) · [Modelo físico](implementation/05-physical-schema.md) · [FT-01–10](implementation/06-cross-cutting-foundations.md). No validar por aprobación de diseño.

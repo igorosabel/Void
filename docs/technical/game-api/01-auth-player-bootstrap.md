@@ -1,6 +1,6 @@
 # T04.5.1 — Autenticación, personaje e inicialización
 
-**TDD v0.11.0 · Aprobada · 33 endpoints (incluye ampliaciones T04.6.5 y T11.4/11).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
+**TDD v0.11.0 · Aprobada · 34 endpoints (incluye ampliaciones T04.6.5, T11.4/11 y T15.4).** [Catálogo](../game-api.md) · [Identidad](../data-model/02-identity.md) · [Social](../data-model/11-social-communications.md) · [HTTP](../http-pipeline.md) · [Interfaz](../../interface-ux.md)
 
 ## 1. Catálogo de contratos
 
@@ -10,7 +10,7 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 |---:|---|---|---|---|---|---|
 | 1 | GET `/public/status` | GetPublicStatusComponent | SystemService | PUB/N | — | 200 GameServiceState público |
 | 2 | GET `/public/languages` | GetLanguagesComponent | LanguageService | PUB/N | — | 200 LanguageSummary[] |
-| 3 | POST `/auth/register` | RegisterComponent | AccountService | PUB/N | email, password | 202 status accepted |
+| 3 | POST `/auth/register` | RegisterComponent | AccountService | PUB/N | email, password, termsAccepted, termsVersion, termsLanguage, termsContentHash | 202 status accepted |
 | 4 | POST `/auth/email/verify` | VerifyEmailComponent | AccountTokenService | PUB/N | token, password | 200 emailVerified |
 | 5 | POST `/auth/email/resend-verification` | ResendVerificationComponent | AccountTokenService | PUB/N | email | 202 accepted |
 | 6 | POST `/auth/login` | LoginComponent | AuthenticationService | PUB/N | email, password | 200 SessionState |
@@ -41,6 +41,7 @@ Prefijo /api/v1, acceso e idempotencia según índice. DTO específicos derivado
 | 29 | GET `/game/bootstrap` | GetGameBootstrapComponent | GameBootstrapService | GAME/N | — | 200 GameBootstrapResponse |
 | 30 | GET `/game/announcements` | GetGameAnnouncementsComponent | AnnouncementService | GAME/N | — | 200 GameAnnouncement[] vigentes |
 | 31 | GET `/auth/sanctions` | GetOwnSanctionsComponent | SanctionService | AUTH normal o sanctions_only/N | cursor,limit | 200 OwnSanctionSummary[] + paginación |
+| 34 | POST `/auth/terms/accept` | AcceptTermsComponent | AccountTermsService | AUTH normal/N | termsAccepted, termsVersion, termsLanguage, termsContentHash | 200 SessionState |
 
 ## 2. Estado público, identidad y sesiones
 
@@ -123,3 +124,7 @@ Verificación inicial POST `/auth/email/verify` requiere token y password elegid
 
 ## Cierre de cuenta T11.11–12 (v0.34.0)
 33 endpoints. POST /auth/account/close recibe `{currentPassword,confirmClosure:true}`, verifica contraseña, cuota, Origin/cabeceras y sesión esperada, sin conexión ni personaje requeridos, permitido readonly/mantenimiento si identidad disponible. No guardar contraseña ni respuesta en idempotencia genérica. Revalidar bajo locks; cerrar cuenta y personaje, retirar credenciales y revocar todas las sesiones/tokens/conexiones atómicamente; 204 sin cuerpo, borrar cookie propia. Respuesta perdida: revalidar sesión, no repetir con otra identidad. No reapertura. Compromisos, patrimonio, minimización y canal de derechos según [T11.11](../security/11-privacy-retention.md). Scope sanctions_only sin excepción nueva; canal independiente. [T11.12](../security/12-validation-closure.md) añade protección de sesión esperada. Aceptación/versionado de términos pendiente T15; no campos nuevos de registro todavía.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](../implementation/04-legal-terms.md) prevalece sobre contratos anteriores de registro y SessionState. RegisterDTO y AcceptTermsDTO cuatro campos: termsAccepted true booleano nativo, termsVersion/termsLanguage/termsContentHash strings; validar versión y manifiesto, transacción cuenta/aceptación/token, 202 existente sin mutación. POST accept AUTH normal/N sin personaje/WS, 200 SessionState actual, unicidad sin alterar fecha, revalidación bajo locks. Public status requiredTerms (versión/idiomas/hash/URL; null sólo sintético); SessionState.terms requiredVersion/acceptedVersion/acceptedAt/acceptanceRequired, nextStep suspended→rename_required→accept_terms→create_character/connect_game. Acceso pendiente permite gestión cuenta y cierre, no juego/creación/conexión. sanctions_only tres rutas intactas. 403 TERMS_ACCEPTANCE_REQUIRED,409 TERMS_VERSION_CHANGED,422 TERMS_DOCUMENT_INVALID; 503 técnico. Reset provisional/actor CLI/evidencia pendientes, no contrato ejecutable. 34 endpoints aquí; 211 juego/379 total.

@@ -63,3 +63,7 @@ Guards y canExecute son UX, nunca autoridad; DTOs específicos por relación/con
 ## Checkpoint v0.44.0 — cierre T13 (14/12/2026)
 
 [T13.12](testing/12-joint-validation-closure.md). DeadlineMonitorService: primera consulta tras vencimiento +2s turno/operación/Nul, +5s misión/publicación visible, adaptar a perfil worker/outbox. Si pendiente, siguientes esperas 2/4/8/16/30s, luego30s mientras necesario; desde final de consulta, una equivalente en curso, respetar Retry-After, sustituir/retirar vigilancia por confirmación o pérdida de contexto. No polling permanente ni mutaciones al llegar a cero. Configurable, T12 mide; umbral de corrección reloj pendiente.
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+T15.4 añade nextStep accept_terms y documentos legales versionados; prioridad suspended/rename_required, guard sólo UX, no acceso juego hasta aceptación; sesión normal permite cuenta/cierre, scopes intactos. [T15.6](implementation/06-cross-cutting-foundations.md) FT-09 progresivo desde A0, estructura T08/Signals/RxJS, no NgRx, showLog saneado. No código ni pruebas nuevas.

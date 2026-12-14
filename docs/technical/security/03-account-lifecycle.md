@@ -65,3 +65,7 @@ Gmail dedicado para development/private, plugin OEmailSMTP, remitente autorizado
 ## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
 
 INF-123: una cuenta Gmail dedicada para remitente autorizado SMTP y contacto hasta producción, aún sin dirección confirmada. No exigir noreply@ ni privacy@ antes de producción. No modificar flujos, TTL, post-commit, respuestas genéricas ni límites. [T14.11](../infrastructure/11-operational-security.md). Tras restore, revocar tokens anteriores y no enviar recuperación a email histórico sin verificar vigencia/identidad. [T14.10](../infrastructure/10-restore-recovery.md).
+
+## Precisión vigente v0.50.0 — T15.4–6 (14/12/2026)
+
+[T15.4](../implementation/04-legal-terms.md) amplía registro con aceptación contractual expresa, misma transacción cuenta/aceptación/token; duplicado 202 no modifica aceptación. Mantener token+password y correo tras commit. Reset de cuenta no verificada invalida aceptación provisional; definir mecanismo exacto con UNIQUE antes de cuentas reales, no atribuir aceptación de tercero. Nuevo accept AUTH normal y nextStep accept_terms, no estado físico nuevo ni cambios de sanciones.
