@@ -27,3 +27,7 @@ ApplicationError candidato {source:'rest'|'websocket'|'client',category:ErrorCat
 ## Precisión T08.6–10 (v0.23.0)
 
 [T08.6–9](../frontend.md): serverTime muestreado sólo respuesta correlacionada válida; Accept-Language en consultas localizadas a API autorizada; clave y generación de idioma sólo para representaciones localizadas, sin invalidar patrimonio neutro. LanguageInterceptor candidato; Vary en caché pública localizada. Comandos pendientes sólo memoria, no replay tras recarga. Logout invalida generaciones y limpia localmente sin esperar red indefinidamente; contexto revocación aislado T11. Diagnóstico allowlist y showLog sólo desarrollo.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+[T13.5 aprobado](../testing/05-rest-contracts.md): 24 RESTINT previstos, 210 Game +168 Admin. Contratos reales progresivos, comparación rutas/políticas, JSON estricto antes de coerción, huella y replay autorizado, tipos/proyecciones, errores, 2xx, generación reproducible y versiones. Sin ejecución de API o Angular ni cambio de contratos. T13.6 siguiente.

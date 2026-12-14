@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.40.0 · 14 de diciembre de 2026  
-**Estado:** T01–T12 cerrados como diseño (12/15, 80 %); T13.1–2 aprobados, T13.3 propuesta preservada. R01 aprobado (9/9); siguiente fase gráfica C y después T13.3. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.41.0 · 14 de diciembre de 2026  
+**Estado:** T01–T12 cerrados como diseño (12/15, 80 %); T13.1–5 aprobados (5/12); siguiente T13.6. R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -140,7 +140,7 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T10 | [Aplicación de administración (VoidAdmin)](technical/administration.md) | Cerrado como diseño (11/11) |
 | T11 | [Autenticación y seguridad](technical/security.md) | Aprobado (12/12); [cierre](technical/security/12-validation-closure.md) |
 | T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | Aprobado (10/10) |
-| T13 | [Pruebas, integración y calidad](technical/testing.md) | 2/12 aprobados; pausa R01 |
+| T13 | [Pruebas, integración y calidad](technical/testing.md) | 5/12 aprobados; siguiente T13.6 |
 | T14 | Infraestructura, despliegue y monitorización | Pendiente |
 | T15 | Plan de implementación, fases e hitos | Pendiente |
 
@@ -292,3 +292,13 @@ R01.7: [interfaz](consolidation/08-interface-design.md), [landing ES](consolidat
 213 tablas,2186 columnas,378 REST (210 juego,168 admin),119 reglas,5 acciones WS,58 eventos públicos,3 controles internos,32 notificaciones,22 amenazas SEC (7 críticas/15 altas diseñadas),15 middlewares,5 familias de claves,28 rutas reauth,41 naves (36+5),93 componentes,25 recursos,16 modificadores,36 NPC natales con biografías y saludos,108 retratos,42 logros,50 vestigios,330 gráficos publicados (325 WebP/5 PNG),58 pendientes en12 lienzos,18 sugerencias OFW10,5 plugin WS,18 índices candidatos,105 escenarios rendimiento previstos,28 T13 previstos (12 TESTENV aprobados/16 UNIT propuesta),0 pruebas sobre aplicaciones. Sin DDL, nuevos endpoints/tablas/columnas/dependencias ni IDs cálculo. No promesa de equilibrio, liveness ni seguridad/concurrencia verificadas.
 
 Trabajo: un apartado cada vez con aprobación, pausa ZIP + instalador Python `--check`, usuario aplica/revisa/publica; no editar GitHub directamente. Código inglés tipado estricto, SQL comentarios español, OConfig/ODB, monolito REST+WS+worker con MariaDB, UI propia, cinco proyectos principales más librerías independientes. T13.3 siguiente técnico tras artes; T13.4–12/T14/T15 y /terms /privacy primer hito según auditoría. Conservar supuestos, catálogos y fuentes. Si hay discrepancia no resuelta, consultar usuario antes de alterar reglas.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+**Checkpoint vigente y prevalente:** GDD v0.33.4 (cierre gráfico, sin cambio funcional), TDD v0.41.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–5 aprobados (5/12, 41,7 %); siguiente T13.6 — WebSocket, AsyncAPI, presencia y Outbox. 72 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 18 sugerencias OFW, 5 plugin WS. Sin DDL, código de producción, nuevas dependencias, reglas, tablas, columnas ni rutas. T13.6–12, T14 y T15 pendientes; landing pública y /terms /privacy primer hito, no implementar antes de T15. Los checkpoints anteriores son históricos, no reabrir R01.
+
+Fase gráfica C cerrada: 12/12 lienzos, 58/58 WebP no bélicos publicados y aprobados (15 motores de pulso, 18 hipermotores, 10 depósitos, 5 CargoGrid, 5 extractores minerales, 5 gaseosos). Relay III–V y CargoGrid I–V corregidos. 93/93 componentes ilustrados (35 bélicos + 58 no bélicos). Inventario consolidado: 388 recursos (383 WebP + 5 PNG), sin recortes pendientes. Las 58 rutas se comprobaron en la conversación anterior según el checkpoint de continuidad; commit de publicación 51a962efe57cb4e8791626785b80ef923add32a5. Esta pausa no genera imágenes ni certifica dimensiones o contenido binario.
+
+[T13 y registro](technical/testing.md). Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.
+
+Próxima pausa ordinaria tras T13.8. Mantener los pendientes de ejecución de T13.3–5, matriz física y validador OpenAPI; no confundir aprobación de diseño con pruebas superadas.

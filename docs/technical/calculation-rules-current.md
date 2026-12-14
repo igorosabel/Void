@@ -129,3 +129,7 @@ Los ejemplos originales de filas no sustituidas se conservan; una precisión pos
 ## Verificación pendiente
 
 T13.3: pruebas unitarias vinculadas por ID; T13.4–12: MariaDB, REST/WS, concurrencia, seguridad, balance, UI e integración. T14/T15: operación y plan físico. Los cálculos de referencia históricos siguen inmutables.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+T13.3 aprobado: 16 UNIT previstos y trazabilidad progresiva de los 119 IDs, no pruebas superadas. [Diseño de pruebas](testing/03-unit-calculation-tests.md). Fórmulas y snapshot v0.40.0 intactos.

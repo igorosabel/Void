@@ -2,7 +2,7 @@
   "schema_version": 1,
   "design_revision": "R01.2",
   "status": "approved_design_initial_balance",
-  "type_codes_note": "Logical mapping; existing common.json selectors preserved; standard maps null single-variant selector. No physical SQL IDs assigned. Planned non-combat image paths are proposals.",
+  "type_codes_note": "Logical mapping; existing common.json selectors preserved; standard maps null single-variant selector. No physical SQL IDs assigned. Non-combat image paths published in phase C.",
   "types": [
     {
       "code": "pulse_engine",
@@ -76,9 +76,9 @@
         "fuel_consumption": "1.500000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -94,9 +94,9 @@
         "fuel_consumption": "1.350000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -112,9 +112,9 @@
         "fuel_consumption": "1.200000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -130,9 +130,9 @@
         "fuel_consumption": "1.050000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -148,9 +148,9 @@
         "fuel_consumption": "0.900000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-balanced/pulse-balanced-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -166,9 +166,9 @@
         "fuel_consumption": "1.800000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-01.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -184,9 +184,9 @@
         "fuel_consumption": "1.620000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -202,9 +202,9 @@
         "fuel_consumption": "1.440000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -220,9 +220,9 @@
         "fuel_consumption": "1.260000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -238,9 +238,9 @@
         "fuel_consumption": "1.080000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-fast/pulse-fast-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -256,9 +256,9 @@
         "fuel_consumption": "1.125000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-01.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -274,9 +274,9 @@
         "fuel_consumption": "1.012500000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -292,9 +292,9 @@
         "fuel_consumption": "0.900000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -310,9 +310,9 @@
         "fuel_consumption": "0.787500000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -328,9 +328,9 @@
         "fuel_consumption": "0.675000000",
         "max_jump_connections": null
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/pulse-efficient/pulse-efficient-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -346,9 +346,9 @@
         "fuel_consumption": "1.000000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -364,9 +364,9 @@
         "fuel_consumption": "0.900000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -382,9 +382,9 @@
         "fuel_consumption": "0.800000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -400,9 +400,9 @@
         "fuel_consumption": "0.700000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -418,9 +418,9 @@
         "fuel_consumption": "0.600000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-balanced/warp-balanced-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -436,9 +436,9 @@
         "fuel_consumption": "1.200000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-fast/warp-fast-01.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -454,9 +454,9 @@
         "fuel_consumption": "1.080000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-fast/warp-fast-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -472,9 +472,9 @@
         "fuel_consumption": "0.960000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-fast/warp-fast-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -490,9 +490,9 @@
         "fuel_consumption": "0.840000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-fast/warp-fast-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -508,9 +508,9 @@
         "fuel_consumption": "0.720000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-fast/warp-fast-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-fast/warp-fast-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -526,9 +526,9 @@
         "fuel_consumption": "0.750000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-01.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -544,9 +544,9 @@
         "fuel_consumption": "0.675000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -562,9 +562,9 @@
         "fuel_consumption": "0.600000000",
         "max_jump_connections": 1
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -580,9 +580,9 @@
         "fuel_consumption": "0.525000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -598,9 +598,9 @@
         "fuel_consumption": "0.450000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-efficient/warp-efficient-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -616,9 +616,9 @@
         "fuel_consumption": "0.920000000",
         "max_jump_connections": 2
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-multi/warp-multi-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -634,9 +634,9 @@
         "fuel_consumption": "0.805000000",
         "max_jump_connections": 3
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-multi/warp-multi-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -652,9 +652,9 @@
         "fuel_consumption": "0.690000000",
         "max_jump_connections": 3
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/warp-multi/warp-multi-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/warp-multi/warp-multi-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -668,9 +668,9 @@
       "stats": {
         "capacity": "120.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/veltrio/veltrio-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -684,9 +684,9 @@
       "stats": {
         "capacity": "200.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/veltrio/veltrio-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -700,9 +700,9 @@
       "stats": {
         "capacity": "320.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/veltrio/veltrio-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -716,9 +716,9 @@
       "stats": {
         "capacity": "480.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/veltrio/veltrio-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -732,9 +732,9 @@
       "stats": {
         "capacity": "700.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/veltrio/veltrio-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/veltrio/veltrio-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -748,9 +748,9 @@
       "stats": {
         "capacity": "80.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/astralio/astralio-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -764,9 +764,9 @@
       "stats": {
         "capacity": "140.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/astralio/astralio-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -780,9 +780,9 @@
       "stats": {
         "capacity": "220.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/astralio/astralio-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -796,9 +796,9 @@
       "stats": {
         "capacity": "340.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/astralio/astralio-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -812,9 +812,9 @@
       "stats": {
         "capacity": "500.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/astralio/astralio-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/astralio/astralio-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -828,9 +828,9 @@
       "stats": {
         "capacity": "100.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/storage/storage-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/storage/storage-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -844,9 +844,9 @@
       "stats": {
         "capacity": "200.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/storage/storage-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/storage/storage-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -860,9 +860,9 @@
       "stats": {
         "capacity": "350.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/storage/storage-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/storage/storage-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -876,9 +876,9 @@
       "stats": {
         "capacity": "550.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/storage/storage-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/storage/storage-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -892,9 +892,9 @@
       "stats": {
         "capacity": "800.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/storage/storage-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/storage/storage-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -908,9 +908,9 @@
       "stats": {
         "yield_multiplier": "1.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/mineral/mineral-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -924,9 +924,9 @@
       "stats": {
         "yield_multiplier": "1.250000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/mineral/mineral-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -940,9 +940,9 @@
       "stats": {
         "yield_multiplier": "1.500000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/mineral/mineral-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -956,9 +956,9 @@
       "stats": {
         "yield_multiplier": "2.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/mineral/mineral-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -972,9 +972,9 @@
       "stats": {
         "yield_multiplier": "2.500000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/mineral/mineral-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/mineral/mineral-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -988,9 +988,9 @@
       "stats": {
         "yield_multiplier": "1.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/gas/gas-01.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/gas/gas-01.webp",
+      "planned_image_path": null,
       "initial_equipment": true
     },
     {
@@ -1004,9 +1004,9 @@
       "stats": {
         "yield_multiplier": "1.250000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/gas/gas-02.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/gas/gas-02.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -1020,9 +1020,9 @@
       "stats": {
         "yield_multiplier": "1.500000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/gas/gas-03.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/gas/gas-03.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -1036,9 +1036,9 @@
       "stats": {
         "yield_multiplier": "2.000000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/gas/gas-04.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/gas/gas-04.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {
@@ -1052,9 +1052,9 @@
       "stats": {
         "yield_multiplier": "2.500000"
       },
-      "art_status": "pending",
-      "image_path": null,
-      "planned_image_path": "docs/equipment/non-combat/gas/gas-05.webp",
+      "art_status": "published",
+      "image_path": "docs/equipment/non-combat/gas/gas-05.webp",
+      "planned_image_path": null,
       "initial_equipment": false
     },
     {

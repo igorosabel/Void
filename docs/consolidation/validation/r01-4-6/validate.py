@@ -8,7 +8,7 @@ def blob(data):return hashlib.sha1(f'blob {len(data)}\0'.encode()+data).hexdiges
 def main():
     p=argparse.ArgumentParser(description=__doc__);p.add_argument('--check',action='store_true');p.parse_args()
     if not __debug__:raise SystemExit('Do not use python -O')
-    catalog=DOCS/'catalogs/components.json'
+    catalog=ROOT/'components-v0.38.0.json'  # immutable original reference input
     assert blob(catalog.read_bytes())=='3def9a35d08afc9db92003b7053e17043109de68','unexpected component catalog; use original reference version'
     hist=DOCS/'technical/universe-generation/validation/balance/balance-results.json'
     if hist.exists():

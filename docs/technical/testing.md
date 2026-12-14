@@ -1,14 +1,14 @@
 # T13 — Pruebas, integración y calidad
 
-**TDD 0.38.0 · 13 de diciembre de 2026 · T13.1–2 aprobados; T13.3 presentado, pendiente de confirmación expresa.** Interrupción acordada R01 para recuperación documental, retomar T13.4 una vez recuperado diseño y aprobada T13.3. [TDD](../technical-design.md) · [R01](../design-consolidation.md) · [Rendimiento T12](performance.md) · [Registro SEC](security/threat-register.md).
+**TDD 0.41.0 · 14/12/2026 · T13.1–5 aprobados (5/12).** R01 y fase C cerrados; siguiente T13.6. [TDD](../technical-design.md) · [R01](../design-consolidation.md) · [Rendimiento T12](performance.md) · [Registro SEC](security/threat-register.md).
 
 | Apartado | Estado |
 |---|---|
 | [T13.1 Estrategia general y trazabilidad](testing/01-testing-strategy.md) | Aprobado |
 | [T13.2 Entornos, herramientas, fixtures y datos](testing/02-environments-fixtures.md) | Aprobado |
-| [T13.3 Pruebas unitarias, fórmulas y reglas](testing/03-unit-calculation-tests.md) | Presentado, no aprobado expresamente |
-| T13.4 Integración MariaDB, ORM y migraciones | Pendiente |
-| T13.5 Contratos REST, OpenAPI y clientes Angular | Pendiente |
+| [T13.3 Pruebas unitarias, fórmulas y reglas](testing/03-unit-calculation-tests.md) | Aprobado |
+| [T13.4 Integración MariaDB, ORM y migraciones](testing/04-database-integration.md) | Aprobado |
+| [T13.5 Contratos REST, OpenAPI y clientes Angular](testing/05-rest-contracts.md) | Aprobado |
 | T13.6 WS, AsyncAPI, presencia y Outbox | Pendiente |
 | T13.7 Motor temporal, concurrencia y recuperación | Pendiente |
 | T13.8 Simulación procedural, economía y equilibrio | Pendiente |
@@ -17,7 +17,7 @@
 | T13.11 Calidad de código, cobertura y GitHub Actions | Pendiente |
 | T13.12 Validación conjunta, rendimiento, criterios de aceptación y cierre | Pendiente |
 
-[Registro de escenarios](testing/validation-registry.md): 12 TESTENV aprobados; 16 UNIT candidatos. 0 ejecutados en las aplicaciones. No sumar a 105 escenarios de rendimiento ni al registro SEC. Las referencias matemáticas de R01 son evidencia de diseño separada. No nuevas dependencias, DDL, código de producción ni sexto repositorio. Pausas T13 previstas cada tres apartados, ajustadas por R01.
+[Registro de escenarios](testing/validation-registry.md): 72 aprobados/previstos: 12 TESTENV, 16 UNIT, 20 DBINT y 24 RESTINT. 0 ejecutados en las aplicaciones. No sumar a 105 escenarios de rendimiento ni al registro SEC. Las referencias matemáticas de R01 son evidencia de diseño separada. No nuevas dependencias, DDL, código de producción ni sexto repositorio. Pausas T13 previstas cada tres apartados, ajustadas por R01.
 
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
@@ -28,3 +28,9 @@ R01.1–6 aprobados, siguiente R01.7; T13 permanece interrumpido, 2/12 aprobados
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 R01 9/9 cerrado; fase gráfica C inmediata, después retomar T13.3 propuesta preservada; T13.1–2 aprobados, no aprobar T13.3 implícitamente. [119 reglas vigentes](calculation-rules-current.md) y [auditoría](../consolidation/12-final-audit.md), [nuevas referencias](../consolidation/validation/r01-7-9/README.md). Plan T13.4–12 intacto.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+**Checkpoint vigente y prevalente:** GDD v0.33.4 (cierre gráfico, sin cambio funcional), TDD v0.41.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–5 aprobados (5/12, 41,7 %); siguiente T13.6 — WebSocket, AsyncAPI, presencia y Outbox. 72 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 18 sugerencias OFW, 5 plugin WS. Sin DDL, código de producción, nuevas dependencias, reglas, tablas, columnas ni rutas. T13.6–12, T14 y T15 pendientes; landing pública y /terms /privacy primer hito, no implementar antes de T15. Los checkpoints anteriores son históricos, no reabrir R01.
+
+[Referencia aislada](testing/validation-v041/validate-reference.py). Próxima pausa tras T13.8.

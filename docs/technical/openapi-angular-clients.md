@@ -152,3 +152,7 @@ Contratos públicos sin credenciales, CORS * solo estáticos, no-cache, ejemplos
 
 ## Cierre T11.10–12
 Contratos previstos 210 juego/168 admin, +POST /auth/account/close con 204 y entrada password/confirmación; X-Void-Expected-Session-Id en privadas con sesión conocida, no credencial, bootstrap excepciones explícitas, 429/Retry-After; no auto replay de mutación. Estado admin retired y proyecciones históricas nullable según dominio; aceptación términos pendiente T15. Generación de clientes/validación estricta T13, no contratos JSON ejecutables creados.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+[T13.5 aprobado](testing/05-rest-contracts.md): 24 RESTINT previstos, 210 Game +168 Admin. Contratos reales progresivos, comparación rutas/políticas, JSON estricto antes de coerción, huella y replay autorizado, tipos/proyecciones, errores, 2xx, generación reproducible y versiones. Sin ejecución de API o Angular ni cambio de contratos. T13.6 siguiente.

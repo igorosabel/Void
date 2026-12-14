@@ -192,3 +192,6 @@ PHP 8.6.0 mínimo obligatorio para ApiVoid (rama 8.6.x inicialmente en CLI/FPM/d
 
 Mantener OFW compatible disponible, PHP8.6, PDO/ODB y ORM; propuestas OFW-S15–17 elevan backlog a17. No editar vendor. Resultados ORM desactivados en ApiVoid cuando opción validada; hasta entonces SQL fresco para lecturas mutables autoritativas; conservar metadatos. Instrumentación SQL opcional sin secretos y cobertura explícita. OCache nativa candidata para datos regenerables no privados, con pruebas; mejora S17 no bloqueante. Sin Redis. Worker permanente CLI único, intervalos5s/1s/250ms según perfil, espera adaptativa, lotes100/1000ms y refresh250ms candidato; no ajustes efectivos ahora. [T12](performance.md).
 
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.

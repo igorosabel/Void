@@ -88,7 +88,7 @@ def run():
     require(Counter(x['provenance'] for x in races['modifiers'])=={'recovered':7,'reconstructed':9}, 'Race provenance')
     require(len(codes)==93 and len(components)==93, 'Component counts')
     require(Counter(c['tier'] for c in components)=={1:18,2:18,3:19,4:19,5:19}, 'Tier counts')
-    require(Counter(c['art_status'] for c in components)=={'published':35,'pending':58}, 'Art counts')
+    require(Counter(c['art_status'] for c in components)=={'published':93}, 'Art counts (phase C published)')
     require(Counter(c['component_type_code'] for c in components)=={'pulse_engine':15,'warp_engine':18,'veltrio_tank':5,'astralio_tank':5,'storage':5,'mineral_extractor':5,'gas_extractor':5,'weapon':15,'shield_generator':15,'armor':5}, 'Type counts')
     require(len({c['name'] for c in components})==93, 'Component names')
     require(len(comp['starter_components'])==10, 'Starter slots')

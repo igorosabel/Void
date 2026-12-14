@@ -67,3 +67,7 @@ Incluir `event_resolution_runs.rng_seed CHAR(64) NULL` y comentario del dicciona
 
 ## Cierre T11.10–12 (v0.34.0)
 Diseñar security_rate_limits 8 columnas (diccionario12), UNIQUE e índice; 6 columnas existentes pasan a NULL condicionado por estado, admin retired terminal, nombres retirados reservados, preservar integridad y comentarios SQL/PK/timestamps. 213 tablas,2186 columnas,378 REST. Pruebas de nulabilidad, unicidad NULL, FK/cascadas, ORM deleted_at y purga; no DDL todavía. Aceptación/versionado términos pendiente T15, no migración provisional. Ver T11.10–12.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+[T13.4 aprobado](testing/04-database-integration.md): 20 DBINT previstos. Manifiesto independiente por hito, banco ORM/PDO y rollback, FK/constraints, DDL parcial, hashes y seeds. Grafo físico/exclusión T15/T14, no DDL ejecutado. Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.

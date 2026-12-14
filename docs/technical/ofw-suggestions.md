@@ -139,3 +139,7 @@ Propuesta aceptada por el usuario para backlog independiente, no implementación
 - S13: preservar tipo y fuente originales; ausente/null/valor explícito y default contractual; BIGINT/decimal sin coerción silenciosa; huella sólo tras validar. No regex ingenua ni lógica Void en framework.
 
 Consultar [R01.6](../consolidation/06-engine-consistency.md); comprobar OFW10 antes de implementar. Sin nueva sugerencia plugin WS.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.

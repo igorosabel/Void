@@ -134,3 +134,7 @@ Prevalecen las tablas aprobadas de [R01.1](consolidation/01-ships-races.md) y [R
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 [Fase gráfica C](consolidation/11-equipment-art-phase-c.md) y [manifiesto](catalogs/equipment-art-phase-c.json): 58 ilustraciones no bélicas,12 lienzos 3×2; no alterar estadísticas ni marcar arte publicado sin archivo comprobado. Próximo trabajo inmediato.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+Fase gráfica C cerrada: 12/12 lienzos, 58/58 WebP no bélicos publicados y aprobados (15 motores de pulso, 18 hipermotores, 10 depósitos, 5 CargoGrid, 5 extractores minerales, 5 gaseosos). Relay III–V y CargoGrid I–V corregidos. 93/93 componentes ilustrados (35 bélicos + 58 no bélicos). Inventario consolidado: 388 recursos (383 WebP + 5 PNG), sin recortes pendientes. Las 58 rutas se comprobaron en la conversación anterior según el checkpoint de continuidad; commit de publicación 51a962efe57cb4e8791626785b80ef923add32a5. Esta pausa no genera imágenes ni certifica dimensiones o contenido binario. No se modifican prestaciones, categorías, precios, códigos ni reglas.

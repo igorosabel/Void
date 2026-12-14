@@ -51,7 +51,8 @@ def validate_repository():
  # Only check immutable sources when explicitly running in repository. Published art may later change status, not code/path.
  c=load('components.json')['components'];a=load('equipment-art-phase-c.json');cells=[x for s in a['sheets'] for x in s['cells']];index={x['code']:x for x in c};assert len(index)==93
  for x in cells:
-  model=index[x['code']];assert model['tier']==x['tier'] and (model.get('planned_image_path')==x['path'] or model.get('image_path')==x['path'])
+  model=index[x['code']];assert model['tier']==x['tier'] and model.get('art_status')=='published' and model.get('planned_image_path') is None and model.get('image_path')==x['path']
+ assert a['status']=='published' and a['pending_assets']==0 and all(s['status']=='published' for s in a['sheets'])
  current=ROOT/'docs/technical/calculation-rules-current.md';rows=re.findall(r'^\| ([A-Z]+-\d\d) \|',current.read_text(encoding='utf-8'),re.M);assert len(rows)==len(set(rows))==119
 
 def main():

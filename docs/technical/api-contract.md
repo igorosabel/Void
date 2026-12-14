@@ -200,3 +200,7 @@ Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secre
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
 [R01.6](../consolidation/06-engine-consistency.md): objeto canónico de intención SHA256 `{contract,action,path,query,body}`, tipos originales antes normalizar, duplicados incluso escapes, defaults explícitos, BIGINT/decimal escala. No aplicar prohibición de float canónico indiscriminadamente a DTO físicos válidos; representación específica pendiente. Replay reautoriza sin revalidar efectos consumidos; no cambiar rutas existentes. [Registro](../consolidation/07-engine-registry.md).
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+[T13.5 aprobado](testing/05-rest-contracts.md): 24 RESTINT previstos, 210 Game +168 Admin. Contratos reales progresivos, comparación rutas/políticas, JSON estricto antes de coerción, huella y replay autorizado, tipos/proyecciones, errores, 2xx, generación reproducible y versiones. Sin ejecución de API o Angular ni cambio de contratos. T13.6 siguiente.

@@ -1,8 +1,8 @@
 {
-  "version": "0.40.0",
-  "status": "planned",
-  "existing_assets": 330,
-  "pending_assets": 58,
+  "version": "0.41.0",
+  "status": "published",
+  "existing_assets": 388,
+  "pending_assets": 0,
   "target_assets": 388,
   "target_tile_px": [
     512,
@@ -51,7 +51,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C02",
@@ -95,7 +95,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C03",
@@ -139,7 +139,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C04",
@@ -183,7 +183,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C05",
@@ -227,7 +227,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C06",
@@ -271,7 +271,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C07",
@@ -305,7 +305,7 @@
         4,
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C08",
@@ -349,7 +349,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C09",
@@ -393,7 +393,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C10",
@@ -437,7 +437,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C11",
@@ -481,7 +481,7 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     },
     {
       "sheet": "C12",
@@ -525,7 +525,10 @@
       "empty_cells": [
         5
       ],
-      "status": "pending"
+      "status": "published"
     }
-  ]
+  ],
+  "baseline_assets": 330,
+  "published_phase_assets": 58,
+  "publication_commit": "51a962efe57cb4e8791626785b80ef923add32a5"
 }

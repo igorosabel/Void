@@ -136,3 +136,7 @@ Doce familias no bélicas: once láminas de cinco y una de tres (Relay III–V).
 ## Persistencia
 
 10 tipos, 93 modelos, 33 propulsion_stats, 15 capacity_stats, 10 extraction_stats, 15 weapon_stats, 15 shield_stats, 5 armor_stats y 10 starter_components. 93 filas especializadas, sin nuevo DDL. Identificadores físicos, traducciones, orden de presentación y mapeo final se preparan en T15. Véase [validación](validation/README.md).
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+Fase gráfica C cerrada: 12/12 lienzos, 58/58 WebP no bélicos publicados y aprobados (15 motores de pulso, 18 hipermotores, 10 depósitos, 5 CargoGrid, 5 extractores minerales, 5 gaseosos). Relay III–V y CargoGrid I–V corregidos. 93/93 componentes ilustrados (35 bélicos + 58 no bélicos). Inventario consolidado: 388 recursos (383 WebP + 5 PNG), sin recortes pendientes. Las 58 rutas se comprobaron en la conversación anterior según el checkpoint de continuidad; commit de publicación 51a962efe57cb4e8791626785b80ef923add32a5. Esta pausa no genera imágenes ni certifica dimensiones o contenido binario. No se modifican prestaciones, categorías, precios, códigos ni reglas.

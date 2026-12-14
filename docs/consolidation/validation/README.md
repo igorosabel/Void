@@ -14,3 +14,7 @@ Cobertura: 36 modelos y sus perfiles, 5 Nul, 16 modificadores, 93 componentes, p
 ## Nueva referencia R01.4–6 (v0.39.0)
 
 [Validadores independientes](r01-4-6/README.md) de economía, topología opcional, talleres reales y motor. No sustituir este validador ni sus resultados.
+
+## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
+
+El recuento vivo de arte pasa a 93 publicados; resultados de R01.1–3 intactos. Validar además `python3 docs/technical/testing/validation-v041/validate-reference.py` para comparar el catálogo con el original y comprobar el cierre de C.
