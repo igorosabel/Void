@@ -53,7 +53,7 @@ Distribución final: 15 motores de pulso y 18 hipermotores (Relay III–V); los 
 
 Árbol de `main` verificado el 8 de diciembre de 2026: `80af178aa16dd71f36e1030cf48ea7a772afcde4`. 330 recursos publicados (325 WebP y 5 PNG), con las 18 cabeceras y los cinco PNG de identidad en las rutas acordadas y tamaños no nulos. Sin lienzos gráficos pendientes. Comprobación de rutas, extensiones y tamaños; no se han inspeccionado los binarios remotos, dimensiones ni transparencia.
 
-Fases A, B y C cerradas. Siguiente T13.6; no iniciar código antes de T15 aprobado. El recuento 330 anterior corresponde a la verificación histórica de diciembre 8.
+Fases A, B y C cerradas. T13.6–12 y T14 ya cerrados; siguiente T15 según [continuidad](continuity.md); no iniciar código antes de T15 aprobado. El recuento 330 anterior corresponde a la verificación histórica de diciembre 8.
 
 
 ## Consolidación R01.1–3 y T13 — v0.38.0

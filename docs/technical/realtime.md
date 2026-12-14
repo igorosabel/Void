@@ -1,7 +1,9 @@
 # T07 — Comunicación en tiempo real
 
-**Checkpoint:** TDD v0.21.0 · 12 de diciembre de 2026.
+**Checkpoint histórico de cierre:** TDD v0.21.0 · 12 de diciembre de 2026.
 **Estado:** T01–T07 cerrados como diseño (7/15, 46,7 %); T07.1–10 aprobados (10/10); siguiente T08 — Arquitectura del frontend.
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T07 cerrado; plugin 2.1.0 publicado, integración efectiva pendiente.
 **Alcance:** diseño; sin implementación, DDL, contratos ejecutables ni pruebas de integración.
 
 [Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [T06](action-engine.md) · [Plugin 2.1.0](websocket-v2.1.0.md) ([histórico 2.0.0](websocket-v2.0.0.md)) · [Sugerencias plugin](plugin-websocket-suggestions.md) · [API](api-contract.md)

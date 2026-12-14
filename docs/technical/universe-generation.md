@@ -1,7 +1,9 @@
 # T05 — Motor del universo y generación procedural
 
-**Checkpoint:** TDD v0.16.0 · 11 de diciembre de 2026.
+**Checkpoint histórico de cierre:** TDD v0.16.0 · 11 de diciembre de 2026.
 **Estado:** T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de acciones, tiempo y concurrencia. T05.7 y T05.8A–E consolidadas; referencias reproducibles, no certificación del motor. No código de producción.
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T05 cerrado como diseño; validación del motor real pendiente.
 
 [Índice técnico](../technical-design.md) · [Universo funcional](../universe.md) · [Diccionario](data-model/03-universe.md) · [Cálculos](calculation-rules.md) · [Continuidad](../continuity.md)
 

@@ -2,7 +2,7 @@
 
 **Versión técnica:** TDD 0.35.0 · 13 de diciembre de 2026  
 **Estado:** partes 1–12 aprobadas (12/12); 213 tablas y 2186 columnas tras T11. T03 cerrado como diseño.  
-**Siguiente:** T12.4 — Rendimiento de la API REST (T12.1–3 aprobados).  
+**Continuidad global:** T15 pendiente; 213 tablas y 2186 columnas de diseño, sin cambios. [Punto de reanudación](../continuity.md).
 **Alcance:** especificación de diseño; no migraciones, modelos PHP ni código de producción.
 
 [Volver al TDD](../technical-design.md) · [Arquitectura T01](architecture.md) · [Tecnologías T02](technologies.md) · [GDD](../void-universe-gdd.md) · [Continuidad](../continuity.md)

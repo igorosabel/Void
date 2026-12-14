@@ -1,6 +1,8 @@
 # T08 — Arquitectura del frontend
 
-**Checkpoint:** TDD v0.23.0 · 12 de diciembre de 2026. **Estado:** T08.1–10 aprobados (10/10); T01–T08 cerrados (8/15, 53,3 %). Siguiente T09.1 — Sistema de diseño y tokens visuales.
+**Checkpoint histórico de cierre:** TDD v0.23.0 · 12 de diciembre de 2026. **Estado:** T08.1–10 aprobados (10/10); T01–T08 cerrados (8/15, 53,3 %). Siguiente T09.1 — Sistema de diseño y tokens visuales.
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T08 cerrado; T09.1–5 consolidados en R01.7.
 
 [Documento maestro](../technical-design.md) · [T02](technologies.md) · [T07](realtime.md) · [Política de desarrollo público](public-development.md) · [GDD interfaz](../interface-ux.md).
 

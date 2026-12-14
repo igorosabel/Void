@@ -1,6 +1,6 @@
 # Catálogo de vestigios históricos
 
-**Reglas aprobadas; 50 textos redactados para revisión editorial del usuario** · GDD v0.23.0.
+**Reglas y revisión editorial de los 50 textos aprobadas en R01.8** · GDD v0.33.4. [Consolidación](../consolidation/10-content-missions.md).
 
 [Historia común](history.md) · [Guía de lore](README.md) · [Recursos y extracción](../resources.md)
 
@@ -13,7 +13,7 @@
 
 ## Catálogo inicial
 
-Distribución aprobada: 6 por cada civilización (incluidos Nul, total 42), 8 de historia general. Se propone numeración estable `VH-001` a `VH-050` y títulos breves para gestión editorial; no determina claves de base de datos. Cada texto es una frase o pasaje corto. Los títulos, textos y orden concretos son un borrador para revisión, no nuevos hechos aprobados. Los Nul conservan origen y motivaciones desconocidos; las citas y testimonios son perspectivas atribuidas, no confirmaciones. Época indica contexto narrativo, no fecha exacta ni requisito de aparición.
+Distribución aprobada: 6 por cada civilización (incluidos Nul, total 42), 8 de historia general. Numeración estable aprobada en R01.8: `VH-001` a `VH-050` y títulos breves para gestión editorial; no determina claves de base de datos. Cada texto es una frase o pasaje corto. Los títulos, textos y orden se conservan según revisión editorial R01.8, sin convertir testimonios en hechos canónicos. Los Nul conservan origen y motivaciones desconocidos; las citas y testimonios son perspectivas atribuidas, no confirmaciones. Época indica contexto narrativo, no fecha exacta ni requisito de aparición.
 
 ## Humanos
 

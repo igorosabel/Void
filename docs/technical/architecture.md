@@ -6,15 +6,19 @@
 
 Este documento consolida las decisiones de T01. Los nombres de clases, rutas, campos y eventos son ilustrativos hasta diseñar los contratos de los bloques correspondientes. Los parámetros técnicos iniciales aprobados son configurables; no representan una medición de rendimiento. Las precisiones de implementación y los valores aún no fijados quedan expresamente pendientes.
 
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. Arquitectura física prevalente: [T14](infrastructure/12-operational-validation-closure.md). Cinco proyectos, desarrollo público y acceso jugable restringido; cinco familias de secretos según T11.9, no cuatro.
+
 ## 1. Parte 1/5 — Aplicaciones y repositorios
 
-### 1.1. Tres aplicaciones, un backend y una biblioteca compartida
+### 1.1. Tres aplicaciones (incluido backend) y dos bibliotecas propias
 
-- **Void** (`igorosabel/Void`, `void.osumi.es`): frontend del jugador. Registro, identidad, universo, navegación, exploración, extracción, gestión de naves y equipamiento, economía, misiones, combate, comunicaciones, animaciones, temporizadores, notificaciones y PWA. No decide resultados autoritativos.
+- **Void** (`igorosabel/Void`, `void.osumi.es` landing, `void-dev.osumi.es` juego privado): frontend del jugador. Registro, identidad, universo, navegación, exploración, extracción, gestión de naves y equipamiento, economía, misiones, combate, comunicaciones, animaciones, temporizadores, notificaciones y PWA. No decide resultados autoritativos.
 - **VoidAdmin** (`igorosabel/VoidAdmin`, `voidadmin.osumi.es`): frontend administrativo independiente. Jugadores, incidencias, sanciones, universo, catálogos, equilibrio, estadísticas, auditoría, mantenimiento y estado del sistema. El repositorio está creado y vacío; SSL configurado según el usuario. No requiere más configuración hasta el hito correspondiente.
 - **ApiVoid** (`igorosabel/ApiVoid`, `apivoid.osumi.es`): backend común de ambos frontends. Servicios y motores de negocio, persistencia, API HTTP, comunicación en tiempo real y tareas internas. No duplicar reglas ni crear un backend separado de administración.
 
 - **Void UI** (`osumionline/void-ui`, `voidui.osumi.dev`): biblioteca Angular independiente `@osumi/void-ui`, utilizada por Void y VoidAdmin; showcase público, sin lógica de juego ni backend propio. Véase [T02](technologies.md).
+
+- **Void Utils** (`osumionline/void-utils`, previsto): [biblioteca TypeScript compartida](void-utils.md), independiente de Angular y sin backend ni dominio propios.
 
 ```mermaid
 flowchart TD
@@ -25,19 +29,21 @@ flowchart TD
   A --> M[(MariaDB)]
 ```
 
-Cada repositorio tendrá despliegue independiente con GitHub Actions/Plesk y su documentación específica cuando exista código. El TDD y GDD generales permanecen en Void, dentro de `docs/`. Void UI es el cuarto repositorio aprobado en T02; no crear otros sin necesidad.
+> Diagrama original T01: Void Utils se incorporó posteriormente en T10.5 y es consumida por Void y VoidAdmin.
+
+Despliegue por aplicación según [T14](infrastructure.md), sin despliegue permanente de Void Utils. Documentación propia al implementar; GDD y TDD generales permanecen en Void `docs/`. Cinco proyectos principales; generadores y bibliotecas auxiliares independientes, sin añadir proyectos de aplicación sin necesidad.
 
 ### 1.2. Infraestructura y datos
 
 Una base MariaDB por entorno (desarrollo, pruebas, producción), compartida por todas las funciones del juego y la administración. Datos y credenciales aislados entre entornos. Cuentas de administración independientes de las de jugadores. Mantener el Administrador único y los Colaboradores según el cierre funcional del bloque 16; no añadir otros roles por decisión técnica. Validación de permisos en backend, no solo en el frontend.
 
-Tres subdominios de aplicaciones y el de showcase Void UI en el servidor existente. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API se organizará en `/api/v1/auth/`, `/api/v1/game/`, `/api/v1/admin/auth/`, `/api/v1/admin/`, `/api/v1/public/` (T04.1 aprobado). Contratos concretos en T04.5–7.
+Cinco dominios iniciales según T14: landing, juego privado, API, administración y showcase Void UI. Una instalación backend inicialmente; dominio público definitivo por decidir. Separación lógica no implica separación física. Frontends Angular compilados a archivos estáticos; SSR no necesario. La API se organizará en `/api/v1/auth/`, `/api/v1/game/`, `/api/v1/admin/auth/`, `/api/v1/admin/`, `/api/v1/public/` (T04.1 aprobado). Contratos concretos en T04.5–7.
 
 ### 1.3. Recursos gráficos
 
 - Elementos propios de interfaz, iconos y marcas: frontend correspondiente.
 - Imágenes de catálogo (naves, avatares, recursos, NPC, instalaciones y otros): almacenamiento servido por ApiVoid, URLs devueltas por API y gestión de catálogo independiente de recompilar Angular.
-- Originales, documentación artística y recursos de referencia: `docs/` de Void. Se mantienen los 330 recursos publicados según la última auditoría funcional; no se ha repetido la auditoría ni trasladado archivos.
+- Originales, documentación artística y recursos de referencia: `docs/` de Void. 388 recursos gráficos aprobados/publicados (383 WebP y 5 PNG), fases A/B/C cerradas; la verificación de 330 del 8/12 es histórica. [Arte](../interface-art.md). No nueva inspección de binarios ni traslado de archivos.
 - Nginx servirá archivos estáticos sin pasar por PHP cuando proceda. Los accesos a archivos no públicos deberán respetar permisos; las URLs no deben revelar datos de exploración ocultos. Política base de publicación, almacenamiento y URLs versionadas aprobada en [T02](technologies.md); concreción en T03/T09/T14.
 
 ## 2. Parte 2/5 — Arquitectura del servidor
@@ -253,7 +259,7 @@ Hasta publicar v1, solo se prevé el usuario desarrollador y posibles amigos/col
 
 ### 5.2. Arquitectura mínima
 
-Un servidor Debian/Plesk compartido con otras aplicaciones, Nginx, PHP-FPM, MariaDB, un WS, un Game Worker y tasks programadas. Frontends estáticos, sin SSR (una futura web promocional puede tratarse por separado). No microservicios, Docker como requisito, Kubernetes, Redis, RabbitMQ/Kafka, Elasticsearch, CDN, base distribuida, regiones, fragmentación del universo, Node permanente para servir frontends, ni procesamiento continuo de todos los personajes. Redis, CDN y otros recursos pueden introducirse más adelante si aportan valor.
+Un servidor Debian/Plesk compartido con otras aplicaciones, Nginx, PHP-FPM, MariaDB, un WS, un Game Worker y tasks programadas. Frontends estáticos, sin SSR (A0 landing independiente dentro de Void; sin backend jugable). No microservicios, Docker como requisito, Kubernetes, Redis, RabbitMQ/Kafka, Elasticsearch, CDN, base distribuida, regiones, fragmentación del universo, Node permanente para servir frontends, ni procesamiento continuo de todos los personajes. Redis, CDN y otros recursos pueden introducirse más adelante si aportan valor.
 
 Configuración técnica por entorno: intervalos, lotes, límites de conexiones, comprobaciones de sesión, heartbeat y retención; independiente del equilibrio de juego en VoidAdmin. Ajustar progresivamente, proteger otras aplicaciones en el servidor y medir el efecto. Valores de seguridad y latencia pendientes de T07/T12/T14.
 
@@ -336,7 +342,7 @@ El usuario aprueba [Void Utils](void-utils.md): quinto proyecto principal, libre
 
 ## Precisión T11.7–9 (v0.33.0)
 
-Mismos cinco proyectos y monolito modular. Perímetros navegador/proxy/API, registro cerrado de autorización y 15 middlewares candidatos, PHP8.6/64bits obligatorio, Sodium, SortDirection nativo; OConfig con secretos fuera del repo/public. Cuatro familias separadas, RNG privado servidor, visual independiente Void Utils. Entornos y backups T14, no infraestructura adicional decidida. [Seguridad](security.md).
+Mismos cinco proyectos y monolito modular. Perímetros navegador/proxy/API, registro cerrado de autorización y 15 middlewares candidatos, PHP8.6/64bits obligatorio, Sodium, SortDirection nativo; OConfig con secretos fuera del repo/public. Cuatro familias separadas en ese checkpoint histórico (cinco vigentes tras T11.9), RNG privado servidor, visual independiente Void Utils. Entornos y backups T14, no infraestructura adicional decidida. [Seguridad](security.md).
 
 
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)

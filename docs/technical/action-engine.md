@@ -1,7 +1,9 @@
 # T06 — Motor de acciones, tiempo y concurrencia
 
-**Checkpoint:** TDD v0.19.0 · 11 de diciembre de 2026.
+**Checkpoint histórico de cierre:** TDD v0.19.0 · 11 de diciembre de 2026.
 **Estado:** T01–T06 cerrados como diseño (6/15, 40 %); T06.1–10 aprobados (10/10); siguiente T07 — Comunicación en tiempo real.
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T06 cerrado como diseño; concurrencia real pendiente.
 **Alcance:** diseño; sin implementación, DDL, migraciones, cambios de catálogo ni pruebas de concurrencia ejecutadas.
 
 [Volver al TDD](../technical-design.md) · [Continuidad](../continuity.md) · [Arquitectura](architecture.md) · [Servicios](backend-services.md) · [Modelo](data-model/07-operations.md) · [API](api-contract.md) · [T05](universe-generation.md)

@@ -1,6 +1,8 @@
 # T10 — Aplicación de administración (VoidAdmin)
 
-**Checkpoint:** TDD v0.30.0 · 12 de diciembre de 2026. **Estado:** T10 cerrado (11/11); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11 — Autenticación y seguridad.
+**Checkpoint histórico de cierre:** TDD v0.30.0 · 12 de diciembre de 2026. **Estado:** T10 cerrado (11/11); T01–T10 cerrados como diseño (10/15, 66,7 %). Siguiente T11 — Autenticación y seguridad.
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. VoidAdmin administra y monitoriza el juego; Plesk administra y monitoriza el servidor, según T14.7.
 
 [Maestro](../technical-design.md) · [Continuidad](../continuity.md) · [GDD administración](../administration-balance.md) · [T04.6: API administrativa](admin-api.md) · [Tecnologías](technologies.md) · [T08](frontend.md) · [T09](interface.md).
 

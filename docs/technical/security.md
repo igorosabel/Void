@@ -1,6 +1,8 @@
 # T11 — Autenticación y seguridad
 
-**Checkpoint:** TDD v0.34.0 · 13 de diciembre de 2026. **Estado:** T11.1–12 aprobados (12/12); siguiente T12. T01–T11 cerrados como diseño (11/15, 73,3 %).
+**Checkpoint histórico de cierre:** TDD v0.34.0 · 13 de diciembre de 2026. **Estado:** T11.1–12 aprobados (12/12); siguiente T12. T01–T11 cerrados como diseño (11/15, 73,3 %).
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T11 cerrado, cinco puertas 0/5 verificadas. No se modifica ningún control.
 
 [Maestro](../technical-design.md) · [Continuidad](../continuity.md) · [HTTP](http-pipeline.md) · [Identidad](data-model/02-identity.md) · [Admin](administration.md) · [Tiempo real](realtime.md) · [Registro SEC](security/threat-register.md) · [Plugin 2.1.0](websocket-v2.1.0.md).
 

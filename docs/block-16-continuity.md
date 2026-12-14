@@ -2,6 +2,8 @@
 
 8 de diciembre de 2026. Complemento a [continuity.md](continuity.md) y al [GDD v0.32.1](void-universe-gdd.md).
 
+> **Documento histórico de cierre funcional (8/12/2026).** R01 9/9 ya concluyó la recuperación/reconstrucción aprobada, fase C y revisión editorial cerradas. No se recuperó literalmente todo el chat. Las tareas de recuperación y de inicio técnico que siguen describen aquel momento, no trabajo vigente. Consultar [R01](design-consolidation.md), [auditoría](consolidation/12-final-audit.md) y [continuidad](continuity.md).
+
 El usuario ha aprobado la parte 6/6 y el cierre de toda la definición funcional de v1. El estado de diseño de los 15 bloques incluidos es aprobado (15/15); el bloque 09 sigue aplazado. La parte 6 queda documentada en [administration-balance.md](administration-balance.md), junto con los acuerdos recuperados de las partes 1–5 y sus límites de recuperación. Administrador único y Colaboradores con iguales permisos salvo gestión de colaboradores. Este complemento prevalece sobre la indicación histórica de comenzar el bloque 16 que figura en v0.32.1, exclusivamente respecto al estado de aprobación y punto de reanudación. No sustituye tablas ni reglas de juego previas.
 
 ## Antes de consolidar definitivamente v0.33.0

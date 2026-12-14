@@ -1,16 +1,18 @@
 # T09 — Componentes gráficos y sistema de interfaz
 
-**Checkpoint:** TDD v0.26.0 · 12 de diciembre de 2026. **Estado:** T09 cerrado (10/10); T01–T09 cerrados como diseño (9/15, 60 %). Siguiente T10 — Aplicación de administración (VoidAdmin).
+**Checkpoint histórico de cierre:** TDD v0.26.0 · 12 de diciembre de 2026. **Estado:** T09 cerrado (10/10); T01–T09 cerrados como diseño (9/15, 60 %). Siguiente T10 — Aplicación de administración (VoidAdmin).
+
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. T09.1–5 consolidados en R01.7, fase C cerrada. Las validaciones visuales reales siguen pendientes.
 
 [Documento maestro](../technical-design.md) · [T08](frontend.md) · [GDD interfaz](../interface-ux.md) · [Arte](../interface-art.md) · [Tecnologías](technologies.md) · [Desarrollo público](public-development.md).
 
 | Apartado | Estado |
 |---|---|
-| [T09.1 Sistema de diseño y tokens visuales](interface/01-design-tokens.md) | Aprobado; recuperación documental parcial |
-| [T09.2 Librería de componentes UI](interface/02-ui-library.md) | Aprobado; recuperación documental parcial |
-| [T09.3 Cabina y doble identidad racial](interface/03-cockpit.md) | Aprobado; recuperación documental parcial |
-| [T09.4 Landing pública](interface/04-landing.md) | Aprobado; recuperación documental parcial |
-| [T09.5 Layout responsive y navegación](interface/05-responsive-layout.md) | Aprobado; recuperación documental parcial |
+| [T09.1 Sistema de diseño y tokens visuales](interface/01-design-tokens.md) | Aprobado; consolidado en R01.7 |
+| [T09.2 Librería de componentes UI](interface/02-ui-library.md) | Aprobado; consolidado en R01.7 |
+| [T09.3 Cabina y doble identidad racial](interface/03-cockpit.md) | Aprobado; consolidado en R01.7 |
+| [T09.4 Landing pública](interface/04-landing.md) | Aprobado; consolidado en R01.7 |
+| [T09.5 Layout responsive y navegación](interface/05-responsive-layout.md) | Aprobado; consolidado en R01.7 |
 | [T09.6 Mapa interestelar](interface/06-interstellar-map.md) | Aprobado; SVG, cartografía y rutas |
 | [T09.7 Monitor orbital](interface/07-orbital-monitor.md) | Aprobado; cuerpos procedurales e indicador de nave |
 | [T09.8 Componentes del juego](interface/08-game-components.md) | Aprobado; inventario, indicadores, equipamiento y operaciones |
@@ -41,7 +43,7 @@ T09 permanece cerrado 10/10. [T10](administration.md) define VoidAdmin independi
 
 ## Precisión T12.8 — v0.37.0
 
-[Rendimiento Angular y gráficos](performance/08-frontend-performance.md): mantener SVG, LOD y proyección exacta; optimizar culling y carga regional antes de evaluar Canvas. Geometría procedural reutilizable, movimiento por transformación, 10Hz orbital visible candidato, 60/30 FPS objetivos no medidos. Recursos WebP/PNG bajo demanda y variantes según uso, no nueva colección obligatoria. Movimiento reducido, liberación de recursos, medición laboratorios y dispositivos modernos. Mantener recuperación parcial T09.1–5, arte fase C y pendientes visuales.
+[Rendimiento Angular y gráficos](performance/08-frontend-performance.md): mantener SVG, LOD y proyección exacta; optimizar culling y carga regional antes de evaluar Canvas. Geometría procedural reutilizable, movimiento por transformación, 10Hz orbital visible candidato, 60/30 FPS objetivos no medidos. Recursos WebP/PNG bajo demanda y variantes según uso, no nueva colección obligatoria. Movimiento reducido, liberación de recursos, medición laboratorios y dispositivos modernos. Recuperación T09.1–5 consolidada en R01.7 y arte fase C cerrado; mantener pendientes de validación visual.
 
 
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)

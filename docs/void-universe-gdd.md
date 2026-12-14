@@ -6,14 +6,16 @@
 |---|---|
 | Versión del documento | 0.33.4 (cierre gráfico, sin cambio de reglas) |
 | Fecha | 14 de diciembre de 2026 |
-| Estado | Borrador de diseño conceptual |
-| Bloque actual | Bloque 16 aprobado; R01 9/9 aprobado; fase C cerrada; T13.6 siguiente técnico |
+| Estado | Diseño funcional v1 aprobado (15/15); R01 9/9 y fase gráfica C cerradas; no implementación ni validación integral |
+| Bloque actual | Diseño funcional cerrado; T01–T14 cerrados; T15 pendiente, índice propuesto en [plan técnico](technical/implementation-plan.md) |
 | Repositorio frontend | https://github.com/igorosabel/Void |
 | Repositorio backend | https://github.com/igorosabel/ApiVoid |
 
 Este documento es la fuente de continuidad del diseño de Void Universe. Se actualizará a medida que se acuerden nuevas decisiones. No constituye todavía una especificación completa ni un plan de implementación. Para retomar el trabajo en otra conversación, véase [Continuidad del proyecto](continuity.md).
 
 **Convenciones:** una decisión confirmada es un acuerdo de diseño vigente; una propuesta es una idea todavía no aprobada; una cuestión pendiente requiere definición posterior. Los ejemplos y valores ilustrativos no constituyen reglas del juego. Las decisiones del proyecto anterior no se incorporan automáticamente.
+
+**Nota documental v0.48.1:** GDD v0.33.4 permanece sin cambios de reglas. Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. El estado técnico vigente está en [continuidad](continuity.md) y el [TDD](technical-design.md).
 
 ## 1. Identidad y visión
 
@@ -529,7 +531,7 @@ Mantener pendientes explícitos del checkpoint anterior excepto lo concretado en
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
-**Checkpoint vigente y prevalente sobre resúmenes históricos:** 14/12/2026 · GDD v0.33.2 parcial · TDD v0.39.0. R01.1–6 aprobados (6/9,66,7%), siguiente **R01.7 — Sistema visual e interfaz**, después R01.8 contenido/arte y R01.9 auditoría final. T01–12 cerrados (12/15,80%); T13.1–2 aprobados (2/12,16,7%), T13.3 preservado como propuesta sin aprobación expresa, T13.4–12/T14/T15 pendientes. Diseño funcional 15/15 aprobado, recuperación bloque16 todavía parcial. No implementación hasta T15 aprobado.
+**Checkpoint histórico de esta versión:** 14/12/2026 · GDD v0.33.2 parcial · TDD v0.39.0. R01.1–6 aprobados (6/9,66,7%), siguiente **R01.7 — Sistema visual e interfaz**, después R01.8 contenido/arte y R01.9 auditoría final. T01–12 cerrados (12/15,80%); T13.1–2 aprobados (2/12,16,7%), T13.3 preservado como propuesta sin aprobación expresa, T13.4–12/T14/T15 pendientes. Diseño funcional 15/15 aprobado, recuperación bloque16 todavía parcial. No implementación hasta T15 aprobado.
 
 [Índice R01](design-consolidation.md) · [Economía](consolidation/04-economy-extraction.md) · [Procedural](consolidation/05-procedural-generation.md) · [Motor](consolidation/06-engine-consistency.md) · [Registro técnico](consolidation/07-engine-registry.md) · [Validación](consolidation/validation/r01-4-6/README.md). RES-03 uniforme entera inclusiva, producto exacto y floor único con mínimo potencial1, límites natural/carga al final; precios y natal conservados; ECO-11 estructura preservada al cambiar equipo inicial, snapshot coherente. R01.4 prevalece sobre R01.3: ingresos futuros no garantizados y centros remotos recomendación, no veto absoluto rescate; saldo total<500 para asistencia; respetar compromisos legítimos. R01.6 formaliza revalidación y efectos atómicos. R01.5 planificador conjunto con retroceso, grados viables 15/45/40, preferencia nuevo85/existente15, 2516 desplazamientos, franjas, ámbitos/catálogo real, snapshot canónico y versionado. R01.6 jerarquía14 niveles, filas padre, causalidad/precursor, identidad y correlación, JSON estricto/idempotencia, RNG histórico, Outbox parcial y seis políticas de transición. Precisiones y límites en documentos especializados, no eliminar evidencias antiguas.
 
@@ -540,7 +542,7 @@ Pendientes reales: T09.1–5 tokens/UI/fabricantes/landing/responsive R01.7; 58 
 
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
-**Checkpoint vigente:** GDD v0.33.3 (cierre de recuperación aprobada, no recuperación literal del chat), TDD v0.40.0, R01 9/9 aprobado. 15/15 bloques funcionales v1, bloque09 aplazado, T01–12 diseño 12/15 (80%), T13.1–2 2/12 (16,7%), T13.3 propuesta preservada. Próximo trabajo inmediato: fase gráfica C en conversación actual según decisión del usuario, después retomar T13.3. No comenzar implementación hasta T15 aprobado. Las advertencias anteriores de recuperación parcial son históricas, no repetir R01 ni asumir que los textos perdidos se recuperaron literalmente. Consultar [auditoría y pendientes](consolidation/12-final-audit.md), [R01](design-consolidation.md), [119 reglas vigentes](technical/calculation-rules-current.md), [referencia](consolidation/validation/r01-7-9/README.md).
+**Checkpoint histórico de esta versión:** GDD v0.33.3 (cierre de recuperación aprobada, no recuperación literal del chat), TDD v0.40.0, R01 9/9 aprobado. 15/15 bloques funcionales v1, bloque09 aplazado, T01–12 diseño 12/15 (80%), T13.1–2 2/12 (16,7%), T13.3 propuesta preservada. Próximo trabajo inmediato: fase gráfica C en conversación actual según decisión del usuario, después retomar T13.3. No comenzar implementación hasta T15 aprobado. Las advertencias anteriores de recuperación parcial son históricas, no repetir R01 ni asumir que los textos perdidos se recuperaron literalmente. Consultar [auditoría y pendientes](consolidation/12-final-audit.md), [R01](design-consolidation.md), [119 reglas vigentes](technical/calculation-rules-current.md), [referencia](consolidation/validation/r01-7-9/README.md).
 
 R01.7: [interfaz](consolidation/08-interface-design.md), [landing ES](consolidation/09-landing-copy.md), [tokens y perfiles](catalogs/visual-design.json). R01.8: [NPC/misiones/progresión](consolidation/10-content-missions.md), [catálogo editorial NPC](catalogs/npc-editorial-es.json), [misiones](catalogs/mission-generation.json), [fase C](consolidation/11-equipment-art-phase-c.md), [manifiesto arte](catalogs/equipment-art-phase-c.json). R01.9 cierra redondeos, déficit real tras repostaje manual, RNG externo compatible, catálogo reducido, identidad de objetivos, canonicalización y transiciones. No sustituir evidencias históricas ni validar implementación por diseño.
 
@@ -550,7 +552,7 @@ Trabajo: un apartado cada vez con aprobación, pausa ZIP + instalador Python `--
 
 ## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
 
-**Checkpoint vigente y prevalente:** GDD v0.33.4 (cierre gráfico, sin cambio funcional), TDD v0.41.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–5 aprobados (5/12, 41,7 %); siguiente T13.6 — WebSocket, AsyncAPI, presencia y Outbox. 72 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 18 sugerencias OFW, 5 plugin WS. Sin DDL, código de producción, nuevas dependencias, reglas, tablas, columnas ni rutas. T13.6–12, T14 y T15 pendientes; landing pública y /terms /privacy primer hito, no implementar antes de T15. Los checkpoints anteriores son históricos, no reabrir R01.
+**Checkpoint histórico de esta versión:** GDD v0.33.4 (cierre gráfico, sin cambio funcional), TDD v0.41.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–5 aprobados (5/12, 41,7 %); siguiente T13.6 — WebSocket, AsyncAPI, presencia y Outbox. 72 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 18 sugerencias OFW, 5 plugin WS. Sin DDL, código de producción, nuevas dependencias, reglas, tablas, columnas ni rutas. T13.6–12, T14 y T15 pendientes; landing pública y /terms /privacy primer hito, no implementar antes de T15. Los checkpoints anteriores son históricos, no reabrir R01.
 
 Fase gráfica C cerrada: 12/12 lienzos, 58/58 WebP no bélicos publicados y aprobados (15 motores de pulso, 18 hipermotores, 10 depósitos, 5 CargoGrid, 5 extractores minerales, 5 gaseosos). Relay III–V y CargoGrid I–V corregidos. 93/93 componentes ilustrados (35 bélicos + 58 no bélicos). Inventario consolidado: 388 recursos (383 WebP + 5 PNG), sin recortes pendientes. Las 58 rutas se comprobaron en la conversación anterior según el checkpoint de continuidad; commit de publicación 51a962efe57cb4e8791626785b80ef923add32a5. Esta pausa no genera imágenes ni certifica dimensiones o contenido binario.
 

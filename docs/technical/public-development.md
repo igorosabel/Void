@@ -2,15 +2,17 @@
 
 **Decisión expresa del usuario · TDD v0.22.0 · 12 de diciembre de 2026.** [T08](frontend.md) · [TDD](../technical-design.md). Sustituye la premisa de repositorios/desarrollo privado hasta v1 en documentos anteriores; se mantiene acceso jugable restringido al autor y colaboradores autorizados hasta lanzamiento. No cambia dimensionamiento ni publicación de v1. No se ha cambiado visibilidad de ningún repositorio desde esta actualización documental.
 
+> **Nota de vigencia v0.48.1:** Los checkpoints y recuentos de versiones anteriores se conservan como historia, no como punto actual de reanudación. Consultar [continuidad](../continuity.md) para el estado global vigente. La política pública sigue vigente; topología y correo según T14. A0 no se ha implementado.
+
 ## Repositorios, documentación y contratos
 
 Void Universe es juego y escaparate profesional del autor. Código y documentación funcional/técnica públicos durante desarrollo, no esperar v1. Enlaces públicos a GitHub y contratos desde landing; posibles spoilers en diseño/código, advertir cuando proceda. No asumir licencia concreta para repos del juego por ser públicos; decidir licencia y derechos de recursos antes de publicación, void-ui mantiene MIT acordada. No publicar secretos, tokens, claves, semillas de producción, datos personales, dumps, logs, configuración sensible ni estado real de partidas. Algoritmos, reglas, catálogos y ejemplos sintéticos pueden ser públicos; API filtra información que el jugador puede conocer, no confundir visibilidad de repositorio con acceso a datos. Revisar historial y recursos antes de hacer público; si secretos previos, retirar/rotar. CORS no sustituye autorización.
 
-Contratos previstos públicos: https://apivoid.osumi.es/openapi/openapi-game.json, https://apivoid.osumi.es/openapi/openapi-admin.json y https://apivoid.osumi.es/websocket/asyncapi-game.json. Admin público confirmado; operaciones administrativas siempre autenticadas y autorizadas por backend; sin ejemplos privados o secretos. No publicar especificaciones como operativas hasta implementar/verificar operaciones. Contratos únicos en ApiVoid/public; generados versionados en clientes con manifiesto, no duplicar JSON. En desarrollo backend jugable/test protegido incluso si código público. No confiar en rutas ocultas, builds, robots.txt o conocimiento de endpoints como autorización.
+Contratos previstos públicos: https://apivoid.osumi.es/openapi/openapi-game.json, https://apivoid.osumi.es/openapi/openapi-admin.json y https://apivoid.osumi.es/websocket/asyncapi-game.json. Publicación del contrato OpenAPI admin confirmada (no acceso administrativo público); operaciones administrativas siempre autenticadas y autorizadas por backend; sin ejemplos privados o secretos. No publicar especificaciones como operativas hasta implementar/verificar operaciones. Contratos únicos en ApiVoid/public; generados versionados en clientes con manifiesto, no duplicar JSON. En desarrollo backend jugable/test protegido incluso si código público. No confiar en rutas ocultas, builds, robots.txt o conocimiento de endpoints como autorización.
 
 ## Landing, primer hito de implementación T15
 
-`https://void.osumi.es`, antes de funcionalidades jugables, sin necesidad de backend, DB, WS ni futuras librerías. Tema neutral, responsive, logotipo oficial, introducción narrativa sin spoilers, cuatro pilares exploración/recursos/comercio/combate, presentación visual seis razas jugables, «Próximamente», sin fecha de lanzamiento no acordada, enlaces repositorios y sección técnica. Recursos ya aprobados seleccionados explícitamente; no copiar docs completos a web pública. Diseño visual T09. Integrada en Void features/public/home; build preview independiente (sin inicializar transportes, ni código jugable/registro operativo); producción completa cuando lanzamiento, reutilizar home y cambiar CTA a login/registro/continuar. T14 configuración Plesk, T15 primer hito. Desarrollo posterior vertical por funcionalidad (DB+API+clientes+estado+UI+pruebas).
+`https://void.osumi.es`, antes de funcionalidades jugables, sin necesidad de backend, DB, WS, SW jugable ni futuras librerías. Incluye `/terms` y `/privacy`, contacto real confirmado y revisión aplicable a A0. Tema neutral, responsive, logotipo oficial, introducción narrativa sin spoilers, cuatro pilares exploración/recursos/comercio/combate, presentación visual seis razas jugables, «Próximamente», sin fecha de lanzamiento no acordada, enlaces repositorios y sección técnica. Recursos ya aprobados seleccionados explícitamente; no copiar docs completos a web pública. Diseño visual T09. Integrada en Void features/public/home; build preview independiente (sin inicializar transportes, ni código jugable/registro operativo); producción completa sólo si se aprueba lanzamiento A3, reutilizar home y cambiar CTA a login/registro/continuar. T14 configuración Plesk, T15 primer hito. Desarrollo posterior vertical por funcionalidad (DB+API+clientes+estado+UI+pruebas).
 
 ## README y enlaces cruzados
 
@@ -26,7 +28,7 @@ Contratos previstos públicos: https://apivoid.osumi.es/openapi/openapi-game.jso
 
 ## Dependencias futuras
 
-Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-websocket y los dos nuevos paquetes. Continuar diseño sin esperar, asumir disponibles y validados en implementación, no afirmar que están publicados. Cinco mejoras plugin y plan L01–L10 en [plan autocontenido](asyncapi-to-angular-development-plan.md); S01–04 previstas para integración definitiva, S05 generación automática posterior según T07. No reinventar mecanismos si mejora genérica de OFW/plugin/librería los simplifica. Mantener desarrollo independiente, pruebas y releases por usuario. El usuario realiza commits y publicaciones.
+Plugin WebSocket 2.1.0 publicado según informe, WS-S01–04 disponibles, S05 aplazada. Las dos librerías cliente siguen el [plan independiente L01–L10](asyncapi-to-angular-development-plan.md); no afirmar publicación ni imponerlas como dependencia de A0. La integración SMTP tiene cinco sugerencias separadas. T15 ordenará dependencias y versiones; usuario aplica commits, pruebas y publicaciones.
 
 ## Precisión T08.6–10 (v0.23.0)
 
@@ -34,7 +36,7 @@ Usuario hará una pausa al poder trabajar en ordenador para desarrollar plugin-w
 
 ## Precisión T09.4 (v0.24.0)
 
-Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas, textos recuperados y corrección de generación procedural. Preview independiente, sin backend ni juego operativo; primer hito T15. No se han publicado cambios. Los textos no recuperados quedan pendientes de revisión editorial.
+Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas, textos recuperados y corrección de generación procedural. Preview independiente, sin backend ni juego operativo; primer hito T15. No se han publicado cambios. R01.7 consolidó los textos de landing; revisión editorial/publicación efectiva de A0 aún pendientes. No reabrir recuperación.
 
 ## Precisión T11.1–3
 
@@ -42,7 +44,7 @@ Consultar [landing pública](interface/04-landing.md): siete secciones aprobadas
 
 ## Precisión T11.8–9 (v0.33.0)
 
-Contratos JSON públicos sin credenciales, CORS * únicamente para recursos verdaderamente públicos, no-cache/revalidación; no consola administrativa pública conectada a operaciones reales inicialmente. Código y fórmulas públicos; secretos/semillas reales/configuración/estado privado excluidos. Entornos separados: candidatos void-dev.osumi.es, voidadmin-dev.osumi.es, apivoid-dev.osumi.es; sin afirmar DNS ni despliegue; gating infraestructura VPN/red privada/lista de acceso a concretar T14 y registro deshabilitado. Landing independiente pública. Secret scanning, auditorías dependencias, fixtures sintéticos y lockfiles; ante filtración revocar/rotar, no solo borrar commit. [HTTP](security/08-http-browser-security.md) · [Criptografía](security/09-cryptography-secrets.md).
+Contratos JSON públicos sin credenciales, CORS * únicamente para recursos verdaderamente públicos, no-cache/revalidación; no consola administrativa pública conectada a operaciones reales inicialmente. Código y fórmulas públicos; secretos/semillas reales/configuración/estado privado excluidos. Propuesta histórica de entornos, sustituida por T14.1–6: candidatos void-dev.osumi.es, voidadmin-dev.osumi.es, apivoid-dev.osumi.es; sin afirmar DNS ni despliegue; gating infraestructura VPN/red privada/lista de acceso a concretar T14 y registro deshabilitado. Landing independiente pública. Secret scanning, auditorías dependencias, fixtures sintéticos y lockfiles; ante filtración revocar/rotar, no solo borrar commit. [HTTP](security/08-http-browser-security.md) · [Criptografía](security/09-cryptography-secrets.md).
 
 
 ## Entregables legales T11.11–12 (v0.34.0)

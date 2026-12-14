@@ -2,6 +2,8 @@
 
 **Fecha de aprobación:** 8 de diciembre de 2026. **Revisión documental:** 0.33.0 parcial.
 
+> **Vigencia v0.48.1:** la revisión v0.33.0 parcial se conserva como evidencia histórica. [R01 9/9](design-consolidation.md) consolidó los acuerdos recuperados y reconstruidos; ver [auditoría final](consolidation/12-final-audit.md) y las precisiones R01 al final. No buscar de nuevo el chat ni inventar parámetros; mantienen vigencia los pendientes físicos y de equilibrio/validación.
+
 [Índice](README.md) · [GDD](void-universe-gdd.md) · [Continuidad](continuity.md)
 
 ## Estado y alcance
