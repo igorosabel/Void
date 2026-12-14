@@ -107,3 +107,7 @@ Diseño T07.9 aprobado por usuario; T07.10 en revisión final. Primer paso en co
 ## Actualización T11.6 (v0.32.0)
 
 [Seguridad WS](security/06-websocket-security.md): plugin2.1.0 con errores nativos correlacionables meta.requestId (no garantizados), modo estricto y autorización contextual. Runtime genérico no persiste credenciales ni incorpora lógica Void, Void solicita ticket nuevo al reconectar. No nuevos requisitos fundamentales ni inicio de implementación; generación automática WS-S05 sigue aplazada, AsyncAPI manual inicial. No afirmar publicación de las dos librerías.
+
+## T15.2 — Orden de incorporación (v0.49.0)
+
+[Dependencias](implementation/02-projects-dependencies.md). L01–10 conservado, paquetes antes del cierre de primera vertical que requiera REST+WS, no dependencia de A0 ni cliente provisional desechable. WS2.1.0 S01–04 publicadas, S05 aplazada. Recuentos REST del contexto de origen históricos: vigentes 210 juego/168 admin, 378 total; no modifica contratos ni alcance de librerías. Repos y licencia por decidir L01; no publicación ni pruebas nuevas.

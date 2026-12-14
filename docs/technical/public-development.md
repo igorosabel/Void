@@ -78,3 +78,7 @@ Tres fases diferenciadas: (1) desarrollo e integración en el servidor actual OV
 ## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
 
 T14 cerrado; A0 landing primero tras T15 aprobado, /terms y /privacy sin API/DB/WS/SW jugable. Una cuenta Gmail dedicada para contacto y correo hasta producción, usuario aún no la ha creado ni confirmado dirección; no publicar ejemplo, no imponer privacy@. Revisión legal aplicable desde publicación, aceptación términos versionada T15. [Cierre T14](infrastructure/12-operational-validation-closure.md).
+
+## T15.3 — Plan A0 aprobado (v0.49.0)
+
+[A0: alcance, tareas y aceptación](implementation/03-a0-landing.md). Tres rutas públicas, siete secciones, textos R01.7, arte optimizado, ES inicial i18n, SEO y preview separado, GitHub Actions/Plesk; no registro, backend, WS, SW ni dependencias propias pendientes. Sin formularios/lista de espera/newsletter/analítica externa/publicidad. Contacto Gmail confirmado y revisión legal aplicable antes de publicación; aceptación de participación T15.4 separada. No publicar ejemplo de dirección ni contratos inexistentes. A0.1–9 tareas, no nuevos escenarios. No implementación hasta aprobar T15.

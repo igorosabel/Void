@@ -217,3 +217,7 @@ Correo elegido: Gmail development/private y plugin osumionline/plugin-email-smtp
 ## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
 
 [Cierre T14](infrastructure/12-operational-validation-closure.md): arquitectura simplificada aprobada, Plesk servidor, VoidAdmin juego, backups proveedor, dos CLI y scheduler, una cuenta Gmail SMTP/contacto pendiente de creación, OEmailSMTP/OLog, no nueva infraestructura. T15 siguiente; OFW9→10 sin reescritura anticipada, no dependencias instaladas.
+
+## T15.2 — Dependencias y orden aprobado (v0.49.0)
+
+[Plan de proyectos y dependencias](implementation/02-projects-dependencies.md). A0 primero sin bibliotecas propias pendientes ni backend; ApiVoid conserva historial y código anterior no cuenta como avance nuevo, limpieza controlada al iniciar. OFW9 inicial, migración OFW10 cuando validada, sin reescritura anticipada. Void UI/Utils incrementales, paquetes WS L01–10 antes de completar vertical con REST+WS, SMTP cuando requerido. 18 OFW/5 WS/5 SMTP intactas, OLog por comprobar. Versiones de manifiestos revisadas, no nuevas pruebas de compatibilidad ni instalaciones.

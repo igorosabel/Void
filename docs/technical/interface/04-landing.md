@@ -43,3 +43,7 @@ Incluir páginas públicas `/terms` (términos y condiciones) y `/privacy` (pol�
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 [Textos ES y siete secciones aprobados](../../consolidation/09-landing-copy.md); [R01.7](../../consolidation/08-interface-design.md). Próximamente estado, enlaces funcionales y arte existente. /terms /privacy y aceptación pendientes, primer hito T15.
+
+## T15.3 — Plan de implementación aprobado (v0.49.0)
+
+[Plan A0](../implementation/03-a0-landing.md), textos R01.7 aprobados en su fuente; los pendientes de recuperación anteriores son históricos, no reabrir textos ni arte. Originales intactos, derivados web, tema neutral, 1280px, pilares4/2/1 y razas3/2/1, ES inicial, tres rutas, SEO, preview separado, criterios y nueve tareas. Contacto/revisión legal y validación efectiva pendientes. Sin código ni publicación.

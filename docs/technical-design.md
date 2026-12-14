@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
-**Versión técnica:** 0.48.1 · 14 de diciembre de 2026  
-**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 pendiente (0/12 apartados aprobados; [índice propuesto](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
+**Versión técnica:** 0.49.0 · 14 de diciembre de 2026  
+**Estado:** T01–T14 cerrados como diseño (14/15, 93,3 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 en curso (3/12 apartados aprobados; [plan](technical/implementation-plan.md)). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).  
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -148,13 +148,13 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T12 | [Rendimiento, caché y escalabilidad](technical/performance.md) | Aprobado (10/10) |
 | T13 | [Pruebas, integración y calidad](technical/testing.md) | Cerrado 12/12 |
 | T14 | [Infraestructura, despliegue y monitorización](technical/infrastructure.md) | Cerrado (12/12; T14.9 delegado) |
-| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | Índice propuesto; 0/12 apartados aprobados |
+| T15 | [Plan de implementación, fases e hitos](technical/implementation-plan.md) | En curso; T15.1–3 aprobados (3/12), siguiente T15.4 |
 
 El progreso por bloques (14/15, 93,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T15 — Plan de implementación, fases e hitos. Confirmar el [índice propuesto](technical/implementation-plan.md), después T15.1. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
+T15 — Plan de implementación, fases e hitos. [T15.1–3 aprobados](technical/implementation-plan.md); siguiente T15.4 — Aceptación versionada de términos y documentación legal. Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 será el primer hito efectivo tras aprobar T15; no iniciar código ni DDL antes. Los checkpoints siguientes son históricos.
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
@@ -392,3 +392,9 @@ Método vigente v0.46.0 intacto: Angular local, backend directamente en Plesk `/
 **Transferencia T15:** A0 landing primero, A1 hito vertical, A2 private5–10 usuarios autorizados (capacidad pendiente), A3 lanzamiento público decisión futura expresa, cinco puertas T11 superadas, capacidad/margen y revisión legal. Distribuir validaciones operativas por hito, no duplicar registro T13. Pendientes físicos: orden FK/DDL/índices/locks e identidades de efecto, AAD/RNG exactos, liquidación de compromisos al cierre, evidencia independiente de restauración, cuotas y reloj, compatibilidad plugin SMTP y rotación OLog, permisos Plesk/identidades reales, CORS/TLS, config, OPcache, CI, systemd, pruebas reales, revisión jurídica y contacto confirmado. Preservar todos los pendientes históricos de GDD, R01, T05/T06/T07/T08/T09 y T11–T13, sin resolver por inferencia. Código público y juego restringido hasta autorización. Usuario aplica cambios y commits; no modificar repositorio directamente.
 
 [T14](technical/infrastructure.md) · [Recuperación](technical/infrastructure/10-restore-recovery.md) · [Seguridad operativa](technical/infrastructure/11-operational-security.md) · [Cierre T14](technical/infrastructure/12-operational-validation-closure.md) · [SMTP](technical/infrastructure/smtp-plugin-suggestions.md).
+
+## Checkpoint v0.49.0 — T15.1–3 (14/12/2026)
+
+T15.1–3 aprobados (3/12, 25 %): metodología vertical, proyectos/dependencias y A0 landing. Siguiente T15.4 — Aceptación versionada de términos y documentación legal. No iniciar código hasta aprobar T15 completo. GDD v0.33.4 sin cambios; 213 tablas/2186 columnas/378 REST (210 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos, 32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG), 288 T13 (0 ejecutados en aplicaciones),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente; sin cambio de reglas, esquema, contratos, código, dependencias, infra ni arte. A0 pendiente de implementación/publicación; contacto y revisión legal pendientes. Preservar todos los pendientes previos de T05–T14 y R01; no reabrir diseño ni dar pruebas por superadas.
+
+[Metodología](technical/implementation/01-methodology.md) · [Dependencias](technical/implementation/02-projects-dependencies.md) · [A0](technical/implementation/03-a0-landing.md).

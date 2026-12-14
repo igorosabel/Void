@@ -1,20 +1,20 @@
 # T15 — Plan de implementación, fases e hitos
 
-**TDD v0.48.1 · 14/12/2026 · Índice propuesto, pendiente de aprobación.** T15 0/12; diseño técnico T01–T14 14/15, funcional 15/15, R01 9/9, fase C 388/388. No se ha iniciado implementación. No se aprueba un apartado por publicar este índice.
+**TDD v0.49.0 · 14/12/2026 · Índice aprobado, T15.1–3 aprobados.** T15 3/12 (25 %); diseño técnico T01–T14 14/15, funcional 15/15, R01 9/9, fase C 388/388. No se ha iniciado implementación. No se aprueba un apartado por publicar este índice.
 
 [Continuidad](../continuity.md) · [TDD](../technical-design.md) · [T11.12](security/12-validation-closure.md) · [T13.12](testing/12-joint-validation-closure.md) · [T14.12](infrastructure/12-operational-validation-closure.md) · [Desarrollo público](public-development.md)
 
 ## Objetivo y límites
 
-Ordenar dependencias y resultados verificables, no rediseñar v1. Propuesta de trabajo vertical: migraciones/modelos y datos, servicios/reglas, REST/WS y contratos, clientes/estado/UI y pruebas aplicables de extremo a extremo. No construir todas las tablas, luego todas las rutas y luego todas las pantallas. No introducir capas ni infraestructura sin necesidad. Reutilizar criterios y registros T11–T14, mantener evidencia por versión, preservar pendientes; los resultados reales de pruebas se incorporarán durante implementación.
+Ordenar dependencias y resultados verificables, no rediseñar v1. Metodología aprobada de trabajo vertical: migraciones/modelos y datos, servicios/reglas, REST/WS y contratos, clientes/estado/UI y pruebas aplicables de extremo a extremo. No construir todas las tablas, luego todas las rutas y luego todas las pantallas. No introducir capas ni infraestructura sin necesidad. Reutilizar criterios y registros T11–T14, mantener evidencia por versión, preservar pendientes; los resultados reales de pruebas se incorporarán durante implementación.
 
-## Índice propuesto
+## Índice y estado
 
 | ID | Apartado | Estado |
 |---|---|---|
-| T15.1 | Estrategia de implementación y metodología | Pendiente |
-| T15.2 | Proyectos, bibliotecas y dependencias | Pendiente |
-| T15.3 | A0 — Landing pública | Pendiente |
+| T15.1 | [Estrategia de implementación y metodología](implementation/01-methodology.md) | Aprobado |
+| T15.2 | [Proyectos, bibliotecas y dependencias](implementation/02-projects-dependencies.md) | Aprobado |
+| T15.3 | [A0 — Landing pública](implementation/03-a0-landing.md) | Aprobado como plan; no implementado |
 | T15.4 | Aceptación versionada de términos y documentación legal | Pendiente |
 | T15.5 | Modelo físico, migraciones y datos iniciales | Pendiente |
 | T15.6 | Fundamentos técnicos y servicios transversales | Pendiente |
@@ -36,9 +36,9 @@ Ordenar dependencias y resultados verificables, no rediseñar v1. Propuesta de t
 
 Entre A1 y A2 se propone desarrollo incremental de verticales, administración y validaciones. No se renumeran A0–A3 ni se introducen nuevos niveles de aceptación por este índice.
 
-## Contenido a distribuir (propuesta)
+## Contenido aprobado y pendiente
 
-- T15.1–3: método y definición de terminado; cinco proyectos principales y bibliotecas independientes, versiones/dependencias y sugerencias separadas; plan exacto de landing A0 según T09.4 y R01.7, publicación independiente y revisión legal aplicable.
+- T15.1–3 aprobados: [metodología](implementation/01-methodology.md), [dependencias](implementation/02-projects-dependencies.md), [A0 y nueve tareas](implementation/03-a0-landing.md). A1 alcance por definir.
 - T15.4–6: aceptación contractual versionada, diferenciada de información de privacidad y posibles consentimientos; persistencia, contratos y recuentos sólo tras acuerdo expreso; orden físico FK/DDL/índices/seeds/fixtures, migraciones OFW separadas de SQL del juego; fundamentos y pendientes de locks, identidades, AAD/RNG, cuota/reloj, seguridad y servicios por vertical.
 - T15.7–9: alcance A1 y verticales sucesivas; navegación/exploración, patrimonio/extracción/economía, equipamiento/instalaciones, combate/NPC/misiones, progresión/social, recuperación y balance; VoidAdmin incremental, operación del juego, WS/Outbox/worker/scheduler, SMTP/OLog, integración y recuperación. No decide todavía el orden exacto de todas las verticales.
 - T15.10–12: transición private, 5–10 usuarios, controles y evidencia independiente de restauración antes de cuentas reales, mediciones, P0/P1; eventual A3 con puertas T11 y decisión expresa; auditoría de pendientes y entrega de continuidad para A0.
@@ -47,7 +47,7 @@ Entre A1 y A2 se propone desarrollo incremental de verticales, administración y
 
 | Apartados | Versión candidata |
 |---|---|
-| T15.1–3 | v0.49.0 |
+| T15.1–3 | v0.49.0 (este checkpoint) |
 | T15.4–6 | v0.50.0 |
 | T15.7–9 | v0.51.0 |
 | T15.10–12 | v0.52.0 |
@@ -58,4 +58,8 @@ Ajustables por volumen o nuevas decisiones. GDD v0.33.4 sin cambio funcional pre
 
 213 tablas/2186 columnas/378 REST (210 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos,32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG),288 T13 (0 ejecutados en aplicaciones),105 PERF,22 SEC,130 INF, puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación de concurrencia OLog independiente. Preservar pendientes de todos los documentos; esta propuesta no modifica los recuentos ni los contratos. No añadir sistema de backups, segundo backend, subdominios, daemons o servicios innecesarios. No cambiar código de las aplicaciones, servidor, DDL ejecutable, dependencias instaladas ni recursos gráficos durante T15. El diseño de términos podrá modificar recuentos sólo tras acuerdo expreso.
 
-**Siguiente:** confirmar el índice y comenzar T15.1; no iniciar A0 todavía.
+**Siguiente:** T15.4 — Aceptación versionada de términos y documentación legal; no iniciar A0 todavía.
+
+## Checkpoint v0.49.0 — T15.1–3
+
+T15.1–3 aprobados (3/12, 25 %): metodología vertical, proyectos/dependencias y A0 landing. Siguiente T15.4 — Aceptación versionada de términos y documentación legal. No iniciar código hasta aprobar T15 completo. GDD v0.33.4 sin cambios; 213 tablas/2186 columnas/378 REST (210 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos, 32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG), 288 T13 (0 ejecutados en aplicaciones),105 PERF,22 SEC,130 INF; puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación OLog pendiente; sin cambio de reglas, esquema, contratos, código, dependencias, infra ni arte. A0 pendiente de implementación/publicación; contacto y revisión legal pendientes. Preservar todos los pendientes previos de T05–T14 y R01; no reabrir diseño ni dar pruebas por superadas.
