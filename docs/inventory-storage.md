@@ -135,3 +135,8 @@ Historial ordinario de actividad de 90 días, contadores acumulados permanentes 
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [Catálogos aprobados](consolidation/02-components.md) mantienen ocupaciones, 158 unidades un conjunto completo sin instalar, módulos I–V 100/200/350/550/800; capacidad efectiva según [R01.1](consolidation/01-ships-races.md), floor una sola vez. Depósitos no bodega, no afectados por carga/raza. No cambiar orden de recuperación ni reglas de reserva/transferencia.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.4](consolidation/04-economy-extraction.md): diez niveles y materiales intactos; las nueve ampliaciones caben en almacén anterior; total monetario 4335000. Suma correcta de materiales 7→8=3300 (no3450 mostrado en chat). No añadir tiempo construcción hangar. [R01.6](consolidation/06-engine-consistency.md): padre inventories protege entradas ausentes/espacio, reducción administrativa no destruye bienes ni compromisos legítimos, reemplazo voluntario incompatible rechaza.

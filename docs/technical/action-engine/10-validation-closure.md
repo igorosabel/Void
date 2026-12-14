@@ -32,3 +32,8 @@ Pendientes transversales explícitos: registro exhaustivo por tabla de locks, de
 
 Sin modificar contrato RNG privado v1 ni vectores: raíz independiente de generación procedural, estable y privada. Acontecimientos fuera de operations con RNG utilizan `event_resolution_runs.rng_seed CHAR(64) NULL`, persistido antes del primer intento; misma semilla en todos los reintentos. Registro de identidades lógicas y ámbitos aún pendiente. Rotación controlada en mantenimiento: cerrar admisión, drenar/revertir transacciones, verificar compromisos y semillas, cambiar raíz coherentemente. Operaciones/eventos persistidos conservan semilla; repetición idempotente confirmada recupera resultado. Si contratación nunca confirmó ni reveló resultado ni dejó reserva persistente, un nuevo intento tras rotación puede derivar otra semilla (precisión aprobada). No modificar decisiones ya comprometidas. [T11.9](../security/09-cryptography-secrets.md).
 
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../../consolidation/06-engine-consistency.md) y [registro](../../consolidation/07-engine-registry.md) preservan framing,13 ámbitos y semillas históricas; familias de nuevas identidades, fecha event_key T/Z incompatible si se pasa literalmente a F(s) minúscula, resolver representación separada/vectores R01.8–9, no cambiar v1. Nuevos validadores aislados separados, no reemplazan 79 comprobaciones T06 ni demuestran concurrencia.

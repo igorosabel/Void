@@ -55,3 +55,8 @@ Supervisión: service_instances heartbeat, progreso real, atraso, revisiones, in
 ## Pruebas y alcance
 
 Pruebas futuras: barrera modo concurrente, conexiones viejas, trades invalidados, combate continúa, publicación concurrente y restauración, regeneración histórica, depósito inseguro bloqueado, corrección doble, aborto no soportado, evento duplicado/restart/backoff/admin, dedup concurrente, caída BD, salto reloj, reapertura incompatible. No implementación ni pruebas MariaDB. T07 presencia, T11 secretos, T12 índices, T13 integración, T14 operaciones y transición física. Ver [ampliaciones finales](10-validation-closure.md).
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../../consolidation/06-engine-consistency.md) fija seis políticas (inmediata/nuevas operaciones/ciclo/reserva procedural/transición/estructural), conservar snapshot y compromisos; escudo integrado por versión/fecha; transiciones depósito/casco requieren diseño específico. [Registro](../../consolidation/07-engine-registry.md) claves event_key; identidad exacta presencia y framing fuera de operaciones pendientes. No ruta nueva admin Outbox. [R01.4](../../consolidation/04-economy-extraction.md) y R01.6 recuperación local/remote no veto, crédito/depósito atómicos.

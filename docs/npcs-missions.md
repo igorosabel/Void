@@ -235,3 +235,8 @@ Identidad básica de NPC conocido consultable remotamente, saludo/opciones y di�
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [R01.3](consolidation/03-navigation-recovery.md) conserva MIS-07 saldo total <500, asistencia 500/600s, reconciliación +10/ciclo, sin alterar límites. Rescate ordinario conserva carga especial salvo caducidad/abandono, no completa transporte ni da premios. R01.4 revisa balance y escenarios de recuperación, no declarar liveness garantizada.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.4](consolidation/04-economy-extraction.md): recompensa ordinaria/asistencia uniforme entera inclusiva fijada en oferta, visible antes aceptar, sin resorteo. Conservar importes/plazos, compensación suministro120% según snapshot aceptar, extracción conserva mercancías. Asistencia económica especial saldo total<500, contrato fija500. [R01.5–6](consolidation/07-engine-registry.md): generación permanente NPC distinta de catálogo diario personal, ámbitos de misión/nombre/biografía/diálogo pendientes R01.8; caducidad prevalece empate, identidades de recompensa únicas.

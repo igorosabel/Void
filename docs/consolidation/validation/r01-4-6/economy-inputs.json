@@ -1,0 +1,14 @@
+{
+  "source": "T05.8D balance-results.json, commit 03e3feadba34f8e2e37ae4d1178dbd81dfafb1ef; R01.1–4",
+  "systems": [
+    {"race":"human","system":"Sol","resources":[["aluminium",26,90,22.5],["oxygen",26,90,22.5],["silicon",10,45,30],["copper",9,45,30],["nitrogen",9,45,30],["iron",7,45,30]],"workshop_au":"2.52","trade_pct":7,"fuel_multiplier":"1.10"},
+    {"race":"nexari","system":"Axiom","resources":[["nickel",29,90,22.5],["silicon",10,45,30],["aluminium",25,90,22.5],["copper",8,45,30],["iron",7,45,30],["nitrogen",8,54,30]],"workshop_au":"2.35","trade_pct":2,"fuel_multiplier":"1.00"},
+    {"race":"varkhan","system":"Kharos","resources":[["methane",27,108,22.5],["aluminium",24,120,22.5],["silicon",9,60,30],["copper",8,60,30],["hydrogen",6,54,30],["iron",6,60,30]],"workshop_au":"2.55","trade_pct":-3,"fuel_multiplier":"1.00"},
+    {"race":"aqualis","system":"Thalassa","resources":[["methane",29,90,22.5],["oxygen",25,90,22.5],["nitrogen",8,45,30],["silicon",10,60,30],["hydrogen",7,45,30],["iron",7,60,30]],"workshop_au":"2.70","trade_pct":2,"fuel_multiplier":"1.00"},
+    {"race":"elyth","system":"Aetheris","resources":[["methane",29,90,22.5],["silicon",10,45,30],["oxygen",25,90,22.5],["copper",8,45,30],["nitrogen",8,45,30],["iron",7,45,30]],"workshop_au":"4.30","trade_pct":2,"fuel_multiplier":"1.00"},
+    {"race":"kryon","system":"Litharis","resources":[["titanium",33,90,22.5],["silicon",10,45,30],["aluminium",25,90,22.5],["copper",8,45,30],["iron",7,45,30],["hydrogen",7,54,30]],"workshop_au":"2.95","trade_pct":2,"fuel_multiplier":"1.00"}
+  ],
+  "hangar_capacity":[200,500,1000,2000,3500,5000,7500,10000,15000,20000],
+  "hangar_cost":[0,10000,25000,50000,100000,200000,350000,600000,1000000,2000000],
+  "hangar_materials":[[100,50,25],[200,100,50],[350,200,100,100],[500,300,150,100],[750,500,200,150],[1000,750,250,100,100],[1500,1000,500,150,150],[2000,1500,500,200,250,20],[3000,2000,750,400,50,50,50]]
+}

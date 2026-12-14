@@ -1,0 +1,16 @@
+{
+  "connections": {
+    "existing": 36,
+    "new": 327
+  },
+  "degrees": {
+    "1": 33,
+    "2": 139,
+    "3": 128
+  },
+  "edges": 364,
+  "nodes": 329,
+  "offsets": 2516,
+  "pending": 29,
+  "resolved": 300
+}

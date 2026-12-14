@@ -201,3 +201,8 @@ Estadísticas privadas de créditos ingresados/gastados/perdidos, operaciones ef
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [R01.1](consolidation/01-ships-races.md) conserva precios base por clase y estructura inicial; [R01.2](consolidation/02-components.md) conserva precios por tipo/categoría, equipo I 22.000. [R01.3](consolidation/03-navigation-recovery.md) fija autonomía y política especial ECO-15, no tarifa libre. Cierra condiciones conceptuales de rescate ordinario. La garantía de liveness bajo stock/ingresos/compromisos y prevención de abuso, versionado de estructura, rentabilidad y balance quedan R01.4/6. No alterar márgenes ni reglas de pujas/asistencia. No prueba de economía integrada.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.4](consolidation/04-economy-extraction.md) conserva precios y márgenes. ECO-11 estructura independiente: equipado=estructura+valor conjunto inicial misma versión, publicación preserva estructura salvo cambio explícito. Compra/venta vigente, reparación/combate/misión/comisión snapshot según contrato. Ingreso futuro no veto absoluto a emergencia; alternativas ordinarias comprobables tienen prioridad. [R01.6](consolidation/06-engine-consistency.md) revalida y confirma crédito/depósito juntos. Sin ajuste automático inflación ni garantía exhaustiva antiarbitraje.

@@ -72,3 +72,8 @@ Candidatos: interstellar_travels(destination_node_id,operation_id), exploration_
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.4](../realtime/04-presence.md): incorporar service_instances relevantes a LockPlan inmediatamente después de barrera global y antes de cuentas/jugadores, orden estable IDs; expiración/cierre/renovación coordinados con admisión, replan sin violar jerarquía. Invalidación de instancia sin lock de todos los jugadores; reconciliación individual y dependencias trade. Registro exhaustivo y pruebas MariaDB pendientes.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../../consolidation/06-engine-consistency.md) consolida14 niveles (0–13) incluyendo service_instances antes de cuentas/jugadores. [Registro](../../consolidation/07-engine-registry.md): padres y locks por dominio, precursores, replan y desempates. Mantener GET_LOCK/compartido global, READ COMMITTED, reintentos y presupuestos. No matriz física exhaustiva ni prueba concurrente hasta T13/T15.

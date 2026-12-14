@@ -18,3 +18,8 @@ Discutir, sin implementar todavía, arquitectura y separación de aplicaciones, 
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 El plan extraordinario [R01](design-consolidation.md) sustituye la expectativa de recuperar literalmente las tablas perdidas cuando no estén accesibles. R01.1–3 aprobados: [naves/raza](consolidation/01-ships-races.md), [componentes](consolidation/02-components.md), [navegación/recuperación](consolidation/03-navigation-recovery.md). Los acuerdos nuevos se identifican como reconstruidos/aprobados, no como originales. GDD 0.33.1 parcial, aún faltan R01.4–9; TDD 0.38.0. No se ha recuperado el texto original íntegro. Próximo R01.4; no iniciar código.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+Avance parcial GDD0.33.2/TDD0.39.0: R01.1–6 aprobados. [R01](design-consolidation.md) completa naves/componentes, navegación, economía, procedural y consistencia mediante recuperaciones y nuevas propuestas aprobadas (no tablas originales reconstruidas literalmente). Quedan R01.7 interfaz, R01.8 contenido/arte y R01.9 auditoría119 IDs. No declarar recuperado texto completo del bloque16 ni validada implementación.

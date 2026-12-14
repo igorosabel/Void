@@ -195,3 +195,8 @@ Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secre
 
 [REST rendimiento](performance/04-rest-performance.md): proyecciones tipadas explícitas, no serializar modelo entero, agrupación de consultas y lotes candidatos100 IDs internos, límites contractuales vigentes. `limit+1` sólo donde no se exige contador exacto; conservar orden/desempate/cursor y autorización. Objetivos JSON antes de compresión: estado2KiB, resumen5KiB, listado50KiB, bootstrap100KiB, región250KiB; orientativos, no límites nuevos ni truncamiento. Compresión proxy T14 sólo clases apropiadas, excluir secretos y revisar mezcla con input controlado. Sin endpoint múltiple ni GraphQL; bootstrap T07/T08 intacto. Instrumentación saneada sin contenido ni parámetros.
 
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../consolidation/06-engine-consistency.md): objeto canónico de intención SHA256 `{contract,action,path,query,body}`, tipos originales antes normalizar, duplicados incluso escapes, defaults explícitos, BIGINT/decimal escala. No aplicar prohibición de float canónico indiscriminadamente a DTO físicos válidos; representación específica pendiente. Replay reautoriza sin revalidar efectos consumidos; no cambiar rutas existentes. [Registro](../consolidation/07-engine-registry.md).

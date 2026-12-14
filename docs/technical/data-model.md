@@ -242,3 +242,8 @@ Conteo de diccionarios, excluye columnas generadas físicas pendientes. Pendient
 
 213 tablas/2186 columnas, sin cambios. [Registro de índices](performance/index-registry.md) inicia patrones prioritarios (operaciones, leases, eventos, Outbox, conocimiento, ubicación, economía, comunicaciones y cuotas). No equivale al listado físico definitivo de los índices ni al registro completo de FK/locks. Mantener índices únicos de integridad, validar candidatos secundarios y posibles prefijos redundantes con planes de ejecución y coste de escritura. Sin particiones ni réplicas iniciales. Histórico y retención T11 intactos. [T12.3](performance/03-database-indexes.md).
 
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../consolidation/06-engine-consistency.md) y [registro](../consolidation/07-engine-registry.md) usan entidades existentes; jerarquía14 niveles, padres estables, correlation_key ≤100 ASCII aunque créditos/combustible128, event_key128. R01.5 snapshot canónico íntegro/digest, ECO-11 estructura por versión; exactitud de esquema/ordinales por tabla/FK, índices, DTO/auditoría y transiciones pendientes T13/T15. No nuevas tablas/columnas/endpoints: 213/2186/378.

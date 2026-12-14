@@ -39,3 +39,8 @@ Pruebas futuras: doble inicialización, escaneo simultáneo/repetido, llegada si
 ## Precisión técnica T06.1–5 (v0.17.0)
 
 [T06.4](../action-engine/04-transactions-causality.md): contratación de llegada toma lock del nodo destino antes de fijar inicio, resolución toma mismo lock y comprueba anteriores no terminales por scheduled_end_at/operation_id incluso si en revisión o backoff. Análogo para cuerpos. No resolver otro jugador recursivamente bajo locks actuales; reconciliar y revalidar. GET_LOCK topológico sólo para modificar red, no materializar nodo reservado. Contrato técnico aprobado, no prueba MariaDB. Referencias de validación T05 inmutables.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.5](../../consolidation/05-procedural-generation.md) planificador completo por grados viables; proteger obligaciones antes del sorteo, backtracking de hasta dos opcionales, preferencia85/15 y fallback, resolver una vez; nodo usa versión asignada, nuevas reservas versión activa bajo barrera. Materialización y conocimiento/autoría atomicidad intactos. [R01.6](../../consolidation/06-engine-consistency.md) locks y dependencias; no afirmar pruebas reales.

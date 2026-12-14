@@ -142,3 +142,8 @@ Modo manual auditado con previsualización, readonly cancela comercio directo pe
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [R01](design-consolidation.md) recupera y reconstruye los datos aprobados: [36 perfiles jugables + 5 Nul y 16 modificadores](consolidation/01-ships-races.md), [93 componentes](consolidation/02-components.md), [navegación, rescate y abastecimiento](consolidation/03-navigation-recovery.md). Precios de referencia recuperados, equipo básico 22.000 cr; estructura inicial = equipada menos ese valor, política histórica de cambios R01.4. No se altera modelo de publicación ni administración/colaboradores. Los doce códigos raciales son cerrados; precios/estadísticas persistidos, clase/fabricante no se aplican dos veces. Las referencias globales de combate 0,20 UA/s, 1,50 u/UA, 120 u se versionan por separado de catálogo comercial. Mantener validaciones/transiciones T06.9; rangos exactos de edición y balance R01.4/6, no edición de códigos arbitrarios. Aún no cierre íntegro bloque16.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.4](consolidation/04-economy-extraction.md) precisa extracción, valor estructural/versiones, métricas emisión/retirada y progresión; [R01.5](consolidation/05-procedural-generation.md) planificación/versionado procedural; [R01.6](consolidation/06-engine-consistency.md) seis políticas de publicación, auditoría, transiciones controladas, no recorte silencioso ni retroactividad. Conserva precios natales, reglas y modelo. 18 sugerencias OFW; balance poblado y transiciones específicas por probar.

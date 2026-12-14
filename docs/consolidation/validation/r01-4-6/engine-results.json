@@ -1,0 +1,10 @@
+{
+  "canonical_example": "{\"action\":\"example\",\"body\":{\"amount\":\"15.000000\"},\"contract\":\"v1\",\"path\":{\"id\":\"9007199254740993\"},\"query\":{}}",
+  "canonical_permutations": 120,
+  "hashed_effect_length": 67,
+  "invalid_json_cases": 6,
+  "lock_permutations": 24,
+  "longest_event_key_sample": 56,
+  "reservation_cases": 128000,
+  "sha256": "1888f7d035eaa353cfefc6f443c98c97fc77f4018d36b3ed9069325e036196a8"
+}

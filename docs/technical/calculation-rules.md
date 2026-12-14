@@ -317,3 +317,20 @@ Conservar 119 IDs históricos y etiquetas; esta precisión prevalece para los pu
 | RES-03 | Multiplicadores de extractor/modelo/raza definidos; sorteo, mínimo y redondeo exactos pendientes R01.4. |
 
 [T13.3 propuesta](testing/03-unit-calculation-tests.md) preserva 16 UNIT candidatos; [validación matemática](../consolidation/validation/README.md) no equivale a prueba del motor.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+Vigencia complementaria a los 119 IDs originales; no crear IDs nuevos ni editar el histórico antes de R01.9. Ver [R01.4](../consolidation/04-economy-extraction.md), [R01.5](../consolidation/05-procedural-generation.md), [R01.6](../consolidation/06-engine-consistency.md).
+
+| Familia/regla | Precisión aprobada |
+|---|---|
+| RES-03 | Uniforme entera inclusiva; max(1,floor(q×E×N×R)), min natural disponible y capacidad libre al final, resultado0 rechaza; fijar reserva al contratar, duración completa, no resorteo/filtración. |
+| ECO-11 | Valor equipado=estructura+conjunto inicial de misma versión; cambio de precios de componentes no altera estructura salvo decisión expresa. |
+| ECO compra/venta | Conservar ceil compra y floor venta; M ±15%, no arbitraje mismo coeficiente; distinto centro legítimo. |
+| ECO-15/NAV-07 | Sólo alternativas demostrables bloquean especial/rescate; oportunidades remotas e ingresos futuros no veto absoluto. Déficit y precio R01.3, revalidación R01.6. |
+| MIS | Uniforme recompensa entera en oferta; compensación suministro120% snapshot aceptar; asistencia ordinaria sustituye recompensa general, especial saldo total<500. |
+| UNI | Plan conjunto de conexiones: 2516 desplazamientos, grados viables y preferencias, retroceso, orden numérico; RNG T05 intacto. |
+| ADM/RT/transversal | Seis políticas de publicación, no reescribir contratos; jerarquía14 niveles, causalidad, idempotencia y claves lógicas; ver registro, no duplicar fórmulas. |
+
+Referencias nuevas separadas [validación](../consolidation/validation/r01-4-6/README.md). R01.9 auditará cada fila/estado A/D/P frente a precisiones posteriores; no declarar todos los pendientes históricos resueltos.

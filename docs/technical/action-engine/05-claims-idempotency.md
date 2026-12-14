@@ -65,3 +65,8 @@ Worker/REST simultáneo, caída antes/después de claim, durante resolución y d
 
 ## Cierre T11.11–12
 Idempotencia completada7d, intentos técnicos terminales90d salvo referencias. No purgar pendientes/incertidumbre ni correlaciones permanentes. Replay revalida autorización/privacidad actuales (incluida caducidad de mensaje), no reevaluar condiciones consumidas. Cierre cuenta no destruye referencias, resolutor interno autorizado lee retiradas según contrato, no contrata nuevas. Matriz liquidación y FK T13. Cuota técnica independiente de transacción/replay.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../../consolidation/06-engine-consistency.md): SHA256 del objeto de intención tipado `{contract,action,path,query,body}`, normalización DTO explícita, sin secretos/fecha/requestId/reglas activas. JSON duplicado se rechaza incluso por escape equivalente. [Registro](../../consolidation/07-engine-registry.md) event_key, correlación ≤100 ASCII, m1:hash compuesta, no confundir lease/retry/idempotencia/permanente. Retención7d intacta. Parser PHP y matriz exacta de efectos pendientes.

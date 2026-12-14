@@ -144,3 +144,8 @@ La nomenclatura vigente es S#X#Y (ejemplo S#-32#14). Las coordenadas natales, ci
 ## Precisión técnica T05.4–T05.6C (v0.14.0)
 
 [T05.5](technical/universe-generation/05-affiliation.md) concreta influencia y probabilidades por distancia, protección natal y dificultad Nul. No cambia cartografía ni topología previa. T05.4/A–C en [T05](technical/universe-generation.md).
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.5](consolidation/05-procedural-generation.md) completa planificador de conexiones opcionales con retroceso y grados viables, orden numérico, RNG, versiones, catálogo real y privacidad. Conserva geometría inicial, corredor y referencias T05. Topología depende del orden de exploración, contenido persistido compartido; no garantizar infinitud de ramas.

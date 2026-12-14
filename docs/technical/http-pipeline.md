@@ -121,3 +121,8 @@ AUTH aplica scope normal por defecto; sanctions_only solo GET /auth/session, GET
 
 ## Cierre T11.10–12 (v0.34.0)
 `RateLimitMiddleware` ya figura en T04; no se añade otro. Total 15 middlewares distintos (la propuesta oral 16 duplicaba éste). Política por método/ruta, cuotas técnicas antes de trabajo costoso y según identidad, consumo atómico independiente de negocio; 429 + Retry-After/no-store, fallo de infraestructura distinto; [T11.10](security/10-abuse-prevention.md). `X-Void-Expected-Session-Id` en privadas autenticadas con sesión conocida, comparación exacta antes de efectos/entrega; bootstrap y flujos sin identidad excepción explícita, sin bypass de mutación ni replay automático. CORS permite cabecera en ámbito correcto. Cierre cuenta AUTH normal no exige GAME, mantiene scope sanctions_only. [T11.12](security/12-validation-closure.md).
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../consolidation/06-engine-consistency.md): tamaño/media/UTF8/profundidad, parsear preservando duplicidades/tipos, validar fuentes/campos, normalizar DTO, huella y servicio. Duplicados escapados/anidados se rechazan antes de ODTO; no regex ni vendor patch. S12/S13 ampliadas, parser real por probar. Conservar T11 seguridad y límites.

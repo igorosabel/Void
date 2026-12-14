@@ -74,3 +74,8 @@ Reservas especializadas y compromisos atómicos; combate PvP/PvE común, admisi�
 ## Precisión técnica T07.1–5 (v0.20.0)
 
 [T07.1–5](realtime.md) aprobados en v0.20.0: presencia por vigencias y generación, no reactivar expiradas, lock de jugador compartido con admisión, service_instances relevantes antes de cuenta/jugador. +2 columnas en conexiones, total diseño209/2148. T06 permanece cerrado y referencias matemáticas intactas. Pendientes de integración T07.6–10/T11/T12/T13/T14.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../consolidation/06-engine-consistency.md) y [registro](../consolidation/07-engine-registry.md) consolidan jerarquía14 niveles, padres, causalidad, correlación/idempotencia/JSON, RNG, transiciones y recuperación. R01.4–6 aprobados; matriz física exhaustiva/FK, exactitud de identidades externas, parser PHP, prueba concurrente y T13 pendientes. No DDL ni nuevas rutas.

@@ -218,3 +218,8 @@ Contabilizar cantidades efectivamente obtenidas por extracción propia completad
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 [R01.1](consolidation/01-ships-races.md) y [R01.2](consolidation/02-components.md): extractores I–V ×1/1,25/1,50/2/2,50, modelo y raza multiplicativos de cantidad únicamente, no duración. Nexari mineral y Aqualis gas ×1,10. Sorteo exacto, orden, mínimo positivo y redondeo RES-03 pendientes R01.4, no convertir hipótesis de T05.8D en regla. Reservas T06.6 conservadas.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+RES-03 cerrado: sorteo entero uniforme inclusivo por rareza, cantidad fijada/oculta al contratar; producto exacto extractor×modelo×raza, floor único, mínimo potencial1, limitar naturaleza y capacidad real, 0 rechaza. Cancelación libera reservas sin extracción/vestigio. Duraciones existentes intactas. [R01.4](consolidation/04-economy-extraction.md).

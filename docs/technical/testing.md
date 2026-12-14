@@ -18,3 +18,8 @@
 | T13.12 Validación conjunta, rendimiento, criterios de aceptación y cierre | Pendiente |
 
 [Registro de escenarios](testing/validation-registry.md): 12 TESTENV aprobados; 16 UNIT candidatos. 0 ejecutados en las aplicaciones. No sumar a 105 escenarios de rendimiento ni al registro SEC. Las referencias matemáticas de R01 son evidencia de diseño separada. No nuevas dependencias, DDL, código de producción ni sexto repositorio. Pausas T13 previstas cada tres apartados, ajustadas por R01.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+R01.1–6 aprobados, siguiente R01.7; T13 permanece interrumpido, 2/12 aprobados, T13.3 propuesta pendiente. [Nuevas referencias](../consolidation/validation/r01-4-6/README.md) economía/planificador/taller/engine reproducidas; no nuevas IDs de escenario, no sumar a105 PERF ni28 T13, cero ejecutadas contra juego. T13.4/5/6/7/8/9 deberán contrastar locks, canonicalización, Outbox, recovery, economía/privacidad reales y vectores históricos. Mantener T13.10–12/T14/T15.

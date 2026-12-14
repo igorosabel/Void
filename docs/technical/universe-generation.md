@@ -132,3 +132,8 @@ T01–T05 cerrados como diseño (5/15, 33,3 %); siguiente T06 — Motor de accio
 
 Semilla maestra privada permanente 32 bytes, respaldada fuera del repo; T05.8B preservado byte a byte. No rotación rutinaria ni regeneración de sistemas materializados; compromiso/pérdida exige transición excepcional explícita. `generation_seed` privada 16 bytes hex, nunca API. Para objetos nuevos, `visual_seed` independiente de 16 bytes CSPRNG persistida al materializar, conservar semillas fijas de objetos manuales; no derivar directamente de generación privada. Apariencia reproducible desde datos visuales persistidos, no exigir reconstruir esa semilla aleatoria a partir de la maestra procedural. Topología y ámbitos pendientes sin cambios. [T11.9](security/09-cryptography-secrets.md).
 
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.5](../consolidation/05-procedural-generation.md) y [ámbitos](../consolidation/07-engine-registry.md): completan planificación conjunta, anillo2516, grado condicionado, scopes, serialización y taller93. Preservar todos los paquetes T05.8; nuevos 300 nodos resueltos sintéticos/5000 talleres reales comprobados aislados, no grafo integrado ni DB. NPC/editorial R01.8, pruebas T13.8.

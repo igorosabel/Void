@@ -128,3 +128,14 @@ No asignar sin acuerdo a 10.0, 10.1, 10.2 o 10.3. El roadmap OFW independiente s
 ## OFW-S18 — Configuración de entorno estricta opcional (media)
 
 Propuesta aceptada por el usuario para backlog independiente, no implementación ni requisito de release. OConfig OFW v9.12.1 carga Config.json y overlay Config_<environment>.json si existe; en su ausencia puede caer a común. Proponer un modo opt-in, p. ej. `require_environment_config: true`, que al especificar perfil no permita inicializar la aplicación si el archivo requerido falta o es inválido. Mantener comportamiento compatible por defecto y errores explícitos sin secretos. Pruebas independientes: perfil presente/válido, ausente, inválido, sin modo estricto; no cambiar config tras iniciar dependencias. Revisar OFW10 actual antes de implementar, no afirmar ausencia de función equivalente. T13.2 ApiVoid debe comprobar su propio perfil, tuple/DB efectiva y permisos incluso con S18. No usar variables de entorno por obligación. Prioridad media, no bloqueante. 18 sugerencias acumuladas; S15–17 permanecen. [T13.2](testing/02-environments-fixtures.md).
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+18 sugerencias, sin S19. R01.6 amplía casos de aceptación existentes, no nuevas funcionalidades asumidas ni cambios de OFW:
+
+- S04: misma PDO ORM/SQL, rollback íntegro y participación anidada sin commit prematuro, pruebas con dos conexiones reales.
+- S12: claves JSON duplicadas detectadas antes de parseo destructivo, incluidas escapes Unicode equivalentes y anidadas; distinguir JSON válido/malformado y límites.
+- S13: preservar tipo y fuente originales; ausente/null/valor explícito y default contractual; BIGINT/decimal sin coerción silenciosa; huella sólo tras validar. No regex ingenua ni lógica Void en framework.
+
+Consultar [R01.6](../consolidation/06-engine-consistency.md); comprobar OFW10 antes de implementar. Sin nueva sugerencia plugin WS.

@@ -44,3 +44,8 @@ GET /admin/system/outbox ya existe, agregados por estado/tipo, pendientes y anti
 
 ## Cierre T11.11–12
 Retención destino terminal7d confirmada, padre tras todos terminales y dependencias, requires_review no purgar sin resolución. No replay de datos personales vencidos, revalidar audiencia/privacidad al enviar. Cierre de cuenta revoca primero, control interno después; no secretos ni borrado de compromiso. CleanupTechnicalData acotado y matriz FK T13. SECINT-04/07/09.
+
+
+## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
+
+[R01.6](../../consolidation/06-engine-consistency.md): plugin2.1.0 política inicial detallada, ausencia/denegación legítima concluye, fallo técnico sin aceptados retry vigente, parcial con aceptados registrar incertidumbre/no reenvío ciego, expiry/permanente según contrato. Controles internos reconciliar autoridad, no descartarlos como avisos. Revalidar audiencia, eventId estable, resync REST, sin garantía entrega. Presupuesto exacto infraestructura y recuperación admin destinos revisión T13.6/T14.

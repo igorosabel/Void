@@ -1,0 +1,353 @@
+{
+  "hangar_total": 4335000,
+  "hangars": [
+    {
+      "capacity": 200,
+      "from_level": 1,
+      "materials": 175
+    },
+    {
+      "capacity": 500,
+      "from_level": 2,
+      "materials": 350
+    },
+    {
+      "capacity": 1000,
+      "from_level": 3,
+      "materials": 750
+    },
+    {
+      "capacity": 2000,
+      "from_level": 4,
+      "materials": 1050
+    },
+    {
+      "capacity": 3500,
+      "from_level": 5,
+      "materials": 1600
+    },
+    {
+      "capacity": 5000,
+      "from_level": 6,
+      "materials": 2200
+    },
+    {
+      "capacity": 7500,
+      "from_level": 7,
+      "materials": 3300
+    },
+    {
+      "capacity": 10000,
+      "from_level": 8,
+      "materials": 4470
+    },
+    {
+      "capacity": 15000,
+      "from_level": 9,
+      "materials": 6300
+    }
+  ],
+  "npc_round_trip_checks": 46500,
+  "systems": [
+    {
+      "base": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 350.200357,
+        "price": 26,
+        "resource": "aluminium",
+        "revenue": 2600,
+        "seconds": 445.459283
+      },
+      "extractor_II": {
+        "actions": 4.112945,
+        "cargo": 100,
+        "credits_per_minute": 421.433669,
+        "price": 26,
+        "resource": "aluminium",
+        "revenue": 2600,
+        "seconds": 370.165014
+      },
+      "extractor_purchase": 7031,
+      "interaction_15s": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 291.751022,
+        "price": 26,
+        "resource": "aluminium",
+        "revenue": 2600,
+        "seconds": 534.702497
+      },
+      "race": "human",
+      "second_exploration_hours": 6.611453,
+      "ship_prices": {
+        "120000": 133920,
+        "180000": 200880,
+        "300000": 334800,
+        "400000": 446400,
+        "50000": 55800
+      },
+      "storage_II": {
+        "actions": 7.171233,
+        "cargo": 200,
+        "credits_per_minute": 371.856087,
+        "price": 10,
+        "resource": "silicon",
+        "revenue": 2000,
+        "seconds": 322.705488
+      },
+      "system": "Sol",
+      "workshop_round_trip_fuel_purchase_units": 9
+    },
+    {
+      "base": {
+        "actions": 4.620085,
+        "cargo": 100,
+        "credits_per_minute": 418.462719,
+        "price": 29,
+        "resource": "nickel",
+        "revenue": 2900,
+        "seconds": 415.80765
+      },
+      "extractor_II": {
+        "actions": 3.795532,
+        "cargo": 100,
+        "credits_per_minute": 509.370812,
+        "price": 29,
+        "resource": "nickel",
+        "revenue": 2900,
+        "seconds": 341.5979
+      },
+      "extractor_purchase": 7409,
+      "interaction_15s": {
+        "actions": 4.620085,
+        "cargo": 100,
+        "credits_per_minute": 347.924205,
+        "price": 29,
+        "resource": "nickel",
+        "revenue": 2900,
+        "seconds": 500.108925
+      },
+      "race": "nexari",
+      "second_exploration_hours": 5.819714,
+      "ship_prices": {
+        "120000": 141120,
+        "180000": 211680,
+        "300000": 352800,
+        "400000": 470400,
+        "50000": 58800
+      },
+      "storage_II": {
+        "actions": 8.748639,
+        "cargo": 200,
+        "credits_per_minute": 441.97351,
+        "price": 29,
+        "resource": "nickel",
+        "revenue": 5800,
+        "seconds": 787.377505
+      },
+      "system": "Axiom",
+      "workshop_round_trip_fuel_purchase_units": 8
+    },
+    {
+      "base": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 303.058001,
+        "price": 27,
+        "resource": "methane",
+        "revenue": 2700,
+        "seconds": 534.55114
+      },
+      "extractor_II": {
+        "actions": 4.112945,
+        "cargo": 100,
+        "credits_per_minute": 364.702213,
+        "price": 27,
+        "resource": "methane",
+        "revenue": 2700,
+        "seconds": 444.198017
+      },
+      "extractor_purchase": 7787,
+      "interaction_15s": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 259.700972,
+        "price": 27,
+        "resource": "methane",
+        "revenue": 2700,
+        "seconds": 623.794353
+      },
+      "race": "varkhan",
+      "second_exploration_hours": 8.431829,
+      "ship_prices": {
+        "120000": 148320,
+        "180000": 222480,
+        "300000": 370800,
+        "400000": 494400,
+        "50000": 61800
+      },
+      "storage_II": {
+        "actions": 9.387707,
+        "cargo": 200,
+        "credits_per_minute": 319.566868,
+        "price": 27,
+        "resource": "methane",
+        "revenue": 5400,
+        "seconds": 1013.872314
+      },
+      "system": "Kharos",
+      "workshop_round_trip_fuel_purchase_units": 8
+    },
+    {
+      "base": {
+        "actions": 4.620085,
+        "cargo": 100,
+        "credits_per_minute": 418.462719,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2900,
+        "seconds": 415.80765
+      },
+      "extractor_II": {
+        "actions": 3.795532,
+        "cargo": 100,
+        "credits_per_minute": 509.370812,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2900,
+        "seconds": 341.5979
+      },
+      "extractor_purchase": 7409,
+      "interaction_15s": {
+        "actions": 4.620085,
+        "cargo": 100,
+        "credits_per_minute": 347.924205,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2900,
+        "seconds": 500.108925
+      },
+      "race": "aqualis",
+      "second_exploration_hours": 5.819714,
+      "ship_prices": {
+        "120000": 141120,
+        "180000": 211680,
+        "300000": 352800,
+        "400000": 470400,
+        "50000": 58800
+      },
+      "storage_II": {
+        "actions": 8.748639,
+        "cargo": 200,
+        "credits_per_minute": 441.97351,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 5800,
+        "seconds": 787.377505
+      },
+      "system": "Thalassa",
+      "workshop_round_trip_fuel_purchase_units": 9
+    },
+    {
+      "base": {
+        "actions": 4.489971,
+        "cargo": 90,
+        "credits_per_minute": 387.530329,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2610,
+        "seconds": 404.097404
+      },
+      "extractor_II": {
+        "actions": 3.754547,
+        "cargo": 90,
+        "credits_per_minute": 463.438051,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2610,
+        "seconds": 337.909241
+      },
+      "extractor_purchase": 7409,
+      "interaction_15s": {
+        "actions": 4.489971,
+        "cargo": 90,
+        "credits_per_minute": 321.926148,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 2610,
+        "seconds": 486.446972
+      },
+      "race": "elyth",
+      "second_exploration_hours": 6.284239,
+      "ship_prices": {
+        "120000": 141120,
+        "180000": 211680,
+        "300000": 352800,
+        "400000": 470400,
+        "50000": 58800
+      },
+      "storage_II": {
+        "actions": 8.498589,
+        "cargo": 180,
+        "credits_per_minute": 409.479743,
+        "price": 29,
+        "resource": "methane",
+        "revenue": 5220,
+        "seconds": 764.873001
+      },
+      "system": "Aetheris",
+      "workshop_round_trip_fuel_purchase_units": 13
+    },
+    {
+      "base": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 444.485069,
+        "price": 33,
+        "resource": "titanium",
+        "revenue": 3300,
+        "seconds": 445.459283
+      },
+      "extractor_II": {
+        "actions": 4.112945,
+        "cargo": 100,
+        "credits_per_minute": 534.89658,
+        "price": 33,
+        "resource": "titanium",
+        "revenue": 3300,
+        "seconds": 370.165014
+      },
+      "extractor_purchase": 7409,
+      "interaction_15s": {
+        "actions": 4.949548,
+        "cargo": 100,
+        "credits_per_minute": 370.299374,
+        "price": 33,
+        "resource": "titanium",
+        "revenue": 3300,
+        "seconds": 534.702497
+      },
+      "race": "kryon",
+      "second_exploration_hours": 5.478999,
+      "ship_prices": {
+        "120000": 141120,
+        "180000": 211680,
+        "300000": 352800,
+        "400000": 470400,
+        "50000": 58800
+      },
+      "storage_II": {
+        "actions": 9.387707,
+        "cargo": 200,
+        "credits_per_minute": 468.698073,
+        "price": 33,
+        "resource": "titanium",
+        "revenue": 6600,
+        "seconds": 844.893595
+      },
+      "system": "Litharis",
+      "workshop_round_trip_fuel_purchase_units": 9
+    }
+  ]
+}
