@@ -61,3 +61,7 @@ Cuentas pendientes no verificadas30d desde creación, reenvío no extiende. Cuot
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 Gmail dedicado para development/private, plugin OEmailSMTP, remitente autorizado explícito, credencial de aplicación con 2FA si disponible y OConfig privado. Proveedor producción pendiente; no envío real tests/bench; preservar token, post-commit, anti-enumeración, timeout y ausencia de secretos; validar antes de private. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [SMTP](../infrastructure/smtp-plugin-suggestions.md).
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+INF-123: una cuenta Gmail dedicada para remitente autorizado SMTP y contacto hasta producción, aún sin dirección confirmada. No exigir noreply@ ni privacy@ antes de producción. No modificar flujos, TTL, post-commit, respuestas genéricas ni límites. [T14.11](../infrastructure/11-operational-security.md). Tras restore, revocar tokens anteriores y no enviar recuperación a email histórico sin verificar vigencia/identidad. [T14.10](../infrastructure/10-restore-recovery.md).

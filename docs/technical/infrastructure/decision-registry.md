@@ -1,6 +1,6 @@
 # Registro de decisiones de infraestructura (INF)
 
-**TDD v0.47.0 · 14/12/2026 · 106 decisiones aprobadas como diseño.** [T14](../infrastructure.md). Los identificadores son decisiones operativas, no escenarios de validación. No sumar a SEC, PERF ni T13. Los valores candidatos requieren comprobación efectiva. Historial de aprobaciones y rectificaciones preservado.
+**TDD v0.48.0 · 14/12/2026 · 130 decisiones aprobadas como diseño.** [T14](../infrastructure.md). Los identificadores son decisiones operativas, no escenarios de validación. No sumar a SEC, PERF ni T13. Los valores candidatos requieren comprobación efectiva. Historial de aprobaciones y rectificaciones preservado.
 
 | ID | Decisión vigente | Fuente |
 |---|---|---|
@@ -110,6 +110,30 @@
 | INF-104 | Diagnóstico Angular local, sin telemetría externa. | T14.8 |
 | INF-105 | Copias diarias y semanales a cargo del proveedor; no implementar ni gestionar otro sistema. | T14.9 rectificado |
 | INF-106 | No administración de backups en VoidAdmin. | T14.9 rectificado |
+| INF-107 | Diferenciar reinicio ordinario, rollback de código y restauración de datos. | T14.10 |
+| INF-108 | Barrera técnica independiente del estado restaurado hasta autorizar reapertura. | T14.10 |
+| INF-109 | Invalidación general de sesiones y credenciales temporales tras restauración. | T14.10 |
+| INF-110 | Reconciliar decisiones irreversibles mediante evidencia protegida independiente. | T14.10 |
+| INF-111 | Recuperar operaciones mediante T06, sin inventar acciones perdidas. | T14.10 |
+| INF-112 | Verificar continuidad de semillas, reglas y algoritmos históricos. | T14.10 |
+| INF-113 | Recuperación conservadora de reloj y contadores de seguridad. | T14.10 |
+| INF-114 | Procedimiento excepcional CLI autorizado sin restauración ni reapertura automática. | T14.10 |
+| INF-115 | Delegar seguridad de infraestructura en herramientas existentes. | T14.11 |
+| INF-116 | Reutilizar Composer, npm y GitHub para comprobar dependencias. | T14.11 |
+| INF-117 | Procedimiento documentado de contención, investigación y resolución de incidentes. | T14.11 |
+| INF-118 | Sustitución selectiva de credenciales comprometidas. | T14.11 |
+| INF-119 | Minimización de datos y ausencia inicial de seguimiento publicitario. | T14.11 |
+| INF-120 | Gestión manual y protegida de solicitudes de privacidad. | T14.11 |
+| INF-121 | Evaluación y comunicación de brechas cuando legalmente corresponda. | T14.11 |
+| INF-122 | Revisión legal y de proveedores antes de las fases correspondientes. | T14.11 |
+| INF-123 | Una única cuenta Gmail para correo y contacto antes de producción. | T14.12 |
+| INF-124 | Consolidar arquitectura simplificada y rectificaciones aprobadas. | T14.12 |
+| INF-125 | Documentar procedimientos operativos conforme se implementen servicios. | T14.12 |
+| INF-126 | Distribuir comprobaciones de infraestructura entre hitos de desarrollo. | T14.12 |
+| INF-127 | Separar evidencias de diagnóstico, diseño y pruebas reales. | T14.12 |
+| INF-128 | Presupuesto de recursos como referencia, no capacidad demostrada. | T14.12 |
+| INF-129 | Infraestructura adicional sólo ante necesidades justificadas. | T14.12 |
+| INF-130 | Trasladar a T15 pendientes técnicos y puertas de aceptación. | T14.12 |
 
 No se han aplicado configuraciones ni ejecutado validaciones de ApiVoid. Referencias de diseño: [T14.1](01-physical-environments.md), [T14.2](02-server-resources.md), [T14.3](03-web-services.md). INF-01/04 conservan ID y se precisan tras confirmación expresa del usuario (no renumerar). INF-17 no declara systemd/delegación comprobados; Outbox integrado inicialmente en WS conforme T07/T12.7. INF-30 no declara lista IP viable ni instalada.
 
@@ -120,3 +144,7 @@ INF-01/04/23 precisadas por decisión expresa posterior: Angular local, backend 
 ## Precisión vigente T14.7–9 — v0.47.0
 
 106 decisiones aprobadas/vigentes. INF-87–92 son la propuesta simplificada aprobada, no las 18 propuestas iniciales no aprobadas. INF-93–104 logs y Gmail aprobados. INF-105/106: usuario confirma backups diarios y semanales del proveedor, omite diseño y gestión propios; las propuestas INF-107–114 no se aprobaron ni se asignan. No crear tareas ni ampliar alcance por inferencia. Las obligaciones de recuperación segura previamente aprobadas se mantienen para T14.10. [T14.7](07-game-monitoring.md) · [T14.8](08-logging-mail-alerts.md) · [T14.9](09-backups.md) · [SMTP-S01–05](smtp-plugin-suggestions.md). No nuevas unidades, tablas ni rutas. Sugerencias SMTP no suman OFW ni INF.
+
+## Cierre T14 — v0.48.0 (14/12/2026)
+
+130 IDs únicos vigentes. INF-107–114 se asignan ahora a T14.10; no resucitan las propuestas descartadas de T14.9. INF-115–122 aprobadas, INF-123–130 aprobadas. Gmail único para contacto y correo, dirección pendiente. Sin nuevas unidades, tablas, rutas ni pruebas reales; no confundir con SEC/PERF/T13. [T14.10](10-restore-recovery.md) · [T14.11](11-operational-security.md) · [T14.12](12-operational-validation-closure.md). T14 cerrado, T15 siguiente.

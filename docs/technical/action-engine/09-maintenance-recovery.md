@@ -64,3 +64,7 @@ Pruebas futuras: barrera modo concurrente, conexiones viejas, trades invalidados
 ## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
 
 [T13.7 aprobado](../testing/07-concurrency-recovery.md). T13.7: 24 CONC +14 REC aprobados/previstos; MariaDB real, conexiones/procesos independientes, barreras de prueba y fallos controlados, ambos órdenes, estado final e invariantes. Conservar 14 niveles/LockPlan, fechas efectivas, reservas, fencing, commit incierto, reintentos por paso y caída infra diferenciada, recuperaciones administrativas existentes. Matriz física por tabla/ordinal/FK/índice e identidades de efecto pendientes T15 antes de implementar cada dominio. No pruebas reales ejecutadas. No confundir recuperación administrativa de operaciones/eventos/tasks con CLI Outbox T13.6.
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+[T14.10](../infrastructure/10-restore-recovery.md): restore datos distinto de reinicio/rollback código, barrera independiente de copia, reconciliar seguridad antes de recuperar/reabrir, CLI excepcional candidato recoverAfterRestore, no replay ni invención de acciones perdidas; respetar versiones, reservas y fechas. Reloj T06.9 intacto, conversión cuota conservadora pendiente. Sin nueva regla funcional, procedimiento físico y pruebas pendientes.

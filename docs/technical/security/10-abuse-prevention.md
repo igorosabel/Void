@@ -49,3 +49,7 @@ ABUSE-01 bucket; 02 consumo concurrente; 03 procesos compartidos; 04 múltiples 
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.9](../testing/09-security-privacy-abuse.md). Token Bucket MariaDB 1 petición cada T ms enteros: coste T unidades, capacidad B*T, 1 unidad/ms, incremento min(max(0,delta),capacidad-unidades), saturar, referencia no retrocede; aritmética exacta y validar overflow/productos, transacción independiente de negocio. No nueva columna; no aplicar a proxy/ventanas funcionales; transición de configuración/reloj T14 sin reinterpretar antiguos ni reset. SECVAL-23/24. No nuevas cuotas ni políticas de sanción; pruebas adversariales y falsos positivos.
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+[T14.10](../infrastructure/10-restore-recovery.md): conversión conservadora de crédito disponible al cambiar T/B, limitar máximo, no reset ni reinterpretar unidades, no conceder crédito por intervalos no demostrados tras restore/anomalía reloj; fórmula exacta, locks/overflow y pruebas pendientes. Mantener SECVAL-23/24, sin nueva política ni sanción.

@@ -32,3 +32,7 @@ No visor general de logs, parser periódico, nueva plataforma, motor adicional d
 Configuración candidata `log: {name: apivoid, level: INFO, max_file_size: 10, max_num_files: 3}`; MiB, activo +3 históricos en código consultado (~40MiB nominal, no cuota dura ni garantía de plazo). Logs fuera de public/Git; 30d ordinario,90d seguridad conforme T11.11, auditoría/evidencia según política; rotación tamaño no garantiza plazo, aprovechar herramientas existentes sin nuevo servicio. Verificar rotación concurrente de OLog (LOCK_EX en escritura no abarca toda secuencia de filesize/rename; riesgo observado, no fallo probado ni nueva OFW-S). Si confirmado, corregir OFW en trabajo independiente; no logger nuevo. Evitar doble rotación incompatible y verificar permisos. `systemctl status void-game-worker`, `journalctl -u void-game-worker -n 100`, `journalctl -u void-websocket -f` ejemplos de operador autorizado, no ejecutar desde app.
 
 INF-93–104. Cinco sugerencias SMTP separadas aprobadas para conversación independiente; no incrementan 18 OFW o cinco WS. Sin código/config aplicada, sin resultados de tests.
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+Rectificación INF-123: una sola cuenta Gmail dedicada para SMTP y contacto (privacidad incluida) desde landing hasta pruebas privadas. Todavía no creada, dirección pendiente de confirmación por usuario, no publicar ejemplo. No buzones privacy/noreply separados obligatorios; producción cuentas/proveedor a decidir por usuario. Mantener OConfig privado, SMTP-S01–05, pruebas sin correo real y resto T14.8.

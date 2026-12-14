@@ -55,3 +55,7 @@ CRYPTO-01 CSPRNG/longitudes; 02 Base64URL canónico; 03 separación claves; 04 c
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 Proveedor backups diarios/semanales, fuera del alcance de gestión T14.9, no afirmar cobertura/recuperabilidad de secretos. Preservar cinco familias, claves anteriores/semillas y necesidad de compatibilidad/seguridad de restauración T14.10. SMTP OConfig privado, no secretos en logs. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [T14.9](../infrastructure/09-backups.md).
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+[T14.10](../infrastructure/10-restore-recovery.md): invalidar credenciales temporales y verificar continuidad password/MFA/email tras restore; proteger último paso TOTP, revocar códigos usados/anteriores, no fallback maestro/algoritmo. Evidencia independiente de decisiones irreversibles y barrera fuera de restore; física pendiente. [T14.11](../infrastructure/11-operational-security.md): rotación selectiva tras compromiso, cinco familias y políticas T11 intactas; AAD/RNG exactos pendientes.

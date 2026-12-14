@@ -45,3 +45,7 @@ Argon2id64MiB/3/1, dos plazas por perfil candidatos T12.10, `flock()` en fichero
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 SMTP Gmail en development/private por decisión del usuario, OEmailSMTP vía OConfig privado, credenciales aplicación si disponibles, tests sin envío real. [T14.8](08-logging-mail-alerts.md) · [SMTP-S01–05](smtp-plugin-suggestions.md). Backups diarios/semanales proveedor, sin nueva gestión propia; preservar secretos y estado y compatibilidad de recuperación T14.10. [T14.9](09-backups.md).
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+[T14.10](10-restore-recovery.md): custodia/compatibilidad de secretos y estado, barrera independiente de restore y evidencia mínima protegida fuera de alcance restaurado; soporte físico pendiente antes de cuentas reales. [T14.12](12-operational-validation-closure.md): una sola cuenta Gmail contacto/SMTP hasta producción, dirección no confirmada. No segundo backend ni releases PHP obligatorios.

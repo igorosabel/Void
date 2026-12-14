@@ -211,3 +211,7 @@ Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilid
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 Correo elegido: Gmail development/private y plugin osumionline/plugin-email-smtp por OConfig, producción por decidir, no instalación todavía; cinco sugerencias independientes aprobadas. OLog existente, sin nueva librería ni servicios de monitorización redundantes. [T14.8](infrastructure/08-logging-mail-alerts.md) · [SMTP](infrastructure/smtp-plugin-suggestions.md).
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+[Cierre T14](infrastructure/12-operational-validation-closure.md): arquitectura simplificada aprobada, Plesk servidor, VoidAdmin juego, backups proveedor, dos CLI y scheduler, una cuenta Gmail SMTP/contacto pendiente de creación, OEmailSMTP/OLog, no nueva infraestructura. T15 siguiente; OFW9→10 sin reescritura anticipada, no dependencias instaladas.

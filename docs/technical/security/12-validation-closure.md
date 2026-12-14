@@ -74,3 +74,7 @@ Objetivo de la infraestructura actual: desarrollo e implantación privada de 5�
 ## Checkpoint v0.44.0 — cierre T13 (14/12/2026)
 
 [T13.12](../testing/12-joint-validation-closure.md). T13.12: 28 E2E previstos; pila real y manifiesto por versión, contextos independientes, reloj test aislado, invariantes y autorización además de UI. A0 landing, A1 hito vertical, A2 privado5–10 (capacidad no probada), A3 lanzamiento v1 con cinco puertas T11 superadas (actualmente0/5), revisión legal, capacidad y margen medidos. Definición de terminado 8 condiciones aplicables, P0 bloqueante, P1 bloqueante para alcance, no concluir skip/flaky ni trasladar evidencia automáticamente. 105 PERF preservados, no SLA ni estrés servidor compartido; conservar referencias históricas. T14 infraestructura, operación, secretos, restore reconciliado y privacidad; T15 plan vertical, orden físico FK/locks, contratos y pendientes, aceptación términos versionada y landing primero.
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+T14 cerrado como diseño, no aceptación: cinco puertas 0/5 verificadas. [Cierre T14](../infrastructure/12-operational-validation-closure.md), validación por A0–A3 y pendientes T15; registro independiente y barrera restore, legal por fase, SMTP, permisos, CORS/TLS y pruebas reales pendientes. Gmail contacto/SMTP único hasta producción, dirección no confirmada. No nuevos escenarios SEC.

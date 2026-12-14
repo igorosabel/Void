@@ -72,3 +72,7 @@ Tres fases diferenciadas: (1) desarrollo e integración en el servidor actual OV
 ## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
 
 [T14.5](infrastructure/05-configuration-secrets-storage.md) · [T14.6](infrastructure/06-deployment-migrations-rollback.md). Rectificación del usuario: Angular local, backend directamente en carpeta Plesk de apivoid.osumi.es, repo Git y usuario de suscripción para SFTP/SSH, no segundo backend/apivoid-dev ni releases PHP obligatorios. Un perfil development inicialmente, transición private separando datos/claves, cambios con probadores controlados. Frontends GitHub Actions tras push autorizado y validación. Landing pública A0 independiente, contratos selectivos, /terms /privacy; capacidad privada no probada, dominio público por decidir. Código público no implica secretos/partidas públicas. No cambio de alcance ni registro público.
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+T14 cerrado; A0 landing primero tras T15 aprobado, /terms y /privacy sin API/DB/WS/SW jugable. Una cuenta Gmail dedicada para contacto y correo hasta producción, usuario aún no la ha creado ni confirmado dirección; no publicar ejemplo, no imponer privacy@. Revisión legal aplicable desde publicación, aceptación términos versionada T15. [Cierre T14](infrastructure/12-operational-validation-closure.md).

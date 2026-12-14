@@ -84,3 +84,7 @@ PRIV-01 cuenta pendiente; 02 activa inactiva; 03 sesiones; 04 conexiones FK; 05 
 ## Precisión vigente T14.7–9 — v0.47.0 (14/12/2026)
 
 T14.8 conserva retenciones30d/90d y saneamiento previo; OLog, Plesk/systemd, sin nuevo visor ni telemetría. Gmail dedicado dev/private requiere revisar tratamiento de correo y copias de enviados, sin cambio de tokens/privacidad. T14.9 backups proveedor diarios/semanales, no política nueva de copias ni gestión propia; no afirmar cobertura. Restauración sin resucitar cuentas/revocaciones/tokens permanece pendiente T14.10. [T14.8](../infrastructure/08-logging-mail-alerts.md) · [T14.9](../infrastructure/09-backups.md).
+
+## Precisión vigente T14.10–12 — v0.48.0 (14/12/2026)
+
+T14.10/11/12: recuperación segura, evidencia de cierres/supresiones/revocaciones fuera del alcance restaurado, intención duradera previa y confirmación posterior, incertidumbre bloquea acceso sin ejecutar cierre no confirmado. Invalidar sesiones/tokens/credenciales temporales y verificar password/MFA/email; no reabrir sin evidencia. Física/identidad/garantías pendientes antes de cuentas reales. Proveedor backups diarios/semanales, no gestión propia. Derechos manuales protegidos, RGPD/LOPDGDD y revisión jurídica por fase; una cuenta Gmail contacto/privacidad/SMTP hasta producción, dirección por confirmar, sustituye candidato privacy@void.osumi.es. No cambiar retenciones ni afirmar cumplimiento. [T14.10](../infrastructure/10-restore-recovery.md) · [T14.11](../infrastructure/11-operational-security.md).
