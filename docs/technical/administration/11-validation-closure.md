@@ -70,3 +70,7 @@ Preservar pendientes anteriores: recuperación parcial GDD v0.33.0 (bloque16 par
 ## 6. Reanudación
 
 Tras aplicar y verificar commit v0.30.0, renovar conversación en proyecto Juegos (Void Universe 5) conforme acuerdo del usuario. Leer continuidad, TDD maestro, T10 y este cierre, contratos de autenticación de juego/admin, HTTP, T06/T07 pertinentes y seguridad ya acordada antes de proponer subíndice T11. No repetir T01–T10 ni dar por implementados sus diseños. Mantener índice de subapartados con estado y pausa cada 3–5 (antes si complejos); el usuario aplica/commitea y se verifica commit antes de continuar. No hay contador exacto de contexto; preservar punto de recuperación y renovar preventivamente.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.10](../testing/10-frontend-ui-pwa.md). T13.10: 36 UIVAL previstos; Vitest/TestBed/Playwright y dispositivos físicos, 108 cabinas×8 viewports×2 movimientos=1728 combinaciones teóricas, cobertura estructural completa en cambios visuales relevantes y capturas selectivas, WCAG AA objetivo, pseudolocalización dev-only, pruebas paquetes consumidores, mapa BigInt/LOD, órbita determinista/reloj, dos builds PWA, labs excluidos. Admin sin SW, preview sin juego, dispositivos modernos. PRNG visual/perfiles/escala, tolerancias, watchdog repetido/umbral de corrección y versiones mínimas pendientes; no pruebas Angular ni dispositivos ejecutadas.

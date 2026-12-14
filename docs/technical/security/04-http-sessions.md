@@ -45,3 +45,7 @@ Sin token CSRF adicional v1: Origin exacto, X-Void-Client, SameSite Strict y tip
 
 ## Cierre T11.10–12
 Sin cambio de vigencias ni avisos. Sesiones finalizadas jugador30d/admin90d, conexiones7d respetando FK. Cierre definitivo invalida todas, no recuperar identidad. `X-Void-Expected-Session-Id` para privadas con sesión conocida (no secreto), comparar con cookie/contexto, discrepancia rechaza antes de efectos, limpiar/revalidar sin replay; bootstrap/login sin ID previo. Cuota refresh 3 capacidad/1 cada60s por sesión, no amplía actividad. [Cierre](12-validation-closure.md).
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.9](../testing/09-security-privacy-abuse.md). Discrepancia de X-Void-Expected-Session-Id con sesión autenticada del ámbito: HTTP 409 SESSION_CONTEXT_CHANGED antes de efectos/entrega, sin datos de nueva identidad; limpiar contexto anterior, invalidar generaciones, consultar sesión sin ID anterior; no replay ni logout de sesión nueva. Bootstrap/login/flujos sin sesión no requieren valor previo, excepciones explícitas, no bypass en comandos.

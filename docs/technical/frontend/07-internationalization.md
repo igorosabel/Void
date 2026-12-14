@@ -25,3 +25,7 @@ LocaleFormatService usa locale activo explícito con Intl (LOCALE_ID inicial no 
 ## Servicios y validación
 
 `core/i18n/{language.service.ts,translation-loader.service.ts,locale-format.service.ts,language.models.ts,missing-translation.handler.ts}`, `core/interceptors/language.interceptor.ts`, `game/player/{preferences.state.ts,preferences.service.ts}`, `core/storage/device-preferences.service.ts`, specs. `npm run check:i18n` candidato: JSON válido, detectar duplicados antes de parseo que los colapse, claves/variables y pluralización, errores y 32 notificaciones, colisiones entre dominios, manifiesto/cobertura idiomas. Diagnóstico desarrollo; fallback es y genérico seguro producción. Tests de carreras idioma, cambio durante actividad, conflicto PUT, locale decimal exacto, accesibilidad y ausencia de fuga. Sin tablas, endpoints ni implementación nuevos.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.10](../testing/10-frontend-ui-pwa.md). T13.10: 36 UIVAL previstos; Vitest/TestBed/Playwright y dispositivos físicos, 108 cabinas×8 viewports×2 movimientos=1728 combinaciones teóricas, cobertura estructural completa en cambios visuales relevantes y capturas selectivas, WCAG AA objetivo, pseudolocalización dev-only, pruebas paquetes consumidores, mapa BigInt/LOD, órbita determinista/reloj, dos builds PWA, labs excluidos. Admin sin SW, preview sin juego, dispositivos modernos. PRNG visual/perfiles/escala, tolerancias, watchdog repetido/umbral de corrección y versiones mínimas pendientes; no pruebas Angular ni dispositivos ejecutadas.

@@ -45,3 +45,7 @@ DevTools Performance/Memory, Angular DevTools, Lighthouse, Safari Web Inspector,
 | UIPERF-14 | Carga y actualización PWA |
 | UIPERF-15 | Liberación de recursos tras navegación |
 | UIPERF-16 | Sesiones prolongadas en dispositivos reales |
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.10](../testing/10-frontend-ui-pwa.md). T13.10: 36 UIVAL previstos; Vitest/TestBed/Playwright y dispositivos físicos, 108 cabinas×8 viewports×2 movimientos=1728 combinaciones teóricas, cobertura estructural completa en cambios visuales relevantes y capturas selectivas, WCAG AA objetivo, pseudolocalización dev-only, pruebas paquetes consumidores, mapa BigInt/LOD, órbita determinista/reloj, dos builds PWA, labs excluidos. Admin sin SW, preview sin juego, dispositivos modernos. PRNG visual/perfiles/escala, tolerancias, watchdog repetido/umbral de corrección y versiones mínimas pendientes; no pruebas Angular ni dispositivos ejecutadas.

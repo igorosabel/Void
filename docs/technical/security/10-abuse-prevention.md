@@ -45,3 +45,7 @@ Social sin cambios: amigos100, pendientes salientes20/entrantes100, vigencia7d, 
 
 ## Validación prevista
 ABUSE-01 bucket; 02 consumo concurrente; 03 procesos compartidos; 04 múltiples sesiones; 05 IP compartida; 06 cambio IP; 07 proxy manipulado; 08 existencia/no existencia; 09 concurrencia Argon2id; 10 MFA compartido; 11 SMTP; 12 token previo intacto; 13 sujetos desconocidos; 14 limpieza; 15 429/Retry-After; 16 admisión concurrente; 17 reconexión masiva; 18 heartbeat; 19 idempotencia; 20 doble gasto; 21 Nul; 22 límites sociales; 23 denuncias no sanción; 24 anomalía no confiscación; 25 corrección auditada; 26 fallo limitador. SEC-001/006/007/013/014/017. No ejecutadas; T12/T13/T14. +1 tabla/+8 columnas; no rutas ni acciones nuevas, no sugerencias nuevas OFW/plugin.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.9](../testing/09-security-privacy-abuse.md). Token Bucket MariaDB 1 petición cada T ms enteros: coste T unidades, capacidad B*T, 1 unidad/ms, incremento min(max(0,delta),capacidad-unidades), saturar, referencia no retrocede; aritmética exacta y validar overflow/productos, transacción independiente de negocio. No nueva columna; no aplicar a proxy/ventanas funcionales; transición de configuración/reloj T14 sin reinterpretar antiguos ni reset. SECVAL-23/24. No nuevas cuotas ni políticas de sanción; pruebas adversariales y falsos positivos.

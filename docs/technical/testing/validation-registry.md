@@ -1,6 +1,6 @@
 # Registro de validación T13
 
-**TDD 0.42.0.** 172 escenarios aprobados/previstos. ID transversal, no método ni cobertura de líneas. Estados previsto/preparado/bloqueado/superado/fallido/no concluyente; evidencia por versión y entorno; 0 ejecutados sobre las aplicaciones. Prioridades P0/P1/P2/P3 T13.1, afinar al implementar. Referencias R01/T05–08 independientes, no sumar a 105 PERF ni SEC/SES/HTTPSEC. Skip no superado.
+**TDD 0.43.0.** 260 escenarios aprobados/previstos. ID transversal, no método ni cobertura de líneas. Estados previsto/preparado/bloqueado/superado/fallido/no concluyente; evidencia por versión y entorno; 0 ejecutados sobre las aplicaciones. Prioridades P0/P1/P2/P3 T13.1, afinar al implementar. Referencias R01/T05–08 independientes, no sumar a 105 PERF ni SEC/SES/HTTPSEC. Skip no superado.
 
 | ID | Escenario / esperado | Fase y fuente | Estado diseño / evidencia |
 |---|---|---|---|
@@ -176,5 +176,93 @@
 | SIM-30 | Vestigios y colecciones a largo plazo | T13.8 | Aprobado / previsto |
 | SIM-31 | Equilibrio de combate y coste de recuperación | T13.8 | Aprobado / previsto |
 | SIM-32 | Comparación de versiones e informes de equilibrio | T13.8 | Aprobado / previsto |
+| SECVAL-01 | Normalización de identidad y unicidad | T13.9 | Aprobado / previsto |
+| SECVAL-02 | Nombres reservados y suplantación | T13.9 | Aprobado / previsto |
+| SECVAL-03 | Contraseñas, Argon2id y rehash | T13.9 | Aprobado / previsto |
+| SECVAL-04 | Enumeración y recuperación de cuentas | T13.9 | Aprobado / previsto |
+| SECVAL-05 | Tokens, finalidades y consumo único | T13.9 | Aprobado / previsto |
+| SECVAL-06 | Sesiones, vigencias y revocación | T13.9 | Aprobado / previsto |
+| SECVAL-07 | Separación de ámbitos y contexto de sesión | T13.9 | Aprobado / previsto |
+| SECVAL-08 | TOTP, recuperación MFA y replay | T13.9 | Aprobado / previsto |
+| SECVAL-09 | OWNER, colaboradores y autenticación reciente | T13.9 | Aprobado / previsto |
+| SECVAL-10 | Cobertura de autorización por ruta y acción | T13.9 | Aprobado / previsto |
+| SECVAL-11 | Propiedad directa e indirecta | T13.9 | Aprobado / previsto |
+| SECVAL-12 | Sanciones, modos y permisos concurrentes | T13.9 | Aprobado / previsto |
+| SECVAL-13 | Privacidad del conocimiento procedural | T13.9 | Aprobado / previsto |
+| SECVAL-14 | Inferencias sobre recursos y extracciones | T13.9 | Aprobado / previsto |
+| SECVAL-15 | Privacidad espacial, social y de combate | T13.9 | Aprobado / previsto |
+| SECVAL-16 | Audiencia WebSocket y revocación efectiva | T13.9 | Aprobado / previsto |
+| SECVAL-17 | CORS, cookies y CSRF | T13.9 | Aprobado / previsto |
+| SECVAL-18 | XSS, CSP e inyección | T13.9 | Aprobado / previsto |
+| SECVAL-19 | Validación adversarial de contratos | T13.9 | Aprobado / previsto |
+| SECVAL-20 | Separación criptográfica y vectores | T13.9 | Aprobado / previsto |
+| SECVAL-21 | Cifrado MFA y rotación de claves | T13.9 | Aprobado / previsto |
+| SECVAL-22 | Confidencialidad de semillas y RNG | T13.9 | Aprobado / previsto |
+| SECVAL-23 | Token Bucket y aritmética exacta | T13.9 | Aprobado / previsto |
+| SECVAL-24 | Consumo concurrente y limpieza de cuotas | T13.9 | Aprobado / previsto |
+| SECVAL-25 | Argon2id, capacidad y fallo seguro | T13.9 | Aprobado / previsto |
+| SECVAL-26 | Admisión WS y límites compartidos | T13.9 | Aprobado / previsto |
+| SECVAL-27 | Automatización y abuso de mecánicas | T13.9 | Aprobado / previsto |
+| SECVAL-28 | Colusión y falsos positivos | T13.9 | Aprobado / previsto |
+| SECVAL-29 | Moderación, evidencias y sanciones | T13.9 | Aprobado / previsto |
+| SECVAL-30 | Cierre de cuenta y retirada irreversible | T13.9 | Aprobado / previsto |
+| SECVAL-31 | Liquidación de compromisos persistentes | T13.9 | Aprobado / previsto |
+| SECVAL-32 | Retención, caducidad y minimización | T13.9 | Aprobado / previsto |
+| SECVAL-33 | Auditoría, derechos y acceso protegido | T13.9 | Aprobado / previsto |
+| SECVAL-34 | Restauración y reconciliación de seguridad | T13.9 | Aprobado / previsto |
+| SECVAL-35 | Privacidad PWA y cambios de identidad | T13.9 | Aprobado / previsto |
+| SECVAL-36 | Secretos, dependencias y separación de entornos | T13.9 | Aprobado / previsto |
+| UIVAL-01 | Arquitectura, DI y límites entre módulos | T13.10 | Aprobado / previsto |
+| UIVAL-02 | Signals y propietario único del estado | T13.10 | Aprobado / previsto |
+| UIVAL-03 | Derivaciones reactivas y referencias inmutables | T13.10 | Aprobado / previsto |
+| UIVAL-04 | Estados de carga, vacío y desconocido | T13.10 | Aprobado / previsto |
+| UIVAL-05 | Revisiones y coherencia de representaciones | T13.10 | Aprobado / previsto |
+| UIVAL-06 | Generaciones de sesión, conexión y vista | T13.10 | Aprobado / previsto |
+| UIVAL-07 | Rutas, guards y acceso directo | T13.10 | Aprobado / previsto |
+| UIVAL-08 | Cabina persistente y carga diferida | T13.10 | Aprobado / previsto |
+| UIVAL-09 | Formularios y confirmaciones de comandos | T13.10 | Aprobado / previsto |
+| UIVAL-10 | Errores funcionales y recuperación localizada | T13.10 | Aprobado / previsto |
+| UIVAL-11 | Ciclo de vida y liberación de recursos | T13.10 | Aprobado / previsto |
+| UIVAL-12 | Diagnóstico local y funciones DevTools | T13.10 | Aprobado / previsto |
+| UIVAL-13 | Contratos públicos de Void UI | T13.10 | Aprobado / previsto |
+| UIVAL-14 | Controles, formularios y estados interactivos | T13.10 | Aprobado / previsto |
+| UIVAL-15 | Diálogos, overlays y gestión del foco | T13.10 | Aprobado / previsto |
+| UIVAL-16 | Listados, tablas y gráficos accesibles | T13.10 | Aprobado / previsto |
+| UIVAL-17 | Paquetes compilados y consumidores | T13.10 | Aprobado / previsto |
+| UIVAL-18 | Tokens, contraste y estados semánticos | T13.10 | Aprobado / previsto |
+| UIVAL-19 | Cabina y doble identidad racial | T13.10 | Aprobado / previsto |
+| UIVAL-20 | Responsive, orientación y áreas seguras | T13.10 | Aprobado / previsto |
+| UIVAL-21 | Teclado, lectores y ampliación de texto | T13.10 | Aprobado / previsto |
+| UIVAL-22 | Movimiento reducido, avisos y feedback | T13.10 | Aprobado / previsto |
+| UIVAL-23 | Internacionalización y pseudolocalización | T13.10 | Aprobado / previsto |
+| UIVAL-24 | Preferencias concurrentes y formatos exactos | T13.10 | Aprobado / previsto |
+| UIVAL-25 | Coordenadas y geometría cartográfica | T13.10 | Aprobado / previsto |
+| UIVAL-26 | Mapa, LOD, cámara y consultas regionales | T13.10 | Aprobado / previsto |
+| UIVAL-27 | Generador visual determinista y versiones | T13.10 | Aprobado / previsto |
+| UIVAL-28 | Monitor orbital y reloj absoluto | T13.10 | Aprobado / previsto |
+| UIVAL-29 | Temporizadores, escudos y confirmación temporal | T13.10 | Aprobado / previsto |
+| UIVAL-30 | PWA, manifiesto e instalación | T13.10 | Aprobado / previsto |
+| UIVAL-31 | Service Worker, caché y almacenamiento | T13.10 | Aprobado / previsto |
+| UIVAL-32 | Actualización y compatibilidad de builds | T13.10 | Aprobado / previsto |
+| UIVAL-33 | Navegadores, suspensión y reanudación | T13.10 | Aprobado / previsto |
+| UIVAL-34 | Flujos administrativos y visualización de datos | T13.10 | Aprobado / previsto |
+| UIVAL-35 | Landing, páginas públicas y laboratorios | T13.10 | Aprobado / previsto |
+| UIVAL-36 | Recorridos humanos y experiencia de juego | T13.10 | Aprobado / previsto |
+| QAVAL-01 | Convenciones y configuración de código | T13.11 | Aprobado / previsto |
+| QAVAL-02 | Sintaxis y validación estática PHP | T13.11 | Aprobado / previsto |
+| QAVAL-03 | Tipado estricto y compilación Angular | T13.11 | Aprobado / previsto |
+| QAVAL-04 | ESLint y excepciones justificadas | T13.11 | Aprobado / previsto |
+| QAVAL-05 | Cobertura por dominio y regresiones | T13.11 | Aprobado / previsto |
+| QAVAL-06 | Trazabilidad de reglas y escenarios críticos | T13.11 | Aprobado / previsto |
+| QAVAL-07 | Comandos locales reproducibles | T13.11 | Aprobado / previsto |
+| QAVAL-08 | Lockfiles y resolución de dependencias | T13.11 | Aprobado / previsto |
+| QAVAL-09 | GitHub Actions y MariaDB temporal | T13.11 | Aprobado / previsto |
+| QAVAL-10 | Seguridad y permisos de workflows | T13.11 | Aprobado / previsto |
+| QAVAL-11 | Artefactos, caches y evidencias | T13.11 | Aprobado / previsto |
+| QAVAL-12 | Clasificación de fallos intermitentes | T13.11 | Aprobado / previsto |
+| QAVAL-13 | Integración entre versiones de repositorios | T13.11 | Aprobado / previsto |
+| QAVAL-14 | Paquetes compilados y consumidores | T13.11 | Aprobado / previsto |
+| QAVAL-15 | Releases y publicación deliberada | T13.11 | Aprobado / previsto |
+| QAVAL-16 | Separación de validación y despliegue | T13.11 | Aprobado / previsto |
 
 Evidencia futura: proyecto, test/fixture, precondición, esperado, prioridad, fase, SHA, entorno, versiones, fecha y resultado, con motivo si no concluyente; enlazar informes no duplicar. R01.3 lista pruebas de recuperación a clasificar en R01.9/T13.4–12, no asignar IDs sin revisar. T13.12 criterios de aceptación; no declarar éxito por skip.

@@ -1,6 +1,6 @@
 # T13 — Pruebas, integración y calidad
 
-**TDD 0.42.0 · 14/12/2026 · T13.1–8 aprobados (8/12).** R01 y fase C cerrados; siguiente T13.9. [TDD](../technical-design.md) · [R01](../design-consolidation.md) · [Rendimiento T12](performance.md) · [Registro SEC](security/threat-register.md).
+**TDD 0.43.0 · 14/12/2026 · T13.1–11 aprobados (11/12).** R01 y fase C cerrados; siguiente T13.12. [TDD](../technical-design.md) · [R01](../design-consolidation.md) · [Rendimiento T12](performance.md) · [Registro SEC](security/threat-register.md).
 
 | Apartado | Estado |
 |---|---|
@@ -12,12 +12,12 @@
 | [T13.6 WS, AsyncAPI, presencia y Outbox](testing/06-websocket-integration.md) | Aprobado |
 | [T13.7 Motor temporal, concurrencia y recuperación](testing/07-concurrency-recovery.md) | Aprobado |
 | [T13.8 Simulación procedural, economía y equilibrio](testing/08-simulations-balance.md) | Aprobado |
-| T13.9 Seguridad, privacidad y prevención de abusos | Pendiente |
-| T13.10 Angular, Void UI, navegadores, PWA y UX | Pendiente |
-| T13.11 Calidad de código, cobertura y GitHub Actions | Pendiente |
+| [T13.9 Seguridad, privacidad y prevención de abusos](testing/09-security-privacy-abuse.md) | Aprobado |
+| [T13.10 Angular, Void UI, navegadores, PWA y UX](testing/10-frontend-ui-pwa.md) | Aprobado |
+| [T13.11 Calidad de código, cobertura y GitHub Actions](testing/11-quality-coverage-ci.md) | Aprobado |
 | T13.12 Validación conjunta, rendimiento, criterios de aceptación y cierre | Pendiente |
 
-[Registro de escenarios](testing/validation-registry.md): 172 aprobados/previstos: 12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT, 30 WSINT, 24 CONC, 14 REC, 32 SIM. 0 ejecutados en las aplicaciones. No sumar a 105 escenarios de rendimiento ni al registro SEC. Las referencias matemáticas de R01 son evidencia de diseño separada. No nuevas dependencias, DDL, código de producción ni sexto repositorio. Pausas T13 previstas cada tres apartados, ajustadas por R01.
+[Registro de escenarios](testing/validation-registry.md): 260 aprobados/previstos: 12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT, 30 WSINT, 24 CONC, 14 REC, 32 SIM, 36 SECVAL, 36 UIVAL, 16 QAVAL. 0 ejecutados en las aplicaciones. No sumar a 105 escenarios de rendimiento ni al registro SEC. Las referencias matemáticas de R01 son evidencia de diseño separada. No nuevas dependencias, DDL, código de producción ni sexto repositorio. Pausas T13 previstas cada tres apartados, ajustadas por R01.
 
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
@@ -37,6 +37,12 @@ R01 9/9 cerrado; fase gráfica C inmediata, después retomar T13.3 propuesta pre
 
 ## Checkpoint v0.42.0 — T13.6–8 (14/12/2026)
 
-**Checkpoint vigente y prevalente:** GDD v0.33.4 sin cambio funcional ni gráfico, TDD v0.42.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–8 aprobados (8/12, 66,7 %); siguiente T13.9 — Seguridad, privacidad y prevención de abusos. 172 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT, 30 WSINT, 24 CONC, 14 REC, 32 SIM), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 388 recursos gráficos (383 WebP +5 PNG), 18 sugerencias OFW, 5 plugin WS (S01–04 publicadas, S05 aplazada). T13.9–12, T14 y T15 pendientes; siguiente pausa ordinaria tras T13.11 y cierre T13.12 aparte. Landing pública y /terms /privacy primer hito; no implementar antes de T15 aprobado. Sin DDL, código de producción, nuevas dependencias, tablas, columnas, reglas, endpoints ni acciones. Checkpoints anteriores históricos. No reabrir R01 ni fase C.
+**Checkpoint histórico v0.42.0:** GDD v0.33.4 sin cambio funcional ni gráfico, TDD v0.42.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–8 aprobados (8/12, 66,7 %); siguiente T13.9 — Seguridad, privacidad y prevención de abusos. 172 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT, 30 WSINT, 24 CONC, 14 REC, 32 SIM), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 388 recursos gráficos (383 WebP +5 PNG), 18 sugerencias OFW, 5 plugin WS (S01–04 publicadas, S05 aplazada). T13.9–12, T14 y T15 pendientes; siguiente pausa ordinaria tras T13.11 y cierre T13.12 aparte. Landing pública y /terms /privacy primer hito; no implementar antes de T15 aprobado. Sin DDL, código de producción, nuevas dependencias, tablas, columnas, reglas, endpoints ni acciones. Checkpoints anteriores históricos. No reabrir R01 ni fase C.
 
 [Referencia aislada v0.42.0](testing/validation-v042/README.md) · [Registro](testing/validation-registry.md). Próxima pausa ordinaria tras T13.11; cierre T13.12 separado.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+**Checkpoint vigente y prevalente:** GDD v0.33.4 sin cambio funcional ni gráfico, TDD v0.43.0, funcional 15/15, R01 9/9, técnico T01–12 12/15 (80 %). T13.1–11 aprobados (11/12, 91,7 %); siguiente T13.12 — Validación conjunta, rendimiento, criterios de aceptación y cierre. 260 escenarios T13 aprobados/previstos (12 TESTENV, 16 UNIT, 20 DBINT, 24 RESTINT, 30 WSINT, 24 CONC, 14 REC, 32 SIM, 36 SECVAL, 36 UIVAL, 16 QAVAL), 0 ejecutados en las aplicaciones. 105 PERF y 22 amenazas SEC independientes. 213 tablas, 2186 columnas, 378 REST (210 juego,168 admin), 119 cálculos, 5 acciones WS, 58 eventos públicos, 3 controles internos, 32 notificaciones, 41 naves, 93 componentes, 25 recursos, 16 modificadores, 388 recursos gráficos (383 WebP +5 PNG), 18 sugerencias OFW, 5 plugin WS (S01–04 publicadas, S05 aplazada). T13.12, T14 y T15 pendientes; cierre documental T13.12 separado. Landing pública y /terms /privacy primer hito; no implementar antes de T15 aprobado. Sin DDL, código de producción, nuevas dependencias, tablas, columnas, reglas de juego, endpoints ni acciones. Checkpoints anteriores históricos. No reabrir R01 ni fase C.
+
+[Referencia aislada v0.43.0](testing/validation-v043/README.md) · [Registro](testing/validation-registry.md). Próximo T13.12 y cierre documental separado.

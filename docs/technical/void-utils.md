@@ -30,3 +30,6 @@ Pruebas previstas: unitarias/determinismo, vectores PHP/TS donde proceda, bigint
 
 PRNG exclusivamente visual con `visualSeed` autorizada y `visualVersion`, semilla independiente de 16 bytes persistida en materialización por ApiVoid (preservar fijas de objetos manuales). No derivar directamente de semilla privada de nodo, no incorporar claves ni RNG de acontecimientos, no authority económica. Misma geometría por versión/parámetros; no exigir raster idéntico. [Criptografía](security/09-cryptography-secrets.md).
 
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.10](testing/10-frontend-ui-pwa.md). T13.10: 36 UIVAL previstos; Vitest/TestBed/Playwright y dispositivos físicos, 108 cabinas×8 viewports×2 movimientos=1728 combinaciones teóricas, cobertura estructural completa en cambios visuales relevantes y capturas selectivas, WCAG AA objetivo, pseudolocalización dev-only, pruebas paquetes consumidores, mapa BigInt/LOD, órbita determinista/reloj, dos builds PWA, labs excluidos. Admin sin SW, preview sin juego, dispositivos modernos. PRNG visual/perfiles/escala, tolerancias, watchdog repetido/umbral de corrección y versiones mínimas pendientes; no pruebas Angular ni dispositivos ejecutadas.

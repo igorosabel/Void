@@ -189,7 +189,7 @@ Denegación por defecto por método/ruta y autorización de campos; recuperar id
 
 
 ## Cierre T11.10–12 (v0.34.0)
-Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secreto) a contratos privados autenticados con sesión conocida; discrepancia rechaza y exige revalidación, código definitivo pendiente T13. GET session bootstrap/login/flujos sin sesión no requieren ID previo; no mutaciones con excepción implícita. 429 RATE_LIMIT_EXCEEDED + Retry-After si determinable + no-store; error técnico si cuota obligatoria no verificable. Replay sujeto a autorización/retención actuales, no devolver datos vencidos. POST /auth/account/close AUTH normal, `{currentPassword,confirmClosure:true}`, 204, sin cuerpo de salida ni almacenamiento genérico de respuesta/secreto. Retirada definitiva y scopes T11.11. Términos versionados/aceptación futura pendiente T15 sin cambios actuales de registro. [Cierre](security/12-validation-closure.md).
+Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secreto) a contratos privados autenticados con sesión conocida; discrepancia rechaza y exige revalidación, código HTTP 409 SESSION_CONTEXT_CHANGED (T13.9 aprobado). GET session bootstrap/login/flujos sin sesión no requieren ID previo; no mutaciones con excepción implícita. 429 RATE_LIMIT_EXCEEDED + Retry-After si determinable + no-store; error técnico si cuota obligatoria no verificable. Replay sujeto a autorización/retención actuales, no devolver datos vencidos. POST /auth/account/close AUTH normal, `{currentPassword,confirmClosure:true}`, 204, sin cuerpo de salida ni almacenamiento genérico de respuesta/secreto. Retirada definitiva y scopes T11.11. Términos versionados/aceptación futura pendiente T15 sin cambios actuales de registro. [Cierre](security/12-validation-closure.md).
 
 ## Precisión T12.4 — v0.36.0
 
@@ -204,3 +204,7 @@ Añadir cabecera `X-Void-Expected-Session-Id` (BIGINT string canónico, no secre
 ## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
 
 [T13.5 aprobado](testing/05-rest-contracts.md): 24 RESTINT previstos, 210 Game +168 Admin. Contratos reales progresivos, comparación rutas/políticas, JSON estricto antes de coerción, huella y replay autorizado, tipos/proyecciones, errores, 2xx, generación reproducible y versiones. Sin ejecución de API o Angular ni cambio de contratos. T13.6 siguiente.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.9](testing/09-security-privacy-abuse.md). Discrepancia de X-Void-Expected-Session-Id con sesión autenticada del ámbito: HTTP 409 SESSION_CONTEXT_CHANGED antes de efectos/entrega, sin datos de nueva identidad; limpiar contexto anterior, invalidar generaciones, consultar sesión sin ID anterior; no replay ni logout de sesión nueva. Bootstrap/login/flujos sin sesión no requieren valor previo, excepciones explícitas, no bypass en comandos.

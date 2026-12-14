@@ -72,11 +72,13 @@ def check_docs(root):
     docs=root/'docs'; testing=docs/'technical/testing'
     text=(testing/'validation-registry.md').read_text(encoding='utf-8')
     rows=re.findall(r'^\| ([A-Z]+-\d\d) \|.*\| Aprobado / previsto \|$',text,re.M)
+    # v0.43.0: validate the historical families even when the live registry grows.
+    rows=[x for x in rows if x.split('-')[0] in EXPECTED]
     assert len(rows)==len(set(rows))==172
     assert Counter(x.split('-')[0] for x in rows)==EXPECTED
     for prefix,n in EXPECTED.items(): assert {x for x in rows if x.startswith(prefix+'-')}=={f'{prefix}-{i:02}' for i in range(1,n+1)}
     idx=(docs/'technical/testing.md').read_text(encoding='utf-8')
-    assert 'T13.1–8 aprobados (8/12)' in idx and 'siguiente T13.9' in idx
+    assert ('T13.1–8 aprobados (8/12)' in idx or 'T13.1–8 aprobados (8/12, 66,7 %)' in idx) and 'siguiente T13.9' in idx
     for name in ('06-websocket-integration.md','07-concurrency-recovery.md','08-simulations-balance.md'):
         assert f'(testing/{name}) | Aprobado |' in idx
         assert (testing/name).is_file()

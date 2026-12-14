@@ -76,3 +76,7 @@ Restauración no resucita cuentas/sesiones/tokens/códigos usados ni datos supri
 
 ## Validación prevista
 PRIV-01 cuenta pendiente; 02 activa inactiva; 03 sesiones; 04 conexiones FK; 05 mensaje vencido; 06 evidencia independiente; 07 evidencia expirada; 08 replay; 09 Outbox pendiente; 10 password incorrecto; 11 sin personaje; 12 múltiples sesiones; 13 cierre concurrente; 14 combate; 15 bazar; 16 libro; 17 exclusión ranking/búsqueda; 18 minimización; 19 reutilización identificadores; 20 descubrimientos; 21 retired terminal; 22 auditoría; 23 bloqueo legal; 24 exportación; 25 restore; 26 limpieza idempotente. SEC-015/016/017/019/020/022. Sin ejecutar. Servicios candidatos AccountClosureService, PersonalDataMinimizationService, RetentionPolicyService, SecurityLogSanitizer. +1 REST, 6 columnas existentes nullable, nuevo estado admin, sin tabla/columna nueva. Revisión jurídica y operación pendientes.
+
+## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
+
+[T13.9](../testing/09-security-privacy-abuse.md). T13.9: 36 SECVAL previstos, trazabilidad 22 SEC y familias T11, pruebas diferenciales privacidad, autorización por ruta/relación, retención y revocación, cierre irreversible/liquidación, restauración y registro protegido T14. AAD, nombres reservados y matriz física liquidación pendientes; cinco puertas T11 no verificadas; términos aceptación versionada T15, revisión jurídica pendiente. No modificar plazos de retención.
