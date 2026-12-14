@@ -1,23 +1,31 @@
-import { TestBed } from '@angular/core/testing';
-import { App } from './app';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
+import App from '@app/app';
+import { beforeEach, describe, expect, it } from 'vitest';
 
-describe('App', () => {
-  beforeEach(async () => {
+describe('App', (): void => {
+  beforeEach(async (): Promise<void> => {
     await TestBed.configureTestingModule({
       imports: [App],
+      providers: [provideRouter([])],
     }).compileComponents();
   });
 
-  it('should create the app', () => {
-    const fixture = TestBed.createComponent(App);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+  it('should create the application', (): void => {
+    const fixture: ComponentFixture<App> = TestBed.createComponent(App);
+
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render title', async () => {
-    const fixture = TestBed.createComponent(App);
-    await fixture.whenStable();
-    const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, void');
+  it('should render the application title', (): void => {
+    const fixture: ComponentFixture<App> = TestBed.createComponent(App);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const heading: HTMLHeadingElement | null = element.querySelector('h1');
+
+    expect(heading?.textContent?.trim()).toBe('Void Universe');
   });
 });

@@ -52,9 +52,29 @@
               "optimization": false,
               "extractLicenses": false,
               "sourceMap": true
+            },
+            "preview": {
+              "browser": "src/main.ts",
+              "outputPath": "dist/void-preview",
+              "optimization": true,
+              "sourceMap": false,
+              "extractLicenses": true,
+              "outputHashing": "all",
+              "budgets": [
+                {
+                  "type": "initial",
+                  "maximumWarning": "358400b",
+                  "maximumError": "512000b"
+                },
+                {
+                  "type": "anyComponentStyle",
+                  "maximumWarning": "8192b",
+                  "maximumError": "16384b"
+                }
+              ]
             }
           },
-          "defaultConfiguration": "production"
+          "defaultConfiguration": "preview"
         },
         "serve": {
           "builder": "@angular/build:dev-server",
@@ -74,7 +94,13 @@
         "lint": {
           "builder": "@angular-eslint/builder:lint",
           "options": {
-            "lintFilePatterns": ["src/**/*.ts", "src/**/*.html"]
+            "eslintConfig": "eslint.config.mjs",
+            "lintFilePatterns": [
+              "src/**/*.ts",
+              "src/**/*.html",
+              "e2e/**/*.ts",
+              "playwright.config.ts"
+            ]
           }
         }
       }

@@ -1,59 +1,133 @@
-# Void
+# Void Universe
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 22.3.1.
+Void Universe is a persistent multiplayer science fiction
+video game built for the web.
 
-## Development server
+Explore a shared procedural universe, discover civilizations,
+gather resources, trade, develop your fleet and face the dangers
+of deep space.
 
-To start a local development server, run:
+## Project status
 
-```bash
-ng serve
-```
+Void Universe is currently under development.
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+The functional and technical design phases have been completed.
+The current implementation milestone is A0, the public landing
+page.
 
-## Code scaffolding
+The playable game is not publicly available yet.
 
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
+Website: https://void.osumi.es
 
-```bash
-ng generate component component-name
-```
+## Technology stack
 
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
+- Angular 22
+- Node.js 26.15.0
+- npm 11.21.3
+- TypeScript 6
+- SCSS
+- RxJS
+- ngx-translate
+- ESLint
+- Prettier
+- Vitest
+- Playwright
 
-```bash
-ng generate --help
-```
+The application uses standalone Angular components and strict,
+explicit TypeScript typing.
 
-## Building
+## Getting started
 
-To build the project run:
-
-```bash
-ng build
-```
-
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Vitest](https://vitest.dev/) test runner, use the following command:
-
-```bash
-ng test
-```
-
-## Running end-to-end tests
-
-For end-to-end (e2e) testing, run:
+Install the Node.js version specified in `.nvmrc`.
 
 ```bash
-ng e2e
+nvm use
+npm ci
+npx playwright install chromium
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+Start the development server:
 
-## Additional Resources
+```bash
+npm start
+```
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+Open http://localhost:4200.
+
+## Development commands
+
+| Command                   | Description                             |
+| ------------------------- | --------------------------------------- |
+| `npm start`               | Start the development server.           |
+| `npm run start:preview`   | Serve the public preview configuration. |
+| `npm run build:preview`   | Build the public landing page.          |
+| `npm run lint`            | Run ESLint.                             |
+| `npm run typecheck`       | Check application and test types.       |
+| `npm test`                | Run unit tests.                         |
+| `npm run test:watch`      | Run unit tests in watch mode.           |
+| `npm run test:e2e`        | Run end-to-end tests.                   |
+| `npm run test:e2e:ui`     | Open the Playwright test interface.     |
+| `npm run test:e2e:report` | Open the latest E2E report.             |
+| `npm run validate`        | Run all baseline validation checks.     |
+
+## Public preview
+
+The public preview is an independent static build of the
+application.
+
+```bash
+npm run build:preview
+```
+
+The browser build is generated in:
+
+```text
+dist/void-preview/browser/
+```
+
+The public preview does not require the game backend, a database,
+WebSocket connections or a service worker.
+
+## Documentation
+
+The functional and technical documentation is available in
+the `docs` directory.
+
+- [Documentation index](docs/README.md)
+- [Game Design Document](docs/void-universe-gdd.md)
+- [Technical Design Document](docs/technical-design.md)
+- [Implementation roadmap](docs/implementation/roadmap.md)
+- [Implementation records](docs/implementation/README.md)
+- [Project continuity](docs/continuity.md)
+
+The original graphical resources are preserved in the
+documentation directory.
+
+## Project ecosystem
+
+- [Void](https://github.com/igorosabel/Void):
+  Web application and main project documentation.
+- [ApiVoid](https://github.com/igorosabel/ApiVoid):
+  Game backend.
+- [VoidAdmin](https://github.com/igorosabel/VoidAdmin):
+  Game administration application.
+- [Void UI](https://github.com/osumionline/void-ui):
+  Reusable Angular UI component library.
+- [Osumi Framework](https://github.com/osumionline/framework):
+  PHP application framework.
+- [Plugin WebSocket](https://github.com/osumionline/plugin-websocket):
+  WebSocket server integration.
+- [swagger-to-angular](https://www.npmjs.com/package/@osumi/swagger-to-angular):
+  Angular client generator for OpenAPI contracts.
+
+Additional libraries will be incorporated as their implementation
+milestones require them.
+
+## Development policy
+
+The source code and design documentation are publicly accessible.
+
+Access to the playable game will remain restricted until an
+explicit public release decision is made.
+
+No public release date has been announced.
