@@ -57,3 +57,7 @@ Audiencia contextual actual, fallo cerrado, relación/propiedad/proyección cohe
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Confirmar T07/T12.7: un proceso WS CLI con consumidor Outbox integrado por temporizador propio, Game Worker independiente y tareas, no daemon Outbox adicional inicialmente. WSS apivoid.osumi.es/ws, loopback puerto candidato8080, Origin private void-dev.osumi.es, sin admin/landing; Nginx elimina Cookie/Authorization sólo hacia WS, proxy120s. No cambio de contratos, temporizadores funcionales ni reglas de recuperación.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.4](infrastructure/04-runtime-processes.md): void-websocket.service supervisado systemd, Outbox integrado y no daemon adicional. UUID por ejecución, perfil validado y stop() disponible plugin2.1.0; coordinar señales/parada, no nuevos claims y no vaciar Outbox entero, resync y políticas T13.6 intactas. PHP remoto y un backend apivoid.osumi.es inicialmente; HTTPS local candidato con origen exacto sólo development, private void-dev.osumi.es; no segundo dominio obligatorio. Reiniciar CLI ante código compartido/config/deps; en cambios incompatibles barrera y parada técnica. Sin nuevo contrato ni validación real.

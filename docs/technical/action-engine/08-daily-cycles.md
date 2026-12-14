@@ -51,3 +51,7 @@ Pruebas: mismo ciclo dos veces, frontera -1/0/+1ms, reserva atravesando ciclo, b
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 [R01.8–9](../../consolidation/10-content-missions.md): catálogo diario objetivo5, garantía I si viable, categoría antes de alternativas, catálogo reducido incluso vacío definitivo sólo falta real de candidatos; fallo técnico rollback. Guardar durante ciclo y referencias aceptadas. No modificar 03 UTC ni precedencias.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.4](../infrastructure/04-runtime-processes.md). Un timer systemd cada minuto UTC, Persistent true y task runScheduledTasks candidata temporal/serializada, presupuesto cooperativo20s y límite externo120s; no confiar sólo en timer para exclusión/recuperación. Ocho tareas y frecuencias intactas (364 activaciones lógicas/día nominales), alta recuperación/integridad, normal reposiciones/rankings, baja métricas/sesiones/limpieza, repartir lotes sin inanición ni alterar causalidad. scheduled_task_runs, locks, leases, marcadores de ciclo, fechas y semánticas T06.8 intactos. No recuperar ciegamente cada tick omitido ni inventar métricas; reconciliar ciclos y pendientes reales. Sin nuevos estados/tablas ni código.

@@ -342,3 +342,7 @@ Mismos cinco proyectos y monolito modular. Perímetros navegador/proxy/API, regi
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Rectificación expresa: desarrollo local; OVH/Plesk landing y una sola instancia private. Dominios void.osumi.es landing, void-dev.osumi.es juego privado, apivoid.osumi.es API/WS, voidadmin.osumi.es admin, voidui.osumi.dev showcase; usuario confirma creación, sin verificación efectiva. Cinco perfiles, sin nuevas instalaciones -private ni dev API/admin. Frontends estáticos; WS/Outbox integrado, Worker y tareas, FPM REST, MariaDB compartida con BD/credenciales aisladas. Sin nueva infraestructura; dominio público candidato voiduniversegame.com, no adquirido ni definitivo.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14](infrastructure.md). Angular local, PHP editado directamente en Plesk con repo Git en carpeta destino; backend único inicialmente development y luego private con estado/config/credenciales aislados. Sin segundo backend ni releases PHP obligatorios; separación sólo si necesaria para trabajo concurrente. WS con Outbox integrado y Game Worker como dos CLI permanentes, systemd target/slice y scheduler temporal mediante timer; no daemon extra. Frontends estáticos desplegados por GitHub Actions, landing A0 independiente. No cambio de monolito ni reglas.

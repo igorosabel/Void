@@ -52,3 +52,7 @@ CORS permite X-Void-Expected-Session-Id en ámbito autorizado, no credencial; co
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](../infrastructure.md). Private: Origin juego exacto https://void-dev.osumi.es y admin https://voidadmin.osumi.es hacia API https://apivoid.osumi.es. Landing https://void.osumi.es y showcase sólo recursos públicos. Local orígenes propios, sin -private ni dev API/admin necesarios. Lista IP inicial condicionada por viabilidad, preflight tras barrera infraestructura, no Basic global API, CORS app sin duplicados y errores de perímetro coherentes. Cookie/CSRF/CSP/SW/cache T11 intactos, CSP por app, TLS1.2/1.3, HSTS por subdominio. Sin configuración efectiva.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.5](../infrastructure/05-configuration-secrets-storage.md). Angular local HTTPS candidato void-local.osumi.es:4200 y voidadmin-local.osumi.es:4201 con hosts y certificados locales confiables, contra apivoid.osumi.es remoto (único inicialmente, no apivoid-dev obligatorio). SameSite Strict/Secure sin rebaja; orígenes diferentes mismo sitio, CORS exacto y credenciales, WS Origin explícito, no wildcard ni autorizar origen development automáticamente en private/prod. Frontends CD GitHub Actions sin secretos en build, despliegue coherente y rollback compatible con mínimos crecientes según T14.6. Sin configuración ni pruebas navegador reales.

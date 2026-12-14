@@ -48,3 +48,7 @@ Evidencia SHA/dirty/lockfiles/versiones/config/fixture/semilla/UTC/recursos; mé
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](../infrastructure.md). Cinco perfiles intactos; dev local, test local/CI, benchmark temporal autorizado, private único OVH. Nombres de BD lógicos previos, grants app/migrate separados aprobados como diseño, T14.5 físicos. Barreras destructivas intactas, no fixtures privados ni reloj test. Juego private usa void-dev.osumi.es, API apivoid.osumi.es, admin voidadmin.osumi.es; landing independiente. No segunda instalación permanente servidor.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.5](../infrastructure/05-configuration-secrets-storage.md). Rectificación usuario: Angular local, backend PHP remoto editado en carpeta destino Plesk con Git, test/bench temporal aislado o CI, mismo backend físico development y luego private con transición explícita y estado/claves/BD separados. Segunda instalación sólo si necesaria para simultaneidad, no dominio adicional obligatorio. Cinco barreras destructivas intactas, grants reales, no fixture/test clock en private, no credenciales de otro perfil. Si mismo UID no aislamiento efectivo de escritura, revisar permisos y riesgo. OConfig sin env de aplicación y overlay exacto, comprobar merge/ruta externa, OFW-S18 existente. HTTPS local candidato same-site/Strict, no autorizar origen local automáticamente private/prod. No pruebas intensivas en OVH con probadores.

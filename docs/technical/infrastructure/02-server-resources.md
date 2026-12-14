@@ -41,3 +41,7 @@ Estudiar `void.slice` en systemd para CLI WS (Outbox integrado), Game Worker y t
 Priorizar otras aplicaciones y private; no estrés host, no inferir capacidad de 5–10 jugadores. Preservar margen orientativo30% de capacidad sostenible conjunta cuando se mida (T12/T13), no fijar RPS ni SLA. Compilar Angular local o GitHub Actions, despliegue de artefactos preparados; Composer install desde lock y comprobar plataforma efectiva. Sin runner CI en OVH. No ampliar ni modificar límites globales sin evidencia y decisión.
 
 INF-13–22 aprobadas. Sin nuevas sugerencias OFW/plugin, tablas, rutas, código o pruebas reales de capacidad.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[Diagnóstico ampliado](validation/server-baseline.md): systemd PID1/257.13, gestor running, system.slice accounting CPU/Memory/Tasks yes, MariaDB activo, PHP CLI8.6.0 NTS PCNTL/POSIX/PDO MySQL disponibles. No root ni cambio de configuración, no delegación de controladores probada. [T14.4](04-runtime-processes.md): void.slice objetivo WS+Outbox96/Worker96/Scheduler64 =256MiB CLI, total768MiB con otros componentes; no cuota ni medición. PHP desarrollo directamente en OVH, Angular local, Composer/PHPUnit bajo demanda, no pruebas intensivas concurrentes con private, no CI runner/compilación Angular habitual en servidor. Atom habitual; Remote SSH opcional con coste de memoria, no asumir que es necesario. Preservar OOM histórico y diagnóstico T12/T14.2. T14.7/8 medir recursos y alertas.

@@ -203,3 +203,7 @@ Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilid
 ## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
 
 [T14](infrastructure.md). Desarrollo local; OVH una instalación private y landing. Nginx estático/PHP off en frontends, ApiVoid FPM served by nginx, document root public; FPM8.6 ondemand 3/30s/500/128M candidatos, efectiva pendiente. WS loopback proxy WSS y Outbox integrado, Worker independiente. Compilar local o GitHub Actions, Composer install desde lock. Sin servicios adicionales. PHP CLI/FPM capacidades por verificar. No cambiar stack ni nuevas dependencias.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.4–6](infrastructure.md). Usuario confirma PHP remoto en Plesk, edición Atom/SFTP y Git directo, Angular local ng serve y publicación frontend GitHub Actions. Remote SSH VSCode opcional, no dependencia. CLI PHP8.6.0 NTS y pcntl/pdo_mysql/posix disponibles, FPM pendiente. OConfig estricto, perfiles independientes, secretos fuera de Git/public; no nuevo OFW-S18 ni otras sugerencias. Dos CLI permanentes con systemd, scheduler temporal cada minuto, reinicio selectivo tras cambio código/config/deps. No Redis ni nuevos paquetes obligatorios; OFW9→10 mantener compatibilidad y sistema de migraciones propio. No compilar habitualmente Angular en OVH ni CI runner allí.

@@ -47,3 +47,7 @@ CRYPTO-01 CSPRNG/longitudes; 02 Base64URL canónico; 03 separación claves; 04 c
 ## Consolidación R01.7–9 — v0.40.0 (14/12/2026)
 
 [R01.8–9](../../consolidation/10-content-missions.md) añade identidad diaria y externa con SHA256 de clave exacta, [vectores sintéticos](../../consolidation/validation/r01-7-9/results.json), no cambia framing/raíz/rotación T11.9. No usar raíz pública de test en producción.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.5](../infrastructure/05-configuration-secrets-storage.md). Cinco familias por perfil intactas, secretos fuera de Git/public y estado persistente, OConfig estricto, inicialización CLI autorizada no sobrescribe ni imprime, claves anteriores según referencias/backup, sin auto rotación o fallback maestro. PHP editado en Plesk, evaluar permisos efectivos: mismo UID editor/runtime no aísla claves/código. Transición development→private con claves y BD distintas; no usar fixtures. Registro seguridad independiente de DB restaurable pendiente T14.9/10. No cambiar algoritmos, AAD/identidades exactas pendientes T15.

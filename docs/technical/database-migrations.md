@@ -71,3 +71,7 @@ Diseñar security_rate_limits 8 columnas (diccionario12), UNIQUE e índice; 6 co
 ## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
 
 [T13.4 aprobado](testing/04-database-integration.md): 20 DBINT previstos. Manifiesto independiente por hito, banco ORM/PDO y rollback, FK/constraints, DDL parcial, hashes y seeds. Grafo físico/exclusión T15/T14, no DDL ejecutado. Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.
+
+## Precisión vigente T14.4–6 — v0.46.0 (14/12/2026)
+
+[T14.6](infrastructure/06-deployment-migrations-rollback.md). Migraciones SQL, schema_migrations, hash/exclusión/preflight y recuperación parcial; DDL implicit commit no rollback universal. No editar migración aplicada, correctiva nueva, expand-and-contract con datos persistentes, no inversión automática ni of build/generate. Con jugadores barrera técnica y drenar REST+ejecutores antes de cambios incompatibles, copia consistente, validar y reabrir explícitamente. Rollback código no rollback datos; restore último recurso con reconciliación T14.10. OFW migraciones propias separadas. T15 grafo físico FK/locks, sin nuevo DDL ni cifras.
