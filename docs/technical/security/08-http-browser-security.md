@@ -48,3 +48,7 @@ HTTPSEC-01 CORS Void; 02 admin; 03 hermano; 04 preflight; 05 origen/cabecera inv
 
 ## Cierre T11.10–12
 CORS permite X-Void-Expected-Session-Id en ámbito autorizado, no credencial; comparar en backend, limpiar estado previo al discrepar, no replay, bootstrap exento explícitamente. 429 + Retry-After, no-store. PWA sin estado privado tras cierre/cambio de identidad. Páginas públicas /terms y /privacy sin backend/WS, links y versionado; aceptación expresa términos por diseñar T15. [Privacidad](11-privacy-retention.md) · [Cierre](12-validation-closure.md).
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](../infrastructure.md). Private: Origin juego exacto https://void-dev.osumi.es y admin https://voidadmin.osumi.es hacia API https://apivoid.osumi.es. Landing https://void.osumi.es y showcase sólo recursos públicos. Local orígenes propios, sin -private ni dev API/admin necesarios. Lista IP inicial condicionada por viabilidad, preflight tras barrera infraestructura, no Basic global API, CORS app sin duplicados y errores de perímetro coherentes. Cookie/CSRF/CSP/SW/cache T11 intactos, CSP por app, TLS1.2/1.3, HSTS por subdominio. Sin configuración efectiva.

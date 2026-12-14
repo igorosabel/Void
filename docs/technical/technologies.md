@@ -199,3 +199,7 @@ Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilid
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.11](testing/11-quality-coverage-ci.md). T13.11: 16 QAVAL previstos; comandos composer lint/test/test:integration/test:contract/test:concurrency/test:coverage/test:all/check y npm lint/typecheck/test/watch/integration/coverage/e2e/build/check según proyecto. Cobertura orientativa líneas/ramas: motores puros/Utils95/90, economía/reservas/seguridad90/85, UI/estado/servicios85/80, ordinario80/75; umbrales tras medición, P0 no compensable. CI independiente reproducible lockfiles, PHP8.6/MariaDB12.3.3, Node26.15.0, permisos mínimos/SHA acciones, sin secretos/runner OVH, artefactos14/30d, flaky P0/P1 no superado, manifiesto conjunto, release y CD deliberados; PHPStan/mutation testing candidatos. T14 despliegue/rollback, T15 plan.
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](infrastructure.md). Desarrollo local; OVH una instalación private y landing. Nginx estático/PHP off en frontends, ApiVoid FPM served by nginx, document root public; FPM8.6 ondemand 3/30s/500/128M candidatos, efectiva pendiente. WS loopback proxy WSS y Outbox integrado, Worker independiente. Compilar local o GitHub Actions, Composer install desde lock. Sin servicios adicionales. PHP CLI/FPM capacidades por verificar. No cambiar stack ni nuevas dependencias.

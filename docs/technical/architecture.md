@@ -338,3 +338,7 @@ El usuario aprueba [Void Utils](void-utils.md): quinto proyecto principal, libre
 
 Mismos cinco proyectos y monolito modular. Perímetros navegador/proxy/API, registro cerrado de autorización y 15 middlewares candidatos, PHP8.6/64bits obligatorio, Sodium, SortDirection nativo; OConfig con secretos fuera del repo/public. Cuatro familias separadas, RNG privado servidor, visual independiente Void Utils. Entornos y backups T14, no infraestructura adicional decidida. [Seguridad](security.md).
 
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](infrastructure.md). Rectificación expresa: desarrollo local; OVH/Plesk landing y una sola instancia private. Dominios void.osumi.es landing, void-dev.osumi.es juego privado, apivoid.osumi.es API/WS, voidadmin.osumi.es admin, voidui.osumi.dev showcase; usuario confirma creación, sin verificación efectiva. Cinco perfiles, sin nuevas instalaciones -private ni dev API/admin. Frontends estáticos; WS/Outbox integrado, Worker y tareas, FPM REST, MariaDB compartida con BD/credenciales aisladas. Sin nueva infraestructura; dominio público candidato voiduniversegame.com, no adquirido ni definitivo.

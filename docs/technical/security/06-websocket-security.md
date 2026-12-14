@@ -53,3 +53,7 @@ Ticket máximo 2048 bytes, payload decodificado máximo1024, keyId ASCII permiti
 
 ## Cierre T11.10–12
 Máximo inicial4 conexiones/sesión y8/cuenta incluidas provisionales admitidas válidas; prepare preliminar y admisión bajo locks, no expulsar antigua. Prepare cuota4/1 cada10s por cuenta. Heartbeats no cuota comandos; persistencia cada10s por transporte, vigencias T07. Reconexión base1,2,4,8,16,30s+jitter, respetar Retry-After superior. Purga conexión7d desde terminal, instancia30d si sin referencias; revocación antes de transporte. Cierre cuenta invalida todas. Sin nuevas acciones/eventos. [T11.10](10-abuse-prevention.md) · [T11.11](11-privacy-retention.md).
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](../infrastructure.md). WSS candidato ya aprobado wss://apivoid.osumi.es/ws, Origin private exacto https://void-dev.osumi.es, admin/landing no autorizados, local propio. Nginx TLS y proxy loopback127.0.0.1:8080 candidato sujeto a disponibilidad, conserva Origin/Host, elimina Cookie y Authorization sólo hacia WS, proxy120s. Lista acceso condicionada, ticket/proof/heartbeat/quotas y autorización intactos. Outbox integrado WS. Sin verificación efectiva.

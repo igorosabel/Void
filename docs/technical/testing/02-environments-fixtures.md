@@ -44,3 +44,7 @@ Evidencia SHA/dirty/lockfiles/versiones/config/fixture/semilla/UTC/recursos; mé
 ## Checkpoint v0.43.0 — T13.9–11 (14/12/2026)
 
 [T13.11](11-quality-coverage-ci.md). T13.11: 16 QAVAL previstos; comandos composer lint/test/test:integration/test:contract/test:concurrency/test:coverage/test:all/check y npm lint/typecheck/test/watch/integration/coverage/e2e/build/check según proyecto. Cobertura orientativa líneas/ramas: motores puros/Utils95/90, economía/reservas/seguridad90/85, UI/estado/servicios85/80, ordinario80/75; umbrales tras medición, P0 no compensable. CI independiente reproducible lockfiles, PHP8.6/MariaDB12.3.3, Node26.15.0, permisos mínimos/SHA acciones, sin secretos/runner OVH, artefactos14/30d, flaky P0/P1 no superado, manifiesto conjunto, release y CD deliberados; PHPStan/mutation testing candidatos. T14 despliegue/rollback, T15 plan.
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](../infrastructure.md). Cinco perfiles intactos; dev local, test local/CI, benchmark temporal autorizado, private único OVH. Nombres de BD lógicos previos, grants app/migrate separados aprobados como diseño, T14.5 físicos. Barreras destructivas intactas, no fixtures privados ni reloj test. Juego private usa void-dev.osumi.es, API apivoid.osumi.es, admin voidadmin.osumi.es; landing independiente. No segunda instalación permanente servidor.

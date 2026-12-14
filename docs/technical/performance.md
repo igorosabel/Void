@@ -31,3 +31,7 @@ T12 cerrado como diseño, 10/10. 105 escenarios ([registro](performance/benchmar
 ## Checkpoint v0.44.0 — cierre T13 (14/12/2026)
 
 [T13.12](testing/12-joint-validation-closure.md). T13.12: 28 E2E previstos; pila real y manifiesto por versión, contextos independientes, reloj test aislado, invariantes y autorización además de UI. A0 landing, A1 hito vertical, A2 privado5–10 (capacidad no probada), A3 lanzamiento v1 con cinco puertas T11 superadas (actualmente0/5), revisión legal, capacidad y margen medidos. Definición de terminado 8 condiciones aplicables, P0 bloqueante, P1 bloqueante para alcance, no concluir skip/flaky ni trasladar evidencia automáticamente. 105 PERF preservados, no SLA ni estrés servidor compartido; conservar referencias históricas. T14 infraestructura, operación, secretos, restore reconciliado y privacidad; T15 plan vertical, orden físico FK/locks, contratos y pendientes, aceptación términos versionada y landing primero.
+
+## Precisión vigente T14.1–3 — v0.45.0 (14/12/2026)
+
+[T14](infrastructure.md). Desarrollo local, una instalación private OVH. [Diagnóstico ampliado](infrastructure/validation/server-baseline.md): cgroup raíz visible, 2 CPU lógicas, max cuota local, límites superiores desconocidos, MemAvailable2546MiB, oom_kill1 histórico jerárquico, no capacidad demostrada. Presupuestos512–768MiB y2GiB, umbrales T12 intactos, void.slice candidato; FPM y MariaDB efectivos pendientes. Outbox integrado WS. 105 PERF preservados.
