@@ -121,6 +121,14 @@ test.describe('Void Universe visual foundations', (): void => {
 
     await page.keyboard.press('Tab');
 
+    await expect(
+      page.getByRole('link', {
+        name: 'Saltar al contenido principal',
+      }),
+    ).toBeFocused();
+
+    await page.keyboard.press('Tab');
+
     await expect(brand).toBeFocused();
     await expect(brand).toHaveCSS('outline-style', 'solid');
     await expect(brand).toHaveCSS('outline-width', '2px');

@@ -7,7 +7,8 @@
       "label": "Navegación principal",
       "home": "Inicio",
       "brandHome": "Void Universe — Inicio",
-      "github": "GitHub"
+      "github": "GitHub",
+      "skipToContent": "Saltar al contenido principal"
     },
     "footer": {
       "navigationLabel": "Información legal",

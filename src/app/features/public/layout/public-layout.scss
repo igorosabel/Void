@@ -9,4 +9,36 @@ main {
     flex-direction: column;
     flex: 1;
     min-width: 0;
+
+    &:focus-visible {
+        outline-offset: -2px;
+    }
+}
+
+.skip-link {
+    position: fixed;
+    inset-block-start: var(--vui-space-3);
+    inset-inline-start: var(--vui-space-3);
+    z-index: 10;
+
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--vui-touch-min);
+    max-width: calc(100% - var(--vui-space-6));
+    padding: var(--vui-space-2) var(--vui-space-4);
+
+    color: var(--vui-text);
+    background-color: var(--vui-surface-elevated);
+    border-radius: var(--vui-radius-sm);
+    font-weight: var(--vui-font-weight-medium);
+
+    &:not(:focus) {
+        width: 1px;
+        height: 1px;
+        min-height: 0;
+        padding: 0;
+        overflow: hidden;
+        clip-path: inset(50%);
+        white-space: nowrap;
+    }
 }

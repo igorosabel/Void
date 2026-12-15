@@ -1,7 +1,15 @@
+<a class="skip-link"
+   [href]="skipLinkHref"
+   (click)="skipToContent($event)">
+    {{ 'public.navigation.skipToContent' | translate }}
+</a>
+
 <app-public-header />
 
-<main id="main-content">
-    <router-outlet />
+<main #mainContent
+      id="main-content"
+      tabindex="-1">
+    <router-outlet (activate)="onPageActivated()" />
 </main>
 
 <app-public-footer />

@@ -1,3 +1,5 @@
+@use 'styles/foundations/breakpoints' as breakpoints;
+
 :host {
     display: block;
 }
@@ -58,5 +60,30 @@ nav {
         &.active {
             color: var(--vui-info);
         }
+    }
+}
+
+.identity,
+nav {
+    min-width: 0;
+    max-width: 100%;
+}
+
+nav a {
+    max-width: 100%;
+    overflow-wrap: anywhere;
+}
+
+@media (width < breakpoints.$breakpoint-md) {
+    .footer-content {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0;
+        width: 100%;
     }
 }
