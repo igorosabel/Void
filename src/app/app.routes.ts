@@ -15,18 +15,20 @@ const routes: Routes = [
       {
         path: 'terms',
         data: {
+          documentKind: 'terms',
           headingKey: 'public.legal.terms.title',
         },
-        loadComponent: (): Promise<typeof import('@app/features/public/legal/legal-placeholder')> =>
-          import('@app/features/public/legal/legal-placeholder'),
+        loadComponent: (): Promise<typeof import('@app/features/public/legal/legal-page')> =>
+          import('@app/features/public/legal/legal-page'),
       },
       {
         path: 'privacy',
         data: {
+          documentKind: 'privacy',
           headingKey: 'public.legal.privacy.title',
         },
-        loadComponent: (): Promise<typeof import('@app/features/public/legal/legal-placeholder')> =>
-          import('@app/features/public/legal/legal-placeholder'),
+        loadComponent: (): Promise<typeof import('@app/features/public/legal/legal-page')> =>
+          import('@app/features/public/legal/legal-page'),
       },
       {
         path: '**',

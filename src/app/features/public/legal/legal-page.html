@@ -1,0 +1,78 @@
+<div class="legal-content">
+  @let result = state();
+
+  <p class="legal-eyebrow">{{ 'public.legal.label' | translate }}</p>
+
+  <h1>
+    @if (result.kind === 'available') {
+      {{ result.document.title }}
+    } @else {
+      {{ headingKey() | translate }}
+    }
+  </h1>
+
+  @if (result.kind === 'available') {
+    <dl class="legal-metadata">
+      <div>
+        <dt>{{ 'public.legal.version' | translate }}</dt>
+        <dd>{{ result.document.version }}</dd>
+      </div>
+      <div>
+        <dt>{{ 'public.legal.publishedAt' | translate }}</dt>
+        <dd><time [attr.datetime]="result.document.publishedAt">{{ result.document.publishedAt }}</time></dd>
+      </div>
+      <div>
+        <dt>{{ 'public.legal.effectiveAt' | translate }}</dt>
+        <dd><time [attr.datetime]="result.document.effectiveAt">{{ result.document.effectiveAt }}</time></dd>
+      </div>
+    </dl>
+
+    @if (!result.isCurrent) {
+      <p class="legal-notice">{{ 'public.legal.historical' | translate }}</p>
+    }
+
+    <article class="legal-document" [attr.lang]="result.document.language">
+      @for (section of result.document.sections; track $index) {
+        <div class="legal-section">
+          <h2>{{ section.heading }}</h2>
+          @for (block of section.blocks; track $index) {
+            @if (block.type === 'paragraph') {
+              <p>{{ block.text }}</p>
+            } @else {
+              <ul>
+                @for (item of block.items; track $index) {
+                  <li>{{ item }}</li>
+                }
+              </ul>
+            }
+          }
+        </div>
+      }
+    </article>
+  } @else {
+    <div class="legal-notice" role="status">
+      @switch (result.kind) {
+        @case ('loading') {
+          {{ 'public.legal.loading' | translate }}
+        }
+        @case ('unpublished') {
+          {{ 'public.legal.pending' | translate }}
+        }
+        @case ('not-found') {
+          {{ 'public.legal.versionNotFound' | translate }}
+        }
+        @case ('error') {
+          {{ 'public.legal.error' | translate }}
+        }
+      }
+    </div>
+  }
+
+  @if (version() !== undefined) {
+    <a class="legal-link" [routerLink]="['/', documentKind()]">
+      {{ 'public.legal.currentVersion' | translate }}
+    </a>
+  }
+
+  <a class="legal-link" routerLink="/">{{ 'public.notFound.backHome' | translate }}</a>
+</div>
