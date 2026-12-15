@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Temporary home with the official logo |
+| `/` | Landing with Hero and History sections |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -185,9 +185,9 @@ Keep user-facing template strings in translation files. Do not expose a
 language selector until another complete translation is available.
 
 The public layout shares a header, a main content region and a footer.
-Navigation currently exposes Home, the Void GitHub repository and the
-legal placeholder pages. Section links will be enabled when their
-landing sections exist; the language is informational for now.
+Navigation currently exposes Home, History (`/#history`), the Void GitHub
+repository and the legal placeholder pages. Additional section links will
+be enabled when their destinations exist; the language is informational.
 
 The public layout provides a keyboard-accessible skip link, focuses the
 main region after page activation without overriding scroll restoration,
@@ -196,8 +196,15 @@ eight design-catalog viewports for Home and Terms, landmark visibility,
 44×44 CSS px header/footer link targets, horizontal overflow, keyboard
 focus and navigation history. The A0.3 closure records 5 unit tests and
 27 E2E tests passing on Windows by user confirmation. Full landing
-accessibility, real section anchors and static deployment checks remain
-pending.
+accessibility, remaining section anchors and static deployment checks
+remain pending.
+
+A0.4.A adds the approved Hero and History sections under
+`src/app/features/public/home/sections/`, with separate TS/HTML/SCSS,
+Spanish copy, the official responsive logo and working History links.
+The user confirmed all 6 unit and 31 E2E tests passed and reviewed the
+result in the browser. The four pillars are next; the landing is not yet
+ready for publication.
 
 ### Angular component files
 

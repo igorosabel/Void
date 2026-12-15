@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–3 completadas.
+Void 0.1.0 de desarrollo; A0.1–3 completadas; A0.4.A completada.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.4 — Siete secciones de la landing.
-A0.3 cerrada: estructura, i18n ES, navegación, responsive, teclado y foco. Anclas reales pendientes de A0.4; accesibilidad integral pendiente.
+Siguiente tarea: A0.4.B — Los cuatro pilares.
+A0.3 cerrada. A0.4 en desarrollo: Hero e Historia completados; ancla Historia comprobada. Resto de secciones e integración pendientes; accesibilidad integral pendiente.
 3/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`6cf2980913e8b06f5eb9b48085ec7eacde9ba4bb`.
+`07b4aea4c3a203a20fe4e0c0ae7c5a47f8ca9b61`.
 
 ## Uso
 
