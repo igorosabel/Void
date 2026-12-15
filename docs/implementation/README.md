@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas; A0.3.A completada.
+Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas; A0.3.A–B completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.3.B — Layout público, cabecera, navegación y pie de página.
-A0.3 en desarrollo: arquitectura pública, rutas e i18n ES completadas; cabecera y pie pendientes.
+Siguiente tarea: A0.3.C — Integración, navegación responsive, accesibilidad y validación.
+A0.3 en desarrollo: arquitectura, i18n ES, cabecera y pie completados; integración y accesibilidad pendientes.
 2/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`6b555c068bc20ca18250a0946c1f6f2dbbf58cb8`.
+`55c0cfa6cdedb335fd23959fca5705689f6260dd`.
 
 ## Uso
 
@@ -60,6 +60,27 @@ diferencien por mayúsculas/minúsculas. Los recursos de la raza Nul utilizan
 `_nul` en el sistema de archivos, tanto en originales como derivados. El
 nombre visible de la civilización sigue siendo Nul. No desactivar las
 protecciones de Git para NTFS. Acuerdo tras la incidencia de A0.2.C.
+
+### Archivos de componentes Angular
+
+Acuerdo expreso del usuario durante A0.3.B (15/12/2026). Todos los
+componentes Angular propios deben tener tres archivos independientes
+con el mismo nombre base: `.ts`, `.html` y `.scss`. Utilizar
+`templateUrl` y `styleUrl` (o `styleUrls` cuando corresponda); no
+utilizar `template` ni `styles` inline en `@Component`. Incluso si
+no necesita estilos propios, conservar un archivo SCSS vacío.
+Los archivos `.spec.ts` se añaden según las pruebas aplicables.
+Aplicable a Void, VoidAdmin, Void UI y cualquier biblioteca propia
+que incluya componentes Angular. No modificar código generado ni
+de terceros para imponer esta convención.
+
+No se exige una refactorización inmediata de los placeholders existentes.
+`LegalPlaceholder` conserva temporalmente su HTML/SCSS inline hasta
+A0.5. Adaptar `NotFound` y restaurar el archivo SCSS de `App` al
+trabajar en ellos, preferiblemente en A0.3.C. No introducir nuevos
+componentes inline, aunque sean pequeños o provisionales. Revisar esta
+convención en cada revisión de código. No añadir una regla ESLint
+personalizada en este apartado.
 
 ### TypeScript
 

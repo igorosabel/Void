@@ -184,6 +184,22 @@ waits for Spanish translations; Spanish is also the fallback language.
 Keep user-facing template strings in translation files. Do not expose a
 language selector until another complete translation is available.
 
+The public layout shares a header, a main content region and a footer.
+Navigation currently exposes Home, the Void GitHub repository and the
+legal placeholder pages. Section links will be enabled when their
+landing sections exist; the language is informational for now.
+
+### Angular component files
+
+All first-party Angular components must have separate TypeScript, HTML
+and SCSS files with the same base name. Use `templateUrl` and `styleUrl`
+(or `styleUrls` where appropriate), never inline `template` or `styles`.
+Keep the SCSS file even when no component-specific styles are needed.
+This convention also applies to VoidAdmin, Void UI and other first-party
+Angular libraries. Existing temporary legal placeholders may remain
+until replaced; adapt older components when working on them.
+See the [development conventions](docs/implementation/README.md#archivos-de-componentes-angular).
+
 ## Documentation
 
 The functional and technical documentation is available in
