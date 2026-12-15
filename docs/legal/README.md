@@ -4,12 +4,26 @@ A0.5.A · [Diseño T15.4](../technical/implementation/04-legal-terms.md).
 Los JSON de este directorio son la fuente editorial única, independiente de
 las traducciones de interfaz y de las versiones de las aplicaciones/GDD/TDD.
 
-## Estado inicial
+## Estado editorial A0.5.C
 
-Los dos archivos `terms/1.0/es.json` y `privacy/1.0/es.json` son esqueletos
-**draft**, sin texto jurídico, fechas ni aprobación. El identificador 1.0 es
-candidato; no se ha publicado ni activado ninguna edición. No inventar el
-contacto, el responsable ni la vigencia. No copiar los borradores a public.
+Los dos archivos `terms/1.0/es.json` y `privacy/1.0/es.json` contienen
+borradores de la landing (10 y 14 secciones, respectivamente). Permanecen
+**draft**, con fechas null y marcadores pendientes; no constituyen textos
+aprobados ni condiciones de participación del juego. El identificador 1.0
+es candidato. Catálogo y manifiesto sin ediciones; no copiar borradores a
+public ni activar punteros. El cierre legal sigue pendiente.
+
+Antes de publicar, completar los marcadores con información real y revisada:
+identificación del titular/responsable y contacto, obligaciones aplicables,
+proveedores de alojamiento/correo, logs, conservación, copias existentes,
+transferencias, bases y derechos, licencias, seguridad y almacenamiento
+real del navegador. Consultar [pendientes](../implementation/pending.md)
+y [ficha A0](../implementation/milestones/a0.md). No introducir datos
+personales en el repositorio público sin decisión expresa. No implementar
+un banner salvo que lo exija el uso efectivo; verificar A0.7–8.
+Autorizar publicación y fechas expresamente después de revisión aplicable,
+calcular SHA-256 y generar los derivados según el procedimiento inferior.
+No declarar cumplimiento por pasar el gate técnico.
 
 ## Esquema 1
 

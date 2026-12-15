@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5.A–B completadas.
+Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5.A–B completadas; borradores A0.5.C preparados (cierre legal pendiente).
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.5.C — Contenido legal, contacto e integración.
-A0.4 cerrada. A0.5 en desarrollo: fuente editorial, generador y visor Angular verificado completados; dos borradores y cero ediciones publicadas. 18 Vitest y 62 E2E superadas según confirmación del usuario; 18 Python sin cambios, previamente validadas. Contenido, contacto, revisión legal, históricos, accesibilidad integral, rendimiento y artefacto pendientes.
+Siguiente tarea técnica: A0.5.D — Versiones históricas y validación conjunta.
+A0.4 cerrada. A0.5 en desarrollo: fuente editorial, generador y visor Angular verificado completados; borradores A0.5.C redactados, cero ediciones publicadas. 18 Vitest, 62 E2E y 18 Python previamente validadas; sin nueva ejecución confirmada en C. Contacto, datos del responsable, revisión legal y autorización de ediciones pendientes y bloqueantes de publicación. A0.5.D siguiente; accesibilidad integral, rendimiento y artefacto pendientes.
 4/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -24,6 +24,8 @@ condicionado a decisión futura.
 
 Último checkpoint de código:
 `0ce7c45b94e74c0f4add6910832efef19ecc6d6d`.
+Último checkpoint editorial:
+`bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 
 ## Uso
 

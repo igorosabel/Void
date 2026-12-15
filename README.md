@@ -264,7 +264,15 @@ unpublished, unavailable version, error and available document; synthetic
 fixtures are intercepted by tests and never exported. The user confirmed
 18 unit and 62 E2E tests passed after a redundant type assertion was removed.
 The 18 Python tests are unchanged. Real contact, legal review and authorized
-current editions are still required; A0.5.C addresses content and contact.
+current editions are still required.
+
+A0.5.C prepares Spanish landing-only legal drafts (terms: 10 sections;
+privacy: 14 sections). Both remain draft with null dates; the catalog and
+public manifest still have no editions. Contact, controller identification,
+actual hosting/mail data processing, retention, rights and legal review
+remain publication blockers. No Angular changes or additional test runs
+were confirmed in this editorial step. A0.5.D continues technical work
+on historical editions and integration without publishing the drafts.
 
 ### Angular component files
 
