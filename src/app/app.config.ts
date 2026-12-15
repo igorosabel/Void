@@ -5,8 +5,14 @@ import {
   provideAppInitializer,
   provideBrowserGlobalErrorListeners,
 } from '@angular/core';
-import { provideRouter, withComponentInputBinding, withInMemoryScrolling } from '@angular/router';
+import {
+  provideRouter,
+  TitleStrategy,
+  withComponentInputBinding,
+  withInMemoryScrolling,
+} from '@angular/router';
 import routes from '@app/app.routes';
+import PublicSeoStrategy from '@app/features/public/seo/public-seo.strategy';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { provideTranslateHttpLoader } from '@ngx-translate/http-loader';
 import { firstValueFrom } from 'rxjs';
@@ -22,6 +28,10 @@ const appConfig: ApplicationConfig = {
         scrollPositionRestoration: 'enabled',
       }),
     ),
+    {
+      provide: TitleStrategy,
+      useClass: PublicSeoStrategy,
+    },
     provideHttpClient(),
     provideTranslateService({
       loader: provideTranslateHttpLoader({

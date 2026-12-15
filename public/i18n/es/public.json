@@ -162,6 +162,24 @@
         "follow": "Seguir el desarrollo"
       }
     },
+    "seo": {
+      "home": {
+        "title": "Void Universe",
+        "description": "Void Universe es un videojuego web multijugador de ciencia ficción en desarrollo. Explora un universo persistente compartido, descubre mundos, comercia y desarrolla tu propia nave."
+      },
+      "terms": {
+        "title": "Términos y condiciones · Void Universe",
+        "description": "Consulta la información legal y las condiciones de utilización del sitio web de presentación de Void Universe."
+      },
+      "privacy": {
+        "title": "Política de privacidad · Void Universe",
+        "description": "Consulta la información sobre privacidad y tratamiento de datos personales en el sitio web de presentación de Void Universe."
+      },
+      "notFound": {
+        "title": "Página no encontrada · Void Universe",
+        "description": "La página solicitada no está disponible en el sitio web de Void Universe."
+      }
+    },
     "notFound": {
       "title": "Página no encontrada",
       "description": "La página que estás buscando no existe.",
