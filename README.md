@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Landing with Hero, History and Four Pillars sections |
+| `/` | Landing with Hero, History, Four Pillars and Six Civilizations sections |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -186,7 +186,8 @@ language selector until another complete translation is available.
 
 The public layout shares a header, a main content region and a footer.
 Navigation currently exposes Home, History (`/#history`), Pillars
-(`/#pillars`), the Void GitHub repository and the legal placeholder pages.
+(`/#pillars`), Civilizations (`/#civilizations`), the Void GitHub repository
+and the legal placeholder pages.
 Additional section links will be enabled when their destinations exist;
 the language is informational.
 
@@ -209,7 +210,13 @@ result in the browser.
 A0.4.B adds the four gameplay pillars with approved Spanish copy,
 decorative SVG icons and responsive 4/2/1-column cards. The user
 confirmed all 7 unit and 34 E2E tests passed and reviewed the result
-in the browser. The six playable civilizations are next; the landing
+in the browser.
+
+A0.4.C adds the six playable civilizations with approved Spanish copy,
+responsive 3/2/1-column cards, official WebP illustrations and emblems,
+and lazy loading. The user confirmed 8 unit and 38 E2E tests passed,
+including image selection at 1280×720 DPR 1, and reviewed the result
+in the browser. The separate Nul threat section is next; the landing
 is not yet ready for publication.
 
 ### Angular component files
