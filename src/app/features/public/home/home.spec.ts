@@ -90,6 +90,15 @@ describe('Home', (): void => {
               imageAlt: 'Kryon illustration',
             },
           },
+          nulThreat: {
+            title: 'Nul',
+            eyebrow: 'Amenaza desconocida',
+            subtitle: 'Nul subtitle',
+            paragraph1: 'First Nul paragraph',
+            paragraph2: 'Second Nul paragraph',
+            classification: 'Civilización no jugable',
+            imageAlt: 'Nul illustration',
+          },
         },
       },
     });
@@ -232,5 +241,41 @@ describe('Home', (): void => {
           image.getAttribute('alt') === '' && image.getAttribute('loading') === 'lazy',
       ),
     ).toBe(true);
+  });
+
+  it('should render Nul separately from the playable civilizations', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const section: HTMLElement | null = element.querySelector('#nul-threat');
+
+    expect(section).not.toBeNull();
+
+    expect(section?.querySelector('h2')?.textContent?.trim()).toBe('Nul');
+
+    expect(section?.textContent).toContain('Civilización no jugable');
+
+    expect(element.querySelectorAll('#civilizations article')).toHaveLength(6);
+
+    const illustration: HTMLImageElement | null = element.querySelector('#nul-threat .nul-image');
+
+    const emblem: HTMLImageElement | null = element.querySelector('#nul-threat .nul-emblem');
+
+    expect(illustration?.getAttribute('src')).toBe(
+      '/assets/landing/civilizations/_nul/civilization-960.webp',
+    );
+
+    expect(illustration?.getAttribute('loading')).toBe('lazy');
+    expect(illustration?.getAttribute('alt')).toBe('Nul illustration');
+    expect(illustration?.getAttribute('srcset')).toBeTruthy();
+    expect(illustration?.getAttribute('sizes')).toBeTruthy();
+
+    expect(emblem?.getAttribute('src')).toBe('/assets/landing/civilizations/_nul/emblem-96.webp');
+
+    expect(emblem?.getAttribute('alt')).toBe('');
+    expect(emblem?.getAttribute('loading')).toBe('lazy');
   });
 });

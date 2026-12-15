@@ -430,4 +430,181 @@ test.describe('Void Universe landing sections', (): void => {
 
     await expect.poll(readColumnCount).toBe(1);
   });
+
+  test('should display the approved Nul threat content', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/');
+
+    const section: Locator = page.locator('#nul-threat');
+
+    await expect(
+      section.getByRole('heading', {
+        level: 2,
+        name: 'Nul',
+        exact: true,
+      }),
+    ).toBeVisible();
+
+    await expect(section).toContainText('Amenaza desconocida');
+
+    await expect(section).toContainText('Nadie conoce su origen. Nadie comprende sus objetivos.');
+
+    await expect(section).toContainText(
+      'Sus naves siguen vigilando regiones del universo que las seis civilizaciones apenas recuerdan.',
+    );
+
+    await expect(section).toContainText(
+      'Adentrarse en sus territorios es una decisión que puede cambiar el rumbo de tu aventura.',
+    );
+
+    await expect(section).toContainText('Civilización no jugable');
+
+    await expect(page.locator('#civilizations').getByRole('article')).toHaveCount(6);
+  });
+
+  test('should load the optimized Nul images', async ({ page }: { page: Page }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/');
+
+    const pixelRatio: number = await page.evaluate((): number => window.devicePixelRatio);
+
+    expect(pixelRatio).toBe(1);
+
+    const illustration: Locator = page.locator('#nul-threat .nul-image');
+
+    const emblem: Locator = page.locator('#nul-threat .nul-emblem');
+
+    const readLoadedImagePath: (locator: Locator) => Promise<string> = async (
+      locator: Locator,
+    ): Promise<string> =>
+      await locator.evaluate((image: HTMLImageElement): string => {
+        if (!image.complete || image.naturalWidth === 0) {
+          return '';
+        }
+
+        return new URL(image.currentSrc).pathname;
+      });
+
+    await illustration.scrollIntoViewIfNeeded();
+
+    await expect
+      .poll(async (): Promise<string> => await readLoadedImagePath(illustration))
+      .toBe('/assets/landing/civilizations/_nul/civilization-960.webp');
+
+    await emblem.scrollIntoViewIfNeeded();
+
+    await expect
+      .poll(async (): Promise<string> => await readLoadedImagePath(emblem))
+      .toBe('/assets/landing/civilizations/_nul/emblem-96.webp');
+  });
+
+  test('should navigate to the Nul threat from a legal page', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/privacy');
+
+    const navigation: Locator = page.getByRole('navigation', {
+      name: 'Navegación principal',
+    });
+
+    await navigation
+      .getByRole('link', {
+        name: 'Nul',
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL('/#nul-threat');
+
+    await expect(
+      page.locator('#nul-threat').getByRole('heading', {
+        level: 2,
+        name: 'Nul',
+        exact: true,
+      }),
+    ).toBeInViewport();
+
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+
+    await page.goto('/#nul-threat');
+
+    await expect(
+      page.locator('#nul-threat').getByRole('heading', {
+        level: 2,
+        name: 'Nul',
+        exact: true,
+      }),
+    ).toBeInViewport();
+  });
+
+  test('should adapt the Nul threat composition to the viewport', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/');
+
+    const grid: Locator = page.locator('#nul-threat .nul-content');
+
+    await expect(grid).toBeVisible();
+
+    const readColumnCount: () => Promise<number> = async (): Promise<number> =>
+      await grid.evaluate((element: HTMLElement): number => {
+        const columns: string = getComputedStyle(element).gridTemplateColumns;
+
+        return columns.trim().split(/\s+/).length;
+      });
+
+    await expect.poll(readColumnCount).toBe(2);
+
+    await page.setViewportSize({
+      width: 1024,
+      height: 768,
+    });
+
+    await expect.poll(readColumnCount).toBe(2);
+
+    await page.setViewportSize({
+      width: 768,
+      height: 1024,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+
+    await page.setViewportSize({
+      width: 320,
+      height: 568,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+  });
 });

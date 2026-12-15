@@ -1,0 +1,118 @@
+@use 'styles/foundations/breakpoints' as breakpoints;
+
+:host {
+    display: block;
+}
+
+section {
+    background: radial-gradient(ellipse at 100% 50%,
+            var(--vui-surface),
+            var(--vui-background) 70%);
+
+    border-top: 1px solid var(--vui-border-color);
+}
+
+.nul-content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--vui-space-8);
+    width: 100%;
+    max-width: var(--void-landing-max-width);
+    margin-inline: auto;
+
+    padding:
+        clamp(var(--vui-space-10), 6vw, 6rem) var(--vui-space-6);
+}
+
+.nul-visual {
+    min-width: 0;
+    overflow: hidden;
+    border: 1px solid var(--vui-border-color);
+    border-radius: var(--vui-radius-md);
+    background-color: var(--vui-background);
+}
+
+.nul-image {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 16 / 9;
+    object-fit: contain;
+}
+
+.nul-narrative {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-6);
+    min-width: 0;
+}
+
+.nul-heading {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--vui-space-4);
+}
+
+.nul-emblem {
+    flex: 0 0 6rem;
+    width: 6rem;
+    height: 6rem;
+    object-fit: contain;
+}
+
+.nul-heading-text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    min-width: min(100%, 8rem);
+}
+
+.nul-eyebrow {
+    color: var(--vui-danger);
+    font-size: var(--vui-font-size-xs);
+    font-weight: var(--vui-font-weight-semibold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h2 {
+    font-size: clamp(var(--vui-font-size-3xl),
+            5vw,
+            3.5rem);
+}
+
+.nul-subtitle {
+    color: var(--vui-text);
+    font-size: var(--vui-font-size-xl);
+    font-weight: var(--vui-font-weight-semibold);
+    line-height: var(--vui-line-height-xl);
+}
+
+.nul-description {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-4);
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-md);
+    line-height: var(--vui-line-height-md);
+}
+
+.nul-classification {
+    align-self: flex-start;
+    max-width: 100%;
+    padding: var(--vui-space-2) var(--vui-space-3);
+    border: 1px solid var(--vui-border-functional);
+    border-radius: var(--vui-radius-sm);
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-sm);
+}
+
+@media (width >=breakpoints.$breakpoint-lg) {
+    .nul-content {
+        grid-template-columns:
+            minmax(0, 3fr) minmax(0, 2fr);
+    }
+}

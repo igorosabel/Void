@@ -1,0 +1,65 @@
+<section id="nul-threat"
+         aria-labelledby="nul-threat-title">
+    <div class="nul-content">
+        <div class="nul-visual">
+            <img class="nul-image"
+                 src="/assets/landing/civilizations/_nul/civilization-960.webp"
+                 srcset="
+          /assets/landing/civilizations/_nul/civilization-480.webp    480w,
+          /assets/landing/civilizations/_nul/civilization-960.webp    960w,
+          /assets/landing/civilizations/_nul/civilization-1440.webp  1440w
+        "
+                 sizes="
+          (min-width: 80rem) 45rem,
+          (min-width: 1024px) calc(60vw - 3rem),
+          calc(100vw - 3rem)
+        "
+                 width="960"
+                 height="541"
+                 [alt]="'public.home.nulThreat.imageAlt' | translate"
+                 loading="lazy"
+                 decoding="async" />
+        </div>
+
+        <div class="nul-narrative">
+            <div class="nul-heading">
+                <img class="nul-emblem"
+                     src="/assets/landing/civilizations/_nul/emblem-96.webp"
+                     srcset="
+            /assets/landing/civilizations/_nul/emblem-96.webp    96w,
+            /assets/landing/civilizations/_nul/emblem-192.webp  192w
+          "
+                     sizes="96px"
+                     width="96"
+                     height="96"
+                     alt=""
+                     loading="lazy"
+                     decoding="async" />
+
+                <div class="nul-heading-text">
+                    <p class="nul-eyebrow">
+                        {{ 'public.home.nulThreat.eyebrow' | translate }}
+                    </p>
+
+                    <h2 id="nul-threat-title">
+                        {{ 'public.home.nulThreat.title' | translate }}
+                    </h2>
+                </div>
+            </div>
+
+            <p class="nul-subtitle">
+                {{ 'public.home.nulThreat.subtitle' | translate }}
+            </p>
+
+            <div class="nul-description">
+                <p>{{ 'public.home.nulThreat.paragraph1' | translate }}</p>
+
+                <p>{{ 'public.home.nulThreat.paragraph2' | translate }}</p>
+            </div>
+
+            <p class="nul-classification">
+                {{ 'public.home.nulThreat.classification' | translate }}
+            </p>
+        </div>
+    </div>
+</section>

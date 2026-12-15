@@ -11,7 +11,8 @@
       "skipToContent": "Saltar al contenido principal",
       "history": "Historia",
       "pillars": "Pilares",
-      "civilizations": "Civilizaciones"
+      "civilizations": "Civilizaciones",
+      "nulThreat": "Nul"
     },
     "footer": {
       "navigationLabel": "Información legal",
@@ -93,6 +94,15 @@
           "description": "Seres cristalinos ligados al conocimiento de la materia. Su tecnología destaca por la resistencia y la protección.",
           "imageAlt": "Ilustración de los Kryon"
         }
+      },
+      "nulThreat": {
+        "title": "Nul",
+        "eyebrow": "Amenaza desconocida",
+        "subtitle": "Nadie conoce su origen. Nadie comprende sus objetivos.",
+        "paragraph1": "Sus naves siguen vigilando regiones del universo que las seis civilizaciones apenas recuerdan.",
+        "paragraph2": "Adentrarse en sus territorios es una decisión que puede cambiar el rumbo de tu aventura.",
+        "classification": "Civilización no jugable",
+        "imageAlt": "Ilustración de los Nul"
       }
     },
     "notFound": {
