@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas.
+Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas; A0.3.A completada.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.3 — Estructura, navegación e internacionalización.
-A0.2 cerrada: identidad, recursos y validación visual/técnica.
+Siguiente tarea: A0.3.B — Layout público, cabecera, navegación y pie de página.
+A0.3 en desarrollo: arquitectura pública, rutas e i18n ES completadas; cabecera y pie pendientes.
 2/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`eeda7b45a9982ffb16d10cb89d638d42200b4072`.
+`6b555c068bc20ca18250a0946c1f6f2dbbf58cb8`.
 
 ## Uso
 

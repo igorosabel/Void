@@ -159,6 +159,31 @@ The Nul derivatives use `public/assets/landing/civilizations/_nul/`.
 Their file contents did not change when the Windows-incompatible path was
 corrected. Run `npm run validate` after changes.
 
+## Public application structure and translations
+
+The Angular root component hosts a router outlet. Public pages live in
+`src/app/features/public/`, sharing a public layout. Home, the temporary
+legal placeholder and the not-found page are loaded on demand.
+
+Development routes:
+
+| Path | Page |
+|---|---|
+| `/` | Temporary home with the official logo |
+| `/terms` | Terms and conditions placeholder |
+| `/privacy` | Privacy policy placeholder |
+| Unknown routes | Not-found page with a link back home |
+
+The legal placeholders are not approved legal documents and the preview
+is not ready for public deployment. The SPA fallback and static-resource
+404 behavior must still be verified in the deployment environment.
+
+Public interface translations are in `public/i18n/es/public.json` and
+loaded from the same origin using ngx-translate. Application initialization
+waits for Spanish translations; Spanish is also the fallback language.
+Keep user-facing template strings in translation files. Do not expose a
+language selector until another complete translation is available.
+
 ## Documentation
 
 The functional and technical documentation is available in
