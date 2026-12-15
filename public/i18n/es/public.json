@@ -9,7 +9,8 @@
       "brandHome": "Void Universe — Inicio",
       "github": "GitHub",
       "skipToContent": "Saltar al contenido principal",
-      "history": "Historia"
+      "history": "Historia",
+      "pillars": "Pilares"
     },
     "footer": {
       "navigationLabel": "Información legal",
@@ -39,6 +40,25 @@
         "paragraph1": "Durante siglos, seis civilizaciones compartieron una extensa red de rutas interestelares. Intercambiaron recursos, tecnología y conocimiento, hasta que una crisis conocida como la Gran Ruptura destruyó las conexiones que las mantenían unidas.",
         "paragraph2": "Generaciones después, la capacidad de viajar entre las estrellas ha sido recuperada. Pero las antiguas rutas se han perdido, y en los límites del espacio conocido todavía habita una amenaza cuyo origen nadie comprende.",
         "closing": "Una nueva era comienza. La Era del Redescubrimiento."
+      },
+      "pillars": {
+        "title": "Cuatro pilares",
+        "resources": {
+          "title": "Recursos",
+          "description": "Extrae minerales y gases, encuentra materiales excepcionales y especializa tu nave para aumentar su rendimiento."
+        },
+        "trade": {
+          "title": "Comercio",
+          "description": "Descubre oportunidades comerciales, intercambia mercancías y participa en una economía compartida con otros jugadores."
+        },
+        "exploration": {
+          "title": "Exploración",
+          "description": "Adéntrate en un universo de generación procedural que crece a medida que los jugadores lo exploran. Descubre nuevos sistemas estelares, planetas y lunas, vive tu propia aventura y contribuye a reconstruir la cartografía del universo."
+        },
+        "combat": {
+          "title": "Combate",
+          "description": "Configura tu nave, mejora su equipamiento y afronta los peligros de otros jugadores y de los misteriosos Nul."
+        }
       }
     },
     "notFound": {

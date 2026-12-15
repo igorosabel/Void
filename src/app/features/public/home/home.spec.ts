@@ -38,6 +38,25 @@ describe('Home', (): void => {
             paragraph2: 'Second paragraph',
             closing: 'History closing',
           },
+          pillars: {
+            title: 'Cuatro pilares',
+            resources: {
+              title: 'Recursos',
+              description: 'Resources description',
+            },
+            trade: {
+              title: 'Comercio',
+              description: 'Trade description',
+            },
+            exploration: {
+              title: 'Exploración',
+              description: 'Exploration description',
+            },
+            combat: {
+              title: 'Combate',
+              description: 'Combat description',
+            },
+          },
         },
       },
     });
@@ -102,5 +121,31 @@ describe('Home', (): void => {
     expect(history).not.toBeNull();
 
     expect(history?.querySelector('h2')?.textContent?.trim()).toBe('La Gran Ruptura');
+  });
+
+  it('should render the four pillars in the approved order', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const pillars: HTMLElement | null = element.querySelector('#pillars');
+
+    expect(pillars).not.toBeNull();
+
+    expect(pillars?.querySelector('h2')?.textContent?.trim()).toBe('Cuatro pilares');
+
+    const cards: HTMLElement[] = Array.from(
+      element.querySelectorAll<HTMLElement>('#pillars article'),
+    );
+
+    expect(cards).toHaveLength(4);
+
+    const titles: string[] = cards.map(
+      (card: HTMLElement): string => card.querySelector('h3')?.textContent?.trim() ?? '',
+    );
+
+    expect(titles).toEqual(['Recursos', 'Comercio', 'Exploración', 'Combate']);
   });
 });

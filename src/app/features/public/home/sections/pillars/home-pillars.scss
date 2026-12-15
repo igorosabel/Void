@@ -1,0 +1,86 @@
+@use 'styles/foundations/breakpoints' as breakpoints;
+
+:host {
+    display: block;
+}
+
+section {
+    background-color: var(--vui-background);
+    border-top: 1px solid var(--vui-border-color);
+}
+
+.pillars-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-8);
+    width: 100%;
+    max-width: var(--void-landing-max-width);
+    margin-inline: auto;
+    padding:
+        clamp(var(--vui-space-10), 6vw, 6rem) var(--vui-space-6);
+}
+
+h2 {
+    text-align: center;
+    font-size: clamp(var(--vui-font-size-2xl),
+            3vw,
+            var(--vui-font-size-3xl));
+}
+
+.pillars-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+}
+
+.pillar-card {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--vui-space-4);
+    min-width: 0;
+    padding: var(--vui-space-6);
+    border: 1px solid var(--vui-border-color);
+    border-radius: var(--vui-radius-md);
+    background-color: var(--vui-surface);
+}
+
+.pillar-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--vui-control-xl);
+    height: var(--vui-control-xl);
+    border-radius: var(--vui-radius-md);
+    background-color: var(--vui-surface-elevated);
+    color: var(--vui-info);
+
+    svg {
+        width: var(--vui-icon-lg);
+        height: var(--vui-icon-lg);
+    }
+}
+
+h3 {
+    max-width: 100%;
+    font-size: var(--vui-font-size-xl);
+    overflow-wrap: anywhere;
+}
+
+p {
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-md);
+    line-height: var(--vui-line-height-md);
+}
+
+@media (width >=breakpoints.$breakpoint-md) {
+    .pillars-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (width >=breakpoints.$breakpoint-lg) {
+    .pillars-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}
