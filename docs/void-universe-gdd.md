@@ -7,7 +7,7 @@
 | Versión del documento | 0.33.4 (cierre gráfico, sin cambio de reglas)                                                                                                                                                                                 |
 | Fecha                 | 14 de diciembre de 2026                                                                                                                                                                                                       |
 | Estado | Diseño funcional v1 aprobado (15/15); R01 9/9 y fase gráfica C cerradas; implementación iniciada, sin validación integral |
-| Bloque actual | Diseño funcional y técnico cerrados; T01–T15 15/15 y T15.1–12 aprobados (12/12), [TDD v0.52.0](technical-design.md); A0.1–3 completadas; A0.4.A–D completadas; siguiente [A0.4.E](implementation/milestones/a0.md) según [plan técnico](technical/implementation-plan.md) |
+| Bloque actual | Diseño funcional y técnico cerrados; T01–T15 15/15 y T15.1–12 aprobados (12/12), [TDD v0.52.0](technical-design.md); A0.1–3 completadas; A0.4.A–E completadas; siguiente [A0.4.F](implementation/milestones/a0.md) según [plan técnico](technical/implementation-plan.md) |
 | Repositorio frontend  | https://github.com/igorosabel/Void                                                                                                                                                                                            |
 | Repositorio backend   | https://github.com/igorosabel/ApiVoid                                                                                                                                                                                         |
 

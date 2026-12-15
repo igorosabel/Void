@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Landing with Hero, History, Four Pillars, Six Civilizations and Nul Threat sections |
+| `/` | Landing with all seven sections (integration pending) |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -187,9 +187,8 @@ language selector until another complete translation is available.
 The public layout shares a header, a main content region and a footer.
 Navigation currently exposes Home, History (`/#history`), Pillars
 (`/#pillars`), Civilizations (`/#civilizations`), Nul (`/#nul-threat`),
-the Void GitHub repository and the legal placeholder pages.
-Additional section links will be enabled when their destinations exist;
-the language is informational.
+Technology (`/#ecosystem`), Development (`/#status`), the Void GitHub
+repository and the legal placeholder pages. The language is informational.
 
 The public layout provides a keyboard-accessible skip link, focuses the
 main region after page activation without overriding scroll restoration,
@@ -198,8 +197,8 @@ eight design-catalog viewports for Home and Terms, landmark visibility,
 44×44 CSS px header/footer link targets, horizontal overflow, keyboard
 focus and navigation history. The A0.3 closure records 5 unit tests and
 27 E2E tests passing on Windows by user confirmation. Full landing
-accessibility, remaining section anchors and static deployment checks
-remain pending.
+accessibility, fragment focus/history, final navigation integration and
+static deployment checks remain pending.
 
 A0.4.A adds the approved Hero and History sections under
 `src/app/features/public/home/sections/`, with separate TS/HTML/SCSS,
@@ -222,9 +221,14 @@ A0.4.D adds the separate, non-playable Nul threat section with approved
 Spanish narrative, official WebP artwork under `_nul`, a responsive
 60/40 desktop composition and single-column mobile layout. The user
 confirmed 9 unit and 42 E2E tests passed, including Nul image selection
-at 1280×720 DPR 1, and reviewed the result in the browser. Ecosystem
-and development status are next; the landing is not yet ready for
-publication.
+at 1280×720 DPR 1, and reviewed the result in the browser.
+
+A0.4.E adds the technical ecosystem and development status sections,
+with seven verified public GitHub repositories, static links, responsive
+project cards and the approved closing copy. The user confirmed 11 unit
+and 46 E2E tests passed and reviewed the result in the browser. All
+seven landing sections are implemented; final integration is next.
+The landing is not yet ready for publication.
 
 ### Angular component files
 
