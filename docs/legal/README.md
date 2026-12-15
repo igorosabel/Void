@@ -1,0 +1,108 @@
+# Documentación legal — fuente editorial
+
+A0.5.A · [Diseño T15.4](../technical/implementation/04-legal-terms.md).
+Los JSON de este directorio son la fuente editorial única, independiente de
+las traducciones de interfaz y de las versiones de las aplicaciones/GDD/TDD.
+
+## Estado inicial
+
+Los dos archivos `terms/1.0/es.json` y `privacy/1.0/es.json` son esqueletos
+**draft**, sin texto jurídico, fechas ni aprobación. El identificador 1.0 es
+candidato; no se ha publicado ni activado ninguna edición. No inventar el
+contacto, el responsable ni la vigencia. No copiar los borradores a public.
+
+## Esquema 1
+
+- Ruta: `docs/legal/{terms,privacy}/<version>/<language>.json`.
+- `schemaVersion`: 1 (entero); `document`: `terms` o `privacy`; `version`:
+  identificador de 1–32 caracteres, comienza con dígito y admite dígitos,
+  minúsculas ASCII, puntos, guiones y guiones bajos; sin puntos dobles ni
+  punto final. No se requiere SemVer. `language`: código en minúsculas,
+  máximo 16 caracteres, con subtags separados por guiones; evitar nombres
+  reservados de Windows. ES es el idioma base obligatorio.
+- `status`: `draft` durante edición; `published` sólo tras decisión expresa
+  de publicación y revisión aplicable. Esta etiqueta autoriza exportación,
+  no demuestra que un despliegue haya ocurrido.
+- `publishedAt`, `effectiveAt`: fechas ISO `YYYY-MM-DD` reales, o null en
+  borrador. Una edición exportada debe tener ambas fechas y vigencia no
+  anterior a publicación. Los punteros se eligen expresamente; el generador
+  no activa ediciones automáticamente por fecha ni orden de versión.
+- `title`: texto; `sections`: array ordenado de objetos con `heading` y
+  `blocks`. Bloques admitidos: `{"type":"paragraph","text":"..."}` y
+  `{"type":"list","items":["...","..."]}`. Una edición exportada requiere
+  al menos una sección y un bloque por sección, con textos no vacíos.
+  No se admite un bloque HTML ni Markdown ejecutable. El consumidor debe
+  renderizar mediante interpolación/elementos seguros, nunca `innerHTML`.
+- UTF-8 sin BOM, finales LF. Git preserva LF mediante `.gitattributes`.
+  Hash calculado sobre bytes exactos, incluidos espacios y LF final.
+
+## Catálogo editorial y manifiesto derivado
+
+`catalog.json` contiene `schemaVersion: 1` y `documents` con `terms` y
+`privacy`. Cada entrada contiene `currentVersion` (string o null) y
+`versions` (array). Ejemplo esquemático de entrada, **no copiar como dato
+real**: `{"version":"1.0","languages":{"es":"<SHA-256 real en minúsculas>"}}`.
+El generador sólo lee/exporta las ediciones explícitamente enumeradas en
+el catálogo, con status published y hash coincidente. No escanea borradores
+para publicarlos. Cada versión enumerada debe incluir español; se pueden
+incorporar traducciones equivalentes más adelante, sin cambiar los bytes
+previos. La equivalencia editorial de traducciones exige revisión humana.
+
+`public/legal/manifest.json` mantiene los punteros y las ediciones por
+idioma, con `url`, `sha256`, `bytes`, `publishedAt` y `effectiveAt`.
+Los documentos autorizados se copian byte a byte a
+`public/legal/{terms,privacy}/<version>/<language>.json`. El manifiesto es
+la única lista de ediciones disponibles para la interfaz. La ruta de
+consulta será `/terms` o `/privacy` con `?version=...` para históricos;
+la implementación Angular y la verificación de hash en cliente se harán
+posteriormente. El manifiesto no es una firma digital ni valida por sí
+solo la aceptación contractual; ApiVoid tendrá su copia autoritativa en
+la fase correspondiente.
+
+## Generación y comprobación
+
+Desde la raíz del repositorio, Python 3.10+ sin dependencias:
+
+```powershell
+py scripts/generate-legal-documents.py
+py scripts/generate-legal-documents.py --check
+py scripts/test-legal-documents.py
+```
+
+En Linux, sustituir `py` por `python3`. El generador permite `--root` para
+pruebas aisladas. `--check` no escribe nada; detecta archivos ausentes,
+obsoletos, inesperados, hashes incorrectos y ediciones modificadas. El modo
+normal no sobrescribe ediciones existentes ni retira historia del
+manifiesto previo; sólo añade las ediciones nuevas y actualiza el manifiesto
+mediante reemplazo atómico. No ejecutar dos generadores simultáneamente.
+Los controles locales no sustituyen la revisión de Git ni una comprobación
+CI de inmutabilidad frente a la última release (pendiente A0.8), porque un
+operador con acceso al repositorio puede alterar también catálogo e historial.
+No modificar a mano los archivos derivados.
+
+Antes de la publicación pública, además de contacto, responsable y revisión
+jurídica aplicable confirmados, ejecutar:
+
+```powershell
+py scripts/generate-legal-documents.py --check --require-published
+```
+
+Este control técnico exige versiones vigentes de ambos documentos con
+ediciones ES, fechas de publicación no futuras y vigencia actual según la
+fecha local del entorno. **Debe fallar inicialmente**. No acredita por sí
+solo la suficiencia de los textos ni autoriza despliegue. Su incorporación
+obligatoria a CI/publicación está pendiente de A0.8. No añadir una dependencia
+Python a `npm start` o `npm run validate` en este paso.
+
+Para preparar una edición tras revisión y autorización: completar el original,
+indicar las fechas reales y estado published, calcular su SHA-256 sin
+reserializar (`Get-FileHash -Algorithm SHA256 <archivo>` en PowerShell;
+`sha256sum <archivo>` en Linux), convertir el hash a minúsculas e incorporarlo
+al catálogo. Elegir `currentVersion` expresamente si debe ser vigente.
+Generar, comprobar, revisar diff y conservar en Git original, catálogo,
+manifiesto y copias exactas. Cualquier modificación posterior del contenido
+publicado requiere una versión nueva; CSS y traducciones de interfaz no
+modifican la edición. No editar ediciones publicadas para corregirlas.
+
+Las pruebas sólo usan fixtures sintéticas en directorios temporales; no
+introducen ediciones falsas en la fuente editorial ni en public.

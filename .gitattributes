@@ -1,0 +1,3 @@
+# Preserve identical legal document bytes on Windows and Linux.
+docs/legal/**/*.json text eol=lf
+public/legal/**/*.json text eol=lf
