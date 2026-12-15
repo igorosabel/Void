@@ -3,6 +3,16 @@
     "brand": {
       "name": "Void Universe"
     },
+    "navigation": {
+      "label": "Navegación principal",
+      "home": "Inicio",
+      "brandHome": "Void Universe — Inicio",
+      "github": "GitHub"
+    },
+    "footer": {
+      "navigationLabel": "Información legal",
+      "language": "Español"
+    },
     "legal": {
       "terms": {
         "title": "Términos y condiciones"

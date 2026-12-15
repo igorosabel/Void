@@ -112,26 +112,20 @@ test.describe('Void Universe visual foundations', (): void => {
   }): Promise<void> => {
     await page.goto('/');
 
-    await page.evaluate((): void => {
-      const button: HTMLButtonElement = document.createElement('button');
-
-      button.type = 'button';
-      button.textContent = 'Focus probe';
-
-      document.body.append(button);
+    const brand: Locator = page.getByRole('link', {
+      name: 'Void Universe — Inicio',
+      exact: true,
     });
 
-    const button: Locator = page.getByRole('button', {
-      name: 'Focus probe',
-    });
+    await expect(brand).toBeVisible();
 
     await page.keyboard.press('Tab');
 
-    await expect(button).toBeFocused();
-    await expect(button).toHaveCSS('outline-style', 'solid');
-    await expect(button).toHaveCSS('outline-width', '2px');
-    await expect(button).toHaveCSS('outline-offset', '2px');
-    await expect(button).toHaveCSS('outline-color', 'rgb(126, 181, 235)');
+    await expect(brand).toBeFocused();
+    await expect(brand).toHaveCSS('outline-style', 'solid');
+    await expect(brand).toHaveCSS('outline-width', '2px');
+    await expect(brand).toHaveCSS('outline-offset', '2px');
+    await expect(brand).toHaveCSS('outline-color', 'rgb(126, 181, 235)');
   });
 
   test('should fit a narrow mobile viewport', async ({ page }: { page: Page }): Promise<void> => {

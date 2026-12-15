@@ -1,0 +1,28 @@
+<footer>
+    <div class="footer-content">
+        <div class="identity">
+            <span class="brand">
+                {{ 'public.brand.name' | translate }}
+            </span>
+
+            <span class="language"
+                  lang="es">
+                {{ 'public.footer.language' | translate }}
+            </span>
+        </div>
+
+        <nav [attr.aria-label]="'public.footer.navigationLabel' | translate">
+            <a routerLink="/terms"
+               routerLinkActive="active"
+               ariaCurrentWhenActive="page">
+                {{ 'public.legal.terms.title' | translate }}
+            </a>
+
+            <a routerLink="/privacy"
+               routerLinkActive="active"
+               ariaCurrentWhenActive="page">
+                {{ 'public.legal.privacy.title' | translate }}
+            </a>
+        </nav>
+    </div>
+</footer>

@@ -1,13 +1,16 @@
 :host {
-    display: block;
+    display: flex;
+    flex: 1;
+    min-width: 0;
 }
 
 .home-preview {
     display: flex;
+    flex: 1;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    min-height: 100dvh;
+    min-width: 0;
     padding: var(--vui-space-6);
     text-align: center;
 }
