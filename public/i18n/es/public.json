@@ -10,7 +10,8 @@
       "github": "GitHub",
       "skipToContent": "Saltar al contenido principal",
       "history": "Historia",
-      "pillars": "Pilares"
+      "pillars": "Pilares",
+      "civilizations": "Civilizaciones"
     },
     "footer": {
       "navigationLabel": "Información legal",
@@ -58,6 +59,39 @@
         "combat": {
           "title": "Combate",
           "description": "Configura tu nave, mejora su equipamiento y afronta los peligros de otros jugadores y de los misteriosos Nul."
+        }
+      },
+      "civilizations": {
+        "title": "Seis civilizaciones",
+        "humans": {
+          "title": "Humanos",
+          "description": "Adaptables y emprendedores. Su tradición industrial y comercial les permite prosperar en un universo en constante transformación.",
+          "imageAlt": "Ilustración de los Humanos"
+        },
+        "nexari": {
+          "title": "Nexari",
+          "description": "Seres sintéticos que conquistaron su independencia. Precisión, tecnología y eficiencia definen su manera de comprender el universo.",
+          "imageAlt": "Ilustración de los Nexari"
+        },
+        "varkhan": {
+          "title": "Varkhan",
+          "description": "Una civilización reptiliana de profunda tradición guerrera, cuya fortaleza militar se refleja en sus naves y tecnología.",
+          "imageAlt": "Ilustración de los Varkhan"
+        },
+        "aqualis": {
+          "title": "Aqualis",
+          "description": "Originarios de mundos acuáticos, destacan por su conocimiento de los gases, la química y la transformación de recursos.",
+          "imageAlt": "Ilustración de los Aqualis"
+        },
+        "elyth": {
+          "title": "Elyth",
+          "description": "Exploradores de espíritu nómada, pioneros de la cartografía interestelar y maestros de la navegación.",
+          "imageAlt": "Ilustración de los Elyth"
+        },
+        "kryon": {
+          "title": "Kryon",
+          "description": "Seres cristalinos ligados al conocimiento de la materia. Su tecnología destaca por la resistencia y la protección.",
+          "imageAlt": "Ilustración de los Kryon"
         }
       }
     },

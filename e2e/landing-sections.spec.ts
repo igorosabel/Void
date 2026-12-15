@@ -249,4 +249,185 @@ test.describe('Void Universe landing sections', (): void => {
 
     await expect.poll(readColumnCount).toBe(1);
   });
+
+  test('should display the six approved playable civilizations', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/');
+
+    const section: Locator = page.locator('#civilizations');
+
+    await expect(
+      section.getByRole('heading', {
+        level: 2,
+        name: 'Seis civilizaciones',
+      }),
+    ).toBeVisible();
+
+    await expect(section.getByRole('article')).toHaveCount(6);
+
+    await expect(section.getByRole('heading', { level: 3 })).toHaveText([
+      'Humanos',
+      'Nexari',
+      'Varkhan',
+      'Aqualis',
+      'Elyth',
+      'Kryon',
+    ]);
+
+    await expect(section.locator('.civilization-content p')).toHaveText([
+      'Adaptables y emprendedores. Su tradición industrial y comercial les permite prosperar en un universo en constante transformación.',
+      'Seres sintéticos que conquistaron su independencia. Precisión, tecnología y eficiencia definen su manera de comprender el universo.',
+      'Una civilización reptiliana de profunda tradición guerrera, cuya fortaleza militar se refleja en sus naves y tecnología.',
+      'Originarios de mundos acuáticos, destacan por su conocimiento de los gases, la química y la transformación de recursos.',
+      'Exploradores de espíritu nómada, pioneros de la cartografía interestelar y maestros de la navegación.',
+      'Seres cristalinos ligados al conocimiento de la materia. Su tecnología destaca por la resistencia y la protección.',
+    ]);
+  });
+
+  test('should load the optimized civilization images', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/');
+
+    const pixelRatio: number = await page.evaluate((): number => window.devicePixelRatio);
+
+    expect(pixelRatio).toBe(1);
+
+    const ids: readonly string[] = ['humans', 'nexari', 'varkhan', 'aqualis', 'elyth', 'kryon'];
+
+    const cards: Locator = page.locator('#civilizations .civilization-card');
+
+    await expect(cards).toHaveCount(6);
+
+    const readLoadedImagePath: (locator: Locator) => Promise<string> = async (
+      locator: Locator,
+    ): Promise<string> =>
+      await locator.evaluate((image: HTMLImageElement): string => {
+        if (!image.complete || image.naturalWidth === 0) {
+          return '';
+        }
+
+        return new URL(image.currentSrc).pathname;
+      });
+
+    for (let index: number = 0; index < ids.length; index += 1) {
+      const id: string | undefined = ids[index];
+
+      if (id === undefined) {
+        throw new Error('Missing civilization identifier');
+      }
+
+      const card: Locator = cards.nth(index);
+
+      const illustration: Locator = card.locator('.civilization-image');
+
+      const emblem: Locator = card.locator('.civilization-emblem');
+
+      await illustration.scrollIntoViewIfNeeded();
+
+      await expect
+        .poll(async (): Promise<string> => await readLoadedImagePath(illustration))
+        .toBe(`/assets/landing/civilizations/${id}/civilization-480.webp`);
+
+      await emblem.scrollIntoViewIfNeeded();
+
+      await expect
+        .poll(async (): Promise<string> => await readLoadedImagePath(emblem))
+        .toBe(`/assets/landing/civilizations/${id}/emblem-96.webp`);
+    }
+  });
+
+  test('should navigate to civilizations from a legal page', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/terms');
+
+    const navigation: Locator = page.getByRole('navigation', {
+      name: 'Navegación principal',
+    });
+
+    await navigation
+      .getByRole('link', {
+        name: 'Civilizaciones',
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL('/#civilizations');
+
+    await expect(
+      page.getByRole('heading', {
+        level: 2,
+        name: 'Seis civilizaciones',
+      }),
+    ).toBeInViewport();
+
+    await page.goto('/#civilizations');
+
+    await expect(
+      page.getByRole('heading', {
+        level: 2,
+        name: 'Seis civilizaciones',
+      }),
+    ).toBeInViewport();
+  });
+
+  test('should arrange civilizations in three, two or one columns', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/');
+
+    const grid: Locator = page.locator('#civilizations .civilizations-grid');
+
+    await expect(grid.getByRole('article')).toHaveCount(6);
+
+    const readColumnCount: () => Promise<number> = async (): Promise<number> =>
+      await grid.evaluate((element: HTMLElement): number => {
+        const columns: string = getComputedStyle(element).gridTemplateColumns;
+
+        return columns.trim().split(/\s+/).length;
+      });
+
+    await expect.poll(readColumnCount).toBe(3);
+
+    await page.setViewportSize({
+      width: 768,
+      height: 1024,
+    });
+
+    await expect.poll(readColumnCount).toBe(2);
+
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+
+    await page.setViewportSize({
+      width: 320,
+      height: 568,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+  });
 });

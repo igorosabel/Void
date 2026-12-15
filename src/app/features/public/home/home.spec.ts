@@ -57,6 +57,39 @@ describe('Home', (): void => {
               description: 'Combat description',
             },
           },
+          civilizations: {
+            title: 'Seis civilizaciones',
+            humans: {
+              title: 'Humanos',
+              description: 'Humans description',
+              imageAlt: 'Humans illustration',
+            },
+            nexari: {
+              title: 'Nexari',
+              description: 'Nexari description',
+              imageAlt: 'Nexari illustration',
+            },
+            varkhan: {
+              title: 'Varkhan',
+              description: 'Varkhan description',
+              imageAlt: 'Varkhan illustration',
+            },
+            aqualis: {
+              title: 'Aqualis',
+              description: 'Aqualis description',
+              imageAlt: 'Aqualis illustration',
+            },
+            elyth: {
+              title: 'Elyth',
+              description: 'Elyth description',
+              imageAlt: 'Elyth illustration',
+            },
+            kryon: {
+              title: 'Kryon',
+              description: 'Kryon description',
+              imageAlt: 'Kryon illustration',
+            },
+          },
         },
       },
     });
@@ -147,5 +180,57 @@ describe('Home', (): void => {
     );
 
     expect(titles).toEqual(['Recursos', 'Comercio', 'Exploración', 'Combate']);
+  });
+
+  it('should render the six playable civilizations', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const section: HTMLElement | null = element.querySelector('#civilizations');
+
+    expect(section).not.toBeNull();
+
+    const cards: HTMLElement[] = Array.from(
+      element.querySelectorAll<HTMLElement>('#civilizations article'),
+    );
+
+    expect(cards).toHaveLength(6);
+
+    const titles: string[] = cards.map(
+      (card: HTMLElement): string => card.querySelector('h3')?.textContent?.trim() ?? '',
+    );
+
+    expect(titles).toEqual(['Humanos', 'Nexari', 'Varkhan', 'Aqualis', 'Elyth', 'Kryon']);
+
+    const illustrations: HTMLImageElement[] = Array.from(
+      element.querySelectorAll<HTMLImageElement>('#civilizations .civilization-image'),
+    );
+
+    const emblems: HTMLImageElement[] = Array.from(
+      element.querySelectorAll<HTMLImageElement>('#civilizations .civilization-emblem'),
+    );
+
+    expect(illustrations).toHaveLength(6);
+    expect(emblems).toHaveLength(6);
+
+    expect(
+      illustrations.every(
+        (image: HTMLImageElement): boolean =>
+          image.getAttribute('loading') === 'lazy' &&
+          Boolean(image.getAttribute('alt')) &&
+          Boolean(image.getAttribute('srcset')) &&
+          Boolean(image.getAttribute('sizes')),
+      ),
+    ).toBe(true);
+
+    expect(
+      emblems.every(
+        (image: HTMLImageElement): boolean =>
+          image.getAttribute('alt') === '' && image.getAttribute('loading') === 'lazy',
+      ),
+    ).toBe(true);
   });
 });
