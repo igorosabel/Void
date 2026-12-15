@@ -324,7 +324,35 @@ indexing controls. Server-side noindex, HTTP 404 behavior, MIME and
 social preview checks remain pending at deployment. Three new E2E tests
 cover robots, sitemap XML and legal navigation/indexing directives.
 The user confirmed the suite passed (18 unit and 80 E2E expected;
-18 legal Python tests previously validated). A0.6.D integration is next.
+18 legal Python tests previously validated).
+
+A0.6.D completes SEO integration on the compiled preview. The standard
+library Python validator checks the initial HTML against translations,
+all 16 social tags, robots, sitemap and the social JPEG size/signature
+and SHA-256 against its manifest. It also checks the relevant copied
+public files byte for byte. Run from the repository root:
+
+```powershell
+npm run build:preview
+python scripts/validate-preview-seo.py
+$env:VOID_E2E_ARTIFACT = "1"
+try {
+    npx playwright test e2e/public-seo.spec.ts e2e/public-social.spec.ts e2e/public-indexing.spec.ts
+} finally {
+    Remove-Item Env:VOID_E2E_ARTIFACT
+}
+```
+
+On Debian/Linux use `python3` and prefix the Playwright command with
+`VOID_E2E_ARTIFACT=1`. The loopback server serves the checked existing
+artifact without rebuilding; it returns noindex/nofollow and no-store
+for testing only, not production. The default Playwright configuration
+and `npm run validate` remain unchanged. The user confirmed the requested
+validation passed (18 unit and 80 E2E expected, plus 12 repeat executions
+of existing SEO E2E against the artifact; 18 legal Python tests previously
+validated). No new tests or dependencies. A0.6 is complete locally; HTTP
+production behavior, actual indexing and social previews remain pending.
+A0.7 quality checks are next. Public deployment remains blocked by A0.5.C.
 
 The subsequent dependency update specifies npm 12.2.3 with Node 26.15.0,
 Angular 22.3.3 and TypeScript 6.0.3 (compiler-cli requires >=6.0 <6.1).

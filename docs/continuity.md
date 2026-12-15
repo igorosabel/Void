@@ -1,12 +1,35 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 15 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Diseño cerrado · Void 0.1.0 de desarrollo · A0 4/9; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A–C completadas · Siguiente tarea técnica [A0.6.D — Integración y validación conjunta](implementation/milestones/a0.md).
+**Punto de recuperación:** 15 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Diseño cerrado · Void 0.1.0 de desarrollo · A0 5/9; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente) · Siguiente tarea técnica [A0.7.A — Auditoría de dependencias y revisión de herramientas](implementation/milestones/a0.md).
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
 Este documento permite continuar el diseño sin depender de la disponibilidad del chat original. Complementa el GDD y sus documentos especializados; no sustituye sus reglas detalladas. Si se detecta una discrepancia o un acuerdo no documentado, consultar al usuario antes de cambiar reglas.
 
 ## 1. Punto exacto para continuar
+
+**Checkpoint de implementación A0.6.D — 15/12/2026.**
+
+Commit de código verificado: `22e81dcd1cbacbc757734520e85c3221c129345d`.
+A0.6 completada (A–D). Validador SEO Python stdlib y servidor local
+127.0.0.1, puerto 4300 por defecto, sobre dist/void-preview/browser
+previamente compilado. Comprueba HTML inicial y traducciones, 16
+etiquetas sociales, robots/sitemap, copia de recursos y hash/tamaño
+JPEG; no escribe. VOID_E2E_ARTIFACT=1 activa el servidor estático
+para Playwright; modo habitual sin cambios. Usuario confirma todas
+las pruebas solicitadas: 18 Vitest, 80 E2E previstas, 12 ejecuciones
+adicionales de SEO en artefacto (no pruebas nuevas) y 18 Python legales
+previamente validadas. Sin logs detallados ni ejecución independiente.
+A0: 5/9 íntegramente cerradas, seis con trabajo técnico terminado.
+Siguiente A0.7.A: instalación limpia, audit y revisión aislada de Pillow
+13; B accesibilidad/reduced motion; C rendimiento; D validación integral
+del artefacto; E regresiones. Después A0.8 CI, artefacto, Plesk, CD y
+validación/autorización; A0.9 aceptación y release. Subdivisión operativa
+según propuesta del repaso anterior, sin ampliar alcance aprobado.
+A0.5.C sigue bloqueando publicación. No iniciar backend ni juego;
+no afirmar indexación, cabeceras de producción, release ni despliegue.
+Consultar [ficha A0](implementation/milestones/a0.md) y
+[pendientes](implementation/pending.md). Preservar checkpoints previos.
 
 **Checkpoint de implementación A0.6.C — 15/12/2026.**
 
@@ -404,7 +427,7 @@ Bloque 05 cerrado conceptual y gráficamente (41/41, rutas verificadas en la rev
 - T01 y T02 aprobados en cinco partes cada uno: [arquitectura](technical/architecture.md) · [tecnologías](technical/technologies.md). Cinco proyectos principales (Void, ApiVoid, VoidAdmin, Void UI y Void Utils prevista). Monolito REST+WS con conectividad conjunta, PHP 8.6, OFW 9.12.1→10, [plugin WebSocket 2.1.0 publicado](technical/websocket-v2.1.0.md) (`^2.1` previsto), MariaDB 12.3.3, Outbox integrado en WS y Game Worker a 5 s configurables, scheduler systemd periódico. Angular local, PHP en Plesk, una instalación inicialmente; Plesk servidor y VoidAdmin juego. Backups delegados al proveedor. [T14](technical/infrastructure.md).
 - Angular 22, TypeScript 6, Node 26.15.0, SCSS, tipado explícito, ESLint, ngx-translate y OpenAPI 3.0.3 + swagger-to-angular 1.4.0. @osumi/void-ui (vui-, MIT, showcase voidui.osumi.dev), desarrollo independiente e incremental; usuario confirma plan en su repo. PHPUnit, Vitest y Playwright, migraciones SQL, seeds JSON, integración MariaDB real.
 - T03–T14 cerrados como diseño. [Modelo de datos](technical/data-model.md), [119 cálculos vigentes](technical/calculation-rules-current.md), [integridad](technical/schema-integrity.md), [migraciones](technical/database-migrations.md), [arquitectura backend](technical/backend-architecture.md), [servicios](technical/backend-services.md), [HTTP](technical/http-pipeline.md), [contrato](technical/api-contract.md), [API juego](technical/game-api.md), [API admin](technical/admin-api.md), [OpenAPI](technical/openapi-angular-clients.md), [generación](technical/universe-generation.md), [motor temporal](technical/action-engine.md), [WS](technical/realtime.md), [frontend](technical/frontend.md), [interfaz](technical/interface.md), [administración](technical/administration.md), [seguridad](technical/security.md), [rendimiento](technical/performance.md), [pruebas](technical/testing.md), [infraestructura](technical/infrastructure.md). Los catálogos y contratos se consultan en sus fuentes; los resúmenes históricos no redefinen reglas. [Plan T15](technical/implementation-plan.md).
-- T15.1–12 aprobados: metodología, dependencias, A0, términos, modelo físico, FT-01–10, [A1](technical/implementation/07-a1-first-playable.md), [V01–12](technical/implementation/08-development-verticals.md), [Administración](technical/implementation/09-administration-operations.md), [A2](technical/implementation/10-a2-private-testing.md), [A3](technical/implementation/11-a3-public-launch.md), [cierre](technical/implementation/12-final-audit-roadmap.md). A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A–C completadas; siguiente tarea técnica A0.6.D, sin reabrir diseño. Preferencia A3: universo público nuevo y Osumi como entorno de desarrollo y pruebas privadas continuadas, sin decisión irreversible de reset ni transferencia de patrimonio. A0 landing pública, /terms y /privacy sin backend/DB/WS/SW jugable; A1 navegación natal con cuentas sintéticas, seis razas, dotación completa y cinco proyectos integrados; V01–12 y VoidAdmin paralelo; A2 private 5–10 usuarios con capacidad no demostrada, A3 decisión futura. El usuario aplica cambios y commits. No modificar repositorios directamente.
+- T15.1–12 aprobados: metodología, dependencias, A0, términos, modelo físico, FT-01–10, [A1](technical/implementation/07-a1-first-playable.md), [V01–12](technical/implementation/08-development-verticals.md), [Administración](technical/implementation/09-administration-operations.md), [A2](technical/implementation/10-a2-private-testing.md), [A3](technical/implementation/11-a3-public-launch.md), [cierre](technical/implementation/12-final-audit-roadmap.md). A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); siguiente tarea técnica A0.7.A, sin reabrir diseño. Preferencia A3: universo público nuevo y Osumi como entorno de desarrollo y pruebas privadas continuadas, sin decisión irreversible de reset ni transferencia de patrimonio. A0 landing pública, /terms y /privacy sin backend/DB/WS/SW jugable; A1 navegación natal con cuentas sintéticas, seis razas, dotación completa y cinco proyectos integrados; V01–12 y VoidAdmin paralelo; A2 private 5–10 usuarios con capacidad no demostrada, A3 decisión futura. El usuario aplica cambios y commits. No modificar repositorios directamente.
 
 ## 2. Fuentes de verdad y estado de bloques
 

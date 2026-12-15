@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A–C completadas.
+Void 0.1.0 de desarrollo; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente).
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,9 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.6.D — Integración y validación conjunta.
-A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6.A–C completadas: SEO de navegación, imagen social, metadatos iniciales, robots y sitemap; 18 Vitest y 80 E2E previstos confirmados por el usuario para C, 18 Python legales previamente validadas. npm 12.2.3, TypeScript 6.0.3 y typescript-eslint 8.76.0; sin log separado de instalación limpia/audit. Pillow 12.3.0 fijado; evaluar actualización aislada en A0.7. Siguiente A0.6.D; contacto, revisión jurídica, indexación/HTTP desplegados, artefacto, accesibilidad (incluidas View Transitions) y rendimiento pendientes.
-4/9 tareas A0 completamente cerradas; cinco con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
+Siguiente tarea técnica: A0.7.A — Auditoría de dependencias y revisión de herramientas.
+A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6 completada: metadatos iniciales y dinámicos, imagen social, robots, sitemap y validación SEO del artefacto compilado. 18 Vitest y 80 E2E previstas confirmadas por el usuario, más 12 ejecuciones SEO sobre artefacto sin nuevas pruebas; 18 Python legales previamente validadas. npm 12.2.3, TypeScript 6.0.3 y typescript-eslint 8.76.0; instalación limpia/audit sin evidencia separada. Pillow 12.3.0 fijado; evaluar actualización aislada. Siguiente A0.7.A; contacto, revisión jurídica, indexación/HTTP desplegados, validación integral del artefacto, accesibilidad (incluidas View Transitions) y rendimiento pendientes.
+5/9 tareas A0 completamente cerradas; seis con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
 Sin release ni despliegue A0.
 
 288 escenarios T13 diseñados, todavía sin resultados
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`0495b538ca22370f031f00457df03fc781fdc30d`.
+`22e81dcd1cbacbc757734520e85c3221c129345d`.
 Último checkpoint editorial:
 `bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 
