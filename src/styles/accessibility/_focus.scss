@@ -7,3 +7,7 @@
     outline: var(--vui-focus-width) solid var(--vui-focus-color);
     outline-offset: var(--vui-focus-offset);
 }
+
+main section[tabindex='-1']:focus-visible {
+    outline-offset: -2px;
+}

@@ -27,7 +27,8 @@ export default defineConfig({
   ],
 
   webServer: {
-    command: 'npm run start:preview -- --host 127.0.0.1 --port 4300',
+    command:
+      'npm run start:preview -- --host 127.0.0.1 --port 4300 --live-reload=false --hmr=false',
     url: 'http://127.0.0.1:4300',
     reuseExistingServer: false,
     timeout: 120000,

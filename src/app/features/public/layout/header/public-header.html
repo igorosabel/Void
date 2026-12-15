@@ -16,42 +16,20 @@
         </a>
 
         <nav [attr.aria-label]="'public.navigation.label' | translate">
+            @for (item of items; track item.id) {
             <a routerLink="/"
-               routerLinkActive="active"
-               [routerLinkActiveOptions]="{ exact: true }"
-               ariaCurrentWhenActive="page">
-                {{ 'public.navigation.home' | translate }}
+               [fragment]="item.fragment"
+               [class.active]="activeSection() === item.id"
+               [attr.aria-current]="
+            activeSection() === item.id
+              ? item.id === 'hero'
+                ? 'page'
+                : 'location'
+              : null
+          ">
+                {{ item.labelKey | translate }}
             </a>
-
-            <a routerLink="/"
-               fragment="history">
-                {{ 'public.navigation.history' | translate }}
-            </a>
-
-            <a routerLink="/"
-               fragment="pillars">
-                {{ 'public.navigation.pillars' | translate }}
-            </a>
-
-            <a routerLink="/"
-               fragment="civilizations">
-                {{ 'public.navigation.civilizations' | translate }}
-            </a>
-
-            <a routerLink="/"
-               fragment="nul-threat">
-                {{ 'public.navigation.nulThreat' | translate }}
-            </a>
-
-            <a routerLink="/"
-               fragment="ecosystem">
-                {{ 'public.navigation.ecosystem' | translate }}
-            </a>
-
-            <a routerLink="/"
-               fragment="status">
-                {{ 'public.navigation.status' | translate }}
-            </a>
+            }
 
             <a href="https://github.com/igorosabel/Void">
                 {{ 'public.navigation.github' | translate }}
