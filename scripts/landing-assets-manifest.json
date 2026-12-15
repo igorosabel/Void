@@ -1,0 +1,688 @@
+{
+  "schema_version": 1,
+  "toolchain": {
+    "pillow": "12.3.0",
+    "libwebp": "1.6.0",
+    "zlib": "1.3.1",
+    "littlecms2": "2.19"
+  },
+  "settings": {
+    "resampling": "LANCZOS",
+    "upscale": false,
+    "crop": false,
+    "photo_quality": 85,
+    "webp_method": 6,
+    "color_space": "sRGB",
+    "metadata": "stripped"
+  },
+  "sources": [
+    {
+      "source": {
+        "path": "docs/branding/logo.png",
+        "sha256": "e8c8e20bea133d93e78ef6ee540771f2663fe87cbc22806211c65503be938394",
+        "bytes": 735160,
+        "width": 2172,
+        "height": 724,
+        "oriented_width": 2172,
+        "oriented_height": 724,
+        "alpha": true
+      },
+      "requested_sizes": [
+        320,
+        640,
+        1280
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/branding/logo-320.webp",
+          "width": 320,
+          "height": 107,
+          "bytes": 15552,
+          "sha256": "b460b12829336541487fb2927ccff0e3741ad282c8b25e561f90355971614ac8",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/branding/logo-640.webp",
+          "width": 640,
+          "height": 213,
+          "bytes": 52972,
+          "sha256": "02706f2ad19e7a9b57b2cac9b4972bef941b85691322eea15ba491675b08f1d3",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/branding/logo-1280.webp",
+          "width": 1280,
+          "height": 427,
+          "bytes": 190614,
+          "sha256": "b794037fb490dd63feba3ed1a6f2498792fc8877c0be34ecf2df50751cdffbcb",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/branding/symbol.png",
+        "sha256": "d218c5b751a403b2a05db3df132d3e4d16954fc822c65cd9a4ba212a4c49dc91",
+        "bytes": 850381,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        128,
+        256
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/branding/symbol-128.webp",
+          "width": 128,
+          "height": 128,
+          "bytes": 12700,
+          "sha256": "a54f5ee4351adb409edadb30bd948988b6f9be962bdb7a8ad9d1f754ff46a212",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/branding/symbol-256.webp",
+          "width": 256,
+          "height": 256,
+          "bytes": 37220,
+          "sha256": "2e53e3257ba62c21cf2b939048a2facb745dddc3b89795d4702889cb445dc118",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/humans/images/civilization.webp",
+        "sha256": "64163c67c14ee3b1e6ad7ebcee8d820fa5d58f597f6d5ee626c75c55698f87cc",
+        "bytes": 2286540,
+        "width": 1672,
+        "height": 941,
+        "oriented_width": 1672,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/humans/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 50666,
+          "sha256": "33a7a4709423974654e37ccfaaccd2e476d6afd76d1889af4458f217643f57a9",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/humans/civilization-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 162938,
+          "sha256": "c770f253771541051cb15adc2f545dec31eeff89b449c0ca9cd924bacc49bb35",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/humans/civilization-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 296332,
+          "sha256": "0634b2fbec1df354066f7bb54d66fa52c133ad4487c207a978e0f5c54dde3cc0",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/humans/images/emblem.webp",
+        "sha256": "e672719f50e335a10b5aa31e9e30bfbac818eacdefcdfa624f4365165e8b3b34",
+        "bytes": 706796,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/humans/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 11832,
+          "sha256": "ab23b2ce2ba5b807922275618289f30709910115e848a259c59a690e8d0ebfb0",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/humans/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 33420,
+          "sha256": "bf22d8bd2a819f6b41571b1ccc6fdb52956a6999be6bd5829bff954b617a9836",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/nexari/images/civilization.webp",
+        "sha256": "cca439c7bf8290693c202d36e5bb6f7cf619c1574cad068cb8ebb48de41b5e1c",
+        "bytes": 2513836,
+        "width": 1672,
+        "height": 941,
+        "oriented_width": 1672,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/nexari/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 56830,
+          "sha256": "0968df0c438d1eeb4fe6d088d07159fff608b35aef936a8b3e11c5abc6fbac58",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/nexari/civilization-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 193540,
+          "sha256": "f61f9dc84bfd22b328d315c5592a44d99a69b8c6b83d9cd0245579fbb31889a2",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/nexari/civilization-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 368606,
+          "sha256": "1d10be87782b760df2a0d7693d275cb2588016a00ac7b4796c9cdd038646f2e4",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/nexari/images/emblem.webp",
+        "sha256": "35f025fed3a44c8da3bf7d21d52c8aeca16ea34dc5002d6ca01b8ba1859c50f9",
+        "bytes": 534974,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/nexari/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 8708,
+          "sha256": "9a17161a1a64f6fc27bcdbf82a2f51fd1c7a5368b2be3bc27fd9996626b852c1",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/nexari/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 22778,
+          "sha256": "9324c16ef908c1424afc47baf8f4718d28392159900317e23c528bda7031f8dc",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/varkhan/images/civilization.webp",
+        "sha256": "480fa3f9026e0f365f0fac8b8b25195908e304f32a20ddef9df1f83e215a9aca",
+        "bytes": 2300734,
+        "width": 1671,
+        "height": 941,
+        "oriented_width": 1671,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/varkhan/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 54520,
+          "sha256": "b4e8ed091cbdfa49373a48bcb2f589c54fa9892e9f73ebef4eb7750c7d85babb",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/varkhan/civilization-960.webp",
+          "width": 960,
+          "height": 541,
+          "bytes": 173492,
+          "sha256": "36893ad85b60f156df2ee082b15a9f46943cac4ac667f560f274f53ce735bcfb",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/varkhan/civilization-1440.webp",
+          "width": 1440,
+          "height": 811,
+          "bytes": 307686,
+          "sha256": "2555f5651c5f9a1ef254fde20079bb5a57ebc91b91b98cc9eb435fb9cea7225f",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/varkhan/images/emblem.webp",
+        "sha256": "2711215951f2df9834d88b8d714084f0969ce94d09617e9df32b8e39154d3b62",
+        "bytes": 551364,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/varkhan/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 9758,
+          "sha256": "e01aa3ed84b088ab6740e4b854ac6b0e8838b795ed968e45eb532c6bf14b65a4",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/varkhan/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 26600,
+          "sha256": "3dfe9e442f2d6c81baefcd856b7e7f244d54594f9609d475aa4791969b4ca0ff",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/aqualis/images/civilization.webp",
+        "sha256": "0ae1f5e4a5d0d2d6587643ef98baf4ae3a6bcf15d982c8b32637ed68e885d026",
+        "bytes": 2576158,
+        "width": 1672,
+        "height": 941,
+        "oriented_width": 1672,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/aqualis/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 58658,
+          "sha256": "62734128fd116166d6db7ac7b9b62824316b8151eb795331231fff9cf6ae85ea",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/aqualis/civilization-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 195894,
+          "sha256": "7ca7a45577044d1ba9dc3a998d3de1aadde3b0a925256783eb4acfcf731aaa60",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/aqualis/civilization-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 371534,
+          "sha256": "424aab8ec95f7d946ebc4fff2ab3550fbc2291d854c437b82c6c0ba0eedc2839",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/aqualis/images/emblem.webp",
+        "sha256": "9ce8ee0b8ac9f100fc774957b2f5f8d8d226a0039d870bc91d9eac824578fb94",
+        "bytes": 521658,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/aqualis/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 9690,
+          "sha256": "8ca7dee114109b2daf6d19b396a25bf38afa7398a200e0a47c7bb48754b58d3b",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/aqualis/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 25658,
+          "sha256": "cbf0cee1da537db3b455b43d55087da2d8ccc37082e4f780064c8fa00840f8ea",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/elyth/images/civilization.webp",
+        "sha256": "b28147ed0f8de44527d2205ccf2cae2193dabef91cd7b423b47491bcf40f2e0e",
+        "bytes": 2266616,
+        "width": 1672,
+        "height": 941,
+        "oriented_width": 1672,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/elyth/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 48316,
+          "sha256": "3b505d1f3fc1557bbed77bb7db05176475db695ba53ac3837146386da17ce152",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/elyth/civilization-960.webp",
+          "width": 960,
+          "height": 540,
+          "bytes": 161332,
+          "sha256": "d1b7e5fed19774033b3e0abde1b9668c0fce354b6b2b36bde65631c8e4f3e421",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/elyth/civilization-1440.webp",
+          "width": 1440,
+          "height": 810,
+          "bytes": 301696,
+          "sha256": "5369ad793ced46c537b23ca51c5482e301bdd367f1a783bd593e3b0da315ee29",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/elyth/images/emblem.webp",
+        "sha256": "e1d2188159ebd2b2f3cc108d90004be858b41c6e78cc94d898b9088c776797dd",
+        "bytes": 332836,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/elyth/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 6888,
+          "sha256": "eab5778245fc20223ba0b0937eb648ba48049abb9724ed4e3a2ba40ea144cc13",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/elyth/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 17988,
+          "sha256": "2a565d7fb3f7768d392ad6e053bffa9e48680ecc6ffcefc6e34a96063dd675b3",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/kryon/images/civilization.webp",
+        "sha256": "2d6225ab56471cdc91d59171c4ce9057ab78cd6088319000c1e74d086376de9f",
+        "bytes": 2474924,
+        "width": 1671,
+        "height": 941,
+        "oriented_width": 1671,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/kryon/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 60566,
+          "sha256": "1e9507fa9a3c66a88e58aacf24c07e54560204e92862610dae0a09ca695641d9",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/kryon/civilization-960.webp",
+          "width": 960,
+          "height": 541,
+          "bytes": 202038,
+          "sha256": "df488f6bb181f50914d38c0fb241a0ba8cec568682e4ec04d416cce9d95e0e97",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/kryon/civilization-1440.webp",
+          "width": 1440,
+          "height": 811,
+          "bytes": 359902,
+          "sha256": "67e4cf7fff1667cbe9018921c328d3039910cf765fd1a3b303d484d2709b1a3d",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/kryon/images/emblem.webp",
+        "sha256": "af2227a891f5d553a8e9c0869527c682a7abbf6ef25b739bc3a5b3836b4ffac8",
+        "bytes": 594550,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/kryon/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 10122,
+          "sha256": "2f1ca156c6980f10220bdc00ee7b04ad3108fefdee8e3c10ca38442028867e71",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/kryon/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 27410,
+          "sha256": "7f4937b5b0bdff70c7159e03711bf5303ddefe410af4103c29e80b367bcf4518",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/_nul/images/civilization.webp",
+        "sha256": "3c55b18fcc9158ec4f8b83f9e860c93e2582cbfba63405480f6dfbef7ec57750",
+        "bytes": 2103944,
+        "width": 1670,
+        "height": 941,
+        "oriented_width": 1670,
+        "oriented_height": 941,
+        "alpha": false
+      },
+      "requested_sizes": [
+        480,
+        960,
+        1440
+      ],
+      "size_basis": "width",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/nul/civilization-480.webp",
+          "width": 480,
+          "height": 270,
+          "bytes": 45542,
+          "sha256": "638ccbf8998e70d2ef475be219282fdf213fbd242265d90bcafeed8b29398b87",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/nul/civilization-960.webp",
+          "width": 960,
+          "height": 541,
+          "bytes": 144288,
+          "sha256": "ecb03b3ab810f59fd7c37fdff1621fd318c893a70d1836934f5cc786b439c8b6",
+          "lossless": false
+        },
+        {
+          "path": "public/assets/landing/civilizations/nul/civilization-1440.webp",
+          "width": 1440,
+          "height": 811,
+          "bytes": 256472,
+          "sha256": "3367262e42cb77c83f9744ef0d3fee730eb810ff053855a73dd2b686534d89d8",
+          "lossless": false
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/races/_nul/images/emblem.webp",
+        "sha256": "e02a0c0649c5ad859cbc64edaac94ce622cb420818eab667f9df1378eb5025c0",
+        "bytes": 364076,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": true
+      },
+      "requested_sizes": [
+        96,
+        192
+      ],
+      "size_basis": "longest-edge",
+      "outputs": [
+        {
+          "path": "public/assets/landing/civilizations/nul/emblem-96.webp",
+          "width": 96,
+          "height": 96,
+          "bytes": 6542,
+          "sha256": "ba2de4f45ee1d6d270e201fdd76c5912a04dd7104fcd2605f351101bfc912be1",
+          "lossless": true
+        },
+        {
+          "path": "public/assets/landing/civilizations/nul/emblem-192.webp",
+          "width": 192,
+          "height": 192,
+          "bytes": 17572,
+          "sha256": "5b6fee39a9ecd1995a3331098f9e1888c1ac259e72813d15e2ed6115ed9d863e",
+          "lossless": true
+        }
+      ]
+    },
+    {
+      "source": {
+        "path": "docs/branding/favicon.png",
+        "sha256": "f97e48bd9002379ca85e2b6e43e3c6d9200803b40fdd1f05955b233039698c98",
+        "bytes": 1546213,
+        "width": 1254,
+        "height": 1254,
+        "oriented_width": 1254,
+        "oriented_height": 1254,
+        "alpha": false
+      },
+      "requested_sizes": [
+        16,
+        32,
+        48
+      ],
+      "size_basis": "square",
+      "outputs": [
+        {
+          "path": "public/favicon.ico",
+          "frames": [
+            16,
+            32,
+            48
+          ],
+          "bytes": 7748,
+          "sha256": "58bcdee2125c277e8de5856d4aa8930a53a3d8678c71af1c10055f6da76528fe"
+        }
+      ]
+    }
+  ],
+  "totals": {
+    "source_count": 17,
+    "output_count": 41,
+    "source_bytes": 23260760,
+    "output_bytes": 4422620
+  }
+}

@@ -53,3 +53,8 @@ Thumbs.db
 .env
 .env.*
 !.env.example
+
+# Python development tools
+/.venv-assets/
+__pycache__/
+*.pyc
