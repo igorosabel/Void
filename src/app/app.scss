@@ -1,15 +1,23 @@
 :host {
-    display: block;
+  display: block;
 }
 
 main {
-    display: grid;
-    min-height: 100dvh;
-    padding: var(--vui-space-6);
-    place-content: center;
-    text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100dvh;
+  padding: var(--vui-space-6);
+  text-align: center;
 }
 
 h1 {
-    font-weight: var(--vui-font-weight-bold);
+  width: 100%;
+  max-width: 40rem;
+
+  img {
+    width: 100%;
+    height: auto;
+  }
 }
