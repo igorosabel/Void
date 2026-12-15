@@ -1,9 +1,10 @@
 import { Component } from '@angular/core';
-import { TranslatePipe } from '@ngx-translate/core';
+import HomeHero from '@app/features/public/home/sections/hero/home-hero';
+import HomeHistory from '@app/features/public/home/sections/history/home-history';
 
 @Component({
   selector: 'app-home',
-  imports: [TranslatePipe],
+  imports: [HomeHero, HomeHistory],
   templateUrl: './home.html',
   styleUrl: './home.scss',
 })

@@ -8,7 +8,8 @@
       "home": "Inicio",
       "brandHome": "Void Universe — Inicio",
       "github": "GitHub",
-      "skipToContent": "Saltar al contenido principal"
+      "skipToContent": "Saltar al contenido principal",
+      "history": "Historia"
     },
     "footer": {
       "navigationLabel": "Información legal",
@@ -22,6 +23,23 @@
         "title": "Política de privacidad"
       },
       "pending": "El contenido de esta página está pendiente de preparación y revisión."
+    },
+    "home": {
+      "hero": {
+        "title": "El universo está por descubrir.",
+        "subtitle": "Un universo persistente. Seis civilizaciones. Infinitas historias por escribir.",
+        "status": "Próximamente",
+        "description": "Explora un universo persistente compartido, descubre nuevos mundos, comercia con otros jugadores y desarrolla tu propia nave en una galaxia que crece con cada descubrimiento.",
+        "metadata": "Videojuego web multijugador · En desarrollo",
+        "discover": "Descubre el universo"
+      },
+      "history": {
+        "title": "La Gran Ruptura",
+        "subtitle": "Toda conexión tiene una historia.",
+        "paragraph1": "Durante siglos, seis civilizaciones compartieron una extensa red de rutas interestelares. Intercambiaron recursos, tecnología y conocimiento, hasta que una crisis conocida como la Gran Ruptura destruyó las conexiones que las mantenían unidas.",
+        "paragraph2": "Generaciones después, la capacidad de viajar entre las estrellas ha sido recuperada. Pero las antiguas rutas se han perdido, y en los límites del espacio conocido todavía habita una amenaza cuyo origen nadie comprende.",
+        "closing": "Una nueva era comienza. La Era del Redescubrimiento."
+      }
     },
     "notFound": {
       "title": "Página no encontrada",

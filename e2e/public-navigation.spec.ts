@@ -19,7 +19,7 @@ test.describe('Void Universe public navigation', (): void => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Void Universe',
+        name: 'El universo está por descubrir.',
       }),
     ).toBeVisible();
 
@@ -73,7 +73,7 @@ test.describe('Void Universe public navigation', (): void => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Void Universe',
+        name: 'El universo está por descubrir.',
       }),
     ).toBeVisible();
   });

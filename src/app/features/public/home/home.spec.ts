@@ -1,4 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideRouter } from '@angular/router';
 import Home from '@app/features/public/home/home';
 import { provideTranslateService, TranslateService } from '@ngx-translate/core';
 import { firstValueFrom } from 'rxjs';
@@ -8,7 +9,7 @@ describe('Home', (): void => {
   beforeEach(async (): Promise<void> => {
     await TestBed.configureTestingModule({
       imports: [Home],
-      providers: [provideTranslateService({})],
+      providers: [provideRouter([]), provideTranslateService({})],
     }).compileComponents();
 
     const translateService: TranslateService = TestBed.inject(TranslateService);
@@ -17,6 +18,26 @@ describe('Home', (): void => {
       public: {
         brand: {
           name: 'Void Universe',
+        },
+        navigation: {
+          github: 'GitHub',
+        },
+        home: {
+          hero: {
+            title: 'El universo está por descubrir.',
+            subtitle: 'Hero subtitle',
+            status: 'Próximamente',
+            description: 'Hero description',
+            metadata: 'Hero metadata',
+            discover: 'Descubre el universo',
+          },
+          history: {
+            title: 'La Gran Ruptura',
+            subtitle: 'History subtitle',
+            paragraph1: 'First paragraph',
+            paragraph2: 'Second paragraph',
+            closing: 'History closing',
+          },
         },
       },
     });
@@ -30,16 +51,18 @@ describe('Home', (): void => {
     expect(fixture.componentInstance).toBeTruthy();
   });
 
-  it('should render the translated accessible application title', (): void => {
+  it('should render the translated main heading', (): void => {
     const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
 
     fixture.detectChanges();
 
     const element: HTMLElement = fixture.nativeElement as HTMLElement;
-    const image: HTMLImageElement | null = element.querySelector('h1 img');
 
-    expect(image).not.toBeNull();
-    expect(image?.getAttribute('alt')).toBe('Void Universe');
+    const heading: HTMLHeadingElement | null = element.querySelector('h1');
+
+    expect(element.querySelectorAll('h1')).toHaveLength(1);
+
+    expect(heading?.textContent?.trim()).toBe('El universo está por descubrir.');
   });
 
   it('should render the responsive official logo', (): void => {
@@ -48,7 +71,11 @@ describe('Home', (): void => {
     fixture.detectChanges();
 
     const element: HTMLElement = fixture.nativeElement as HTMLElement;
-    const image: HTMLImageElement | null = element.querySelector('h1 img');
+
+    const image: HTMLImageElement | null = element.querySelector('#hero img.hero-logo');
+
+    expect(image).not.toBeNull();
+    expect(image?.getAttribute('alt')).toBe('Void Universe');
 
     expect(image?.getAttribute('src')).toBe('/assets/landing/branding/logo-640.webp');
 
@@ -61,5 +88,19 @@ describe('Home', (): void => {
     expect(image?.getAttribute('width')).toBe('640');
     expect(image?.getAttribute('height')).toBe('213');
     expect(image?.getAttribute('sizes')).toBeTruthy();
+  });
+
+  it('should render the history section', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const history: HTMLElement | null = element.querySelector('#history');
+
+    expect(history).not.toBeNull();
+
+    expect(history?.querySelector('h2')?.textContent?.trim()).toBe('La Gran Ruptura');
   });
 });

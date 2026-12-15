@@ -11,7 +11,7 @@ test.describe('Void Universe preview', (): void => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Void Universe',
+        name: 'El universo está por descubrir.',
       }),
     ).toBeVisible();
 

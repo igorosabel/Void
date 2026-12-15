@@ -107,7 +107,7 @@ test.describe('Void Universe public layout', (): void => {
     await expect(
       page.getByRole('heading', {
         level: 1,
-        name: 'Void Universe',
+        name: 'El universo está por descubrir.',
       }),
     ).toBeVisible();
   });

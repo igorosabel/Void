@@ -1,0 +1,114 @@
+:host {
+    display: block;
+}
+
+section {
+    background: radial-gradient(ellipse at 50% 0%,
+            var(--vui-surface-elevated),
+            var(--vui-background) 70%);
+}
+
+.hero-content {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--vui-space-6);
+    width: 100%;
+    max-width: var(--void-landing-max-width);
+    margin-inline: auto;
+    padding:
+        clamp(var(--vui-space-10), 8vw, 7rem) var(--vui-space-6);
+    text-align: center;
+}
+
+.hero-logo {
+    width: 100%;
+    max-width: 40rem;
+    height: auto;
+}
+
+.hero-status {
+    padding: var(--vui-space-2) var(--vui-space-4);
+    border: 1px solid var(--vui-border-functional);
+    border-radius: var(--vui-radius-sm);
+    color: var(--vui-info);
+    font-size: var(--vui-font-size-xs);
+    font-weight: var(--vui-font-weight-semibold);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+}
+
+h1 {
+    max-width: 24ch;
+    font-size: clamp(var(--vui-font-size-3xl),
+            5vw,
+            3.5rem);
+    line-height: var(--vui-line-height-3xl);
+}
+
+.hero-subtitle {
+    max-width: 48ch;
+    color: var(--vui-text);
+    font-size: var(--vui-font-size-xl);
+    line-height: var(--vui-line-height-xl);
+}
+
+.hero-description {
+    max-width: 65ch;
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-md);
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--vui-space-3);
+    width: 100%;
+    margin-top: var(--vui-space-2);
+}
+
+.action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: var(--vui-control-xl);
+    min-width: var(--vui-touch-min);
+    max-width: 100%;
+    padding: var(--vui-space-3) var(--vui-space-6);
+    border: 1px solid transparent;
+    border-radius: var(--vui-radius-sm);
+    font-weight: var(--vui-font-weight-semibold);
+    overflow-wrap: anywhere;
+    text-decoration: none;
+
+    transition:
+        background-color var(--vui-motion-fast) var(--vui-easing-standard),
+        color var(--vui-motion-fast) var(--vui-easing-standard);
+}
+
+.action-primary {
+    background-color: var(--vui-primary);
+    color: var(--vui-on-primary);
+
+    &:hover {
+        background-color: var(--vui-info);
+        color: var(--vui-on-primary);
+    }
+}
+
+.action-secondary {
+    border-color: var(--vui-border-functional);
+    background-color: var(--vui-surface-navigation);
+    color: var(--vui-text);
+
+    &:hover {
+        background-color: var(--vui-surface-elevated);
+        color: var(--vui-text);
+    }
+}
+
+.hero-metadata {
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-sm);
+}
