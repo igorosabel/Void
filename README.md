@@ -288,16 +288,40 @@ metadata for the landing. Five additional Playwright tests cover initial
 HTML without JavaScript and navigation metadata. The user confirmed the
 SEO tests passed (18 unit and 73 E2E expected; 18 Python previously
 validated). Legal and unknown routes use noindex after Angular runs;
-server-side indexability and social metadata remain pending. A0.6.B
-will add the official social image and Open Graph/Twitter Cards.
+server-side indexability remains pending. A0.6.B adds the official
+social JPEG and Open Graph/Twitter Cards to the initial HTML, with route-
+specific updates after Angular navigation. The shared static entry point
+provides a generic landing preview to crawlers that do not execute JS.
+
+The social image uses the six playable civilization illustrations and the
+official logo, without modifying original artwork. It is 1200×630 pixels,
+436,704 bytes (426.47 KiB), JPEG quality 90, below the 500 KiB limit.
+The derivative lives at `public/assets/social/void-universe-1200x630.jpg`;
+its source hashes and codec versions are in `scripts/social-image-manifest.json`.
+Generate and verify using the existing Pillow 12.3.0 pin:
+
+```powershell
+python -m pip install -r scripts/requirements-assets.txt
+python scripts/generate-social-image.py
+python scripts/generate-social-image.py --check
+```
+
+Use `python3` on Debian. The initial local attempt with Pillow 13.0.0
+was rejected by the version check; reinstalling the pinned version
+resolved it. Keep the existing pin; evaluate an isolated Pillow 13
+upgrade and both manifests in A0.7 before changing it. The user confirmed
+all tests passed (18 unit and 77 E2E expected; 18 legal Python tests
+previously validated). Social crawlers and deployed HTTP metadata have
+not yet been verified. A0.6.C robots/sitemap/indexation is next.
 
 The subsequent dependency update specifies npm 12.2.3 with Node 26.15.0,
 Angular 22.3.3 and TypeScript 6.0.3 (compiler-cli requires >=6.0 <6.1).
 typescript-eslint is now 8.76.0. Do not force TypeScript 7. The user
 reported updating dependencies to address vulnerabilities; no audit
-output or separate post-update test log has been provided. Verify with
-`npm ci`, `npm audit` and `npm run validate` before consolidating the
-baseline. Router View Transitions are enabled; reduced-motion behavior
+output or clean-install log has been provided. The A0.6.B suite was
+subsequently confirmed on the updated project. Verify `npm ci`,
+`npm audit` and validation from a clean installation before consolidating
+the baseline. Router View Transitions are enabled; reduced-motion behavior
 and navigation regressions require verification in A0.7.
 
 ### Angular component files
