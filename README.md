@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Landing with Hero and History sections |
+| `/` | Landing with Hero, History and Four Pillars sections |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -185,9 +185,10 @@ Keep user-facing template strings in translation files. Do not expose a
 language selector until another complete translation is available.
 
 The public layout shares a header, a main content region and a footer.
-Navigation currently exposes Home, History (`/#history`), the Void GitHub
-repository and the legal placeholder pages. Additional section links will
-be enabled when their destinations exist; the language is informational.
+Navigation currently exposes Home, History (`/#history`), Pillars
+(`/#pillars`), the Void GitHub repository and the legal placeholder pages.
+Additional section links will be enabled when their destinations exist;
+the language is informational.
 
 The public layout provides a keyboard-accessible skip link, focuses the
 main region after page activation without overriding scroll restoration,
@@ -203,8 +204,13 @@ A0.4.A adds the approved Hero and History sections under
 `src/app/features/public/home/sections/`, with separate TS/HTML/SCSS,
 Spanish copy, the official responsive logo and working History links.
 The user confirmed all 6 unit and 31 E2E tests passed and reviewed the
-result in the browser. The four pillars are next; the landing is not yet
-ready for publication.
+result in the browser.
+
+A0.4.B adds the four gameplay pillars with approved Spanish copy,
+decorative SVG icons and responsive 4/2/1-column cards. The user
+confirmed all 7 unit and 34 E2E tests passed and reviewed the result
+in the browser. The six playable civilizations are next; the landing
+is not yet ready for publication.
 
 ### Angular component files
 
