@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A–B completadas.
+Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A–C completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.6.C — Robots, sitemap y política de indexación.
-A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6.A–B completadas: SEO de navegación, imagen social y metadatos iniciales; 18 Vitest y 77 E2E previstos confirmados por el usuario para B, 18 Python legales previamente validadas. npm 12.2.3, TypeScript 6.0.3 y typescript-eslint 8.76.0; regresión B confirmada tras actualizar dependencias, sin log separado de instalación limpia/audit. Pillow 12.3.0 fijado; evaluar actualización aislada en A0.7. Siguiente A0.6.C; contacto, revisión jurídica, indexación/HTTP desplegados, artefacto, accesibilidad (incluidas View Transitions) y rendimiento pendientes.
+Siguiente tarea técnica: A0.6.D — Integración y validación conjunta.
+A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6.A–C completadas: SEO de navegación, imagen social, metadatos iniciales, robots y sitemap; 18 Vitest y 80 E2E previstos confirmados por el usuario para C, 18 Python legales previamente validadas. npm 12.2.3, TypeScript 6.0.3 y typescript-eslint 8.76.0; sin log separado de instalación limpia/audit. Pillow 12.3.0 fijado; evaluar actualización aislada en A0.7. Siguiente A0.6.D; contacto, revisión jurídica, indexación/HTTP desplegados, artefacto, accesibilidad (incluidas View Transitions) y rendimiento pendientes.
 4/9 tareas A0 completamente cerradas; cinco con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`e6662d5bdf2c1685b37aabc467c2a395a73b97f7`.
+`0495b538ca22370f031f00457df03fc781fdc30d`.
 Último checkpoint editorial:
 `bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 

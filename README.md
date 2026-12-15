@@ -312,7 +312,19 @@ resolved it. Keep the existing pin; evaluate an isolated Pillow 13
 upgrade and both manifests in A0.7 before changing it. The user confirmed
 all tests passed (18 unit and 77 E2E expected; 18 legal Python tests
 previously validated). Social crawlers and deployed HTTP metadata have
-not yet been verified. A0.6.C robots/sitemap/indexation is next.
+not yet been verified.
+
+A0.6.C adds `public/robots.txt` with an unrestricted public crawl policy
+and a sitemap reference, plus `public/sitemap.xml` listing only
+https://void.osumi.es/. Legal routes remain accessible but excluded from
+the sitemap and marked noindex after Angular navigation. The public
+policy is intended only for the authorized public release. Private or
+unpublished environments require real access restrictions and separate
+indexing controls. Server-side noindex, HTTP 404 behavior, MIME and
+social preview checks remain pending at deployment. Three new E2E tests
+cover robots, sitemap XML and legal navigation/indexing directives.
+The user confirmed the suite passed (18 unit and 80 E2E expected;
+18 legal Python tests previously validated). A0.6.D integration is next.
 
 The subsequent dependency update specifies npm 12.2.3 with Node 26.15.0,
 Angular 22.3.3 and TypeScript 6.0.3 (compiler-cli requires >=6.0 <6.1).
