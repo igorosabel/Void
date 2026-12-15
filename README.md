@@ -235,9 +235,27 @@ URL-based active links, fragment focus, history restoration and seven
 integration tests. Playwright disables live reload and HMR to avoid the
 development server WebSocket without weakening the zero-socket assertion.
 The user confirmed the final 11 unit and 53 E2E tests passed. A0.4 is
-complete; A0.5 legal pages and contact are next. The landing is not yet
-ready for publication; static artifact, accessibility and performance
+complete; A0.5 legal pages and contact are in development. The landing is
+not yet ready for publication; static artifact, accessibility and performance
 validation remain pending.
+
+A0.5.A adds the [versioned legal editorial source](docs/legal/README.md),
+explicit publication catalog, generated public manifest and Python 3.10+
+generator with SHA-256 byte verification and local history protection.
+Both candidate Spanish documents remain drafts; no legal editions are
+exported. The user confirmed 18 Python, 11 unit and 53 E2E tests passed.
+To verify the generator separately from npm validation:
+
+```powershell
+py scripts/generate-legal-documents.py --check
+py scripts/test-legal-documents.py
+```
+
+On Linux use `python3` instead of `py`. The additional publication gate
+`--require-published` must reject the initial empty catalog; CI enforcement
+and comparison against the last release remain pending. A0.5.B will
+replace the legal placeholder with the Angular document viewer. Real
+contact, legal review and authorized current editions are still required.
 
 ### Angular component files
 
