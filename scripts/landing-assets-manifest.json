@@ -588,7 +588,7 @@
       "size_basis": "width",
       "outputs": [
         {
-          "path": "public/assets/landing/civilizations/nul/civilization-480.webp",
+          "path": "public/assets/landing/civilizations/_nul/civilization-480.webp",
           "width": 480,
           "height": 270,
           "bytes": 45542,
@@ -596,7 +596,7 @@
           "lossless": false
         },
         {
-          "path": "public/assets/landing/civilizations/nul/civilization-960.webp",
+          "path": "public/assets/landing/civilizations/_nul/civilization-960.webp",
           "width": 960,
           "height": 541,
           "bytes": 144288,
@@ -604,7 +604,7 @@
           "lossless": false
         },
         {
-          "path": "public/assets/landing/civilizations/nul/civilization-1440.webp",
+          "path": "public/assets/landing/civilizations/_nul/civilization-1440.webp",
           "width": 1440,
           "height": 811,
           "bytes": 256472,
@@ -631,7 +631,7 @@
       "size_basis": "longest-edge",
       "outputs": [
         {
-          "path": "public/assets/landing/civilizations/nul/emblem-96.webp",
+          "path": "public/assets/landing/civilizations/_nul/emblem-96.webp",
           "width": 96,
           "height": 96,
           "bytes": 6542,
@@ -639,7 +639,7 @@
           "lossless": true
         },
         {
-          "path": "public/assets/landing/civilizations/nul/emblem-192.webp",
+          "path": "public/assets/landing/civilizations/_nul/emblem-192.webp",
           "width": 192,
           "height": 192,
           "bytes": 17572,

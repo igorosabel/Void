@@ -123,7 +123,7 @@ def generate(root: Path) -> tuple[dict[str, bytes], dict]:
         ('docs/branding/symbol.png', 'branding/symbol', (128, 256), False, True),
     ]
     for race in RACES:
-        public_race = 'nul' if race == '_nul' else race
+        public_race = race
         source = f'docs/races/{race}/images'
         target = f'civilizations/{public_race}'
         specs.extend([
