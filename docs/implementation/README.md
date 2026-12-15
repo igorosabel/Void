@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5.A–B completadas; borradores A0.5.C preparados (cierre legal pendiente).
+Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente).
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,9 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.5.D — Versiones históricas y validación conjunta.
-A0.4 cerrada. A0.5 en desarrollo: fuente editorial, generador y visor Angular verificado completados; borradores A0.5.C redactados, cero ediciones publicadas. 18 Vitest, 62 E2E y 18 Python previamente validadas; sin nueva ejecución confirmada en C. Contacto, datos del responsable, revisión legal y autorización de ediciones pendientes y bloqueantes de publicación. A0.5.D siguiente; accesibilidad integral, rendimiento y artefacto pendientes.
-4/9 tareas A0 completadas. Primer código Angular publicado.
+Siguiente tarea técnica: A0.6 — SEO y presentación.
+A0.4 cerrada. A0.5 cerrada técnicamente: fuente editorial, generador, visor verificado e historial completados; borradores C redactados, cero ediciones autorizadas. Suite prevista de 18 Vitest, 68 E2E y 18 Python confirmada por el usuario. Contacto, datos del responsable, revisión legal y autorización de ediciones pendientes y bloqueantes de publicación. A0.6 siguiente; accesibilidad integral, rendimiento y artefacto pendientes.
+4/9 tareas A0 completamente cerradas; cinco con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
 Sin release ni despliegue A0.
 
 288 escenarios T13 diseñados, todavía sin resultados
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`0ce7c45b94e74c0f4add6910832efef19ecc6d6d`.
+`c951e30affcdd03ac9685a9cdfdbc935309d4a76`.
 Último checkpoint editorial:
 `bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 

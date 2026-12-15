@@ -71,7 +71,9 @@ consulta será `/terms` o `/privacy` con `?version=...` para históricos;
 A0.5.B implementa la consulta Angular y verificación de longitud y
 SHA-256 de los bytes antes de renderizar. Requiere HTTPS o contexto local
 seguro; la selección inicial es ES y no hay fallback silencioso ante una
-versión inexistente. Listado histórico y validación conjunta pendientes D. El manifiesto no es una firma digital ni valida por sí
+versión inexistente. A0.5.D añade listado de ediciones autorizadas, vigente
+primero, restantes por fecha de publicación, foco al cambiar versión y
+pruebas de historial e integridad individual. El manifiesto no es una firma digital ni valida por sí
 solo la aceptación contractual; ApiVoid tendrá su copia autoritativa en
 la fase correspondiente.
 
@@ -80,12 +82,12 @@ la fase correspondiente.
 Desde la raíz del repositorio, Python 3.10+ sin dependencias:
 
 ```powershell
-py scripts/generate-legal-documents.py
-py scripts/generate-legal-documents.py --check
-py scripts/test-legal-documents.py
+python scripts/generate-legal-documents.py
+python scripts/generate-legal-documents.py --check
+python scripts/test-legal-documents.py
 ```
 
-En Linux, sustituir `py` por `python3`. El generador permite `--root` para
+En Linux, sustituir `python` por `python3`. El generador permite `--root` para
 pruebas aisladas. `--check` no escribe nada; detecta archivos ausentes,
 obsoletos, inesperados, hashes incorrectos y ediciones modificadas. El modo
 normal no sobrescribe ediciones existentes ni retira historia del
@@ -100,7 +102,7 @@ Antes de la publicación pública, además de contacto, responsable y revisión
 jurídica aplicable confirmados, ejecutar:
 
 ```powershell
-py scripts/generate-legal-documents.py --check --require-published
+python scripts/generate-legal-documents.py --check --require-published
 ```
 
 Este control técnico exige versiones vigentes de ambos documentos con

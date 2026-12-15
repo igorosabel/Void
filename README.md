@@ -247,11 +247,11 @@ exported. The user confirmed 18 Python, 11 unit and 53 E2E tests passed.
 To verify the generator separately from npm validation:
 
 ```powershell
-py scripts/generate-legal-documents.py --check
-py scripts/test-legal-documents.py
+python scripts/generate-legal-documents.py --check
+python scripts/test-legal-documents.py
 ```
 
-On Linux use `python3` instead of `py`. The additional publication gate
+On Linux use `python3` instead of `python`. The additional publication gate
 `--require-published` must reject the initial empty catalog; CI enforcement
 and comparison against the last release remain pending.
 
@@ -271,8 +271,16 @@ privacy: 14 sections). Both remain draft with null dates; the catalog and
 public manifest still have no editions. Contact, controller identification,
 actual hosting/mail data processing, retention, rights and legal review
 remain publication blockers. No Angular changes or additional test runs
-were confirmed in this editorial step. A0.5.D continues technical work
-on historical editions and integration without publishing the drafts.
+were confirmed in this editorial step.
+
+A0.5.D completes the legal viewer with edition navigation, the explicit
+current pointer first and other editions ordered by publication date,
+keyboard focus on version changes, and independent verification of each
+edition. Six additional E2E tests cover both histories, absent current
+edition, altered historical bytes, cancellation and malformed identifiers.
+The user confirms all tests passed (18 unit, 68 E2E, 18 Python expected).
+Technical A0.5 work is complete; legal completion of C remains mandatory
+before publication. No authorized edition exists yet. A0.6 SEO is next.
 
 ### Angular component files
 

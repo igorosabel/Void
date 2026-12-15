@@ -1,7 +1,7 @@
 # Void Universe — Technical Design Document (TDD)
 
 **Versión técnica:** 0.52.0 · 14 de diciembre de 2026
-**Estado:** T01–T15 cerrados como diseño (15/15, 100 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 cerrado (12/12; [plan](technical/implementation-plan.md)). Implementación en desarrollo; A0.1–4 completadas; A0.5.A–B completadas; borradores A0.5.C preparados (cierre legal pendiente); siguiente [A0.5.D](implementation/milestones/a0.md). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).
+**Estado:** T01–T15 cerrados como diseño (15/15, 100 %); T13 cerrado (12/12); T14 cerrado (12/12, T14.9 delegado); T15 cerrado (12/12; [plan](technical/implementation-plan.md)). Implementación en desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); siguiente [A0.6](implementation/milestones/a0.md). R01 aprobado (9/9), fase C cerrada. T03 cerrado (12/12); T04 cerrado (7/7).
 **Alcance:** diseño técnico de v1, no implementación.
 
 [Índice documental](README.md) · [Continuidad](continuity.md) · [GDD](void-universe-gdd.md) · [Cierre funcional del bloque 16](block-16-continuity.md)
@@ -148,13 +148,13 @@ T01–T08 cerrados como diseño (8/15, 53,3 %); T08.1–10 aprobados (10/10); si
 | T12    | [Rendimiento, caché y escalabilidad](technical/performance.md)                 | Aprobado (10/10)                                                        |
 | T13    | [Pruebas, integración y calidad](technical/testing.md)                         | Cerrado 12/12                                                           |
 | T14    | [Infraestructura, despliegue y monitorización](technical/infrastructure.md)    | Cerrado (12/12; T14.9 delegado)                                         |
-| T15    | [Plan de implementación, fases e hitos](technical/implementation-plan.md)      | Cerrado como diseño; T15.1–12 aprobados (12/12); siguiente A0.5.D       |
+| T15    | [Plan de implementación, fases e hitos](technical/implementation-plan.md)      | Cerrado como diseño; T15.1–12 aprobados (12/12); siguiente A0.6         |
 
 El progreso por bloques (14/15, 93,3 %) no representa esfuerzo de programación ni avance de v1. La división de los bloques restantes se podrá ajustar de común acuerdo.
 
 ## 7. Próximo punto de reanudación
 
-T15 — Plan de implementación, fases e hitos. [T15.1–12 aprobados](technical/implementation-plan.md); A0.1–4 completadas; A0.5.A–B completadas; borradores A0.5.C preparados (cierre legal pendiente); siguiente [A0.5.D — Versiones históricas y validación conjunta](implementation/milestones/a0.md). Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 es el primer hito efectivo tras este cierre; no iniciar backend ni DDL en A0. Los checkpoints siguientes son históricos; estado vivo en [implementación](implementation/README.md).
+T15 — Plan de implementación, fases e hitos. [T15.1–12 aprobados](technical/implementation-plan.md); A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); siguiente [A0.6 — SEO y presentación](implementation/milestones/a0.md). Consultar [continuidad](continuity.md), [cierre T11](technical/security/12-validation-closure.md), [cierre T13](technical/testing/12-joint-validation-closure.md), [cierre T14](technical/infrastructure/12-operational-validation-closure.md) y [desarrollo público](technical/public-development.md). R01 y fase C cerradas. Preservar todos los pendientes de implementación y evidencia, no reabrir diseño aprobado. A0 es el primer hito efectivo tras este cierre; no iniciar backend ni DDL en A0. Los checkpoints siguientes son históricos; estado vivo en [implementación](implementation/README.md).
 
 ## Checkpoint T09.1–5 (v0.24.0)
 
