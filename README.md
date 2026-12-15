@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Landing with all seven sections (integration pending) |
+| `/` | Landing with all seven integrated sections |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -192,13 +192,14 @@ repository and the legal placeholder pages. The language is informational.
 
 The public layout provides a keyboard-accessible skip link, focuses the
 main region after page activation without overriding scroll restoration,
-and adapts its header/footer below 768 px. The E2E suite includes the
+and adapts its footer below 768 px. The header uses two columns below
+480 CSS px, four below 1024 px and flexible horizontal navigation
+above that threshold (default root font size). The E2E suite includes the
 eight design-catalog viewports for Home and Terms, landmark visibility,
 44×44 CSS px header/footer link targets, horizontal overflow, keyboard
 focus and navigation history. The A0.3 closure records 5 unit tests and
 27 E2E tests passing on Windows by user confirmation. Full landing
-accessibility, fragment focus/history, final navigation integration and
-static deployment checks remain pending.
+accessibility, performance and static deployment checks remain pending.
 
 A0.4.A adds the approved Hero and History sections under
 `src/app/features/public/home/sections/`, with separate TS/HTML/SCSS,
@@ -227,8 +228,16 @@ A0.4.E adds the technical ecosystem and development status sections,
 with seven verified public GitHub repositories, static links, responsive
 project cards and the approved closing copy. The user confirmed 11 unit
 and 46 E2E tests passed and reviewed the result in the browser. All
-seven landing sections are implemented; final integration is next.
-The landing is not yet ready for publication.
+seven landing sections are implemented.
+
+A0.4.F completes landing integration, with visible responsive navigation,
+URL-based active links, fragment focus, history restoration and seven
+integration tests. Playwright disables live reload and HMR to avoid the
+development server WebSocket without weakening the zero-socket assertion.
+The user confirmed the final 11 unit and 53 E2E tests passed. A0.4 is
+complete; A0.5 legal pages and contact are next. The landing is not yet
+ready for publication; static artifact, accessibility and performance
+validation remain pending.
 
 ### Angular component files
 

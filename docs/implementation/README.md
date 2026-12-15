@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–3 completadas; A0.4.A–E completadas.
+Void 0.1.0 de desarrollo; A0.1–4 completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,9 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.4.F — Integración y validación conjunta.
-A0.3 cerrada. A0.4 en desarrollo: siete secciones implementadas, copy y arte aprobados, enlaces a siete repositorios verificados y anclas de las seis secciones posteriores al Hero comprobadas. Integración, historial de fragmentos, foco y accesibilidad integral pendientes.
-3/9 tareas A0 completadas. Primer código Angular publicado.
+Siguiente tarea: A0.5 — Páginas legales y contacto.
+A0.4 cerrada: siete secciones integradas, navegación responsive, estado activo, foco e historial de fragmentos validados. Suite final de 11 Vitest y 53 E2E superada según confirmación del usuario. A0.5 legal/contacto siguiente; accesibilidad integral, rendimiento y artefacto pendientes.
+4/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
 288 escenarios T13 diseñados, todavía sin resultados
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`b647b4b4d46e353937d3d546321a8c32d5a3824d`.
+`5c8ffb139bba7524de4068dae429e5944c098ba1`.
 
 ## Uso
 

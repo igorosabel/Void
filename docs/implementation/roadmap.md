@@ -1,10 +1,10 @@
 # Hoja de ruta viva — Void Universe
 
-**Checkpoint A0.4.E · 15/12/2026.** [T15 aprobado](../technical/implementation-plan.md) · [Registro](README.md) · [Pendientes](pending.md). No fechas ni estimaciones de esfuerzo. Orden orientativo sujeto a dependencias, no habilitar sin garantías.
+**Checkpoint A0.4.F · 15/12/2026.** [T15 aprobado](../technical/implementation-plan.md) · [Registro](README.md) · [Pendientes](pending.md). No fechas ni estimaciones de esfuerzo. Orden orientativo sujeto a dependencias, no habilitar sin garantías.
 
 | ID  | Resultado                                                                                         | Estado                             |
 | --- | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
-| A0  | [Landing pública](milestones/a0.md), autónoma                                                     | En desarrollo; 3/9; A0.1–3 completadas; A0.4.A–E completadas; siguiente A0.4.F |
+| A0  | [Landing pública](milestones/a0.md), autónoma                                                     | En desarrollo; 4/9; A0.1–4 completadas; siguiente A0.5 |
 | A1  | [Primera vertical jugable](../technical/implementation/07-a1-first-playable.md), navegación natal | Pendiente                          |
 | V01 | Exploración de cuerpos                                                                            | Pendiente                          |
 | V02 | Extracción e inventarios                                                                          | Pendiente                          |
