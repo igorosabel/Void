@@ -1,0 +1,158 @@
+@use 'styles/foundations/breakpoints' as breakpoints;
+
+:host {
+    display: block;
+}
+
+section {
+    background-color: var(--vui-surface-navigation);
+    border-top: 1px solid var(--vui-border-color);
+}
+
+.ecosystem-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-8);
+    width: 100%;
+    max-width: var(--void-landing-max-width);
+    margin-inline: auto;
+    padding:
+        clamp(var(--vui-space-10), 6vw, 6rem) var(--vui-space-6);
+}
+
+.ecosystem-intro {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--vui-space-6);
+    text-align: center;
+
+    p {
+        max-width: 70ch;
+        color: var(--vui-text-muted);
+        font-size: var(--vui-font-size-lg);
+        line-height: var(--vui-line-height-md);
+    }
+}
+
+h2 {
+    font-size: clamp(var(--vui-font-size-2xl),
+            3vw,
+            var(--vui-font-size-3xl));
+}
+
+h3 {
+    font-size: var(--vui-font-size-xl);
+}
+
+.ecosystem-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-4);
+    min-width: 0;
+}
+
+.projects-grid,
+.tools-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--vui-space-4);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+
+    li {
+        display: flex;
+        min-width: 0;
+    }
+}
+
+.project-card,
+.tool-card {
+    display: flex;
+    flex: 1;
+    gap: var(--vui-space-3);
+    min-width: 0;
+    min-height: var(--vui-touch-min);
+    padding: var(--vui-space-6);
+    border: 1px solid var(--vui-border-functional);
+    border-radius: var(--vui-radius-md);
+    background-color: var(--vui-surface);
+    color: var(--vui-text);
+    text-decoration: none;
+    overflow-wrap: anywhere;
+
+    transition:
+        background-color var(--vui-motion-fast) var(--vui-easing-standard),
+        border-color var(--vui-motion-fast) var(--vui-easing-standard);
+
+    &:hover {
+        border-color: var(--vui-primary);
+        background-color: var(--vui-surface-elevated);
+        color: var(--vui-text);
+
+        .project-name {
+            text-decoration: underline;
+        }
+    }
+}
+
+.project-card {
+    flex-direction: column;
+}
+
+.project-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: var(--vui-space-2);
+}
+
+.repository-icon {
+    width: var(--vui-icon-lg);
+    height: var(--vui-icon-lg);
+    color: var(--vui-text-muted);
+}
+
+.link-icon {
+    flex-shrink: 0;
+    width: var(--vui-icon-md);
+    height: var(--vui-icon-md);
+    color: var(--vui-info);
+}
+
+.project-name {
+    font-family: var(--vui-font-identity);
+    font-size: var(--vui-font-size-lg);
+    font-weight: var(--vui-font-weight-semibold);
+}
+
+.project-description {
+    color: var(--vui-text-muted);
+    font-size: var(--vui-font-size-sm);
+    line-height: var(--vui-line-height-sm);
+}
+
+.tool-card {
+    align-items: center;
+    justify-content: space-between;
+}
+
+.tool-content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--vui-space-2);
+    min-width: 0;
+}
+
+@media (width >=breakpoints.$breakpoint-md) {
+    .projects-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (width >=breakpoints.$breakpoint-lg) {
+    .projects-grid {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+}

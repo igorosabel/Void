@@ -607,4 +607,187 @@ test.describe('Void Universe landing sections', (): void => {
 
     await expect.poll(readColumnCount).toBe(1);
   });
+
+  test('should display the public technical ecosystem', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/');
+
+    const section: Locator = page.locator('#ecosystem');
+
+    await expect(
+      section.getByRole('heading', {
+        level: 2,
+        name: 'Un universo construido desde el código.',
+      }),
+    ).toBeVisible();
+
+    await expect(section).toContainText(
+      'Void Universe es un proyecto desarrollado públicamente que combina una arquitectura web moderna, un universo procedural persistente y herramientas propias para su gestión y evolución.',
+    );
+
+    const projects: Locator = section.locator('.projects-grid a');
+    const tools: Locator = section.locator('.tools-list a');
+
+    await expect(projects).toHaveCount(4);
+    await expect(tools).toHaveCount(3);
+
+    const urls: string[] = await section
+      .getByRole('link')
+      .evaluateAll((links: HTMLElement[]): string[] =>
+        links.map((link: HTMLElement): string => (link as HTMLAnchorElement).href),
+      );
+
+    expect(urls).toEqual([
+      'https://github.com/igorosabel/Void',
+      'https://github.com/igorosabel/ApiVoid',
+      'https://github.com/igorosabel/VoidAdmin',
+      'https://github.com/osumionline/void-ui',
+      'https://github.com/osumionline/framework',
+      'https://github.com/osumionline/plugin-websocket',
+      'https://github.com/osumionline/swagger-to-angular',
+    ]);
+  });
+
+  test('should display the approved development status', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/');
+
+    const section: Locator = page.locator('#status');
+
+    await expect(
+      section.getByRole('heading', {
+        level: 2,
+        name: 'Cada jugador escribe su propia historia. Entre todos construyen el universo.',
+      }),
+    ).toBeVisible();
+
+    await expect(section).toContainText('En desarrollo');
+
+    await expect(section).toContainText(
+      'Void Universe se encuentra actualmente en desarrollo. Puedes seguir la evolución del proyecto, consultar su documentación y descubrir cómo se está construyendo este universo.',
+    );
+
+    await expect(
+      section.getByRole('link', {
+        name: 'Seguir el desarrollo',
+      }),
+    ).toHaveAttribute('href', 'https://github.com/igorosabel/Void');
+  });
+
+  test('should navigate to ecosystem and development status', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.goto('/terms');
+
+    const navigation: Locator = page.getByRole('navigation', {
+      name: 'Navegación principal',
+    });
+
+    await navigation
+      .getByRole('link', {
+        name: 'Tecnología',
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL('/#ecosystem');
+
+    await expect(page.locator('#ecosystem-title')).toBeInViewport();
+
+    await navigation
+      .getByRole('link', {
+        name: 'Desarrollo',
+        exact: true,
+      })
+      .click();
+
+    await expect(page).toHaveURL('/#status');
+
+    await expect(page.locator('#status-title')).toBeInViewport();
+
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+
+    await page.goto('/#status');
+
+    await expect(page.locator('#status-title')).toBeInViewport();
+  });
+
+  test('should adapt the ecosystem links to the viewport', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    await page.setViewportSize({
+      width: 1280,
+      height: 720,
+    });
+
+    await page.goto('/');
+
+    const grid: Locator = page.locator('#ecosystem .projects-grid');
+
+    await expect(grid.getByRole('link')).toHaveCount(4);
+
+    const readColumnCount: () => Promise<number> = async (): Promise<number> =>
+      await grid.evaluate((element: HTMLElement): number => {
+        const columns: string = getComputedStyle(element).gridTemplateColumns;
+
+        return columns.trim().split(/\s+/).length;
+      });
+
+    await expect.poll(readColumnCount).toBe(4);
+
+    await page.setViewportSize({
+      width: 768,
+      height: 1024,
+    });
+
+    await expect.poll(readColumnCount).toBe(2);
+
+    await page.setViewportSize({
+      width: 390,
+      height: 844,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+
+    await page.setViewportSize({
+      width: 320,
+      height: 568,
+    });
+
+    await expect.poll(readColumnCount).toBe(1);
+
+    const links: Locator = page.locator('#ecosystem a, #status a');
+
+    await expect(links).toHaveCount(8);
+
+    const fits: boolean = await links.evaluateAll((elements: HTMLElement[]): boolean => {
+      const viewportWidth: number = document.documentElement.clientWidth;
+
+      return elements.every((element: HTMLElement): boolean => {
+        const bounds: DOMRect = element.getBoundingClientRect();
+
+        return (
+          bounds.width >= 44 &&
+          bounds.height >= 44 &&
+          bounds.left >= -0.5 &&
+          bounds.right <= viewportWidth + 0.5
+        );
+      });
+    });
+
+    expect(fits).toBe(true);
+  });
 });

@@ -99,6 +99,49 @@ describe('Home', (): void => {
             classification: 'Civilización no jugable',
             imageAlt: 'Nul illustration',
           },
+          ecosystem: {
+            title: 'Un universo construido desde el código.',
+            description: 'Ecosystem description',
+            projectsTitle: 'Proyectos principales',
+            toolsTitle: 'Tecnologías y herramientas propias',
+            projects: {
+              void: {
+                title: 'Void',
+                description: 'Frontend',
+              },
+              apiVoid: {
+                title: 'ApiVoid',
+                description: 'Backend',
+              },
+              voidAdmin: {
+                title: 'VoidAdmin',
+                description: 'Administration',
+              },
+              voidUi: {
+                title: 'Void UI',
+                description: 'Components',
+              },
+              framework: {
+                title: 'Osumi Framework',
+                description: 'PHP framework',
+              },
+              websocket: {
+                title: 'plugin-websocket',
+                description: 'WebSocket plugin',
+              },
+              swagger: {
+                title: 'swagger-to-angular',
+                description: 'Angular client generator',
+              },
+            },
+          },
+          status: {
+            label: 'En desarrollo',
+            title: 'Cada jugador escribe su propia historia.',
+            subtitle: 'Entre todos construyen el universo.',
+            description: 'Status description',
+            follow: 'Seguir el desarrollo',
+          },
         },
       },
     });
@@ -277,5 +320,66 @@ describe('Home', (): void => {
 
     expect(emblem?.getAttribute('alt')).toBe('');
     expect(emblem?.getAttribute('loading')).toBe('lazy');
+  });
+
+  it('should render the seven public ecosystem repositories', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const projects: HTMLAnchorElement[] = Array.from(
+      element.querySelectorAll<HTMLAnchorElement>('#ecosystem .projects-grid a'),
+    );
+
+    const tools: HTMLAnchorElement[] = Array.from(
+      element.querySelectorAll<HTMLAnchorElement>('#ecosystem .tools-list a'),
+    );
+
+    expect(projects).toHaveLength(4);
+    expect(tools).toHaveLength(3);
+
+    const links: HTMLAnchorElement[] = [...projects, ...tools];
+
+    const urls: string[] = links.map((link: HTMLAnchorElement): string => link.href);
+
+    expect(urls).toEqual([
+      'https://github.com/igorosabel/Void',
+      'https://github.com/igorosabel/ApiVoid',
+      'https://github.com/igorosabel/VoidAdmin',
+      'https://github.com/osumionline/void-ui',
+      'https://github.com/osumionline/framework',
+      'https://github.com/osumionline/plugin-websocket',
+      'https://github.com/osumionline/swagger-to-angular',
+    ]);
+  });
+
+  it('should render the development status and follow link', (): void => {
+    const fixture: ComponentFixture<Home> = TestBed.createComponent(Home);
+
+    fixture.detectChanges();
+
+    const element: HTMLElement = fixture.nativeElement as HTMLElement;
+
+    const section: HTMLElement | null = element.querySelector('#status');
+
+    expect(section).not.toBeNull();
+
+    expect(section?.querySelector('h2')?.textContent).toContain(
+      'Cada jugador escribe su propia historia.',
+    );
+
+    expect(section?.querySelector('h2')?.textContent).toContain(
+      'Entre todos construyen el universo.',
+    );
+
+    expect(section?.textContent).toContain('En desarrollo');
+
+    const link: HTMLAnchorElement | null = element.querySelector('#status .status-action');
+
+    expect(link?.textContent?.trim()).toBe('Seguir el desarrollo');
+
+    expect(link?.href).toBe('https://github.com/igorosabel/Void');
   });
 });

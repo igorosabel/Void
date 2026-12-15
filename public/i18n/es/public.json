@@ -12,7 +12,9 @@
       "history": "Historia",
       "pillars": "Pilares",
       "civilizations": "Civilizaciones",
-      "nulThreat": "Nul"
+      "nulThreat": "Nul",
+      "ecosystem": "Tecnología",
+      "status": "Desarrollo"
     },
     "footer": {
       "navigationLabel": "Información legal",
@@ -103,6 +105,49 @@
         "paragraph2": "Adentrarse en sus territorios es una decisión que puede cambiar el rumbo de tu aventura.",
         "classification": "Civilización no jugable",
         "imageAlt": "Ilustración de los Nul"
+      },
+      "ecosystem": {
+        "title": "Un universo construido desde el código.",
+        "description": "Void Universe es un proyecto desarrollado públicamente que combina una arquitectura web moderna, un universo procedural persistente y herramientas propias para su gestión y evolución.",
+        "projectsTitle": "Proyectos principales",
+        "toolsTitle": "Tecnologías y herramientas propias",
+        "projects": {
+          "void": {
+            "title": "Void",
+            "description": "Frontend del videojuego"
+          },
+          "apiVoid": {
+            "title": "ApiVoid",
+            "description": "Backend y motor del universo"
+          },
+          "voidAdmin": {
+            "title": "VoidAdmin",
+            "description": "Administración del universo"
+          },
+          "voidUi": {
+            "title": "Void UI",
+            "description": "Biblioteca de componentes"
+          },
+          "framework": {
+            "title": "Osumi Framework",
+            "description": "Framework PHP para aplicaciones web"
+          },
+          "websocket": {
+            "title": "plugin-websocket",
+            "description": "Comunicación en tiempo real"
+          },
+          "swagger": {
+            "title": "swagger-to-angular",
+            "description": "Generación de clientes Angular a partir de OpenAPI"
+          }
+        }
+      },
+      "status": {
+        "label": "En desarrollo",
+        "title": "Cada jugador escribe su propia historia.",
+        "subtitle": "Entre todos construyen el universo.",
+        "description": "Void Universe se encuentra actualmente en desarrollo. Puedes seguir la evolución del proyecto, consultar su documentación y descubrir cómo se está construyendo este universo.",
+        "follow": "Seguir el desarrollo"
       }
     },
     "notFound": {
