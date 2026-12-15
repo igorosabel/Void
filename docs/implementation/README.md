@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 y A0.2.A completadas.
+Void 0.1.0 de desarrollo; A0.1 y A0.2.A completadas; A0.2.B implementada, en validación.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.2.B — Recursos gráficos optimizados.
-A0.2 en desarrollo; fundamentos visuales completados.
+Siguiente tarea: A0.2.C — Integración y validación visual y técnica.
+A0.2 en desarrollo; fundamentos visuales completados y derivados publicados.
+Playwright ha fallado en Debian; revisión visual, --check y validación conjunta pendientes antes de cerrar A0.2.
 1/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +24,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`d433372eb1ae1bce5a8f3f98d81caa7b4a5ea63b`.
+`d25659ce6d4a5dd5ec1f78dc6f74f5567b71c7cb`.
 
 ## Uso
 
