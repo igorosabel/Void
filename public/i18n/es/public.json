@@ -1,0 +1,21 @@
+{
+  "public": {
+    "brand": {
+      "name": "Void Universe"
+    },
+    "legal": {
+      "terms": {
+        "title": "Términos y condiciones"
+      },
+      "privacy": {
+        "title": "Política de privacidad"
+      },
+      "pending": "El contenido de esta página está pendiente de preparación y revisión."
+    },
+    "notFound": {
+      "title": "Página no encontrada",
+      "description": "La página que estás buscando no existe.",
+      "backHome": "Volver al inicio"
+    }
+  }
+}

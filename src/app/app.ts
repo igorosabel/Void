@@ -5,8 +5,5 @@ import { RouterOutlet } from '@angular/router';
   selector: 'app-root',
   imports: [RouterOutlet],
   templateUrl: './app.html',
-  styleUrl: './app.scss',
 })
-export default class App {
-  protected readonly title: string = 'Void Universe';
-}
+export default class App {}
