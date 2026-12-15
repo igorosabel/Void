@@ -189,6 +189,16 @@ Navigation currently exposes Home, the Void GitHub repository and the
 legal placeholder pages. Section links will be enabled when their
 landing sections exist; the language is informational for now.
 
+The public layout provides a keyboard-accessible skip link, focuses the
+main region after page activation without overriding scroll restoration,
+and adapts its header/footer below 768 px. The E2E suite includes the
+eight design-catalog viewports for Home and Terms, landmark visibility,
+44×44 CSS px header/footer link targets, horizontal overflow, keyboard
+focus and navigation history. The A0.3 closure records 5 unit tests and
+27 E2E tests passing on Windows by user confirmation. Full landing
+accessibility, real section anchors and static deployment checks remain
+pending.
+
 ### Angular component files
 
 All first-party Angular components must have separate TypeScript, HTML
@@ -196,8 +206,8 @@ and SCSS files with the same base name. Use `templateUrl` and `styleUrl`
 (or `styleUrls` where appropriate), never inline `template` or `styles`.
 Keep the SCSS file even when no component-specific styles are needed.
 This convention also applies to VoidAdmin, Void UI and other first-party
-Angular libraries. Existing temporary legal placeholders may remain
-until replaced; adapt older components when working on them.
+Angular libraries. App and NotFound were adapted in A0.3.C. The existing
+LegalPlaceholder is the temporary exception until replacement in A0.5.
 See the [development conventions](docs/implementation/README.md#archivos-de-componentes-angular).
 
 ## Documentation

@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas; A0.3.A–B completadas.
+Void 0.1.0 de desarrollo; A0.1–3 completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,9 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.3.C — Integración, navegación responsive, accesibilidad y validación.
-A0.3 en desarrollo: arquitectura, i18n ES, cabecera y pie completados; integración y accesibilidad pendientes.
-2/9 tareas A0 completadas. Primer código Angular publicado.
+Siguiente tarea: A0.4 — Siete secciones de la landing.
+A0.3 cerrada: estructura, i18n ES, navegación, responsive, teclado y foco. Anclas reales pendientes de A0.4; accesibilidad integral pendiente.
+3/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
 288 escenarios T13 diseñados, todavía sin resultados
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`55c0cfa6cdedb335fd23959fca5705689f6260dd`.
+`6cf2980913e8b06f5eb9b48085ec7eacde9ba4bb`.
 
 ## Uso
 
@@ -76,8 +76,7 @@ de terceros para imponer esta convención.
 
 No se exige una refactorización inmediata de los placeholders existentes.
 `LegalPlaceholder` conserva temporalmente su HTML/SCSS inline hasta
-A0.5. Adaptar `NotFound` y restaurar el archivo SCSS de `App` al
-trabajar en ellos, preferiblemente en A0.3.C. No introducir nuevos
+A0.5. `NotFound` y `App` adaptados en A0.3.C. No introducir nuevos
 componentes inline, aunque sean pequeños o provisionales. Revisar esta
 convención en cada revisión de código. No añadir una regla ESLint
 personalizada en este apartado.
