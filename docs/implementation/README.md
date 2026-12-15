@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1 y A0.2.A completadas; A0.2.B implementada, en validación.
+Void 0.1.0 de desarrollo; A0.1 y A0.2 completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,10 +10,9 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.2.C — Integración y validación visual y técnica.
-A0.2 en desarrollo; fundamentos visuales completados y derivados publicados.
-Playwright ha fallado en Debian; revisión visual, --check y validación conjunta pendientes antes de cerrar A0.2.
-1/9 tareas A0 completadas. Primer código Angular publicado.
+Siguiente tarea: A0.3 — Estructura, navegación e internacionalización.
+A0.2 cerrada: identidad, recursos y validación visual/técnica.
+2/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
 288 escenarios T13 diseñados, todavía sin resultados
@@ -24,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`d25659ce6d4a5dd5ec1f78dc6f74f5567b71c7cb`.
+`eeda7b45a9982ffb16d10cb89d638d42200b4072`.
 
 ## Uso
 
@@ -51,6 +50,16 @@ no es necesario incorporarlos al repositorio ni generar ZIP salvo
 que el tamaño o los archivos adicionales lo justifiquen.
 
 ## Convenciones generales de desarrollo
+
+### Compatibilidad de rutas
+
+Los nombres de archivos y directorios deben ser compatibles con Windows y
+Linux. Evitar nombres de dispositivos reservados (NUL, CON, PRN, AUX, COM1,
+LPT1 y equivalentes), incluso con extensiones, así como nombres que sólo se
+diferencien por mayúsculas/minúsculas. Los recursos de la raza Nul utilizan
+`_nul` en el sistema de archivos, tanto en originales como derivados. El
+nombre visible de la civilización sigue siendo Nul. No desactivar las
+protecciones de Git para NTFS. Acuerdo tras la incidencia de A0.2.C.
 
 ### TypeScript
 
