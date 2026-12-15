@@ -14,6 +14,7 @@ export default class PublicSeoStrategy extends TitleStrategy {
   private readonly translate: TranslateService = inject(TranslateService);
 
   private readonly origin: string = 'https://void.osumi.es';
+  private readonly socialImagePath: string = '/assets/social/void-universe-1200x630.jpg';
 
   override updateTitle(snapshot: RouterStateSnapshot): void {
     const page: SeoPage = this.getPage(snapshot);
@@ -34,7 +35,104 @@ export default class PublicSeoStrategy extends TitleStrategy {
       content: page === 'home' ? 'index, follow' : 'noindex, follow',
     });
 
-    this.updateCanonical(this.getCanonicalPath(page, snapshot));
+    const canonicalPath: string | null = this.getCanonicalPath(page, snapshot);
+
+    this.updateCanonical(canonicalPath);
+    this.updateSocialMetadata(title, description, canonicalPath);
+  }
+
+  private updateSocialMetadata(
+    title: string,
+    description: string,
+    canonicalPath: string | null,
+  ): void {
+    const imageUrl: string = `${this.origin}${this.socialImagePath}`;
+
+    const imageAlt: string = this.getText('public.seo.social.imageAlt', 'Void Universe');
+
+    this.meta.updateTag({
+      property: 'og:type',
+      content: 'website',
+    });
+
+    this.meta.updateTag({
+      property: 'og:site_name',
+      content: 'Void Universe',
+    });
+
+    this.meta.updateTag({
+      property: 'og:locale',
+      content: 'es_ES',
+    });
+
+    this.meta.updateTag({
+      property: 'og:title',
+      content: title,
+    });
+
+    this.meta.updateTag({
+      property: 'og:description',
+      content: description,
+    });
+
+    if (canonicalPath === null) {
+      this.meta.removeTag('property="og:url"');
+    } else {
+      this.meta.updateTag({
+        property: 'og:url',
+        content: `${this.origin}${canonicalPath}`,
+      });
+    }
+
+    this.meta.updateTag({
+      property: 'og:image',
+      content: imageUrl,
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:type',
+      content: 'image/jpeg',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:width',
+      content: '1200',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:height',
+      content: '630',
+    });
+
+    this.meta.updateTag({
+      property: 'og:image:alt',
+      content: imageAlt,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:card',
+      content: 'summary_large_image',
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:title',
+      content: title,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:description',
+      content: description,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:image',
+      content: imageUrl,
+    });
+
+    this.meta.updateTag({
+      name: 'twitter:image:alt',
+      content: imageAlt,
+    });
   }
 
   private getPage(snapshot: RouterStateSnapshot): SeoPage {

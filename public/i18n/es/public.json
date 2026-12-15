@@ -178,6 +178,9 @@
       "notFound": {
         "title": "Página no encontrada · Void Universe",
         "description": "La página solicitada no está disponible en el sitio web de Void Universe."
+      },
+      "social": {
+        "imageAlt": "Logotipo de Void Universe y las seis civilizaciones jugables."
       }
     },
     "notFound": {

@@ -1,0 +1,164 @@
+{
+  "schema_version": 1,
+  "toolchain": {
+    "pillow": "12.3.0",
+    "libjpeg": "8.0",
+    "libjpeg_turbo": "3.1.4.1",
+    "libwebp": "1.6.0",
+    "littlecms2": "2.19"
+  },
+  "settings": {
+    "quality": 90,
+    "subsampling": "4:4:4",
+    "progressive": false,
+    "optimize": true,
+    "max_bytes": 512000,
+    "background": "#090e16",
+    "separator": "#659bd3",
+    "resampling": "LANCZOS",
+    "color_space": "sRGB",
+    "metadata": "stripped"
+  },
+  "sources": [
+    {
+      "path": "docs/races/humans/images/civilization.webp",
+      "sha256": "64163c67c14ee3b1e6ad7ebcee8d820fa5d58f597f6d5ee626c75c55698f87cc",
+      "bytes": 2286540,
+      "width": 1672,
+      "height": 941,
+      "oriented_width": 1672,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        0,
+        0
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/races/nexari/images/civilization.webp",
+      "sha256": "cca439c7bf8290693c202d36e5bb6f7cf619c1574cad068cb8ebb48de41b5e1c",
+      "bytes": 2513836,
+      "width": 1672,
+      "height": 941,
+      "oriented_width": 1672,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        400,
+        0
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/races/varkhan/images/civilization.webp",
+      "sha256": "480fa3f9026e0f365f0fac8b8b25195908e304f32a20ddef9df1f83e215a9aca",
+      "bytes": 2300734,
+      "width": 1671,
+      "height": 941,
+      "oriented_width": 1671,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        800,
+        0
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/races/aqualis/images/civilization.webp",
+      "sha256": "0ae1f5e4a5d0d2d6587643ef98baf4ae3a6bcf15d982c8b32637ed68e885d026",
+      "bytes": 2576158,
+      "width": 1672,
+      "height": 941,
+      "oriented_width": 1672,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        0,
+        405
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/races/elyth/images/civilization.webp",
+      "sha256": "b28147ed0f8de44527d2205ccf2cae2193dabef91cd7b423b47491bcf40f2e0e",
+      "bytes": 2266616,
+      "width": 1672,
+      "height": 941,
+      "oriented_width": 1672,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        400,
+        405
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/races/kryon/images/civilization.webp",
+      "sha256": "2d6225ab56471cdc91d59171c4ce9057ab78cd6088319000c1e74d086376de9f",
+      "bytes": 2474924,
+      "width": 1671,
+      "height": 941,
+      "oriented_width": 1671,
+      "oriented_height": 941,
+      "alpha": false,
+      "position": [
+        800,
+        405
+      ],
+      "panel_size": [
+        400,
+        225
+      ]
+    },
+    {
+      "path": "docs/branding/logo.png",
+      "sha256": "e8c8e20bea133d93e78ef6ee540771f2663fe87cbc22806211c65503be938394",
+      "bytes": 735160,
+      "width": 2172,
+      "height": 724,
+      "oriented_width": 2172,
+      "oriented_height": 724,
+      "alpha": true,
+      "alpha_crop": [
+        33,
+        22,
+        2156,
+        683
+      ],
+      "position": [
+        365,
+        242
+      ],
+      "logo_size": [
+        469,
+        146
+      ]
+    }
+  ],
+  "output": {
+    "path": "public/assets/social/void-universe-1200x630.jpg",
+    "format": "JPEG",
+    "width": 1200,
+    "height": 630,
+    "bytes": 436704,
+    "sha256": "db8b440438225fd736e7a5838673928a2d447f8851ab0c4f2a57dc019b6ef3db"
+  }
+}
