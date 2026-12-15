@@ -3,7 +3,7 @@
 
   <p class="legal-eyebrow">{{ 'public.legal.label' | translate }}</p>
 
-  <h1>
+  <h1 #legalHeading id="legal-title" tabindex="-1">
     @if (result.kind === 'available') {
       {{ result.document.title }}
     } @else {
@@ -66,6 +66,37 @@
         }
       }
     </div>
+  }
+
+  @if (result.kind === 'available' || result.kind === 'unpublished' || result.kind === 'not-found') {
+    @if (result.editions.length > 1 || (result.kind !== 'available' && result.editions.length > 0)) {
+      <nav class="legal-editions" aria-labelledby="legal-editions-title">
+        <h2 id="legal-editions-title">{{ 'public.legal.editions' | translate }}</h2>
+        <ul class="legal-edition-list">
+          @for (edition of result.editions; track edition.version) {
+            <li>
+              <a
+                class="legal-edition-link"
+                [routerLink]="['/', documentKind()]"
+                [queryParams]="edition.isCurrent ? null : { version: edition.version }"
+                [attr.aria-current]="result.kind === 'available' && result.document.version === edition.version ? 'page' : null"
+              >
+                <span class="legal-edition-name">
+                  {{ 'public.legal.version' | translate }} {{ edition.version }}
+                </span>
+                <span class="legal-edition-status">
+                  {{ (edition.isCurrent ? 'public.legal.editionCurrent' : 'public.legal.editionHistorical') | translate }}
+                </span>
+                <span class="legal-edition-date">
+                  {{ 'public.legal.publishedAt' | translate }}:
+                  <time [attr.datetime]="edition.publishedAt">{{ edition.publishedAt }}</time>
+                </span>
+              </a>
+            </li>
+          }
+        </ul>
+      </nav>
+    }
   }
 
   @if (version() !== undefined) {

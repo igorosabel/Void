@@ -52,14 +52,22 @@ export interface LegalManifest {
   readonly documents: Readonly<Record<LegalDocumentKind, LegalCatalog>>;
 }
 
+export interface LegalEditionSummary {
+  readonly version: string;
+  readonly publishedAt: string;
+  readonly effectiveAt: string;
+  readonly isCurrent: boolean;
+}
+
 export type LegalResult =
   | { readonly kind: 'loading' }
-  | { readonly kind: 'unpublished' }
-  | { readonly kind: 'not-found' }
+  | { readonly kind: 'unpublished'; readonly editions: readonly LegalEditionSummary[] }
+  | { readonly kind: 'not-found'; readonly editions: readonly LegalEditionSummary[] }
   | { readonly kind: 'error' }
   | {
       readonly kind: 'available';
       readonly document: LegalDocument;
       readonly isCurrent: boolean;
       readonly sha256: string;
+      readonly editions: readonly LegalEditionSummary[];
     };

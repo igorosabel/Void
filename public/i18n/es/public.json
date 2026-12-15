@@ -36,7 +36,10 @@
       "effectiveAt": "Entrada en vigor",
       "historical": "Estás consultando una edición histórica de este documento.",
       "versionNotFound": "La versión solicitada no está disponible.",
-      "currentVersion": "Consultar versión vigente"
+      "currentVersion": "Consultar versión vigente",
+      "editions": "Ediciones disponibles",
+      "editionCurrent": "Edición vigente",
+      "editionHistorical": "Edición no vigente"
     },
     "home": {
       "hero": {
