@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–3 completadas; A0.4.A–C completadas.
+Void 0.1.0 de desarrollo; A0.1–3 completadas; A0.4.A–D completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.4.D — La amenaza Nul.
-A0.3 cerrada. A0.4 en desarrollo: Hero, Historia, Pilares y seis civilizaciones completados; anclas Historia, Pilares y Civilizaciones comprobadas. Nul, ecosistema, estado e integración pendientes; accesibilidad integral pendiente.
+Siguiente tarea: A0.4.E — Ecosistema técnico y estado del desarrollo.
+A0.3 cerrada. A0.4 en desarrollo: Hero, Historia, Pilares, seis civilizaciones y amenaza Nul completados; anclas Historia, Pilares, Civilizaciones y Nul comprobadas. Ecosistema, estado e integración pendientes; accesibilidad integral pendiente.
 3/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`1d6ad1484385ed29ef766faf94b785891ed61d84`.
+`515fb78faf22bfe0707fe20b1102c4be0f151d92`.
 
 ## Uso
 

@@ -169,7 +169,7 @@ Development routes:
 
 | Path | Page |
 |---|---|
-| `/` | Landing with Hero, History, Four Pillars and Six Civilizations sections |
+| `/` | Landing with Hero, History, Four Pillars, Six Civilizations and Nul Threat sections |
 | `/terms` | Terms and conditions placeholder |
 | `/privacy` | Privacy policy placeholder |
 | Unknown routes | Not-found page with a link back home |
@@ -186,8 +186,8 @@ language selector until another complete translation is available.
 
 The public layout shares a header, a main content region and a footer.
 Navigation currently exposes Home, History (`/#history`), Pillars
-(`/#pillars`), Civilizations (`/#civilizations`), the Void GitHub repository
-and the legal placeholder pages.
+(`/#pillars`), Civilizations (`/#civilizations`), Nul (`/#nul-threat`),
+the Void GitHub repository and the legal placeholder pages.
 Additional section links will be enabled when their destinations exist;
 the language is informational.
 
@@ -216,8 +216,15 @@ A0.4.C adds the six playable civilizations with approved Spanish copy,
 responsive 3/2/1-column cards, official WebP illustrations and emblems,
 and lazy loading. The user confirmed 8 unit and 38 E2E tests passed,
 including image selection at 1280×720 DPR 1, and reviewed the result
-in the browser. The separate Nul threat section is next; the landing
-is not yet ready for publication.
+in the browser.
+
+A0.4.D adds the separate, non-playable Nul threat section with approved
+Spanish narrative, official WebP artwork under `_nul`, a responsive
+60/40 desktop composition and single-column mobile layout. The user
+confirmed 9 unit and 42 E2E tests passed, including Nul image selection
+at 1280×720 DPR 1, and reviewed the result in the browser. Ecosystem
+and development status are next; the landing is not yet ready for
+publication.
 
 ### Angular component files
 
