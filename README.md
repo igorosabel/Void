@@ -162,20 +162,20 @@ corrected. Run `npm run validate` after changes.
 ## Public application structure and translations
 
 The Angular root component hosts a router outlet. Public pages live in
-`src/app/features/public/`, sharing a public layout. Home, the temporary
-legal placeholder and the not-found page are loaded on demand.
+`src/app/features/public/`, sharing a public layout. Home, the verified legal viewer
+and the not-found page are loaded on demand.
 
 Development routes:
 
 | Path | Page |
 |---|---|
 | `/` | Landing with all seven integrated sections |
-| `/terms` | Terms and conditions placeholder |
-| `/privacy` | Privacy policy placeholder |
+| `/terms` | Terms and conditions viewer |
+| `/privacy` | Privacy policy viewer |
 | Unknown routes | Not-found page with a link back home |
 
-The legal placeholders are not approved legal documents and the preview
-is not ready for public deployment. The SPA fallback and static-resource
+The legal viewer currently displays an unpublished state: no legal editions
+are authorized and the preview is not ready for public deployment. The SPA fallback and static-resource
 404 behavior must still be verified in the deployment environment.
 
 Public interface translations are in `public/i18n/es/public.json` and
@@ -188,7 +188,7 @@ The public layout shares a header, a main content region and a footer.
 Navigation currently exposes Home, History (`/#history`), Pillars
 (`/#pillars`), Civilizations (`/#civilizations`), Nul (`/#nul-threat`),
 Technology (`/#ecosystem`), Development (`/#status`), the Void GitHub
-repository and the legal placeholder pages. The language is informational.
+repository and the legal document pages. The language is informational.
 
 The public layout provides a keyboard-accessible skip link, focuses the
 main region after page activation without overriding scroll restoration,
@@ -253,9 +253,18 @@ py scripts/test-legal-documents.py
 
 On Linux use `python3` instead of `py`. The additional publication gate
 `--require-published` must reject the initial empty catalog; CI enforcement
-and comparison against the last release remain pending. A0.5.B will
-replace the legal placeholder with the Angular document viewer. Real
-contact, legal review and authorized current editions are still required.
+and comparison against the last release remain pending.
+
+A0.5.B adds a shared `LegalPage` and `LegalDocumentService` for `/terms`
+and `/privacy`, including `?version=...` selection, exact manifest paths,
+byte length and SHA-256 verification through Web Crypto, and safe rendering
+of validated text blocks. HTTPS or a trusted local development origin is
+required for cryptographic verification. The UI distinguishes loading,
+unpublished, unavailable version, error and available document; synthetic
+fixtures are intercepted by tests and never exported. The user confirmed
+18 unit and 62 E2E tests passed after a redundant type assertion was removed.
+The 18 Python tests are unchanged. Real contact, legal review and authorized
+current editions are still required; A0.5.C addresses content and contact.
 
 ### Angular component files
 
@@ -264,8 +273,8 @@ and SCSS files with the same base name. Use `templateUrl` and `styleUrl`
 (or `styleUrls` where appropriate), never inline `template` or `styles`.
 Keep the SCSS file even when no component-specific styles are needed.
 This convention also applies to VoidAdmin, Void UI and other first-party
-Angular libraries. App and NotFound were adapted in A0.3.C. The existing
-LegalPlaceholder is the temporary exception until replacement in A0.5.
+Angular libraries. App and NotFound were adapted in A0.3.C. A0.5.B removed
+LegalPlaceholder and its temporary exception.
 See the [development conventions](docs/implementation/README.md#archivos-de-componentes-angular).
 
 ## Documentation

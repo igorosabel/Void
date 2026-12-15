@@ -54,8 +54,10 @@ Los documentos autorizados se copian byte a byte a
 `public/legal/{terms,privacy}/<version>/<language>.json`. El manifiesto es
 la única lista de ediciones disponibles para la interfaz. La ruta de
 consulta será `/terms` o `/privacy` con `?version=...` para históricos;
-la implementación Angular y la verificación de hash en cliente se harán
-posteriormente. El manifiesto no es una firma digital ni valida por sí
+A0.5.B implementa la consulta Angular y verificación de longitud y
+SHA-256 de los bytes antes de renderizar. Requiere HTTPS o contexto local
+seguro; la selección inicial es ES y no hay fallback silencioso ante una
+versión inexistente. Listado histórico y validación conjunta pendientes D. El manifiesto no es una firma digital ni valida por sí
 solo la aceptación contractual; ApiVoid tendrá su copia autoritativa en
 la fase correspondiente.
 

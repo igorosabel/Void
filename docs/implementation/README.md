@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5.A completada.
+Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5.A–B completadas.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea: A0.5.B — Componentes de términos y privacidad.
-A0.4 cerrada. A0.5 en desarrollo: fuente editorial, catálogo, manifiesto y generador legal completados; dos borradores y cero ediciones publicadas. 18 Python, 11 Vitest y 53 E2E superadas según confirmación del usuario. Consumidor Angular siguiente; contacto, revisión legal, accesibilidad integral, rendimiento y artefacto pendientes.
+Siguiente tarea: A0.5.C — Contenido legal, contacto e integración.
+A0.4 cerrada. A0.5 en desarrollo: fuente editorial, generador y visor Angular verificado completados; dos borradores y cero ediciones publicadas. 18 Vitest y 62 E2E superadas según confirmación del usuario; 18 Python sin cambios, previamente validadas. Contenido, contacto, revisión legal, históricos, accesibilidad integral, rendimiento y artefacto pendientes.
 4/9 tareas A0 completadas. Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`9314dab02c99dfc6dbc1c39584464da150eae6ac`.
+`0ce7c45b94e74c0f4add6910832efef19ecc6d6d`.
 
 ## Uso
 
@@ -74,9 +74,8 @@ Aplicable a Void, VoidAdmin, Void UI y cualquier biblioteca propia
 que incluya componentes Angular. No modificar código generado ni
 de terceros para imponer esta convención.
 
-No se exige una refactorización inmediata de los placeholders existentes.
-`LegalPlaceholder` conserva temporalmente su HTML/SCSS inline hasta
-A0.5. `NotFound` y `App` adaptados en A0.3.C. No introducir nuevos
+`NotFound` y `App` adaptados en A0.3.C. `LegalPlaceholder` eliminado
+en A0.5.B; su excepción temporal queda cerrada. No introducir nuevos
 componentes inline, aunque sean pequeños o provisionales. Revisar esta
 convención en cada revisión de código. No añadir una regla ESLint
 personalizada en este apartado.
