@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente).
+Void 0.1.0 de desarrollo; A0.1–4 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.6.A completada.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.6 — SEO y presentación.
-A0.4 cerrada. A0.5 cerrada técnicamente: fuente editorial, generador, visor verificado e historial completados; borradores C redactados, cero ediciones autorizadas. Suite prevista de 18 Vitest, 68 E2E y 18 Python confirmada por el usuario. Contacto, datos del responsable, revisión legal y autorización de ediciones pendientes y bloqueantes de publicación. A0.6 siguiente; accesibilidad integral, rendimiento y artefacto pendientes.
+Siguiente tarea técnica: A0.6.B — Imagen social, Open Graph y Twitter Cards.
+A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6.A completada: metadatos de navegación y HTML inicial, 18 Vitest y 73 E2E previstos y confirmados por el usuario para A0.6.A; 18 Python previamente validadas, sin cambios. Incorporados withViewTransitions y actualización de dependencias; npm 12.2.3, TypeScript 6.0.3, typescript-eslint 8.76.0. Sin log de audit ni evidencia separada de regresión tras los commits adicionales; verificar instalación limpia, audit y movimiento reducido. Siguiente A0.6.B; contacto, revisión jurídica, artefacto, accesibilidad y rendimiento pendientes.
 4/9 tareas A0 completamente cerradas; cinco con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
 Sin release ni despliegue A0.
 
@@ -23,7 +23,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`c951e30affcdd03ac9685a9cdfdbc935309d4a76`.
+`84ca3b576ff6dfc99d8865c2fd54582a41f8d83a`.
 Último checkpoint editorial:
 `bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 

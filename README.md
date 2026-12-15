@@ -23,7 +23,7 @@ Website: https://void.osumi.es
 
 - Angular 22
 - Node.js 26.15.0
-- npm 11.21.3
+- npm 12.2.3
 - TypeScript 6
 - SCSS
 - Fontsource (local Inter and Orbitron fonts, OFL-1.1)
@@ -280,7 +280,25 @@ edition. Six additional E2E tests cover both histories, absent current
 edition, altered historical bytes, cancellation and malformed identifiers.
 The user confirms all tests passed (18 unit, 68 E2E, 18 Python expected).
 Technical A0.5 work is complete; legal completion of C remains mandatory
-before publication. No authorized edition exists yet. A0.6 SEO is next.
+before publication. No authorized edition exists yet.
+
+A0.6.A introduces a route-specific PublicSeoStrategy for titles,
+descriptions, canonical URLs and robots directives, plus initial HTML
+metadata for the landing. Five additional Playwright tests cover initial
+HTML without JavaScript and navigation metadata. The user confirmed the
+SEO tests passed (18 unit and 73 E2E expected; 18 Python previously
+validated). Legal and unknown routes use noindex after Angular runs;
+server-side indexability and social metadata remain pending. A0.6.B
+will add the official social image and Open Graph/Twitter Cards.
+
+The subsequent dependency update specifies npm 12.2.3 with Node 26.15.0,
+Angular 22.3.3 and TypeScript 6.0.3 (compiler-cli requires >=6.0 <6.1).
+typescript-eslint is now 8.76.0. Do not force TypeScript 7. The user
+reported updating dependencies to address vulnerabilities; no audit
+output or separate post-update test log has been provided. Verify with
+`npm ci`, `npm audit` and `npm run validate` before consolidating the
+baseline. Router View Transitions are enabled; reduced-motion behavior
+and navigation regressions require verification in A0.7.
 
 ### Angular component files
 
