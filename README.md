@@ -295,10 +295,10 @@ provides a generic landing preview to crawlers that do not execute JS.
 
 The social image uses the six playable civilization illustrations and the
 official logo, without modifying original artwork. It is 1200×630 pixels,
-436,704 bytes (426.47 KiB), JPEG quality 90, below the 500 KiB limit.
+436,619 bytes (426.39 KiB), JPEG quality 90, below the 500 KiB limit.
 The derivative lives at `public/assets/social/void-universe-1200x630.jpg`;
 its source hashes and codec versions are in `scripts/social-image-manifest.json`.
-Generate and verify using the existing Pillow 12.3.0 pin:
+Generate and verify using the current Pillow 13.0.0 pin:
 
 ```powershell
 python -m pip install -r scripts/requirements-assets.txt
@@ -308,8 +308,8 @@ python scripts/generate-social-image.py --check
 
 Use `python3` on Debian. The initial local attempt with Pillow 13.0.0
 was rejected by the version check; reinstalling the pinned version
-resolved it. Keep the existing pin; evaluate an isolated Pillow 13
-upgrade and both manifests in A0.7 before changing it. The user confirmed
+resolved it. A0.7.A subsequently adopted Pillow 13.0.0 after an isolated
+comparison and visual approval. Both manifests now reflect the new baseline. The user confirmed
 all tests passed (18 unit and 77 E2E expected; 18 legal Python tests
 previously validated). Social crawlers and deployed HTTP metadata have
 not yet been verified.
@@ -357,12 +357,13 @@ A0.7 quality checks are next. Public deployment remains blocked by A0.5.C.
 The subsequent dependency update specifies npm 12.2.3 with Node 26.15.0,
 Angular 22.3.3 and TypeScript 6.0.3 (compiler-cli requires >=6.0 <6.1).
 typescript-eslint is now 8.76.0. Do not force TypeScript 7. The user
-reported updating dependencies to address vulnerabilities; no audit
-output or clean-install log has been provided. The A0.6.B suite was
-subsequently confirmed on the updated project. Verify `npm ci`,
-`npm audit` and validation from a clean installation before consolidating
-the baseline. Router View Transitions are enabled; reduced-motion behavior
-and navigation regressions require verification in A0.7.
+reported updating dependencies to address vulnerabilities. A0.7.A verified
+clean npm ci (402 audited packages), npm audit (0 vulnerabilities), lint,
+typecheck, 18 unit tests, preview build and 80 E2E from the supplied logs.
+Pillow 13.0.0 adopted: 40/42 derivatives identical; favicon and social JPEG
+updated along with their manifests. Originals unchanged. Exact binary
+reproduction depends on recorded codec versions. No npm dependency changes.
+Router View Transitions remain subject to accessibility checks in A0.7.B.
 
 ### Angular component files
 
