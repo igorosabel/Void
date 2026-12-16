@@ -10,8 +10,8 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.7.B — Accesibilidad, contraste, teclado, foco y View Transitions/reduced motion.
-A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6 completada; A0.7.A completada: npm ci y audit (0 vulnerabilidades según log), lint, tipos, 18 Vitest, build preview, 80 E2E confirmados por logs; 18 Python legales previas. Pillow 13.0.0 adoptada tras comparación aislada aprobada; 40 WebP intactos. Sin logs desglosados de la regresión posterior. Siguiente A0.7.B; contacto, revisión jurídica, indexación/HTTP desplegados, validación integral del artefacto, accesibilidad y rendimiento pendientes.
+Siguiente tarea técnica: A0.7.C — Rendimiento, Lighthouse, presupuestos, fuentes e imágenes.
+A0.5 cerrada técnicamente (cierre jurídico C pendiente). A0.6 completada; A0.7.A completada: npm ci y audit (0 vulnerabilidades según log), lint, tipos, 18 Vitest, build preview, 80 E2E confirmados por logs; 18 Python legales previas. Pillow 13.0.0 adoptada tras comparación aislada aprobada; 40 WebP intactos. Sin logs desglosados de la regresión posterior. A0.7.B completada técnicamente: 14 auditorías axe sin infracciones; dos resultados inconclusos por degradados investigados y cubiertos con contraste específico; teclado y reduced motion verificados, 94 E2E previstas, usuario confirma validación final; sin confirmación separada de zoom manual ni conformidad WCAG completa. Siguiente A0.7.C; contacto, revisión jurídica, indexación/HTTP desplegados, validación integral del artefacto y rendimiento pendientes.
 
 Actualización de implementación 16/12/2026: [plugin-email-smtp v4.0.0](https://github.com/osumionline/plugin-email-smtp/releases/tag/v4.0.0), tag verificado `686ce26ad3d4d49b578aecb0bcefd99cb47ff552`. SMTP-S01–05 publicados: timeouts por operación (no deadline global), resultados/logs saneados y códigos estables, HTML/texto y alternativa, traducción/fallback, remitente explícito/configurado/general. PHP >=8.5, PHPMailer ^7.5, OFW ^9.12.1 en require-dev; compatibilidad PHP 8.5/8.6 declarada y OFW10 pendiente. Usuario confirma publicación en Packagist y smoke test correctos; 109 pruebas del plugin (95 unitarias, 14 integración) según registro de desarrollo independiente. No son pruebas de Void. Versión candidata ^4.0 para ApiVoid al integrar correo; revisar guía de migración, Composer/lock, configuración privada y entrega SMTP real autorizada antes de flujos reales. No instalada ni validada en ApiVoid; contacto Gmail pendiente, sin correo real en CI ni envío en A0.
 5/9 tareas A0 completamente cerradas; seis con trabajo técnico terminado (A0.5.C pendiente jurídico). Primer código Angular publicado.
@@ -25,7 +25,7 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`96b3c53a3e0e62dcefa0a27cec61a303f765dcca`.
+`1bd6a66650356176ec385a3d9c63ff58687c2170`.
 Último checkpoint editorial:
 `bea6e3ae4c02fc54287eb006c21e49f20a20be28`.
 

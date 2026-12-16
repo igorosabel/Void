@@ -363,7 +363,15 @@ typecheck, 18 unit tests, preview build and 80 E2E from the supplied logs.
 Pillow 13.0.0 adopted: 40/42 derivatives identical; favicon and social JPEG
 updated along with their manifests. Originals unchanged. Exact binary
 reproduction depends on recorded codec versions. No npm dependency changes.
-Router View Transitions remain subject to accessibility checks in A0.7.B.
+A0.7.B adds reduced-motion handling for native Router View Transitions
+and a global CSS fallback, plus keyboard traversal, axe accessibility audits
+and conservative gradient contrast checks. @axe-core/playwright 4.14.1 is
+pinned as a dev-only dependency. The reported 14 axe scans detected zero
+violations; two home scans required manual gradient contrast review, covered
+by two supplemental E2E tests. The user confirmed the final validation passed
+(18 unit, 94 E2E expected; 18 legal Python tests previously validated).
+No independent final logs or separate manual 200% zoom confirmation;
+these checks are not a full WCAG conformance claim. A0.7.C performance next.
 
 ### Angular component files
 
