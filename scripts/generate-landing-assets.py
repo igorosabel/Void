@@ -16,7 +16,7 @@ try:
 except ImportError:
     sys.exit('Install Pillow with: python -m pip install -r scripts/requirements-assets.txt')
 
-PILLOW_VERSION = '12.3.0'
+PILLOW_VERSION = '13.0.0'
 RACES = ('humans', 'nexari', 'varkhan', 'aqualis', 'elyth', 'kryon', '_nul')
 ASSETS = 'public/assets/landing'
 MANIFEST = 'scripts/landing-assets-manifest.json'
