@@ -8,6 +8,7 @@ import {
 import {
   provideRouter,
   TitleStrategy,
+  type ViewTransitionInfo,
   withComponentInputBinding,
   withInMemoryScrolling,
   withViewTransitions,
@@ -23,7 +24,13 @@ const appConfig: ApplicationConfig = {
     provideBrowserGlobalErrorListeners(),
     provideRouter(
       routes,
-      withViewTransitions(),
+      withViewTransitions({
+        onViewTransitionCreated: ({ transition }: ViewTransitionInfo): void => {
+          if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            transition.skipTransition();
+          }
+        },
+      }),
       withComponentInputBinding(),
       withInMemoryScrolling({
         anchorScrolling: 'enabled',

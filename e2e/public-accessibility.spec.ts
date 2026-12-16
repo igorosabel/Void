@@ -84,4 +84,44 @@ test.describe('Void Universe public accessibility', (): void => {
     await expect(page).toHaveURL('/privacy');
     await expect(main).toBeFocused();
   });
+
+  for (const width of [320, 1280]) {
+    test(`should provide a visible keyboard focus in DOM order at ${width}px`, async ({
+      page,
+    }: {
+      page: Page;
+    }): Promise<void> => {
+      await page.setViewportSize({
+        width,
+        height: 720,
+      });
+
+      await page.goto('/');
+
+      await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
+
+      const links: Locator = page.locator('a[href]');
+      const count: number = await links.count();
+
+      expect(count).toBeGreaterThan(0);
+
+      for (let index: number = 0; index < count; index++) {
+        const link: Locator = links.nth(index);
+
+        await page.keyboard.press('Tab');
+
+        await expect(link).toBeFocused();
+        await expect(link).toBeInViewport();
+        await expect(link).toHaveCSS('outline-style', 'solid');
+        await expect(link).toHaveCSS('outline-width', '2px');
+      }
+
+      for (let index: number = count - 2; index >= 0; index--) {
+        await page.keyboard.press('Shift+Tab');
+
+        await expect(links.nth(index)).toBeFocused();
+        await expect(links.nth(index)).toBeInViewport();
+      }
+    });
+  }
 });
