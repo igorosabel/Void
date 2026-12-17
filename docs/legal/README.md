@@ -93,10 +93,12 @@ obsoletos, inesperados, hashes incorrectos y ediciones modificadas. El modo
 normal no sobrescribe ediciones existentes ni retira historia del
 manifiesto previo; sólo añade las ediciones nuevas y actualiza el manifiesto
 mediante reemplazo atómico. No ejecutar dos generadores simultáneamente.
-Los controles locales no sustituyen la revisión de Git ni una comprobación
-CI de inmutabilidad frente a la última release (pendiente A0.8), porque un
+Desde A0.8.B la CI comprueba la inmutabilidad de las ediciones publicadas frente
+al commit base de Git. Esto no sustituye la revisión ni la comprobación frente a
+una última release realmente desplegada y registrada de forma fiable: un
 operador con acceso al repositorio puede alterar también catálogo e historial.
-No modificar a mano los archivos derivados.
+La integración de esa referencia confiable en el mecanismo de publicación
+sigue pendiente. No modificar a mano los archivos derivados.
 
 Antes de la publicación pública, además de contacto, responsable y revisión
 jurídica aplicable confirmados, ejecutar:
@@ -109,11 +111,14 @@ Este control técnico exige versiones vigentes de ambos documentos con
 ediciones ES, fechas de publicación no futuras y vigencia actual según la
 fecha local del entorno. **Debe fallar inicialmente**. No acredita por sí
 solo la suficiencia de los textos ni autoriza despliegue. Su incorporación
-obligatoria al mecanismo de publicación sigue pendiente de A0.8.B–E. Desde
-A0.8.A la CI ordinaria ejecuta --check y las 18 pruebas legales sin exigir
-ediciones publicadas. El gate --require-published sigue siendo obligatorio
-antes de publicar y no se ejecuta en CI ordinaria. No añadir una dependencia
-Python a `npm start` o `npm run validate`.
+obligatoria al mecanismo de despliegue sigue pendiente de A0.8.D–E. Desde
+A0.8.B, `scripts/check-preview-publication.py --publication --package-dir ...`
+integra el gate legal, procedencia e integridad del candidato y exige una base
+explícita de release anterior o `--first-release` (no autorización por sí sola).
+La CI ordinaria ejecuta --check, las 18 pruebas legales y el control del
+historial Git sin exigir ediciones publicadas; no ejecuta el modo publicación.
+El gate --require-published sigue siendo obligatorio antes de publicar.
+No añadir una dependencia Python a `npm start` o `npm run validate`.
 
 Para preparar una edición tras revisión y autorización: completar el original,
 indicar las fechas reales y estado published, calcular su SHA-256 sin

@@ -432,8 +432,13 @@ Playwright reports are retained separately for 14 days. The initial Linux
 asset regeneration failed only on ICO and manifest due to zlib differences;
 Windows matches the committed bytes; Linux still checks artifact integrity.
 CI uses SHA-pinned actions, read-only contents and no deployment secrets.
-A0.8.B packaging and integrity next. No production deployment, CSP/TLS
-verification or authorization to publish; A0.5.C remains blocked.
+A0.8.B adds deterministic preview candidate packaging and SHA-256 manifest,
+legal Git history verification and a separate publication prerequisite check.
+[Run 6](https://github.com/igorosabel/Void/actions/runs/50174701787)
+passed both jobs: 173 distinct tests, 280 executions, zero npm vulnerabilities.
+The clean candidate contains 71 files and is retained for 30 days; it is not
+an authorized release. A0.8.C (Plesk, HTTPS, headers, routing and cache) is next.
+No deployment, CSP/TLS verification or authorization to publish; A0.5.C remains blocked.
 
 ### Angular component files
 
