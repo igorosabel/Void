@@ -105,6 +105,7 @@ Open http://localhost:4200.
 | `npm run test:e2e:ui`     | Open the Playwright test interface.     |
 | `npm run test:e2e:report` | Open the latest E2E report.             |
 | `npm run validate`        | Run all baseline validation checks.     |
+| `python scripts/validate-preview.py` | Validate the compiled public preview. |
 
 ## Public preview
 
@@ -395,7 +396,28 @@ tmp/lighthouse and stops the server. Targets are advisory, not a CI score
 gate. C04 scored 100 in all six runs; automated medians 96 mobile/100
 desktop (LCP 1,679/402 ms, TBT 187/0 ms, CLS 0, same transfer weights).
 These are laboratory results on Windows, not production metrics or INP
-measurements. A0.7.D integrated artifact validation next.
+measurements.
+
+A0.7.D adds complete local preview validation. Run from the repository root:
+
+```bash
+python scripts/validate-preview.py
+```
+
+The command builds, checks the closed file inventory and resource hashes,
+validates bundle statistics and authorized inputs/packages, verifies SEO,
+GET/HEAD and local HTTP responses, and runs all Chromium E2E tests against
+the compiled artifact. Python 3.10+, Node/npm and Chromium are required;
+keep port 4300 free. On Linux use python3 if python is unavailable.
+The build generates browser-stats.json and third-party licenses outside
+browser/; publish only browser/, never the whole dist/void-preview tree.
+The 13 new E2E cover public storage, connections and private-route
+boundaries. The user supplied a 107/107 E2E log (1.5 min) and confirmed
+the final integrated validation passed. Expected suite: 18 Vitest,
+107 E2E, 18 previously validated legal Python tests. The command does not
+replace npm run validate, the legal Python suite or optional Lighthouse.
+A0.7.E regression and quality closure next. No production deployment,
+CSP/TLS verification or authorization to publish; A0.5.C remains blocked.
 
 ### Angular component files
 
