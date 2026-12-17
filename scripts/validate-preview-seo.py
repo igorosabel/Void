@@ -476,6 +476,7 @@ def check_http(build: Path) -> None:
                 '/APP-SHELL.HTML',
                 '/3rdpartylicenses.txt',
                 '/stats.json',
+                '/browser-stats.json',
                 '/assets/missing.webp',
                 '/assets/missing',
                 '/i18n/es/missing.json',

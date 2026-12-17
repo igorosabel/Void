@@ -248,7 +248,10 @@ def validate(root: Path, build: Path) -> None:
     expected_files = {
         f'browser/{name}'
         for name in expected
-    } | {'3rdpartylicenses.txt'}
+    } | {
+        '3rdpartylicenses.txt',
+        'browser-stats.json',
+    }
 
     missing = expected_files - files.keys()
     unexpected = files.keys() - expected_files

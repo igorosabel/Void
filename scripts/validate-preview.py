@@ -58,6 +58,15 @@ def main() -> int:
         )
 
         run(
+            'Validate artifact inventory and resource integrity',
+            [
+                sys.executable,
+                'scripts/validate-preview-artifact.py',
+            ],
+            environment,
+        )
+
+        run(
             'Validate preview bundle inputs',
             [
                 sys.executable,
