@@ -421,8 +421,19 @@ The user confirms all tests and manual browser checks passed. Local
 Lighthouse mobile/desktop: performance 100/100, LCP 1433.007/530.017 ms,
 TBT 34.5/0 ms, CLS 0/0; all four targets passed in each profile.
 No separate audit, legal gate or zoom checklist output was supplied.
-A0.8.A CI pipeline next. No production deployment, CSP/TLS verification
-or authorization to publish; A0.5.C remains blocked.
+A0.8.A completes CI in `.github/workflows/ci.yml`. Pushes and pull
+requests to main and manual runs trigger two independent required-for-CI
+jobs: Windows asset regeneration and Ubuntu 24.04 full validation.
+[Run 2](https://github.com/igorosabel/Void/actions/runs/50163739805)
+passed both jobs: 18 Vitest, 18 legal Python and 107 E2E in each mode,
+250 executions of 143 distinct tests; npm audit reported zero vulnerabilities.
+Node from .nvmrc, npm 12.2.3, Python 3.13.x and Pillow 13.0.0 (Windows).
+Playwright reports are retained separately for 14 days. The initial Linux
+asset regeneration failed only on ICO and manifest due to zlib differences;
+Windows matches the committed bytes; Linux still checks artifact integrity.
+CI uses SHA-pinned actions, read-only contents and no deployment secrets.
+A0.8.B packaging and integrity next. No production deployment, CSP/TLS
+verification or authorization to publish; A0.5.C remains blocked.
 
 ### Angular component files
 

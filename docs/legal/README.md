@@ -109,8 +109,11 @@ Este control técnico exige versiones vigentes de ambos documentos con
 ediciones ES, fechas de publicación no futuras y vigencia actual según la
 fecha local del entorno. **Debe fallar inicialmente**. No acredita por sí
 solo la suficiencia de los textos ni autoriza despliegue. Su incorporación
-obligatoria a CI/publicación está pendiente de A0.8. No añadir una dependencia
-Python a `npm start` o `npm run validate` en este paso.
+obligatoria al mecanismo de publicación sigue pendiente de A0.8.B–E. Desde
+A0.8.A la CI ordinaria ejecuta --check y las 18 pruebas legales sin exigir
+ediciones publicadas. El gate --require-published sigue siendo obligatorio
+antes de publicar y no se ejecuta en CI ordinaria. No añadir una dependencia
+Python a `npm start` o `npm run validate`.
 
 Para preparar una edición tras revisión y autorización: completar el original,
 indicar las fechas reales y estado published, calcular su SHA-256 sin
