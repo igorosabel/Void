@@ -55,6 +55,7 @@ jobs:
         run: git diff --exit-code
 
   validate:
+    needs: validate-assets
     name: Validate Void Universe
     runs-on: ubuntu-24.04
     timeout-minutes: 30
@@ -103,6 +104,9 @@ jobs:
       - name: Run legal document tests
         run: python3 scripts/test-legal-documents.py
 
+      - name: Run preview package tests
+        run: python3 scripts/test-preview-package.py
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
@@ -125,7 +129,7 @@ jobs:
         id: preview
         run: |
           rm -rf -- playwright-report test-results
-          python3 scripts/validate-preview.py
+          python3 scripts/validate-preview.py --package --require-clean
 
       - name: Upload compiled preview test report
         if: ${{ !cancelled() && (steps.preview.outcome == 'success' || steps.preview.outcome == 'failure') }}
@@ -140,3 +144,19 @@ jobs:
 
       - name: Verify tracked files remain unchanged
         run: git diff --exit-code
+
+      - name: Verify preview candidate package
+        run: |
+          python3 scripts/preview_package.py --expected-commit "$GITHUB_SHA" --require-clean
+
+      - name: Upload preview candidate package
+        if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: void-preview-candidate-${{ github.sha }}-${{ github.run_attempt }}
+          path: |
+            dist/void-preview-package/manifest.json
+            dist/void-preview-package/preview.zip
+          retention-days: 30
+          if-no-files-found: error
+
