@@ -30,6 +30,7 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
         with:
           persist-credentials: false
+          fetch-depth: 0
 
       - name: Setup Python
         uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
@@ -98,11 +99,20 @@ jobs:
       - name: Audit npm dependencies
         run: npm audit
 
-      - name: Validate legal documents
-        run: python3 scripts/generate-legal-documents.py --check
+      - name: Validate legal documents and history
+        env:
+          BASE_SHA: ${{ github.event_name == 'pull_request' && github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          if [ "$GITHUB_EVENT_NAME" = "workflow_dispatch" ]; then
+            BASE_SHA="$(git rev-parse HEAD^)"
+          fi
+          python3 scripts/check-preview-publication.py --base "$BASE_SHA"
 
       - name: Run legal document tests
         run: python3 scripts/test-legal-documents.py
+
+      - name: Run publication gate tests
+        run: python3 scripts/test-preview-publication.py
 
       - name: Run preview package tests
         run: python3 scripts/test-preview-package.py
@@ -159,4 +169,3 @@ jobs:
             dist/void-preview-package/preview.zip
           retention-days: 30
           if-no-files-found: error
-
