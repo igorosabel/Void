@@ -308,7 +308,7 @@ describe('Home', (): void => {
     const emblem: HTMLImageElement | null = element.querySelector('#nul-threat .nul-emblem');
 
     expect(illustration?.getAttribute('src')).toBe(
-      '/assets/landing/civilizations/_nul/civilization-960.webp',
+      '/assets/landing/civilizations/_nul/civilization-720.webp',
     );
 
     expect(illustration?.getAttribute('loading')).toBe('lazy');

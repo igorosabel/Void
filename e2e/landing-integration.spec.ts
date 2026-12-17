@@ -394,6 +394,17 @@ test.describe('High-density landing images', (): void => {
 
     expect(pixelRatio).toBe(2);
 
+    const readLoadedImagePath: (locator: Locator) => Promise<string> = async (
+      locator: Locator,
+    ): Promise<string> =>
+      await locator.evaluate((element: HTMLImageElement): string => {
+        if (!element.complete || element.naturalWidth === 0) {
+          return '';
+        }
+
+        return new URL(element.currentSrc).pathname;
+      });
+
     const illustrations: Locator = page.locator(
       '#civilizations .civilization-image, #nul-threat .nul-image',
     );
@@ -406,17 +417,30 @@ test.describe('High-density landing images', (): void => {
       await image.scrollIntoViewIfNeeded();
 
       await expect
-        .poll(
-          async (): Promise<string> =>
-            await image.evaluate((element: HTMLImageElement): string => {
-              if (!element.complete || element.naturalWidth === 0) {
-                return '';
-              }
-
-              return new URL(element.currentSrc).pathname;
-            }),
-        )
-        .toMatch(/\/civilization-(960|1440)\.webp$/);
+        .poll(async (): Promise<string> => await readLoadedImagePath(image))
+        .toMatch(/\/civilization-720\.webp$/);
     }
+
+    const emblems: Locator = page.locator('#civilizations .civilization-emblem');
+
+    await expect(emblems).toHaveCount(6);
+
+    for (let index: number = 0; index < 6; index += 1) {
+      const emblem: Locator = emblems.nth(index);
+
+      await emblem.scrollIntoViewIfNeeded();
+
+      await expect
+        .poll(async (): Promise<string> => await readLoadedImagePath(emblem))
+        .toMatch(/\/emblem-128\.webp$/);
+    }
+
+    const nulEmblem: Locator = page.locator('#nul-threat .nul-emblem');
+
+    await nulEmblem.scrollIntoViewIfNeeded();
+
+    await expect
+      .poll(async (): Promise<string> => await readLoadedImagePath(nulEmblem))
+      .toMatch(/\/emblem-192\.webp$/);
   });
 });

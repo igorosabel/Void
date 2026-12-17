@@ -127,8 +127,8 @@ def generate(root: Path) -> tuple[dict[str, bytes], dict]:
         source = f'docs/races/{race}/images'
         target = f'civilizations/{public_race}'
         specs.extend([
-            (f'{source}/civilization.webp', f'{target}/civilization', (480, 960, 1440), True, False),
-            (f'{source}/emblem.webp', f'{target}/emblem', (96, 192), False, True),
+            (f'{source}/civilization.webp', f'{target}/civilization', (480, 720, 960, 1440), True, False),
+            (f'{source}/emblem.webp', f'{target}/emblem', (96, 128, 192), False, True),
         ])
     for source, target, limits, by_width, lossless in specs:
         image, info = read_image(root, source)

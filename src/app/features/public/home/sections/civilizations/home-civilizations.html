@@ -15,16 +15,17 @@
                 <img class="civilization-image"
                      [src]="basePath + '/civilization-480.webp'"
                      [srcset]="
-              basePath + '/civilization-480.webp 480w, ' +
-              basePath + '/civilization-960.webp 960w, ' +
-              basePath + '/civilization-1440.webp 1440w'
-            "
+                        basePath + '/civilization-480.webp 480w, ' +
+                        basePath + '/civilization-720.webp 720w, ' +
+                        basePath + '/civilization-960.webp 960w, ' +
+                        basePath + '/civilization-1440.webp 1440w'
+                        "
                      sizes="
-              (min-width: 80rem) 25rem,
-              (min-width: 1024px) calc((100vw - 5rem) / 3),
-              (min-width: 768px) calc((100vw - 4rem) / 2),
-              calc(100vw - 3rem)
-            "
+                        (min-width: 80rem) 25rem,
+                        (min-width: 1024px) calc((100vw - 5rem) / 3),
+                        (min-width: 768px) calc((100vw - 4rem) / 2),
+                        calc(100vw - 3rem)
+                        "
                      width="480"
                      height="270"
                      [alt]="translationKey + '.imageAlt' | translate"
@@ -36,9 +37,10 @@
                         <img class="civilization-emblem"
                              [src]="basePath + '/emblem-96.webp'"
                              [srcset]="
-                  basePath + '/emblem-96.webp 96w, ' +
-                  basePath + '/emblem-192.webp 192w'
-                "
+                                basePath + '/emblem-96.webp 96w, ' +
+                                basePath + '/emblem-128.webp 128w, ' +
+                                basePath + '/emblem-192.webp 192w'
+                             "
                              sizes="64px"
                              width="96"
                              height="96"

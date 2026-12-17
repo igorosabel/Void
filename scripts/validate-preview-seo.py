@@ -52,6 +52,9 @@ class HeadParser(HTMLParser):
         self.canonicals: list[str | None] = []
         self.in_head = False
         self.in_title = False
+        self.image_preloads: list[
+            tuple[str, dict[str, str | None]]
+        ] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -68,8 +71,15 @@ class HeadParser(HTMLParser):
                 if value is not None:
                     self.meta.setdefault((key, value.lower()), []).append(attributes.get('content'))
         elif self.in_head and tag == 'link':
-            if 'canonical' in (attributes.get('rel') or '').lower().split():
+            relations = (attributes.get('rel') or '').lower().split()
+
+            if 'canonical' in relations:
                 self.canonicals.append(attributes.get('href'))
+
+            if 'preload' in relations and attributes.get('as') == 'image':
+                self.image_preloads.append(
+                    (self.get_starttag_text() or '', attributes)
+                )
 
     def handle_endtag(self, tag: str) -> None:
         if tag == 'head':
@@ -100,9 +110,46 @@ def validate(root: Path, build: Path) -> None:
             'Missing Spanish SEO strings')
     require(title == 'Void Universe', 'Unexpected landing title')
 
+    landing_html = read('index.html').decode('utf-8')
+    shell_html = read('app-shell.html').decode('utf-8')
+
     parser = HeadParser()
-    parser.feed(read('index.html').decode('utf-8'))
+    parser.feed(landing_html)
     parser.close()
+
+    require(
+        len(parser.image_preloads) == 1,
+        'Expected exactly one landing image preload',
+    )
+
+    preload_tag, preload = parser.image_preloads[0]
+
+    require(
+        preload.get('imagesrcset') ==
+        '/assets/landing/branding/logo-320.webp 320w, '
+        '/assets/landing/branding/logo-640.webp 640w, '
+        '/assets/landing/branding/logo-1280.webp 1280w',
+        'Unexpected hero preload sources',
+    )
+
+    require(
+        preload.get('imagesizes') ==
+        '(max-width: 43rem) calc(100vw - 3rem), 40rem',
+        'Unexpected hero preload sizes',
+    )
+
+    require(
+        preload.get('type') == 'image/webp'
+        and preload.get('fetchpriority') == 'high',
+        'Unexpected hero preload configuration',
+    )
+
+    require(
+        landing_html.replace('\n' + preload_tag, '', 1) == shell_html,
+        'Landing HTML and shared shell differ beyond hero preload',
+    )
+
+    print('OK: route-specific hero preload and shared HTML shell')
     require(parser.language == ['es'], 'Expected a single html element with lang=es')
     require([value.strip() for value in parser.titles] == [title], 'Initial title mismatch')
     require(not parser.canonicals, 'Unexpected initial canonical')
@@ -166,12 +213,15 @@ def serve(build: Path, port: int) -> None:
                 relative = path.lstrip('/')
                 target = safe_file(build, relative)
                 if path in PUBLIC_ROUTES:
-                    target = safe_file(build, 'index.html')
+                    filename = 'index.html' if path == '/' else 'app-shell.html'
+                    target = safe_file(build, filename)
                     status = 200
+                elif path == '/app-shell.html':
+                    target = None
                 elif target.is_file() and not path.endswith('/'):
                     status = 200
                 elif not Path(relative).suffix and parts[0] not in RESOURCE_PREFIXES:
-                    target = safe_file(build, 'index.html')
+                    target = safe_file(build, 'app-shell.html')
                     status = 404
                 else:
                     target = None

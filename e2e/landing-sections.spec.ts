@@ -496,7 +496,7 @@ test.describe('Void Universe landing sections', (): void => {
 
     await expect
       .poll(async (): Promise<string> => await readLoadedImagePath(illustration))
-      .toBe('/assets/landing/civilizations/_nul/civilization-960.webp');
+      .toBe('/assets/landing/civilizations/_nul/civilization-720.webp');
 
     await emblem.scrollIntoViewIfNeeded();
 
