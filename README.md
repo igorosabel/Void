@@ -416,8 +416,13 @@ boundaries. The user supplied a 107/107 E2E log (1.5 min) and confirmed
 the final integrated validation passed. Expected suite: 18 Vitest,
 107 E2E, 18 previously validated legal Python tests. The command does not
 replace npm run validate, the legal Python suite or optional Lighthouse.
-A0.7.E regression and quality closure next. No production deployment,
-CSP/TLS verification or authorization to publish; A0.5.C remains blocked.
+A0.7.E completes local regression and quality closure (17/12/2026).
+The user confirms all tests and manual browser checks passed. Local
+Lighthouse mobile/desktop: performance 100/100, LCP 1433.007/530.017 ms,
+TBT 34.5/0 ms, CLS 0/0; all four targets passed in each profile.
+No separate audit, legal gate or zoom checklist output was supplied.
+A0.8.A CI pipeline next. No production deployment, CSP/TLS verification
+or authorization to publish; A0.5.C remains blocked.
 
 ### Angular component files
 
