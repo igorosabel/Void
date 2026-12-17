@@ -21,7 +21,7 @@
     "start": "ng serve",
     "start:preview": "ng serve --build-target=void:build:preview",
     "build": "ng build",
-    "build:preview": "ng build --configuration preview && node scripts/prepare-preview-html.mjs",
+    "build:preview": "ng build --configuration preview --stats-json && node scripts/prepare-preview-html.mjs",
     "watch": "ng build --watch --configuration development",
     "lint": "ng lint",
     "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json",

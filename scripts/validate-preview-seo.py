@@ -11,6 +11,9 @@ from html.parser import HTMLParser
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
 from urllib.parse import unquote, urlsplit
+from email.parser import BytesHeaderParser
+from socket import create_connection
+from threading import Thread
 
 ORIGIN = 'https://void.osumi.es'
 IMAGE = 'assets/social/void-universe-1200x630.jpg'
@@ -55,6 +58,7 @@ class HeadParser(HTMLParser):
         self.image_preloads: list[
             tuple[str, dict[str, str | None]]
         ] = []
+        self.font_preloads: list[dict[str, str | None]] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
@@ -75,6 +79,9 @@ class HeadParser(HTMLParser):
 
             if 'canonical' in relations:
                 self.canonicals.append(attributes.get('href'))
+
+            if 'preload' in relations and attributes.get('as') == 'font':
+                self.font_preloads.append(attributes)
 
             if 'preload' in relations and attributes.get('as') == 'image':
                 self.image_preloads.append(
@@ -149,7 +156,41 @@ def validate(root: Path, build: Path) -> None:
         'Landing HTML and shared shell differ beyond hero preload',
     )
 
-    print('OK: route-specific hero preload and shared HTML shell')
+    expected_fonts = {
+        '/assets/fonts/inter/inter-latin-wght-normal.woff2',
+        '/assets/fonts/orbitron/orbitron-latin-wght-normal.woff2',
+    }
+
+    shell_parser = HeadParser()
+    shell_parser.feed(shell_html)
+    shell_parser.close()
+
+    for label, document in (
+        ('landing', parser),
+        ('shell', shell_parser),
+    ):
+        require(
+            len(document.font_preloads) == len(expected_fonts)
+            and {
+                font.get('href')
+                for font in document.font_preloads
+            } == expected_fonts,
+            f'Unexpected font preloads in {label}',
+        )
+
+        for font in document.font_preloads:
+            require(
+                font.get('type') == 'font/woff2'
+                and font.get('crossorigin') == 'anonymous',
+                f'Invalid font preload in {label}',
+            )
+
+    require(
+        not shell_parser.image_preloads,
+        'Unexpected image preload in shared shell',
+    )
+
+    print('OK: route-specific hero preload and shared font preloads')
     require(parser.language == ['es'], 'Expected a single html element with lang=es')
     require([value.strip() for value in parser.titles] == [title], 'Initial title mismatch')
     require(not parser.canonicals, 'Unexpected initial canonical')
@@ -194,8 +235,26 @@ def validate(root: Path, build: Path) -> None:
     print('SEO artifact checks passed. No files written.')
 
 
-def serve(build: Path, port: int) -> None:
+def create_server(
+    build: Path,
+    port: int,
+    quiet: bool = False,
+) -> ThreadingHTTPServer:
+    file_names = {
+        path.relative_to(build).as_posix()
+        for path in build.rglob('*')
+        if path.is_file()
+    }
+
     class Handler(BaseHTTPRequestHandler):
+        def log_message(
+            self,
+            format: str,
+            *args: object,
+        ) -> None:
+            if not quiet:
+                super().log_message(format, *args)
+
         def do_GET(self) -> None:
             self.respond(True)
 
@@ -203,55 +262,298 @@ def serve(build: Path, port: int) -> None:
             self.respond(False)
 
         def respond(self, send_body: bool) -> None:
-            status, mime, body = 404, 'text/plain; charset=utf-8', b'Not found\n'
+            status = 404
+            mime = 'text/plain; charset=utf-8'
+            body = b'Not found\n'
+
             try:
-                path = unquote(urlsplit(self.path).path, errors='strict')
+                path = unquote(
+                    urlsplit(self.path).path,
+                    errors='strict',
+                )
+
                 parts = path.strip('/').split('/')
-                require(path.startswith('/') and '\\' not in path and '\x00' not in path
-                        and ':' not in path and not any(part in ('.', '..') for part in parts),
-                        'Invalid path')
+
+                require(
+                    path.startswith('/')
+                    and '\\' not in path
+                    and '\x00' not in path
+                    and ':' not in path
+                    and not any(
+                        part in ('.', '..')
+                        for part in parts
+                    ),
+                    'Invalid path',
+                )
+
                 relative = path.lstrip('/')
                 target = safe_file(build, relative)
+
                 if path in PUBLIC_ROUTES:
-                    filename = 'index.html' if path == '/' else 'app-shell.html'
+                    filename = (
+                        'index.html'
+                        if path == '/'
+                        else 'app-shell.html'
+                    )
+
                     target = safe_file(build, filename)
                     status = 200
-                elif path == '/app-shell.html':
+
+                elif relative == 'app-shell.html':
                     target = None
-                elif target.is_file() and not path.endswith('/'):
+
+                elif relative in file_names and not path.endswith('/'):
                     status = 200
-                elif not Path(relative).suffix and parts[0] not in RESOURCE_PREFIXES:
+
+                elif (
+                    not Path(relative).suffix
+                    and parts[0] not in RESOURCE_PREFIXES
+                ):
                     target = safe_file(build, 'app-shell.html')
                     status = 404
+
                 else:
                     target = None
+
                 if target is not None:
                     body = target.read_bytes()
-                    mime = MIME_TYPES.get(target.suffix.lower(), mimetypes.guess_type(target.name)[0]
-                                          or 'application/octet-stream')
+
+                    if target.name == 'LICENSE':
+                        mime = 'text/plain; charset=utf-8'
+                    else:
+                        mime = MIME_TYPES.get(
+                            target.suffix.lower(),
+                            mimetypes.guess_type(target.name)[0]
+                            or 'application/octet-stream',
+                        )
+
             except (OSError, ValueError):
-                status, mime, body = 404, 'text/plain; charset=utf-8', b'Not found\n'
+                status = 404
+                mime = 'text/plain; charset=utf-8'
+                body = b'Not found\n'
+
             self.send_response(status)
             self.send_header('Content-Type', mime)
             self.send_header('Content-Length', str(len(body)))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Robots-Tag', 'noindex, nofollow')
             self.end_headers()
+
             if send_body:
                 try:
                     self.wfile.write(body)
                 except (BrokenPipeError, ConnectionResetError):
                     pass
 
-    with ThreadingHTTPServer(('127.0.0.1', port), Handler) as server:
-        print(f'Local artifact test server: http://127.0.0.1:{port}', flush=True)
+    return ThreadingHTTPServer(
+        ('127.0.0.1', port),
+        Handler,
+    )
+
+
+def serve(build: Path, port: int) -> None:
+    with create_server(build, port) as server:
+        print(
+            f'Local artifact test server: http://127.0.0.1:{port}',
+            flush=True,
+        )
         server.serve_forever()
 
+def check_http(build: Path) -> None:
+    landing = (build / 'index.html').read_bytes()
+    shell = (build / 'app-shell.html').read_bytes()
+
+    not_found = b'Not found\n'
+    html_type = 'text/html; charset=utf-8'
+    text_type = 'text/plain; charset=utf-8'
+
+    with create_server(build, 0, quiet=True) as server:
+        port = server.server_address[1]
+
+        thread = Thread(
+            target=server.serve_forever,
+            kwargs={'poll_interval': 0.05},
+            daemon=True,
+        )
+
+        thread.start()
+
+        def expect(
+            path: str,
+            status: int,
+            mime: str,
+            body: bytes,
+        ) -> None:
+            for method in ('GET', 'HEAD'):
+                label = f'{method} {path}'
+
+                with create_connection(
+                    ('127.0.0.1', port),
+                    timeout=5,
+                ) as connection:
+                    connection.sendall(
+                        (
+                            f'{method} {path} HTTP/1.1\r\n'
+                            f'Host: 127.0.0.1:{port}\r\n'
+                            'Connection: close\r\n\r\n'
+                        ).encode('ascii')
+                    )
+
+                    with connection.makefile('rb') as stream:
+                        raw = stream.read()
+
+                head, separator, data = raw.partition(
+                    b'\r\n\r\n'
+                )
+
+                require(
+                    bool(separator),
+                    f'{label}: malformed HTTP response',
+                )
+
+                status_line, _, header_data = head.partition(
+                    b'\r\n'
+                )
+
+                status_parts = status_line.split(b' ', 2)
+
+                require(
+                    len(status_parts) >= 2
+                    and status_parts[1] == str(status).encode('ascii'),
+                    f'{label}: expected HTTP {status}, '
+                    f'got {status_line!r}',
+                )
+
+                headers = BytesHeaderParser().parsebytes(
+                    header_data + b'\r\n\r\n'
+                )
+
+                expected_headers = {
+                    'Content-Type': mime,
+                    'Content-Length': str(len(body)),
+                    'Cache-Control': 'no-store',
+                    'X-Robots-Tag': 'noindex, nofollow',
+                }
+
+                for header, value in expected_headers.items():
+                    require(
+                        headers.get_all(header) == [value],
+                        f'{label}: incorrect {header}',
+                    )
+
+                require(
+                    data == (
+                        body if method == 'GET' else b''
+                    ),
+                    f'{label}: incorrect response body',
+                )
+
+        try:
+            for path in (
+                '/',
+                '/?utm_source=test',
+                '/index.html',
+            ):
+                expect(path, 200, html_type, landing)
+
+            for path in (
+                '/terms',
+                '/privacy',
+                '/terms?version=1.0',
+                '/privacy?version=1.0',
+            ):
+                expect(path, 200, html_type, shell)
+
+            for path in (
+                '/unknown-route',
+                '/unknown/deep',
+            ):
+                expect(path, 404, html_type, shell)
+
+            for path in (
+                '/app-shell.html',
+                '/%61pp-shell.html',
+                '/APP-SHELL.HTML',
+                '/3rdpartylicenses.txt',
+                '/stats.json',
+                '/assets/missing.webp',
+                '/assets/missing',
+                '/i18n/es/missing.json',
+                '/legal/missing.json',
+                '/missing.js',
+                '/missing.css',
+                '/assets/%2e%2e/favicon.ico',
+            ):
+                expect(path, 404, text_type, not_found)
+
+            print(
+                'OK: HTTP routes, query parameters, '
+                'shell and missing resources'
+            )
+
+            resources = [
+                path
+                for path in sorted(build.rglob('*'))
+                if path.is_file()
+                and path.relative_to(build).as_posix()
+                not in ('index.html', 'app-shell.html')
+            ]
+
+            for path in resources:
+                relative = path.relative_to(build).as_posix()
+
+                mime = (
+                    text_type
+                    if path.name == 'LICENSE'
+                    else MIME_TYPES.get(path.suffix.lower())
+                )
+
+                require(
+                    mime is not None,
+                    f'Unexpected resource type: {relative}',
+                )
+
+                expect(
+                    '/' + relative,
+                    200,
+                    mime,
+                    path.read_bytes(),
+                )
+
+            print(
+                f'OK: {len(resources)} static resources, '
+                'exact bytes and MIME types'
+            )
+
+            print(
+                'OK: GET and HEAD, content length '
+                'and preview response headers'
+            )
+
+            print(
+                'HTTP artifact checks passed. No files written.'
+            )
+
+        finally:
+            server.shutdown()
+            thread.join()
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--root', type=Path, default=Path(__file__).resolve().parent.parent)
-    parser.add_argument('--serve', action='store_true', help='Serve checked artifact locally; never build')
+    mode = parser.add_mutually_exclusive_group()
+
+    mode.add_argument(
+        '--serve',
+        action='store_true',
+        help='Serve checked artifact locally; never build',
+    )
+
+    mode.add_argument(
+        '--check-http',
+        action='store_true',
+        help='Verify local HTTP responses',
+    )
     parser.add_argument('--port', type=int, default=4300)
     args = parser.parse_args()
     try:
@@ -259,7 +561,9 @@ def main() -> int:
         build = safe_file(root, BUILD)
         require(build.is_dir(), 'Missing preview artifact. Run npm run build:preview first.')
         validate(root, build)
-        if args.serve:
+        if args.check_http:
+            check_http(build)
+        elif args.serve:
             require(1 <= args.port <= 65535, 'Invalid port')
             serve(build, args.port)
         return 0
