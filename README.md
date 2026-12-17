@@ -371,7 +371,31 @@ violations; two home scans required manual gradient contrast review, covered
 by two supplemental E2E tests. The user confirmed the final validation passed
 (18 unit, 94 E2E expected; 18 legal Python tests previously validated).
 No independent final logs or separate manual 200% zoom confirmation;
-these checks are not a full WCAG conformance claim. A0.7.C performance next.
+these checks are not a full WCAG conformance claim.
+
+A0.7.C optimizes the preview's initial rendering: local font preloads,
+responsive hero image preload scoped to the landing, and 14 extra WebP
+variants (720 px illustrations, 128 px emblems; original quality preserved).
+The 17 originals and 41 earlier derivatives retain their manifest hashes.
+Use `npm run build:preview` to produce the landing index.html and shared
+app-shell.html; direct legal routes use the latter on the local artifact
+server. Plesk routing remains pending. Generic ng build/ng serve do not
+prepare both documents.
+
+Run the optional local performance audit after building, with port 4300 free:
+
+```bash
+npm run build:preview
+python scripts/audit-preview-performance.py
+```
+
+Lighthouse 13.8.0 is a pinned development-only tool. The script runs three
+simulated mobile and desktop audits each, writes JSON and medians under
+tmp/lighthouse and stops the server. Targets are advisory, not a CI score
+gate. C04 scored 100 in all six runs; automated medians 96 mobile/100
+desktop (LCP 1,679/402 ms, TBT 187/0 ms, CLS 0, same transfer weights).
+These are laboratory results on Windows, not production metrics or INP
+measurements. A0.7.D integrated artifact validation next.
 
 ### Angular component files
 

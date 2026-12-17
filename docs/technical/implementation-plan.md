@@ -1,6 +1,6 @@
 # T15 — Plan de implementación, fases e hitos
 
-**TDD v0.52.0 · 14/12/2026 · T15.1–12 aprobados.** T15 12/12 (100 %); diseño técnico T01–T15 15/15, funcional 15/15, R01 9/9, fase C 388/388. Implementación iniciada; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente). [Registro vivo](../implementation/README.md) · [Siguiente A0.7.C](../implementation/milestones/a0.md).
+**TDD v0.52.0 · 14/12/2026 · T15.1–12 aprobados.** T15 12/12 (100 %); diseño técnico T01–T15 15/15, funcional 15/15, R01 9/9, fase C 388/388. Implementación iniciada; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente). [Registro vivo](../implementation/README.md) · [Siguiente A0.7.D](../implementation/milestones/a0.md).
 
 [Continuidad](../continuity.md) · [TDD](../technical-design.md) · [T11.12](security/12-validation-closure.md) · [T13.12](testing/12-joint-validation-closure.md) · [T14.12](infrastructure/12-operational-validation-closure.md) · [Desarrollo público](public-development.md)
 
@@ -41,7 +41,7 @@ Entre A1 y A2 se aprueba [V01–V12](implementation/08-development-verticals.md)
 - T15.1–3 aprobados: [metodología](implementation/01-methodology.md), [dependencias](implementation/02-projects-dependencies.md), [A0 y nueve tareas](implementation/03-a0-landing.md). A1 aprobado en T15.7.
 - T15.4–6 aprobados: [términos versionados](implementation/04-legal-terms.md), [modelo físico y migraciones](implementation/05-physical-schema.md), [fundamentos FT-01–10](implementation/06-cross-cutting-foundations.md). +1 tabla/+9 columnas/+1 REST juego. Precisiones de T15.4, FK/locks, canonicalización, RNG/AAD, cuota/reloj, seguridad y pruebas pendientes antes de su uso.
 - T15.7–9 aprobados: [A1 navegación intrasistema y 12 tareas](implementation/07-a1-first-playable.md), [verticales V01–12](implementation/08-development-verticals.md), [administración y operación](implementation/09-administration-operations.md). Recuperación antes de expansión, Nul antes de expansión libre, bloqueos antes de comercio, progresión desde origen, SMTP antes de cuentas reales. Orden flexible por dependencias.
-- T15.10–12 aprobados: [A2](implementation/10-a2-private-testing.md), [A3](implementation/11-a3-public-launch.md), [cierre](implementation/12-final-audit-roadmap.md). Registro vivo y pendientes inicializados; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.7.A–B completadas; siguiente A0.7.C. Preservar todos los requisitos físicos y evidencia pendiente.
+- T15.10–12 aprobados: [A2](implementation/10-a2-private-testing.md), [A3](implementation/11-a3-public-launch.md), [cierre](implementation/12-final-audit-roadmap.md). Registro vivo y pendientes inicializados; A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.7.A–C completadas; siguiente A0.7.D. Preservar todos los requisitos físicos y evidencia pendiente.
 
 ## Pausas documentales propuestas
 
@@ -58,7 +58,7 @@ Ajustables por volumen o nuevas decisiones. GDD v0.33.4 sin cambio funcional pre
 
 214 tablas/2195 columnas/379 REST (211 juego,168 admin),119 cálculos,5 acciones WS/58 acontecimientos públicos/3 controles internos,32 notificaciones,41 naves,93 componentes,25 recursos,16 modificadores,388 gráficos (383 WebP+5 PNG),288 T13 (0 ejecutados en aplicaciones),105 PERF,22 SEC,130 INF, puertas T11 0/5. 18 OFW,5 WS (4 publicadas,1 aplazada),5 SMTP y comprobación de concurrencia OLog independiente. Preservar pendientes de todos los documentos; T15.4 amplía recuentos y contratos según acuerdo expreso; T15.5–6 no añaden otros. No añadir sistema de backups, segundo backend, subdominios, daemons o servicios innecesarios. No cambiar código de las aplicaciones, servidor, DDL ejecutable, dependencias instaladas ni recursos gráficos durante T15. Toda ampliación posterior requiere acuerdo expreso.
 
-**Siguiente:** [A0.7.C — Rendimiento, Lighthouse, presupuestos, fuentes e imágenes](../implementation/milestones/a0.md). Diseño cerrado, A0 en desarrollo.
+**Siguiente:** [A0.7.D — Validación integral del artefacto, almacenamiento, conexiones externas y exclusión de funcionalidades privadas](../implementation/milestones/a0.md). Diseño cerrado, A0 en desarrollo.
 
 ## Checkpoint v0.49.0 — T15.1–3
 
