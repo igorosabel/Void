@@ -1,0 +1,120 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CI: 'true'
+
+jobs:
+  validate:
+    name: Validate Void Universe
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version-file: .nvmrc
+          package-manager-cache: false
+
+      - name: Setup npm
+        run: npm install --global npm@12.2.3
+
+      - name: Setup Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+
+      - name: Display environment
+        run: |
+          node --version
+          npm --version
+          python3 --version
+          git --version
+
+      - name: Verify Node.js and npm versions
+        run: |
+          test "$(node --version)" = "$(node -p "require('./package.json').engines.node")"
+          test "$(npm --version)" = "$(node -p "require('./package.json').engines.npm")"
+
+      - name: Install npm dependencies
+        run: npm ci --no-audit
+
+      - name: Audit npm dependencies
+        run: npm audit
+
+      - name: Install Python asset dependencies
+        run: |
+          python3 -m pip install \
+            --only-binary=:all: \
+            -r scripts/requirements-assets.txt
+
+      - name: Validate landing assets
+        run: python3 scripts/generate-landing-assets.py --check
+
+      - name: Validate social image
+        run: python3 scripts/generate-social-image.py --check
+
+      - name: Validate legal documents
+        run: python3 scripts/generate-legal-documents.py --check
+
+      - name: Run legal document tests
+        run: python3 scripts/test-legal-documents.py
+
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: Run development validation
+        id: development
+        run: npm run validate
+
+      - name: Upload development test report
+        if: ${{ !cancelled() && (steps.development.outcome == 'success' || steps.development.outcome == 'failure') }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: playwright-development-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Run compiled preview validation
+        id: preview
+        run: |
+          rm -rf -- playwright-report test-results
+          python3 scripts/validate-preview.py
+
+      - name: Upload compiled preview test report
+        if: ${{ !cancelled() && (steps.preview.outcome == 'success' || steps.preview.outcome == 'failure') }}
+        uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
+        with:
+          name: playwright-preview-${{ github.run_attempt }}
+          path: |
+            playwright-report/
+            test-results/
+          retention-days: 14
+          if-no-files-found: warn
+
+      - name: Verify tracked files remain unchanged
+        run: git diff --exit-code
