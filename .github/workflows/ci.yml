@@ -20,6 +20,40 @@ env:
   CI: 'true'
 
 jobs:
+  validate-assets:
+    name: Validate graphical assets
+    runs-on: windows-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          persist-credentials: false
+
+      - name: Setup Python
+        uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1 # v6
+        with:
+          python-version: '3.13'
+
+      - name: Install Python asset dependencies
+        run: |
+          python -m pip install --only-binary=:all: -r scripts/requirements-assets.txt
+
+      - name: Display environment
+        run: |
+          python --version
+          python -m PIL
+
+      - name: Validate landing assets
+        run: python scripts/generate-landing-assets.py --check
+
+      - name: Validate social image
+        run: python scripts/generate-social-image.py --check
+
+      - name: Verify tracked files remain unchanged
+        run: git diff --exit-code
+
   validate:
     name: Validate Void Universe
     runs-on: ubuntu-24.04
@@ -62,18 +96,6 @@ jobs:
 
       - name: Audit npm dependencies
         run: npm audit
-
-      - name: Install Python asset dependencies
-        run: |
-          python3 -m pip install \
-            --only-binary=:all: \
-            -r scripts/requirements-assets.txt
-
-      - name: Validate landing assets
-        run: python3 scripts/generate-landing-assets.py --check
-
-      - name: Validate social image
-        run: python3 scripts/generate-social-image.py --check
 
       - name: Validate legal documents
         run: python3 scripts/generate-legal-documents.py --check
