@@ -79,7 +79,15 @@
             "preview": {
               "browser": "src/main.ts",
               "outputPath": "dist/void-preview",
-              "optimization": true,
+              "optimization": {
+                "scripts": true,
+                "styles": {
+                  "minify": true,
+                  "inlineCritical": false,
+                  "removeSpecialComments": true
+                },
+                "fonts": true
+              },
               "sourceMap": false,
               "extractLicenses": true,
               "outputHashing": "all",

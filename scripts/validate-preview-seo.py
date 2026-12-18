@@ -29,6 +29,23 @@ MIME_TYPES = {
     '.webp': 'image/webp', '.png': 'image/png', '.ico': 'image/x-icon',
     '.woff2': 'font/woff2', '.svg': 'image/svg+xml',
 }
+CSP = (
+    "default-src 'none'; "
+    "script-src 'self'; "
+    "script-src-attr 'none'; "
+    "style-src 'self' 'unsafe-inline'; "
+    "img-src 'self'; "
+    "font-src 'self'; "
+    "connect-src 'self'; "
+    "worker-src 'none'; "
+    "manifest-src 'none'; "
+    "object-src 'none'; "
+    "frame-src 'none'; "
+    "frame-ancestors 'none'; "
+    "base-uri 'self'; "
+    "form-action 'none'; "
+    "media-src 'none';"
+)
 
 
 def require(condition: bool, message: str) -> None:
@@ -62,6 +79,16 @@ class HeadParser(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         attributes = dict(attrs)
+        require(
+            not any(name.startswith('on') for name, _ in attrs),
+            f'Unexpected inline event handler in {tag}',
+        )
+
+        if tag == 'script':
+            require(
+                bool(attributes.get('src')),
+                'Unexpected inline script in preview HTML',
+            )
         if tag == 'html':
             self.language.append(attributes.get('lang'))
         elif tag == 'head':
@@ -337,6 +364,7 @@ def create_server(
             self.send_header('Content-Length', str(len(body)))
             self.send_header('Cache-Control', 'no-store')
             self.send_header('X-Robots-Tag', 'noindex, nofollow')
+            self.send_header('Content-Security-Policy', CSP)
             self.end_headers()
 
             if send_body:
@@ -433,6 +461,7 @@ def check_http(build: Path) -> None:
                     'Content-Length': str(len(body)),
                     'Cache-Control': 'no-store',
                     'X-Robots-Tag': 'noindex, nofollow',
+                    'Content-Security-Policy': CSP,
                 }
 
                 for header, value in expected_headers.items():
