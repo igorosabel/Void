@@ -2,7 +2,7 @@
 
 **Versión funcional:** GDD 0.33.4 (cierre gráfico). **Versión técnica:** TDD 0.52.0 · 14 de diciembre de 2026.
 
-[Recuperación R01](design-consolidation.md) · [119 reglas vigentes](technical/calculation-rules-current.md) · [Pruebas T13](technical/testing.md) · [Fase C cerrada](consolidation/11-equipment-art-phase-c.md) · [Infraestructura T14](technical/infrastructure.md). T14 cerrado (12/12); [T15 — plan](technical/implementation-plan.md) cerrado 12/12; [registro de implementación](implementation/README.md), A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.7 completada técnicamente; A0.8.A–C completadas; siguiente A0.8.D. [Saneamiento v0.48.1](technical/documentation-cleanup-v0481.md).
+[Recuperación R01](design-consolidation.md) · [119 reglas vigentes](technical/calculation-rules-current.md) · [Pruebas T13](technical/testing.md) · [Fase C cerrada](consolidation/11-equipment-art-phase-c.md) · [Infraestructura T14](technical/infrastructure.md). T14 cerrado (12/12); [T15 — plan](technical/implementation-plan.md) cerrado 12/12; [registro de implementación](implementation/README.md), A0.1–4 y A0.6 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente); A0.7 completada técnicamente; A0.8.A–C completadas; A0.8.D.1 completada (1/6 de D); siguiente A0.8.D.2. [Saneamiento v0.48.1](technical/documentation-cleanup-v0481.md).
 
 [Game Design Document (GDD)](void-universe-gdd.md) — punto de entrada y fuente de reglas generales, decisiones, fases e historial.
 

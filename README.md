@@ -442,8 +442,10 @@ TLS, Basic Auth, real routing/404s, security headers, enforced CSP and selective
 Gzip. Private no-store/noindex remain active. See `deploy/plesk/README.md` and
 `python scripts/check-preview-server.py` (synthetic fixture only). [CI](https://github.com/igorosabel/Void/actions/runs/50406523754)
 passed 107 development E2E (3 skipped) and 110 compiled-artifact E2E, including
-three CSP-specific tests. No real artifact deployed; A0.8.D deployment and
-rollback is next. A0.5.C still blocks public access.
+three CSP-specific tests. A0.8.D.1 completed: isolated deployment directories,
+32/32 synthetic activation/rollback checks and 24/24 permission checks.
+No real artifact deployed; A0.8.D.2 restricted deployment identity is next.
+A0.5.C still blocks public access.
 
 ### Angular component files
 
