@@ -437,8 +437,13 @@ legal Git history verification and a separate publication prerequisite check.
 [Run 6](https://github.com/igorosabel/Void/actions/runs/50174701787)
 passed both jobs: 173 distinct tests, 280 executions, zero npm vulnerabilities.
 The clean candidate contains 71 files and is retained for 30 days; it is not
-an authorized release. A0.8.C (Plesk, HTTPS, headers, routing and cache) is next.
-No deployment, CSP/TLS verification or authorization to publish; A0.5.C remains blocked.
+an authorized release. A0.8.C completed restricted Plesk hosting configuration:
+TLS, Basic Auth, real routing/404s, security headers, enforced CSP and selective
+Gzip. Private no-store/noindex remain active. See `deploy/plesk/README.md` and
+`python scripts/check-preview-server.py` (synthetic fixture only). [CI](https://github.com/igorosabel/Void/actions/runs/50406523754)
+passed 107 development E2E (3 skipped) and 110 compiled-artifact E2E, including
+three CSP-specific tests. No real artifact deployed; A0.8.D deployment and
+rollback is next. A0.5.C still blocks public access.
 
 ### Angular component files
 
