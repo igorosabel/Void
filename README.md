@@ -448,9 +448,13 @@ A0.8.D.2 completed: dedicated restricted SSH identity, verified server host key,
 30/30 access checks and 8/8 remote SSH checks.
 A0.8.D.3 completed technically: bounded binary receipt over SSH, private
 administrative quarantine, positive synthetic transfer and 13/13 negative
-SSH reception tests; incoming, public and releases remain empty, quarantine
-unchanged, anonymous HTTP 401. No real artifact deployed, CI provenance or
-publication authorized. A0.8.D.4 activation, rollback and retention is next.
+SSH reception tests; at D.3 close incoming/public/releases were empty.
+A0.8.D.4 completed technically: safe synthetic release preparation, provisional
+activation, recovery, rollback and retained bundles; 117 unit tests and 750 HTTP
+checks confirmed by operator. Synthetic A active (operation 4), no pending
+transaction, seven retained bundles, private access maintained. No Angular
+artifact deployed, CI provenance or publication authorized. A0.8.D.5 GitHub
+Actions integration is next.
 A0.5.C still blocks public access.
 
 ### Angular component files

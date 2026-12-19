@@ -158,7 +158,60 @@ fca3c553ea7abc12c5b7d7865060d7d75d4374cda0fcba4870c8f0d3e680005d
 Synthetic ZIP SHA-256:
 1a18366133dfa64be011910d2f222948bbc3d6b880db415d044b7a5834ec8e77
 Two files, 95 uncompressed bytes, zero commit, not a real release.
-Keep private evidence, legacy and public empty until D.4 procedure.
-D.4 activation, rollback and retention next, CI provenance and integration
-pending. A0.5.C still blocks public access; keep Basic Auth/noindex/no-store.
+At D.3 close, private evidence and legacy were preserved and public was empty.
+D.4 supersedes this state below. A0.5.C still blocks public access; keep
+Basic Auth/noindex/no-store.
+
+## A0.8.D.4 — Synthetic release management (validated 2026-12-20)
+
+D.3's empty-public state is historical. The current public pointer serves
+synthetic A privately, not the Angular application. Bootstrap preserves the
+original empty public directory. A, B and the initial two-file transport
+fixture remain prepared; the latter is not activation-ready.
+
+Root-only reviewed tools under /usr/local/lib/void-preview-deploy:
+preview_prepare.py (verified quarantine -> releases/synthetic-<manifest SHA>/browser),
+preview_activate.py (read-only preflight), preview_recover.py (status, activate,
+confirm, revert), preview_bundles.py (inventory) and preview_retention.py
+(plan/apply). All require synthetic mode for these procedures. Root-owned web
+directories 0750, files 0640; administrative records private. Shared receive.lock
+serializes changes. Never execute package contents or grant SSH receiver admin access.
+
+Example read-only status after reconnect (root):
+```sh
+TARGET=/usr/local/lib/void-preview-deploy
+/usr/bin/python3 -IB "$TARGET/preview_recover.py" --synthetic --status
+/usr/bin/python3 -IB "$TARGET/preview_bundles.py" --synthetic --check
+/usr/bin/python3 -IB "$TARGET/preview_retention.py" --synthetic --plan
+```
+
+Activation requires independent manifest/archive identities and creates a
+provisional transaction. Confirm only after independent authenticated and
+anonymous HTTP checks and explicit operation ID/--http-checked. Revert only
+an unconfirmed transaction; rollback of confirmed content uses a fresh activation.
+If interrupted, inspect status and transaction phase before any action. Do not edit
+journal or public link manually, delete pending evidence, or blindly retry.
+State lives under /var/lib/void-preview-deploy/state; finalized operations are
+archived before clearing the transaction. Initial bootstrap moves the original
+directory; subsequent switches use atomic link replacement.
+
+Nginx retains only root-level strictly versioned JS/CSS through an internal
+fallback; retained-bundles is not exposed as a URL directory. Active plus two
+previous distinct confirmed releases and seven-day window; rejected/never
+confirmed releases and protected bundle references retained. Plan is read-only;
+apply is gated on exact reviewed plan digest, not exercised on server.
+Do not apply or clean up at this checkpoint.
+
+Operator-confirmed results: 117 unit tests across seven suites; 750 HTTP
+checks (120 + 126 + four rounds of 126) using Windows
+scripts/check-preview-integration.py --active A|B [--retained B|A], password
+prompted, no redirects and verified TLS; SSH regression 8/8; anonymous HTTP 401.
+Windows PowerShell use curl.exe, not curl alias.
+Operation history: 1 A confirmed, 2 B confirmed, 3 A reverted to B,
+4 A confirmed. Current A/operation 4, no pending, seven retained bundles,
+0 eligible releases/bundles; original public preserved. No server deletion.
+Evidence is operator confirmation, not independently captured final logs.
+No real Angular artifact, no CI provenance, no GitHub secrets or runner
+deployment, no authorization. Keep Basic Auth/no-store/noindex and A0.5.C.
+Next D.5 GitHub Actions integration; D.6 and E remain pending.
 
