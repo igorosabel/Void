@@ -103,7 +103,7 @@ directory. Install only via root after review; use LF for shell files.
 Before any SSH configuration change, save prior effective settings,
 keep administrative session open, run sshd -t, compare sshd -T -C for root
 and osumi, reload (not restart), then verify continued administrative access.
-The dispatcher currently accepts exactly probe; no uploads or activation.
+At the D.2 checkpoint the dispatcher accepted exactly probe; D.3 supersedes this (below).
 
 Dedicated ED25519 public key installed as one authorized_keys line with
 restrict,command="/usr/local/lib/void-preview-deploy/ssh-entrypoint".
@@ -120,6 +120,45 @@ From Windows (PowerShell), using the existing local key and verified host file:
 8/8 connection tests confirmed: probe 0, arbitrary command/other subscription
 path/chaining/shell/SFTP 126 (SFTP stderr may be empty), remote forwarding and
 no-public-key authentication 255. Host void.osumi.es port 22 reachable from
-Windows. No GitHub runner connection test yet. D.3 bounded receipt and
-validation is next; no public exposure or real artifact installed.
+Windows. No GitHub runner connection test yet; no public exposure or real artifact installed.
+
+## A0.8.D.3 — Bounded receipt and administrative quarantine (validated 2026-12-19)
+
+Dispatcher now accepts exactly probe and upload-v1. No shell, SFTP,
+activation or admin commands. Root installs reviewed modules under
+/usr/local/lib/void-preview-deploy (root:root 0755, Python files 0644).
+receive.lock in /var/spool/void-preview-deploy is root:void-deploy 0660.
+Incoming remains void-deploy:void-deploy 0700; only one pending candidate.
+Receiver uses 120 s deadline, nonblocking exclusive lock, 2 GiB free-space
+reserve, 8 free inodes and exact EOF. Binary header VOIDPRV1 is 80 bytes;
+manifest <= 2 MiB, ZIP <= 66 MiB; both SHA-256 checked. No ZIP extraction.
+Stale staging, unexpected entries or missing ACK require operator review.
+Never remove pending automatically.
+
+Client: scripts/preview_sender.py (offline unless --send, pinned host,
+private snapshot validated, exact receipt, 150 s client timeout).
+Root-only scripts/preview_quarantine.py uses independently supplied hashes
+and expected commit (or --synthetic), check-only unless --ingest. Shared
+receiver lock, bounded no-follow copy and package validation. Private
+root:root quarantine/<manifest SHA>/package (0700, files 0600), receipt.json
+0600, raw original inaccessible behind private parent and untrusted.
+Retain pending/verified evidence on ambiguous failures. Integrity receipt
+does not attest CI provenance or authorize publication.
+
+Tests confirmed by operator: transport 23, receiver 21, sender 16,
+quarantine 19; positive synthetic upload, duplicate rejection, check and
+ingest. Windows scripts/check-preview-receipt.py offline and --run:
+13/13 malformed cases each, exact rejection reason/status, no ACK.
+SSH regression 8/8; incoming/public/releases empty and quarantine package
+and receipt unchanged before/after; anonymous HTTPS 401 with security headers.
+No complete last-round logs or CI provenance claimed. No GitHub secrets.
+
+Synthetic manifest SHA-256:
+fca3c553ea7abc12c5b7d7865060d7d75d4374cda0fcba4870c8f0d3e680005d
+Synthetic ZIP SHA-256:
+1a18366133dfa64be011910d2f222948bbc3d6b880db415d044b7a5834ec8e77
+Two files, 95 uncompressed bytes, zero commit, not a real release.
+Keep private evidence, legacy and public empty until D.4 procedure.
+D.4 activation, rollback and retention next, CI provenance and integration
+pending. A0.5.C still blocks public access; keep Basic Auth/noindex/no-store.
 

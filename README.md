@@ -445,8 +445,12 @@ passed 107 development E2E (3 skipped) and 110 compiled-artifact E2E, including
 three CSP-specific tests. A0.8.D.1 completed: isolated deployment directories,
 32/32 synthetic activation/rollback checks and 24/24 permission checks.
 A0.8.D.2 completed: dedicated restricted SSH identity, verified server host key,
-30/30 access checks and 8/8 remote SSH checks. No real artifact deployed;
-A0.8.D.3 bounded artifact receipt and validation is next.
+30/30 access checks and 8/8 remote SSH checks.
+A0.8.D.3 completed technically: bounded binary receipt over SSH, private
+administrative quarantine, positive synthetic transfer and 13/13 negative
+SSH reception tests; incoming, public and releases remain empty, quarantine
+unchanged, anonymous HTTP 401. No real artifact deployed, CI provenance or
+publication authorized. A0.8.D.4 activation, rollback and retention is next.
 A0.5.C still blocks public access.
 
 ### Angular component files
