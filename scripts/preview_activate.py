@@ -99,7 +99,7 @@ def check_layout(layout: Layout, *, recovering: bool = False) -> None:
             'Activation requires one filesystem')
     require(recovering or not any(p.name.startswith('.public-next-') for p in layout.base.iterdir()),
             'Stale temporary public link; operator review required')
-    require(not any(p.name.startswith(('.activation-', '.bundle-stage-')) for p in layout.state.iterdir()),
+    require(not any(p.name.startswith(('.activation-', '.bundle-stage-', '.retirement-')) for p in layout.state.iterdir()),
             'Stale state entry; operator review required')
     require(not any(p.name.startswith('.prepare-') for p in layout.releases.iterdir()),
             'Stale preparation entry; operator review required')
