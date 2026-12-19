@@ -444,7 +444,9 @@ Gzip. Private no-store/noindex remain active. See `deploy/plesk/README.md` and
 passed 107 development E2E (3 skipped) and 110 compiled-artifact E2E, including
 three CSP-specific tests. A0.8.D.1 completed: isolated deployment directories,
 32/32 synthetic activation/rollback checks and 24/24 permission checks.
-No real artifact deployed; A0.8.D.2 restricted deployment identity is next.
+A0.8.D.2 completed: dedicated restricted SSH identity, verified server host key,
+30/30 access checks and 8/8 remote SSH checks. No real artifact deployed;
+A0.8.D.3 bounded artifact receipt and validation is next.
 A0.5.C still blocks public access.
 
 ### Angular component files
