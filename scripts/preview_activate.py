@@ -99,7 +99,7 @@ def check_layout(layout: Layout, *, recovering: bool = False) -> None:
             'Activation requires one filesystem')
     require(recovering or not any(p.name.startswith('.public-next-') for p in layout.base.iterdir()),
             'Stale temporary public link; operator review required')
-    require(not any(p.name.startswith('.activation-') for p in layout.state.iterdir()),
+    require(not any(p.name.startswith(('.activation-', '.bundle-stage-')) for p in layout.state.iterdir()),
             'Stale state entry; operator review required')
     require(not any(p.name.startswith('.prepare-') for p in layout.releases.iterdir()),
             'Stale preparation entry; operator review required')
@@ -275,6 +275,8 @@ def activate(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
     with spool_lock(layout.lock, layout.admin_uid):
         transaction = plan_locked(layout, manifest_sha, archive_sha)
         require(not transaction['missingRequiredFiles'], 'Release lacks required files')
+        from preview_bundles import retain_for_switch
+        retain_for_switch(layout, transaction)
         if not present(layout.bootstrap):
             layout.bootstrap.mkdir(mode=0o700)
             sync_directory(layout.bootstrap.parent)
