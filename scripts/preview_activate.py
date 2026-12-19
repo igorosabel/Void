@@ -87,7 +87,7 @@ def load_private(path: Path, layout: Layout) -> dict:
     return json_object(private_bytes(path, MAX_RECEIPT, layout.admin_uid, layout.admin_gid))
 
 
-def check_layout(layout: Layout) -> None:
+def check_layout(layout: Layout, *, recovering: bool = False) -> None:
     """Validate fixed trusted parents, ownership and absence of stale temporary links."""
     directory(layout.base, layout.subscription_uid, layout.web_gid, 0o750)
     directory(layout.releases, layout.admin_uid, layout.web_gid, 0o750)
@@ -97,7 +97,7 @@ def check_layout(layout: Layout) -> None:
     require(layout.base.stat().st_dev == layout.state.stat().st_dev
             == layout.bootstrap.parent.stat().st_dev == layout.releases.stat().st_dev,
             'Activation requires one filesystem')
-    require(not any(p.name.startswith('.public-next-') for p in layout.base.iterdir()),
+    require(recovering or not any(p.name.startswith('.public-next-') for p in layout.base.iterdir()),
             'Stale temporary public link; operator review required')
     require(not any(p.name.startswith('.activation-') for p in layout.state.iterdir()),
             'Stale state entry; operator review required')
@@ -158,6 +158,7 @@ def original_identity(layout: Layout, path: Path) -> dict:
     directory(path, layout.subscription_uid, layout.web_gid, 0o750)
     require(not any(path.iterdir()), 'Original public directory is not empty')
     info = path.stat()
+    require(info.st_dev == layout.base.stat().st_dev, 'Original public must share filesystem')
     return {'device': info.st_dev, 'inode': info.st_ino,
             'uid': info.st_uid, 'gid': info.st_gid, 'mode': stat.S_IMODE(info.st_mode)}
 
@@ -178,6 +179,17 @@ def confirmed(layout: Layout) -> dict | None:
         return None
 
     value = load_private(layout.current, layout)
+    validate_current(value)
+    _, missing = verified_release(layout, value['manifestSha256'], value['archiveSha256'])
+    require(not missing, 'Confirmed release lacks required files')
+    checked_pointer(layout, value['releaseId'])
+    directory(layout.bootstrap, layout.admin_uid, layout.admin_gid, 0o700)
+    original_identity(layout, layout.original)
+    return value
+
+
+def validate_current(value: dict) -> None:
+    """Check the confirmed-state schema without assuming the public pointer."""
     require(set(value) == {'schemaVersion', 'kind', 'operationId', 'releaseId',
                            'manifestSha256', 'archiveSha256', 'publicationAuthorized'}
             and type(value['schemaVersion']) is int and value['schemaVersion'] == 1
@@ -187,12 +199,30 @@ def confirmed(layout: Layout) -> dict | None:
             'Invalid confirmed state')
     require(value['releaseId'] == synthetic_id(value['manifestSha256']),
             'Invalid confirmed release identity')
-    _, missing = verified_release(layout, value['manifestSha256'], value['archiveSha256'])
-    require(not missing, 'Confirmed release lacks required files')
-    checked_pointer(layout, value['releaseId'])
-    directory(layout.bootstrap, layout.admin_uid, layout.admin_gid, 0o700)
-    original_identity(layout, layout.original)
-    return value
+    require(isinstance(value['archiveSha256'], str) and bool(HEX.fullmatch(value['archiveSha256'])),
+            'Invalid confirmed archive hash')
+
+
+def next_operation_id(layout: Layout, previous: dict | None) -> int:
+    """Never reuse a finalized operation ID, including rejected operations."""
+    maximum = previous['operationId'] if previous else 0
+    history = layout.state / 'operations'
+    if present(history):
+        directory(history, layout.admin_uid, layout.admin_gid, 0o700)
+        for path in history.iterdir():
+            require(len(path.name) == 17 and path.name.endswith('.json')
+                    and path.name[:12].isascii() and path.name[:12].isdigit(),
+                    'Unexpected operation history entry')
+            number = int(path.name[:12])
+            record = load_private(path, layout)
+            require(number > 0 and type(record.get('operationId')) is int
+                    and record['operationId'] == number
+                    and record.get('kind') == 'preview-activation-transaction'
+                    and record.get('phase') in ('confirmed', 'reverted'),
+                    'Invalid operation history entry')
+            maximum = max(maximum, number)
+    require(maximum < 999999999999, 'Operation ID exhausted')
+    return maximum + 1
 
 
 def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
@@ -209,7 +239,7 @@ def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
             'Release already confirmed active')
     return {
         'schemaVersion': 1, 'kind': 'preview-activation-transaction',
-        'operationId': 1 if previous is None else previous['operationId'] + 1,
+        'operationId': next_operation_id(layout, previous),
         'phase': 'intent',
         'previous': previous,
         'originalPublic': original_identity(layout, layout.public) if previous is None else None,
@@ -233,12 +263,13 @@ def persist_transaction(layout: Layout, value: dict, *, replace: bool = False) -
         write_receipt(staged, value)
         os.replace(staged, layout.transaction)
         sync_directory(layout.state)
+    sync_directory(layout.state)
 
 
 def activate(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
     """Switch a synthetic release provisionally; never confirms or rolls it back.
 
-    Intentionally not exposed by the production CLI until recovery is implemented.
+    The standalone CLI remains read-only; the recovery CLI exposes this primitive.
     An exception after intent persistence must leave all evidence for recovery.
     """
     with spool_lock(layout.lock, layout.admin_uid):
