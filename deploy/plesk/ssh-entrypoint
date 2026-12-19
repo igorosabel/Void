@@ -11,6 +11,9 @@ case "${SSH_ORIGINAL_COMMAND:-}" in
     probe)
         printf '%s\n' "VOID PREVIEW DEPLOY PROBE OK"
         ;;
+    upload-v1)
+        exec /usr/bin/python3 -I /usr/local/lib/void-preview-deploy/preview_receive.py
+        ;;
     *)
         printf '%s\n' "ERROR: Command not permitted." >&2
         exit 126
