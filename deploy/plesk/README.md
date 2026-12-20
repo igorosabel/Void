@@ -333,9 +333,46 @@ retention, disaster restore, actual credential rotation or regeneration of
 Plesk performed for D.6. The subscription owner remains trusted and sole
 operator self-approval is not two-person review.
 
-Next A0.8.E: environment validation in private mode. Plesk regeneration,
-effective TLS renewal, deployed Lighthouse, public caching and A0.9 pending.
-Keep Basic Auth, noindex/nofollow/noarchive, no-store, CSP/HSTS and
-publicationAuthorized false. No backend, DB, WebSocket, SW, automatic
-activation or destructive retention; A0.5.C still blocks public access.
+## A0.8.E — Private environment validation (2026-12-20)
+
+E.1–5 technically complete; public authorization remains blocked by A0.5.C.
+Operator output: operation ID 6 confirmed, pending null, historical release
+unchanged; nginx -t successful, active, HTTP 301 redirect and HTTPS 401
+with Basic challenge, noindex/nofollow/noarchive, no-store, CSP and HSTS.
+452/452 real HTTP checks before Plesk regeneration (0 failures).
+
+The comparison found only a reorder of autoindex, error_page and traversal
+block relative to gzip. Repository configuration aligned without changing
+the server: commit 755f3ed36c0cd3ce6841bcd3e0f5f1ef2e1a99d9,
+CI 45 (https://github.com/igorosabel/Void/actions/runs/50678194784) success.
+Normalized SHA-256 (trim each line, ignore blank/comment lines):
+205dfe0ecdcb1dd980402129909b03a09131718eef5e7769cb004b677e6bebb1.
+
+Operator confirms root-private before/after snapshot
+/var/lib/void-preview-deploy/logs/a08e2-plesk-reconfigure and domain-scoped
+httpdmng --reconfigure-domain void.osumi.es, nginx syntax/active,
+custom directives and journal preserved, HTTP regression repeated
+successfully (452 planned checks). Generated post-config hashes not supplied;
+do not claim byte-identical generated config or zero shared-service impact.
+Do not use --reconfigure-all or edit generated config directly.
+
+Certificate/hostname/chain, TLS 1.2/1.3 success and TLS 1.0/1.1 rejection,
+renewal configuration and DNS review confirmed by operator. Exact new
+certificate dates/fingerprint and authoritative NS not reported. The
+previous certificate validity was 2026-11-30 to 2027-02-28; verify actual
+renewal and DNS mechanism at the next renewal. No forced reissue of shared
+wildcard or effective renewal observed.
+
+Legal history check passed; --require-published correctly rejected
+(terms: no current published edition). Operator confirms original candidate
+hashes, no editions in terms/privacy, publicationAuthorized false and
+6/6 anonymous HEAD checks (root, terms, privacy, robots.txt, sitemap.xml,
+legal/manifest.json) returned 401. Keep Basic Auth, noindex/nofollow/noarchive,
+no-store, CSP/HSTS. Robots in artifact are for future authorized publication.
+
+Next A0.9: private acceptance, deployed Lighthouse and applicable validation.
+A0.5.C, future positive publication gate, public cache/indexing and first
+public release remain pending. A0.8 technically 5/5, fully 4/5; no public
+authorization, backend, DB, WebSocket, SW, automated activation or destructive
+retention.
 

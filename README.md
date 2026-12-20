@@ -475,9 +475,15 @@ for private preview; D.1–6 (6/6), A0.8 (4/5), A0 (6/9). CI 42 passed,
 380 deployment tests in 19 suites confirmed in logs; operator confirms
 integrity, permissions, SSH and private mixed state. See the
 [private preview operations runbook](deploy/plesk/preview-operations.md).
-Next A0.8.E: environment validation in private mode. A0.5.C, Basic Auth,
-noindex/no-store and publicationAuthorized=false remain mandatory. No
-automatic activation, destructive retention or public authorization.
+At that checkpoint A0.8.E was next.
+
+A0.8.E.5 checkpoint (2026-12-20): private environment validation complete.
+Operator confirmed domain-scoped Plesk regeneration, 452 HTTP checks before
+and after, certificate/TLS checks and legal gate rejection. Active private
+operation ID 6, no pending transaction. A0.8 technically 5/5, fully 4/5;
+A0 technically 8/9, fully 6/9. Next A0.9 private acceptance. A0.5.C still
+blocks public authorization. Keep Basic Auth, noindex/no-store and
+publicationAuthorized=false. No automatic activation or destructive retention.
 
 ### Angular component files
 
