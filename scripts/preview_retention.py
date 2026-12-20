@@ -154,7 +154,21 @@ def build_plan(layout: Layout, now: datetime) -> dict:
         require(bool(keep) and keep[0] == current['releaseId'], 'Active release missing from history')
 
     existing = set()
+    real_records = {}
     for path in sorted(layout.releases.iterdir()):
+        if path.name.startswith('real-'):
+            from preview_real_release import real_id, verified_real_release
+            sha = path.name[5:]
+            require(path.name == real_id(sha), 'Invalid real release identity')
+            directory(path, layout.admin_uid, layout.web_gid, 0o750)
+            record = load_private(path / 'release.json', layout)
+            verified, records = verified_real_release(layout, sha, record['archiveSha256'])
+            require(verified['releaseId'] == path.name and path.name not in metadata,
+                    'Unexpected real release history')
+            metadata[path.name] = verified
+            real_records[path.name] = records
+            existing.add(path.name)
+            continue
         require(path.name.startswith('synthetic-') and path.name == synthetic_id(path.name[10:]),
                 f'Unexpected release entry: {path.name}')
         directory(path, layout.admin_uid, layout.web_gid, 0o750)
@@ -168,8 +182,8 @@ def build_plan(layout: Layout, now: datetime) -> dict:
     reasons: dict[str, list[str]] = {}
     references: dict[str, dict[str, dict]] = {}
     for release_id, record in sorted(metadata.items()):
-        records = historical_records(layout, record)
-        why = []
+        records = real_records[release_id] if release_id in real_records else historical_records(layout, record)
+        why = ['real-release-protected'] if release_id in real_records else []
         if release_id in keep:
             why.append('active-or-two-previous')
         if release_id in rejected:
@@ -191,6 +205,9 @@ def build_plan(layout: Layout, now: datetime) -> dict:
     pool = inventory(layout)
     # A missing referenced bundle is tolerated for never-activated fixtures only.
     for name, refs in references.items():
+        if any(rid in real_records for rid in refs):
+            first = next(iter(refs.values()))
+            require(all(record == first for record in refs.values()), f'Bundle provenance collision: {name}')
         historical = {rid: rec for rid, rec in refs.items() if rid in seen}
         if name not in pool:
             require(not any(reasons[rid] for rid in historical),
@@ -235,6 +252,8 @@ def apply_plan(layout: Layout, value: dict, expected: str) -> dict:
             and plan_digest(value) == expected, 'Retention plan changed; review again')
     releases = [p for p in value['releases'] if p['eligible']]
     bundles = [p for p in value['bundles'] if p['eligible']]
+    require(all(p['releaseId'] == synthetic_id(p['manifestSha256']) for p in releases),
+            'Only synthetic releases can be retired in this phase')
     if not releases and not bundles:
         return {'removedReleases': 0, 'removedBundles': 0}
     history = layout.state / 'retention-history'
