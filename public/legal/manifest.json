@@ -1,12 +1,38 @@
 {
   "documents": {
     "privacy": {
-      "currentVersion": null,
-      "versions": []
+      "currentVersion": "1.0",
+      "versions": [
+        {
+          "languages": {
+            "es": {
+              "bytes": 4920,
+              "effectiveAt": "2026-12-20",
+              "publishedAt": "2026-12-20",
+              "sha256": "053a5add03f2ffa4bf252d23ca3d923199de23350ed0966ee2c1a3904d8e845a",
+              "url": "/legal/privacy/1.0/es.json"
+            }
+          },
+          "version": "1.0"
+        }
+      ]
     },
     "terms": {
-      "currentVersion": null,
-      "versions": []
+      "currentVersion": "1.0",
+      "versions": [
+        {
+          "languages": {
+            "es": {
+              "bytes": 3622,
+              "effectiveAt": "2026-12-20",
+              "publishedAt": "2026-12-20",
+              "sha256": "83523e0afbf6e0b60b4f9561916be042efe505f86a22358c9a6acf8d26880688",
+              "url": "/legal/terms/1.0/es.json"
+            }
+          },
+          "version": "1.0"
+        }
+      ]
     }
   },
   "schemaVersion": 1

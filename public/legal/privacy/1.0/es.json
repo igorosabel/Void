@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "document": "privacy",
+  "version": "1.0",
+  "language": "es",
+  "status": "published",
+  "publishedAt": "2026-12-20",
+  "effectiveAt": "2026-12-20",
+  "title": "Política de privacidad",
+  "sections": [
+    {
+      "heading": "1. Responsable del tratamiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Iñigo Gorosabel Fernandez, titular del proyecto Void Universe."
+        },
+        {
+          "type": "paragraph",
+          "text": "Contacto: voiduniversegame@gmail.com"
+        }
+      ]
+    },
+    {
+      "heading": "2. Datos tratados y finalidad",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El sitio web tiene carácter exclusivamente informativo. No dispone de registro de usuarios, formularios, suscripciones ni servicios de pago."
+        },
+        {
+          "type": "paragraph",
+          "text": "La infraestructura de alojamiento puede registrar datos técnicos de navegación, como la dirección IP, la fecha y hora de acceso, los recursos solicitados y la información del navegador, con la finalidad de mantener el funcionamiento y la seguridad del sitio web."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cuando una persona contacte voluntariamente por correo electrónico, se tratarán los datos necesarios para atender su comunicación."
+        }
+      ]
+    },
+    {
+      "heading": "3. Base jurídica",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El tratamiento de datos técnicos y de las comunicaciones recibidas se fundamentará en el interés legítimo de mantener un sitio web seguro y operativo y atender las consultas relacionadas con el proyecto, previa valoración de la necesidad y proporcionalidad del tratamiento."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cuando corresponda, también podrán tratarse datos para cumplir obligaciones legales."
+        }
+      ]
+    },
+    {
+      "heading": "4. Conservación de los datos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Los registros técnicos se gestionan mediante mecanismos automáticos de rotación por tamaño."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las comunicaciones por correo electrónico se conservarán durante el tiempo necesario para gestionar las consultas y las posibles responsabilidades derivadas de ellas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El proveedor de alojamiento realiza copias de seguridad diarias y semanales."
+        }
+      ]
+    },
+    {
+      "heading": "5. Proveedores de servicios",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El alojamiento del sitio web es prestado por Berein. El servidor principal se encuentra en Madrid. Las copias de seguridad se realizan en un servidor local y otro remoto en Francia."
+        },
+        {
+          "type": "paragraph",
+          "text": "Para atender las comunicaciones recibidas se utiliza Gmail. Este proveedor puede tratar datos fuera del Espacio Económico Europeo conforme a los mecanismos de protección aplicables, descritos en sus políticas de privacidad y transferencia de datos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Información sobre las políticas de Google: https://policies.google.com/privacy y https://policies.google.com/privacy/frameworks."
+        }
+      ]
+    },
+    {
+      "heading": "6. Cookies y seguimiento",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Void Universe no utiliza cookies de seguimiento, publicidad personalizada, sistemas de analítica ni mecanismos de almacenamiento local introducidos por la aplicación para identificar a sus visitantes."
+        }
+      ]
+    },
+    {
+      "heading": "7. Derechos de las personas",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Las personas interesadas pueden solicitar el acceso, rectificación, supresión, limitación, oposición y portabilidad de sus datos, cuando dichos derechos resulten aplicables, escribiendo a voiduniversegame@gmail.com."
+        },
+        {
+          "type": "paragraph",
+          "text": "También pueden presentar una reclamación ante la Agencia Española de Protección de Datos, en https://www.aepd.es."
+        },
+        {
+          "type": "paragraph",
+          "text": "El sitio web no realiza elaboración de perfiles ni decisiones automatizadas sobre sus visitantes."
+        }
+      ]
+    },
+    {
+      "heading": "8. Actualizaciones",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Esta política se actualizará conforme se incorporen nuevas funcionalidades al proyecto. Las versiones anteriores permanecerán disponibles para su consulta."
+        }
+      ]
+    }
+  ]
+}

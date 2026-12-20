@@ -8,9 +8,13 @@ las traducciones de interfaz y de las versiones de las aplicaciones/GDD/TDD.
 
 Los dos archivos `terms/1.0/es.json` y `privacy/1.0/es.json` contienen
 los textos simplificados propuestos para la landing, con 6 y 8 secciones
-respectivamente, aceptados editorialmente por el titular. Permanecen
-**draft**, con fechas null. No constituyen condiciones de participación
-del videojuego ni una revisión jurídica definitiva.
+respectivamente, aceptados editorialmente por el titular.
+El operador autoriza expresamente su exportación al candidato
+privado el 2026-12-20. Estado **published**, versión 1.0,
+con fechas de edición y vigencia 2026-12-20.
+No constituyen condiciones de participación del videojuego ni
+una revisión jurídica definitiva. La fecha de apertura pública
+de la web se registrará por separado.
 
 Titular y contacto confirmados por el usuario, que autoriza su
 incorporación a los originales. Cuenta Gmail operativa según prueba
@@ -24,8 +28,10 @@ retención global de todos los registros procesados. Pendientes las
 condiciones aplicables de los proveedores, conservación efectiva,
 valoración de bases jurídicas y autorización final de publicación.
 
-Catálogo y manifiesto sin ediciones; no copiar borradores a public ni
-activar punteros. El cierre legal sigue pendiente.
+El catálogo selecciona las primeras ediciones 1.0 en español.
+Los derivados se generan exclusivamente mediante el generador legal.
+La autorización editorial de exportación no autoriza el acceso
+público al sitio web. El cierre jurídico sigue pendiente.
 
 Antes de publicar, completar los marcadores con información real y revisada:
 identificación del titular/responsable y contacto, obligaciones aplicables,

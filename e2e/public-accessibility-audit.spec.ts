@@ -1,4 +1,9 @@
-import { expect, test, type Page } from '@playwright/test';
+import type {
+  LegalDocumentKind,
+  LegalManifest,
+} from '@app/features/public/legal/legal-document.models';
+import { parseLegalManifest } from '@app/features/public/legal/legal-document.validation';
+import { expect, test, type APIResponse, type Page } from '@playwright/test';
 import auditAccessibility from './helpers/audit-accessibility';
 
 interface AuditViewport {
@@ -10,7 +15,7 @@ interface AuditViewport {
 interface AuditRoute {
   readonly name: string;
   readonly path: string;
-  readonly legal: boolean;
+  readonly legalKind?: LegalDocumentKind;
 }
 
 const viewports: readonly AuditViewport[] = [
@@ -30,24 +35,56 @@ const routes: readonly AuditRoute[] = [
   {
     name: 'home',
     path: '/',
-    legal: false,
   },
   {
     name: 'terms',
     path: '/terms',
-    legal: true,
+    legalKind: 'terms',
   },
   {
     name: 'privacy',
     path: '/privacy',
-    legal: true,
+    legalKind: 'privacy',
   },
   {
     name: 'not-found',
     path: '/unknown-route',
-    legal: false,
   },
 ];
+
+/**
+ * Wait for the legal page to display its expected editorial state.
+ *
+ * @param page Browser page containing the legal document.
+ * @param kind Legal document kind.
+ * @returns A promise that resolves when the legal page is ready.
+ */
+async function expectLegalPageReady(page: Page, kind: LegalDocumentKind): Promise<void> {
+  const response: APIResponse = await page.request.get('/legal/manifest.json');
+
+  expect(response.status()).toBe(200);
+
+  const source: unknown = await response.json();
+  const manifest: LegalManifest = parseLegalManifest(source);
+
+  const version: string | null = manifest.documents[kind].currentVersion;
+
+  if (version === null) {
+    await expect(page.getByRole('status')).toHaveText(
+      'El contenido de esta página está pendiente de preparación y revisión.',
+    );
+
+    await expect(page.locator('.legal-document')).toHaveCount(0);
+
+    return;
+  }
+
+  await expect(page.locator('.legal-document')).toBeVisible();
+
+  await expect(page.locator('.legal-metadata dd').first()).toHaveText(version);
+
+  await expect(page.getByRole('status')).toHaveCount(0);
+}
 
 test.describe('Void Universe accessibility audit', (): void => {
   for (const viewport of viewports) {
@@ -66,12 +103,8 @@ test.describe('Void Universe accessibility audit', (): void => {
 
         await expect(page.getByRole('heading', { level: 1 })).toBeVisible();
 
-        if (route.legal) {
-          await expect(
-            page.locator('.legal-document, .legal-notice[role="status"]').first(),
-          ).toBeVisible();
-
-          await expect(page.getByRole('status')).not.toHaveText('Cargando documento...');
+        if (route.legalKind !== undefined) {
+          await expectLegalPageReady(page, route.legalKind);
         }
 
         await page.evaluate(async (): Promise<void> => {

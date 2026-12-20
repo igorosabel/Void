@@ -2,12 +2,26 @@
   "schemaVersion": 1,
   "documents": {
     "terms": {
-      "currentVersion": null,
-      "versions": []
+      "currentVersion": "1.0",
+      "versions": [
+        {
+          "version": "1.0",
+          "languages": {
+            "es": "83523e0afbf6e0b60b4f9561916be042efe505f86a22358c9a6acf8d26880688"
+          }
+        }
+      ]
     },
     "privacy": {
-      "currentVersion": null,
-      "versions": []
+      "currentVersion": "1.0",
+      "versions": [
+        {
+          "version": "1.0",
+          "languages": {
+            "es": "053a5add03f2ffa4bf252d23ca3d923199de23350ed0966ee2c1a3904d8e845a"
+          }
+        }
+      ]
     }
   }
 }

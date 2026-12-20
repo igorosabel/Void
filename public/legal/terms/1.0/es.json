@@ -1,0 +1,98 @@
+{
+  "schemaVersion": 1,
+  "document": "terms",
+  "version": "1.0",
+  "language": "es",
+  "status": "published",
+  "publishedAt": "2026-12-20",
+  "effectiveAt": "2026-12-20",
+  "title": "Términos y condiciones",
+  "sections": [
+    {
+      "heading": "1. Información del proyecto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Void Universe es un proyecto personal e independiente de desarrollo de un videojuego web de ciencia ficción, sin finalidad comercial. Su titular y desarrollador es Iñigo Gorosabel Fernandez."
+        },
+        {
+          "type": "paragraph",
+          "text": "Sitio web: https://void.osumi.es"
+        },
+        {
+          "type": "paragraph",
+          "text": "Contacto: voiduniversegame@gmail.com"
+        }
+      ]
+    },
+    {
+      "heading": "2. Finalidad y estado del proyecto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Este sitio web tiene carácter informativo y presenta las características previstas del videojuego y los avances de su desarrollo."
+        },
+        {
+          "type": "paragraph",
+          "text": "Actualmente no permite jugar, crear cuentas, contratar servicios ni realizar compras. El proyecto no incorpora publicidad ni mecanismos de monetización."
+        },
+        {
+          "type": "paragraph",
+          "text": "Las funcionalidades descritas pueden evolucionar durante el desarrollo y no constituyen un compromiso sobre una fecha de lanzamiento."
+        }
+      ]
+    },
+    {
+      "heading": "3. Utilización del sitio web",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El acceso a los contenidos informativos es gratuito. Las personas visitantes deberán utilizar el sitio web de forma lícita y respetar los derechos de terceros."
+        },
+        {
+          "type": "paragraph",
+          "text": "No se permite el acceso no autorizado a sistemas restringidos ni la realización de actividades que comprometan la seguridad o disponibilidad del servicio."
+        }
+      ]
+    },
+    {
+      "heading": "4. Propiedad intelectual y licencias",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El código fuente, la documentación, las ilustraciones y los demás recursos del proyecto se rigen por las licencias y derechos que correspondan a cada elemento."
+        },
+        {
+          "type": "paragraph",
+          "text": "La consulta de los repositorios públicos no implica por sí sola la concesión de derechos adicionales. Los componentes de terceros mantienen sus respectivas licencias."
+        }
+      ]
+    },
+    {
+      "heading": "5. Enlaces externos",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "El sitio web contiene enlaces a repositorios y servicios externos, sujetos a las condiciones y políticas de sus respectivos proveedores."
+        }
+      ]
+    },
+    {
+      "heading": "6. Actualizaciones y contacto",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Estas condiciones podrán actualizarse conforme evolucione el proyecto. Las versiones anteriores permanecerán disponibles para su consulta."
+        },
+        {
+          "type": "paragraph",
+          "text": "La futura participación en el videojuego estará sujeta a las condiciones específicas aplicables cuando se habilite dicha funcionalidad."
+        },
+        {
+          "type": "paragraph",
+          "text": "Para cualquier consulta relacionada con Void Universe puedes escribir a voiduniversegame@gmail.com."
+        }
+      ]
+    }
+  ]
+}
