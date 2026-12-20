@@ -135,6 +135,7 @@ jobs:
           python3 scripts/test-preview-retention.py
           python3 scripts/test-preview-integration.py
           python3 scripts/test-preview-http-integration.py
+          python3 scripts/test-preview-provenance.py
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
