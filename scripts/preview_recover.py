@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Root-only synthetic activation, operator confirmation and recovery."""
+"""Root-only mixed activation, operator confirmation and recovery."""
 from __future__ import annotations
 
 import argparse
@@ -15,11 +15,10 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from preview_activate import (
     BASE, BOOTSTRAP, LOCK, QUARANTINE, STATE, Layout, activate, check_layout,
     checked_pointer, confirmed, load_private, original_identity, persist_transaction,
-    present, require, synthetic_id, validate_current, verified_release,
+    present, require, validate_current, validate_release_metadata, verified_identity,
 )
-from preview_package import HEX
 from preview_prepare import directory
-from preview_quarantine import SYNTHETIC_COMMIT, write_receipt
+from preview_quarantine import write_receipt
 from preview_receive import spool_lock, sync_directory
 
 PHASES = {'intent', 'switched', 'confirming', 'reverting', 'confirmed', 'reverted'}
@@ -77,19 +76,7 @@ def read_transaction(layout: Layout, operation_id: int) -> dict:
     if 'finishedAt' in t:
         require(isinstance(t['finishedAt'], str) and bool(t['finishedAt']), 'Invalid final timestamp')
     target = t['target']
-    require(isinstance(target, dict) and set(target) == {
-        'schemaVersion', 'kind', 'releaseId', 'sourceCommit', 'synthetic', 'manifestSha256',
-        'archiveSha256', 'quarantineReceiptSha256', 'fileCount', 'totalBytes',
-        'sourceProvenanceVerified', 'publicationAuthorized',
-    } and type(target['schemaVersion']) is int and target['schemaVersion'] == 1
-        and target['kind'] == 'preview-prepared-release' and target['synthetic'] is True
-        and target['sourceCommit'] == SYNTHETIC_COMMIT
-        and target['sourceProvenanceVerified'] is False and target['publicationAuthorized'] is False
-        and target['releaseId'] == synthetic_id(target['manifestSha256'])
-        and all(isinstance(target[k], str) and bool(HEX.fullmatch(target[k]))
-                for k in ('archiveSha256', 'quarantineReceiptSha256'))
-        and all(type(target[k]) is int and target[k] > 0 for k in ('fileCount', 'totalBytes')),
-        'Invalid transaction target')
+    validate_release_metadata(target)
     previous = t['previous']
     if previous is None:
         valid_identity(t['originalPublic'], layout)
@@ -200,18 +187,24 @@ def finish(layout: Layout, t: dict) -> None:
     sync_directory(layout.state)
 
 
-def confirm(layout: Layout, operation_id: int) -> dict:
+def confirm(layout: Layout, operation_id: int, *, expected_synthetic: bool | None = None) -> dict:
     """Confirm only after explicit operator HTTP checks; resume a persisted decision."""
     with spool_lock(layout.lock, layout.admin_uid):
         t = read_transaction(layout, operation_id)
+        require(expected_synthetic is None or t['target']['synthetic'] is expected_synthetic,
+                'Transaction target type differs from requested mode')
         require(t['phase'] in ('switched', 'confirming', 'confirmed'),
                 'Transaction cannot be confirmed; use recovery for an interrupted switch')
         next_link, back_link = temporary_links(layout, t)
         require(not present(next_link) and not present(back_link), 'Temporary link remains')
         require(pointer_state(layout, t) == 'target', 'Target is not active')
         target = t['target']
-        verified, missing = verified_release(layout, target['manifestSha256'], target['archiveSha256'])
+        verified, missing = verified_identity(layout, target['releaseId'], target['manifestSha256'], target['archiveSha256'])
         require(verified == target and not missing, 'Target release verification changed')
+        if not target['synthetic']:
+            from preview_bundles import switch_plan
+            _, _, missing_bundles = switch_plan(layout, t, reserve_bytes=0)
+            require(not missing_bundles, 'Retained bundles missing before confirmation')
         actual = observed_current(layout)
         expected = current_record(t)
         if t['phase'] == 'switched':
@@ -231,10 +224,12 @@ def confirm(layout: Layout, operation_id: int) -> dict:
         return t
 
 
-def revert(layout: Layout, operation_id: int) -> dict:
+def revert(layout: Layout, operation_id: int, *, expected_synthetic: bool | None = None) -> dict:
     """Return a provisional switch to the prior confirmed release or original directory."""
     with spool_lock(layout.lock, layout.admin_uid):
         t = read_transaction(layout, operation_id)
+        require(expected_synthetic is None or t['target']['synthetic'] is expected_synthetic,
+                'Transaction target type differs from requested mode')
         require(t['phase'] in ('intent', 'switched', 'reverting', 'reverted'),
                 'A confirmation decision is already persisted; resume confirmation')
         require(observed_current(layout) == t['previous'], 'Confirmed state changed')
@@ -242,7 +237,7 @@ def revert(layout: Layout, operation_id: int) -> dict:
         observed = pointer_state(layout, t)
         previous = t['previous']
         if previous is not None:
-            _, missing = verified_release(layout, previous['manifestSha256'], previous['archiveSha256'])
+            _, missing = verified_identity(layout, previous['releaseId'], previous['manifestSha256'], previous['archiveSha256'])
             require(not missing, 'Previous release lacks required files')
         if t['phase'] == 'reverted':
             require(observed == ('previous' if previous else 'original')
@@ -304,17 +299,20 @@ def status(layout: Layout) -> dict:
 
 
 def main() -> int:
-    """Fixed root-only synthetic commands; confirmation explicitly attests operator checks."""
+    """Fixed root-only mixed commands; confirmation explicitly attests operator checks."""
     import grp
     import pwd
     parser = argparse.ArgumentParser(description=__doc__)
     action = parser.add_mutually_exclusive_group(required=True)
     action.add_argument('--status', action='store_true')
     action.add_argument('--activate', action='store_true',
-                        help='Provisional synthetic activation or switch to retained release')
+                        help='Provisional activation of the explicitly selected release type')
     action.add_argument('--confirm', action='store_true')
     action.add_argument('--revert', action='store_true')
-    parser.add_argument('--synthetic', action='store_true', required=True)
+    kind = parser.add_mutually_exclusive_group(required=True)
+    kind.add_argument('--synthetic', action='store_true')
+    kind.add_argument('--real', action='store_true')
+    kind.add_argument('--mixed', action='store_true', help='Read-only status across both release types')
     parser.add_argument('--manifest-sha256')
     parser.add_argument('--archive-sha256')
     parser.add_argument('--operation-id', type=int)
@@ -326,10 +324,11 @@ def main() -> int:
         os.umask(0o077)
         layout = Layout(BASE, QUARANTINE, STATE, BOOTSTRAP, LOCK, 0, 0,
                         grp.getgrnam('psaserv').gr_gid, pwd.getpwnam('osumi').pw_uid)
+        require(not args.mixed or args.status, 'Mixed mode is status only')
         if args.activate:
             require(args.manifest_sha256 is not None and args.archive_sha256 is not None
                     and args.operation_id is None and not args.http_checked, 'Invalid activation arguments')
-            result = activate(layout, args.manifest_sha256, args.archive_sha256)
+            result = activate(layout, args.manifest_sha256, args.archive_sha256, synthetic=args.synthetic)
             message = 'PROVISIONALLY ACTIVATED: HTTP checks and explicit confirmation required.'
         else:
             require(args.manifest_sha256 is None and args.archive_sha256 is None, 'Unexpected hashes')
@@ -341,17 +340,17 @@ def main() -> int:
                 require(args.operation_id is not None, 'Explicit operation ID required')
                 if args.confirm:
                     require(args.http_checked, 'Explicit operator HTTP confirmation required')
-                    result = confirm(layout, args.operation_id)
+                    result = confirm(layout, args.operation_id, expected_synthetic=args.synthetic)
                     message = 'ACTIVATION CONFIRMED: Operator HTTP attestation recorded.'
                 else:
                     require(not args.http_checked, 'Unexpected HTTP attestation')
-                    result = revert(layout, args.operation_id)
+                    result = revert(layout, args.operation_id, expected_synthetic=args.synthetic)
                     message = 'TRANSACTION REVERTED: Recheck HTTP independently.'
         print(json.dumps(result, indent=2, sort_keys=True))
         print(message)
-        print('SYNTHETIC ONLY: Public publication NOT authorized.')
+        print('Private preview only: Public publication NOT authorized.')
         return 0
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as error:
         print(f'DEPLOYMENT FAILED: {error}; inspect state before retry', file=sys.stderr)
         return 1
 

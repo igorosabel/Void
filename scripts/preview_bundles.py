@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Retain verified immutable root-level bundles before synthetic activation."""
+"""Retain verified immutable root-level bundles before mixed activation."""
 from __future__ import annotations
 
 import argparse
@@ -95,9 +95,9 @@ def ensure_pool(layout: Layout) -> None:
 
 def sources_for(layout: Layout, metadata: dict) -> dict[str, tuple[Path, dict]]:
     """Select only exact root-level versioned names from a verified manifest."""
-    from preview_activate import synthetic_id
-    release_id = synthetic_id(metadata['manifestSha256'])
-    require(metadata['releaseId'] == release_id, 'Unexpected source release')
+    from preview_activate import validate_release_id
+    release_id = metadata['releaseId']
+    validate_release_id(release_id, metadata['manifestSha256'])
     path = layout.quarantine / metadata['manifestSha256'] / 'package' / MANIFEST
     data = private_bytes(path, MAX_MANIFEST, layout.admin_uid, layout.admin_gid)
     require(hashlib.sha256(data).hexdigest() == metadata['manifestSha256'], 'Manifest changed')
@@ -111,13 +111,9 @@ def sources_for(layout: Layout, metadata: dict) -> dict[str, tuple[Path, dict]]:
     return result
 
 
-def retain_for_switch(layout: Layout, transaction: dict, *, reserve_bytes: int = MIN_FREE_BYTES) -> dict:
-    """Called under the existing lock, before the journal or public changes.
-
-    A partial copy is harmless: only individually verified files are exposed,
-    and their names can never be overwritten by a future switch.
-    """
-    from preview_activate import verified_release
+def switch_plan(layout: Layout, transaction: dict, *, reserve_bytes: int = MIN_FREE_BYTES):
+    """Compute and validate the pool change without writing anything; shared lock required."""
+    from preview_activate import verified_identity
     require(not any(p.name.startswith('.bundle-stage-') for p in layout.state.iterdir()),
             'Stale bundle staging; operator review required')
     existing = inventory(layout)
@@ -125,7 +121,7 @@ def retain_for_switch(layout: Layout, transaction: dict, *, reserve_bytes: int =
     for source in (transaction['previous'], transaction['target']):
         if source is None:
             continue
-        metadata, missing = verified_release(layout, source['manifestSha256'], source['archiveSha256'])
+        metadata, missing = verified_identity(layout, source['releaseId'], source['manifestSha256'], source['archiveSha256'])
         require(not missing and metadata['releaseId'] == source['releaseId'],
                 'Invalid bundle source release')
         for name, entry in sources_for(layout, metadata).items():
@@ -141,6 +137,12 @@ def retain_for_switch(layout: Layout, transaction: dict, *, reserve_bytes: int =
     require(space.f_bavail * space.f_frsize >= reserve_bytes + required + 4096 * (len(missing) + 2),
             'Insufficient free disk space for retained bundles')
     require(space.f_favail >= len(missing) + 4, 'Insufficient free inodes for retained bundles')
+    return existing, wanted, missing
+
+
+def retain_for_switch(layout: Layout, transaction: dict, *, reserve_bytes: int = MIN_FREE_BYTES) -> dict:
+    """Retain only immutable verified bytes before persisting activation intent."""
+    existing, wanted, missing = switch_plan(layout, transaction, reserve_bytes=reserve_bytes)
     ensure_pool(layout)
     pool = pool_path(layout)
     if missing:

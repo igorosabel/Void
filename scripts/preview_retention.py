@@ -16,7 +16,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 from preview_activate import (
     BASE, BOOTSTRAP, LOCK, QUARANTINE, STATE, Layout, check_layout, confirmed,
-    load_private, present, synthetic_id, verified_release,
+    load_private, present, synthetic_id, verified_release, validate_release_metadata,
 )
 from preview_bundles import BUNDLE, inventory, pool_path
 from preview_package import ARCHIVE, HEX, MANIFEST, MAX_MANIFEST, checked_records, verify_package
@@ -70,10 +70,8 @@ def finalized_history(layout: Layout, now: datetime) -> list[dict]:
                 and t['publicationAuthorized'] is False and t['missingRequiredFiles'] == [],
                 'Inconsistent finalized operation')
         target = t['target']
-        require(isinstance(target, dict) and target['releaseId'] == synthetic_id(target['manifestSha256'])
-                and target['synthetic'] is True and target['publicationAuthorized'] is False
-                and target['sourceProvenanceVerified'] is False
-                and (previous is None or previous['releaseId'] != target['releaseId']),
+        validate_release_metadata(target)
+        require(previous is None or previous['releaseId'] != target['releaseId'],
                 'Invalid historical release')
         at = datetime.fromisoformat(t['finishedAt'])
         require(at.tzinfo is not None and at.utcoffset() == timedelta(0)
@@ -163,8 +161,9 @@ def build_plan(layout: Layout, now: datetime) -> dict:
             directory(path, layout.admin_uid, layout.web_gid, 0o750)
             record = load_private(path / 'release.json', layout)
             verified, records = verified_real_release(layout, sha, record['archiveSha256'])
-            require(verified['releaseId'] == path.name and path.name not in metadata,
-                    'Unexpected real release history')
+            require(verified['releaseId'] == path.name and (path.name not in metadata
+                    or canonical(metadata[path.name]) == canonical(verified)),
+                    'Real release identity differs from history')
             metadata[path.name] = verified
             real_records[path.name] = records
             existing.add(path.name)
@@ -182,6 +181,8 @@ def build_plan(layout: Layout, now: datetime) -> dict:
     reasons: dict[str, list[str]] = {}
     references: dict[str, dict[str, dict]] = {}
     for release_id, record in sorted(metadata.items()):
+        if record['synthetic'] is False:
+            require(release_id in real_records, 'Protected historical real release is missing')
         records = real_records[release_id] if release_id in real_records else historical_records(layout, record)
         why = ['real-release-protected'] if release_id in real_records else []
         if release_id in keep:

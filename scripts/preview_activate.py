@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Synthetic activation primitives; production CLI is read-only until rollback exists."""
+"""Mixed activation primitives; standalone CLI remains read-only."""
 from __future__ import annotations
 
 import argparse
@@ -11,7 +11,7 @@ from dataclasses import dataclass
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-from preview_package import ARCHIVE, HEX, MANIFEST, MAX_MANIFEST, checked_records, verify_package
+from preview_package import ARCHIVE, COMMIT, HEX, MANIFEST, MAX_MANIFEST, checked_records, verify_package
 from preview_prepare import (
     BASE, MAX_RECEIPT, QUARANTINE, check_receipt, digest, directory,
     json_object, private_bytes, verify_tree,
@@ -80,6 +80,56 @@ def synthetic_id(manifest_sha: str) -> str:
     require(isinstance(manifest_sha, str) and bool(HEX.fullmatch(manifest_sha)),
             'Invalid manifest SHA-256')
     return 'synthetic-' + manifest_sha
+
+
+def release_identity(manifest_sha: str, synthetic: bool) -> str:
+    """Map a digest and explicit release type to a canonical local identity."""
+    require(type(synthetic) is bool, 'Invalid release type')
+    return synthetic_id(manifest_sha) if synthetic else 'real-' + synthetic_id(manifest_sha)[10:]
+
+
+def validate_release_id(release_id: str, manifest_sha: str) -> bool:
+    """Accept only the two canonical identities; return whether synthetic."""
+    synthetic = release_id == release_identity(manifest_sha, True)
+    require(synthetic or release_id == release_identity(manifest_sha, False), 'Invalid release identity')
+    return synthetic
+
+
+def validate_release_metadata(target: dict) -> None:
+    """Validate either exact release schema without requiring the target tree to exist.
+    Recovery must be able to revert a broken or missing target.
+    """
+    require(isinstance(target, dict), 'Invalid transaction target')
+    synthetic = target.get('synthetic')
+    require(type(synthetic) is bool, 'Invalid transaction target')
+    fields = {'schemaVersion', 'kind', 'releaseId', 'sourceCommit', 'synthetic', 'manifestSha256',
+              'archiveSha256', 'quarantineReceiptSha256', 'fileCount', 'totalBytes',
+              'sourceProvenanceVerified', 'publicationAuthorized'}
+    if not synthetic:
+        fields |= {'provenanceReceiptSha256', 'privatePreparationSha256'}
+    require(set(target) == fields and type(target['schemaVersion']) is int
+            and target['schemaVersion'] == 1 and target['kind'] == 'preview-prepared-release'
+            and target['publicationAuthorized'] is False
+            and target['sourceProvenanceVerified'] is (not synthetic)
+            and target['releaseId'] == release_identity(target['manifestSha256'], synthetic)
+            and isinstance(target['sourceCommit'], str) and bool(COMMIT.fullmatch(target['sourceCommit']))
+            and (target['sourceCommit'] == SYNTHETIC_COMMIT) == synthetic
+            and all(isinstance(target[k], str) and bool(HEX.fullmatch(target[k]))
+                    for k in ('archiveSha256', 'quarantineReceiptSha256') +
+                             (() if synthetic else ('provenanceReceiptSha256', 'privatePreparationSha256')))
+            and all(type(target[k]) is int and target[k] > 0 for k in ('fileCount', 'totalBytes')),
+            'Invalid transaction target')
+
+
+def verified_identity(layout: Layout, release_id: str, manifest_sha: str, archive_sha: str):
+    """Dispatch only by canonical explicit ID; never infer type from an existing path."""
+    synthetic = validate_release_id(release_id, manifest_sha)
+    if synthetic:
+        return verified_release(layout, manifest_sha, archive_sha)
+    from preview_real_release import verified_real_release
+    metadata, records = verified_real_release(layout, manifest_sha, archive_sha)
+    validate_release_metadata(metadata)
+    return metadata, sorted(REQUIRED - set(records))
 
 
 def load_private(path: Path, layout: Layout) -> dict:
@@ -180,7 +230,7 @@ def confirmed(layout: Layout) -> dict | None:
 
     value = load_private(layout.current, layout)
     validate_current(value)
-    _, missing = verified_release(layout, value['manifestSha256'], value['archiveSha256'])
+    _, missing = verified_identity(layout, value['releaseId'], value['manifestSha256'], value['archiveSha256'])
     require(not missing, 'Confirmed release lacks required files')
     checked_pointer(layout, value['releaseId'])
     directory(layout.bootstrap, layout.admin_uid, layout.admin_gid, 0o700)
@@ -197,8 +247,7 @@ def validate_current(value: dict) -> None:
             and type(value['operationId']) is int and value['operationId'] >= 1
             and value['publicationAuthorized'] is False,
             'Invalid confirmed state')
-    require(value['releaseId'] == synthetic_id(value['manifestSha256']),
-            'Invalid confirmed release identity')
+    validate_release_id(value['releaseId'], value['manifestSha256'])
     require(isinstance(value['archiveSha256'], str) and bool(HEX.fullmatch(value['archiveSha256'])),
             'Invalid confirmed archive hash')
 
@@ -225,7 +274,7 @@ def next_operation_id(layout: Layout, previous: dict | None) -> int:
     return maximum + 1
 
 
-def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
+def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str, *, synthetic: bool = True) -> dict:
     """Plan a transition under the shared lock, without writing anything."""
     require(not present(layout.transaction), 'Pending activation transaction; operator review required')
     check_layout(layout)
@@ -234,7 +283,14 @@ def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
         require(not any(p.name != layout.original.name for p in layout.bootstrap.iterdir()),
                 'Unexpected bootstrap entries')
     previous = confirmed(layout)
-    target, missing = verified_release(layout, manifest_sha, archive_sha)
+    target, missing = verified_identity(layout, release_identity(manifest_sha, synthetic),
+                                        manifest_sha, archive_sha)
+    # A real transition (including a later switch back from a real release) must
+    # begin from the complete coherent mixed history and inventory.
+    if not synthetic or (previous is not None and previous['releaseId'].startswith('real-')):
+        from datetime import datetime, timezone
+        from preview_retention import build_plan
+        build_plan(layout, datetime.now(timezone.utc))
     require(previous is None or previous['releaseId'] != target['releaseId'],
             'Release already confirmed active')
     return {
@@ -249,10 +305,14 @@ def plan_locked(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
     }
 
 
-def plan(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
+def plan(layout: Layout, manifest_sha: str, archive_sha: str, *, synthetic: bool = True) -> dict:
     """Public read-only preflight, serialized with all existing tools."""
     with spool_lock(layout.lock, layout.admin_uid):
-        return plan_locked(layout, manifest_sha, archive_sha)
+        transaction = plan_locked(layout, manifest_sha, archive_sha, synthetic=synthetic)
+        if not synthetic and not transaction['missingRequiredFiles']:
+            from preview_bundles import switch_plan
+            switch_plan(layout, transaction)
+        return transaction
 
 
 def persist_transaction(layout: Layout, value: dict, *, replace: bool = False) -> None:
@@ -266,14 +326,14 @@ def persist_transaction(layout: Layout, value: dict, *, replace: bool = False) -
     sync_directory(layout.state)
 
 
-def activate(layout: Layout, manifest_sha: str, archive_sha: str) -> dict:
-    """Switch a synthetic release provisionally; never confirms or rolls it back.
+def activate(layout: Layout, manifest_sha: str, archive_sha: str, *, synthetic: bool = True) -> dict:
+    """Switch an explicitly selected release provisionally; never confirms or rolls it back.
 
     The standalone CLI remains read-only; the recovery CLI exposes this primitive.
     An exception after intent persistence must leave all evidence for recovery.
     """
     with spool_lock(layout.lock, layout.admin_uid):
-        transaction = plan_locked(layout, manifest_sha, archive_sha)
+        transaction = plan_locked(layout, manifest_sha, archive_sha, synthetic=synthetic)
         require(not transaction['missingRequiredFiles'], 'Release lacks required files')
         from preview_bundles import retain_for_switch
         retain_for_switch(layout, transaction)
@@ -311,7 +371,9 @@ def main() -> int:
     import pwd
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--check', action='store_true', required=True)
-    parser.add_argument('--synthetic', action='store_true', required=True)
+    kind = parser.add_mutually_exclusive_group(required=True)
+    kind.add_argument('--synthetic', action='store_true')
+    kind.add_argument('--real', action='store_true')
     parser.add_argument('--manifest-sha256', required=True)
     parser.add_argument('--archive-sha256', required=True)
     args = parser.parse_args()
@@ -320,7 +382,7 @@ def main() -> int:
         os.umask(0o077)
         layout = Layout(BASE, QUARANTINE, STATE, BOOTSTRAP, LOCK, 0, 0,
                         grp.getgrnam('psaserv').gr_gid, pwd.getpwnam('osumi').pw_uid)
-        result = plan(layout, args.manifest_sha256, args.archive_sha256)
+        result = plan(layout, args.manifest_sha256, args.archive_sha256, synthetic=args.synthetic)
         print(json.dumps(result, indent=2, sort_keys=True))
         print('ACTIVATION INTEGRITY CHECK PASSED')
         if result['missingRequiredFiles']:
@@ -329,7 +391,7 @@ def main() -> int:
             print('MINIMUM FILE CHECK PASSED: HTTP checks still required.')
         print('READ-ONLY: No transaction persisted, no activation or publication authorized.')
         return 0
-    except (OSError, ValueError, TypeError, KeyError, RuntimeError) as error:
+    except (OSError, ValueError, TypeError, KeyError, AttributeError, RuntimeError) as error:
         print(f'ACTIVATION CHECK FAILED: {error}', file=sys.stderr)
         return 1
 
