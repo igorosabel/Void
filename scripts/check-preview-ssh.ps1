@@ -1,15 +1,19 @@
 # Restricted preview SSH regression; uses locally provisioned keys only.
+
+param(
+    [string]$Key = (Join-Path $env:USERPROFILE ".ssh\void-preview-deploy\void-preview-deploy"),
+    [string]$KnownHosts = (Join-Path $env:USERPROFILE ".ssh\void-preview-deploy\known_hosts")
+)
+
 & {
     $ErrorActionPreference = "Stop"
-    $KeyDir = Join-Path $env:USERPROFILE ".ssh\void-preview-deploy"
-    $Key = Join-Path $KeyDir "void-preview-deploy"
-    $KnownHosts = Join-Path $KeyDir "known_hosts"
     $Target = "void-deploy@void.osumi.es"
 
-    if (-not (Test-Path $Key -PathType Leaf)) {
+    if (-not (Test-Path -LiteralPath $Key -PathType Leaf)) {
         throw "Deployment private key not found."
     }
-    if (-not (Test-Path $KnownHosts -PathType Leaf)) {
+
+    if (-not (Test-Path -LiteralPath $KnownHosts -PathType Leaf)) {
         throw "Verified known_hosts file not found."
     }
 
@@ -40,10 +44,13 @@
         )
 
         $ErrorActionPreference = "Continue"
+
         $Output = @(
             & ssh.exe @SshOptions @Arguments 2>&1
         )
+
         $ExitCode = $LASTEXITCODE
+
         $OutputText = ($Output | ForEach-Object {
             $_.ToString()
         }) -join [Environment]::NewLine
@@ -74,20 +81,69 @@
         })
     }
 
-    Test-SshCommand -Name "Authorized probe" -Arguments @($Target, "probe") -ExpectedCode 0 -ExpectedOutput "VOID PREVIEW DEPLOY PROBE OK"
+    Test-SshCommand `
+        -Name "Authorized probe" `
+        -Arguments @($Target, "probe") `
+        -ExpectedCode 0 `
+        -ExpectedOutput "VOID PREVIEW DEPLOY PROBE OK"
+
     if (-not $Results[0].Passed) {
         throw "Initial connection failed. Remaining tests cancelled."
     }
 
-    Test-SshCommand -Name "Arbitrary command" -Arguments @($Target, "whoami") -ExpectedCode 126 -ExpectedOutput "Command not permitted"
-    Test-SshCommand -Name "Other applications access" -Arguments @($Target, "ls /var/www/vhosts/osumi.es") -ExpectedCode 126 -ExpectedOutput "Command not permitted"
-    Test-SshCommand -Name "Command chaining" -Arguments @($Target, "probe; whoami") -ExpectedCode 126 -ExpectedOutput "Command not permitted"
-    Test-SshCommand -Name "Shell access" -Arguments @($Target) -ExpectedCode 126 -ExpectedOutput "Command not permitted"
-    Test-SshCommand -Name "SFTP subsystem" -Arguments @("-s", $Target, "sftp") -ExpectedCode 126 -ExpectedOutput '^(?:\s*|ERROR: Command not permitted\.\s*)$'
-    Test-SshCommand -Name "Remote port forwarding" -Arguments @("-o", "ExitOnForwardFailure=yes", "-R", "127.0.0.1:0:127.0.0.1:22", $Target, "probe") -ExpectedCode 255 -ExpectedOutput "remote port forwarding failed"
-    Test-SshCommand -Name "Authentication without public key" -Arguments @("-o", "PubkeyAuthentication=no", $Target, "probe") -ExpectedCode 255 -ExpectedOutput "Permission denied"
+    Test-SshCommand `
+        -Name "Arbitrary command" `
+        -Arguments @($Target, "whoami") `
+        -ExpectedCode 126 `
+        -ExpectedOutput "Command not permitted"
 
-    $PassedCount = @($Results | Where-Object { $_.Passed }).Count
+    Test-SshCommand `
+        -Name "Other applications access" `
+        -Arguments @($Target, "ls /var/www/vhosts/osumi.es") `
+        -ExpectedCode 126 `
+        -ExpectedOutput "Command not permitted"
+
+    Test-SshCommand `
+        -Name "Command chaining" `
+        -Arguments @($Target, "probe; whoami") `
+        -ExpectedCode 126 `
+        -ExpectedOutput "Command not permitted"
+
+    Test-SshCommand `
+        -Name "Shell access" `
+        -Arguments @($Target) `
+        -ExpectedCode 126 `
+        -ExpectedOutput "Command not permitted"
+
+    Test-SshCommand `
+        -Name "SFTP subsystem" `
+        -Arguments @("-s", $Target, "sftp") `
+        -ExpectedCode 126 `
+        -ExpectedOutput '^(?:\s*|ERROR: Command not permitted\.\s*)$'
+
+    Test-SshCommand `
+        -Name "Remote port forwarding" `
+        -Arguments @(
+            "-o", "ExitOnForwardFailure=yes",
+            "-R", "127.0.0.1:0:127.0.0.1:22",
+            $Target, "probe"
+        ) `
+        -ExpectedCode 255 `
+        -ExpectedOutput "remote port forwarding failed"
+
+    Test-SshCommand `
+        -Name "Authentication without public key" `
+        -Arguments @(
+            "-o", "PubkeyAuthentication=no",
+            $Target, "probe"
+        ) `
+        -ExpectedCode 255 `
+        -ExpectedOutput "Permission denied"
+
+    $PassedCount = @(
+        $Results | Where-Object { $_.Passed }
+    ).Count
+
     $FailedCount = $Results.Count - $PassedCount
 
     Write-Host ""
@@ -99,5 +155,6 @@
     if ($FailedCount -ne 0) {
         throw "SSH VALIDATION FAILED"
     }
+
     Write-Host "SSH VALIDATION PASSED" -ForegroundColor Green
 }
