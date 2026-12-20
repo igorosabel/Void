@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Offline regression tests for exact CI artifact retrieval and verification."""
+from contextlib import redirect_stdout
 from dataclasses import replace
 import hashlib
 from http.client import HTTPMessage
@@ -65,6 +66,46 @@ class DownloadTests(unittest.TestCase):
         self.assertIsNone(second.get_header('Authorization'))
         self.assertIsNone(second.get_header('Referer'))
         self.assertIsNone(second.get_header('Cookie'))
+
+    def test_bearer_token_formats(self):
+        for token in ('ghs_legacy', 'ghs_12345_ey.fake.signature', 'github_pat_test'):
+            with self.subTest(token=token):
+                self.assertTrue(c.valid_bearer_token(token))
+        for token in ('', 'bad token', 'bad\r\nHeader: value', 'bad:token', 'bad=token', 'é'):
+            with self.subTest(token=token):
+                self.assertFalse(c.valid_bearer_token(token))
+
+    def test_jwt_token_accepted_and_not_forwarded(self):
+        token = 'ghs_12345_ey.fake.signature'
+        opener = Mock()
+        headers = HTTPMessage()
+        headers['Location'] = 'https://storage.example/zip?sig=fake'
+        opener.open.side_effect = [
+            HTTPError('https://api.github.com', 302, 'Found', headers, io.BytesIO()),
+            Response(b'zip', 3)]
+        with patch.object(c, 'build_opener', return_value=opener), redirect_stdout(io.StringIO()) as log:
+            self.assertEqual(c.download_artifact(self.selection, token), b'zip')
+        first, second = [call.args[0] for call in opener.open.call_args_list]
+        self.assertEqual(first.get_header('Authorization'), f'Bearer {token}')
+        self.assertIsNone(second.get_header('Authorization'))
+        self.assertNotIn(token, log.getvalue())
+        self.assertNotIn('sig=fake', log.getvalue())
+        self.assertIn('Bounded download completed', log.getvalue())
+
+    def test_storage_error_log_redacted(self):
+        opener = Mock()
+        headers = HTTPMessage()
+        location = 'https://storage.example/zip?sig=secret'
+        headers['Location'] = location
+        opener.open.side_effect = [
+            HTTPError('https://api.github.com', 302, 'Found', headers, io.BytesIO()),
+            HTTPError(location, 403, 'private response', HTTPMessage(), io.BytesIO(b'body'))]
+        with patch.object(c, 'build_opener', return_value=opener), redirect_stdout(io.StringIO()) as log:
+            with self.assertRaisesRegex(ValueError, '^Artifact download failed$'):
+                c.download_artifact(self.selection, 'ghs_test')
+        self.assertIn('Artifact storage returned HTTP 403', log.getvalue())
+        for secret in (location, 'private response', 'ghs_test', 'body'):
+            self.assertNotIn(secret, log.getvalue())
 
     def test_bad_redirect_stops(self):
         opener = Mock()
@@ -256,3 +297,4 @@ class CandidateTests(unittest.TestCase):
 
 if __name__ == '__main__':
     unittest.main(verbosity=2)
+

@@ -31,6 +31,16 @@ TIMEOUT = 120
 REPO_API = f'repos/{provenance.REPO}/actions/artifacts'
 
 
+def valid_bearer_token(token: str) -> bool:
+    """Accept opaque HTTP bearer credentials, including JWT-based installation tokens."""
+    return isinstance(token, str) and bool(re.fullmatch(r'[A-Za-z0-9._~+/-]+=*', token))
+
+
+def progress(message: str) -> None:
+    """Log fixed verification stages without credentials or network response contents."""
+    print(f'CI candidate: {message}', flush=True)
+
+
 class NoRedirect(HTTPRedirectHandler):
     """Require explicit handling of redirects; never forward authorization."""
 
@@ -80,7 +90,7 @@ def read_response(response, deadline: float) -> bytes:
 
 def download_artifact(selection: provenance.Selection, token: str) -> bytes:
     """Download only the selected artifact ID; send the token only to GitHub API."""
-    provenance.require(bool(re.fullmatch(r'[A-Za-z0-9_-]+', token)), 'Missing or invalid GH_TOKEN')
+    provenance.require(valid_bearer_token(token), 'Missing or invalid GH_TOKEN')
     opener = build_opener(ProxyHandler({}), NoRedirect())
     endpoint = f'https://api.github.com/{REPO_API}/{selection.artifact}/zip'
     request = Request(endpoint, headers={
@@ -91,18 +101,29 @@ def download_artifact(selection: provenance.Selection, token: str) -> bytes:
     deadline = time.monotonic() + TIMEOUT
     try:
         try:
-            with opener.open(request, timeout=20):
+            progress('Requesting artifact download redirect from GitHub API')
+            with opener.open(request, timeout=20) as response:
+                progress(f'GitHub download endpoint returned HTTP {response.status}')
                 raise ValueError('Expected GitHub artifact redirect')
         except HTTPError as error:
             with error:
+                progress(f'GitHub download endpoint returned HTTP {error.code}')
                 provenance.require(error.code == 302, 'GitHub artifact request failed')
                 location = storage_url(error.headers.get('Location'))
         # A fresh request carries no Authorization, cookie, or referrer.
         request = Request(location, headers={
             'User-Agent': 'void-preview-candidate', 'Accept-Encoding': 'identity',
         })
+        progress('Downloading from HTTPS storage without authorization header')
         with opener.open(request, timeout=20) as response:
-            return read_response(response, deadline)
+            progress(f'Artifact storage returned HTTP {response.status}')
+            data = read_response(response, deadline)
+            progress('Bounded download completed')
+            return data
+    except HTTPError as error:
+        with error:
+            progress(f'Artifact storage returned HTTP {error.code}')
+        raise ValueError('Artifact download failed') from None
     except (OSError, URLError, ValueError, RuntimeError, HTTPException):
         # Never include the request, signed URL, token or response body in logs.
         raise ValueError('Artifact download failed') from None
@@ -121,9 +142,11 @@ def read_archive(path: Path) -> bytes:
 
 def unpack(data: bytes, selection: provenance.Selection, target: Path) -> None:
     """Check the outer digest and exact two-member inventory before writing any file."""
+    progress('Checking outer artifact size and SHA-256')
     provenance.require(0 < len(data) <= MAX_OUTER, 'Invalid outer artifact size')
     provenance.require(hashlib.sha256(data).hexdigest() == selection.artifact_sha,
                        'Outer artifact SHA-256 mismatch')
+    progress('Checking outer ZIP inventory and member metadata')
     with zipfile.ZipFile(io.BytesIO(data)) as archive:
         members = archive.infolist()
         provenance.require(len(members) == len(provenance.LIMITS) and
@@ -138,6 +161,7 @@ def unpack(data: bytes, selection: provenance.Selection, target: Path) -> None:
                                and item.compress_type in (zipfile.ZIP_STORED, zipfile.ZIP_DEFLATED)
                                and 0 < item.file_size <= provenance.LIMITS[item.filename],
                                'Invalid outer artifact member')
+        progress('Checking both extracted subject digests')
         target.mkdir(mode=0o700)
         for item in members:
             with archive.open(item) as handle:
@@ -154,7 +178,9 @@ def checked_snapshot(data: bytes, selection: provenance.Selection, workspace: Pa
     extracted = workspace / 'extracted'
     target = workspace / 'candidate'
     unpack(data, selection, extracted)
+    progress('Checking inner package, manifest and commit')
     provenance.snapshot(extracted, target, selection)
+    progress('Candidate byte integrity verified')
     return target
 
 
@@ -178,13 +204,40 @@ def download_verified(selection: provenance.Selection, gh: str, token: str,
     provenance.require(output.parent.is_dir(), 'Output parent directory does not exist')
     with tempfile.TemporaryDirectory(prefix='void-ci-download-') as name:
         endpoint = f'{REPO_API}/{selection.artifact}'
-        provenance.verify_artifact(provenance.api(gh, endpoint), selection)
+        progress('Requesting selected artifact metadata')
+        metadata = provenance.api(gh, endpoint)
+        progress('Checking selected artifact metadata')
+        provenance.verify_artifact(metadata, selection)
+        progress('Selected artifact metadata verified')
         data = download_artifact(selection, token)
         target = checked_snapshot(data, selection, Path(name).resolve())
-        record = provenance.verify_selected(
-            target, selection, lambda path: provenance.api(gh, path),
-            lambda file: provenance.attest(gh, file, selection))
+
+        def request_api(path: str):
+            """Log the fixed CI evidence category before requesting it."""
+            if path == endpoint:
+                progress('Requesting artifact metadata again')
+            elif path.endswith('/jobs?per_page=100'):
+                progress('Requesting CI jobs and critical steps')
+            else:
+                progress('Requesting selected CI run attempt')
+            result = provenance.api(gh, path)
+            progress('Checking returned CI metadata')
+            return result
+
+        def request_attestation(file: Path):
+            """Log the known subject before invoking cryptographic verification."""
+            if file.name == 'manifest.json':
+                progress('Verifying manifest.json signature')
+            else:
+                progress('Verifying preview.zip signature')
+            result = provenance.attest(gh, file, selection)
+            progress('Checking verified signature identity and subjects')
+            return result
+
+        record = provenance.verify_selected(target, selection, request_api, request_attestation)
+        progress('CI identity and shared signed statement verified')
         # Create exclusively after verification; never replace existing output.
+        progress('Exporting verified candidate pair')
         output.mkdir(mode=0o700)
         try:
             for filename in provenance.LIMITS:
@@ -222,8 +275,8 @@ def main() -> int:
             gh = shutil.which('gh')
             provenance.require(gh is not None, 'GitHub CLI not found')
             token = os.environ.get('GH_TOKEN', '')
-            provenance.require(bool(re.fullmatch(r'[A-Za-z0-9_-]+', token)),
-                               'Missing or invalid GH_TOKEN')
+            progress('Checking GitHub CLI and presence of a valid bearer credential')
+            provenance.require(valid_bearer_token(token), 'Missing or invalid GH_TOKEN')
             result = download_verified(selection, gh, token, args.output)
         else:
             result = check_local(args.archive, selection)
@@ -240,3 +293,4 @@ def main() -> int:
 
 if __name__ == '__main__':
     sys.exit(main())
+
