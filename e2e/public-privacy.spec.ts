@@ -1,6 +1,14 @@
+import type {
+  LegalCatalog,
+  LegalDocumentKind,
+  LegalManifest,
+  LegalVersion,
+} from '@app/features/public/legal/legal-document.models';
+import { parseLegalManifest } from '@app/features/public/legal/legal-document.validation';
 import {
   expect,
   test,
+  type APIResponse,
   type BrowserContext,
   type Locator,
   type Page,
@@ -8,10 +16,15 @@ import {
   type WebSocket,
 } from '@playwright/test';
 
+interface LegalRoute {
+  readonly kind: LegalDocumentKind;
+  readonly version?: string;
+}
+
 interface PublicRoute {
   readonly path: string;
   readonly heading: string;
-  readonly legalStatus?: string;
+  readonly legal?: LegalRoute;
 }
 
 interface BrowserStorage {
@@ -31,22 +44,32 @@ const routes: readonly PublicRoute[] = [
   {
     path: '/terms',
     heading: 'Términos y condiciones',
-    legalStatus: 'El contenido de esta página está pendiente de preparación y revisión.',
+    legal: {
+      kind: 'terms',
+    },
   },
   {
     path: '/privacy',
     heading: 'Política de privacidad',
-    legalStatus: 'El contenido de esta página está pendiente de preparación y revisión.',
+    legal: {
+      kind: 'privacy',
+    },
   },
   {
     path: '/terms?version=1.0',
     heading: 'Términos y condiciones',
-    legalStatus: 'La versión solicitada no está disponible.',
+    legal: {
+      kind: 'terms',
+      version: '1.0',
+    },
   },
   {
     path: '/privacy?version=1.0',
     heading: 'Política de privacidad',
-    legalStatus: 'La versión solicitada no está disponible.',
+    legal: {
+      kind: 'privacy',
+      version: '1.0',
+    },
   },
   {
     path: '/unknown-route',
@@ -54,6 +77,57 @@ const routes: readonly PublicRoute[] = [
   },
 ];
 
+/**
+ * Verify that the legal page matches the actual published catalog.
+ *
+ * @param page Browser page containing the legal document.
+ * @param route Requested legal document and optional edition.
+ * @returns A promise that resolves when the expected state is visible.
+ */
+async function expectLegalState(page: Page, route: LegalRoute): Promise<void> {
+  const response: APIResponse = await page.request.get('/legal/manifest.json');
+
+  expect(response.status()).toBe(200);
+
+  const source: unknown = await response.json();
+  const manifest: LegalManifest = parseLegalManifest(source);
+  const catalog: LegalCatalog = manifest.documents[route.kind];
+
+  const version: string | null = route.version ?? catalog.currentVersion;
+
+  if (version === null) {
+    await expect(page.getByRole('status')).toHaveText(
+      'El contenido de esta página está pendiente de preparación y revisión.',
+    );
+
+    await expect(page.locator('.legal-document')).toHaveCount(0);
+
+    return;
+  }
+
+  const edition: LegalVersion | undefined = catalog.versions.find(
+    (entry: LegalVersion): boolean => entry.version === version,
+  );
+
+  if (edition === undefined) {
+    await expect(page.getByRole('status')).toHaveText('La versión solicitada no está disponible.');
+
+    await expect(page.locator('.legal-document')).toHaveCount(0);
+
+    return;
+  }
+
+  await expect(page.locator('.legal-document')).toBeVisible();
+
+  await expect(page.locator('.legal-metadata dd').first()).toHaveText(version);
+}
+
+/**
+ * Read the storage mechanisms available to the current page.
+ *
+ * @param page Browser page to inspect.
+ * @returns Current browser storage usage.
+ */
 async function readBrowserStorage(page: Page): Promise<BrowserStorage> {
   return page.evaluate(async (): Promise<BrowserStorage> => {
     return {
@@ -95,8 +169,8 @@ test.describe('Void Universe public privacy', (): void => {
         }),
       ).toBeVisible();
 
-      if (route.legalStatus !== undefined) {
-        await expect(page.getByRole('status')).toHaveText(route.legalStatus);
+      if (route.legal !== undefined) {
+        await expectLegalState(page, route.legal);
       }
 
       if (route.path === '/') {
