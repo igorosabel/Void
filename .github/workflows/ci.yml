@@ -59,6 +59,11 @@ jobs:
     name: Validate Void Universe
     runs-on: ubuntu-24.04
     timeout-minutes: 30
+    outputs:
+      candidate_id: ${{ steps.candidate_upload.outputs.artifact-id }}
+      candidate_attempt: ${{ steps.candidate_hashes.outputs.attempt }}
+      manifest_sha256: ${{ steps.candidate_hashes.outputs.manifest_sha256 }}
+      archive_sha256: ${{ steps.candidate_hashes.outputs.archive_sha256 }}
 
     steps:
       - name: Checkout repository
@@ -170,10 +175,19 @@ jobs:
         run: git diff --exit-code
 
       - name: Verify preview candidate package
+        id: candidate_hashes
+        shell: bash
         run: |
           python3 scripts/preview_package.py --expected-commit "$GITHUB_SHA" --require-clean
+          manifest_sha256=$(sha256sum dist/void-preview-package/manifest.json | cut -d ' ' -f 1)
+          archive_sha256=$(sha256sum dist/void-preview-package/preview.zip | cut -d ' ' -f 1)
+          [[ "$manifest_sha256" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$archive_sha256" =~ ^[0-9a-f]{64}$ ]]
+          printf 'manifest_sha256=%s\narchive_sha256=%s\nattempt=%s\n' \
+            "$manifest_sha256" "$archive_sha256" "$GITHUB_RUN_ATTEMPT" >> "$GITHUB_OUTPUT"
 
       - name: Upload preview candidate package
+        id: candidate_upload
         if: ${{ success() && github.ref == 'refs/heads/main' && github.event_name != 'pull_request' }}
         uses: actions/upload-artifact@330a01c490aca151604b8cf639adc76d48f6c5d4 # v5
         with:
@@ -183,3 +197,89 @@ jobs:
             dist/void-preview-package/preview.zip
           retention-days: 30
           if-no-files-found: error
+
+  attest-preview:
+    name: Attest preview candidate
+    needs: validate
+    if: ${{ github.repository == 'igorosabel/Void' && github.ref == 'refs/heads/main' && (github.event_name == 'push' || github.event_name == 'workflow_dispatch') }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      actions: read
+      id-token: write
+      attestations: write
+
+    steps:
+      - name: Validate candidate selection
+        shell: bash
+        env:
+          CANDIDATE_ID: ${{ needs.validate.outputs.candidate_id }}
+          CANDIDATE_ATTEMPT: ${{ needs.validate.outputs.candidate_attempt }}
+          EXPECTED_MANIFEST_SHA: ${{ needs.validate.outputs.manifest_sha256 }}
+          EXPECTED_ARCHIVE_SHA: ${{ needs.validate.outputs.archive_sha256 }}
+        run: |
+          [[ "$CANDIDATE_ID" =~ ^[1-9][0-9]*$ ]]
+          [[ "$CANDIDATE_ATTEMPT" == "$GITHUB_RUN_ATTEMPT" ]]
+          [[ "$EXPECTED_MANIFEST_SHA" =~ ^[0-9a-f]{64}$ ]]
+          [[ "$EXPECTED_ARCHIVE_SHA" =~ ^[0-9a-f]{64}$ ]]
+
+      - name: Download exact validated candidate
+        uses: actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c # v8.0.1
+        with:
+          artifact-ids: ${{ needs.validate.outputs.candidate_id }}
+          path: candidate
+          merge-multiple: true
+          digest-mismatch: error
+
+      - name: Verify downloaded candidate bytes
+        shell: bash
+        env:
+          EXPECTED_MANIFEST_SHA: ${{ needs.validate.outputs.manifest_sha256 }}
+          EXPECTED_ARCHIVE_SHA: ${{ needs.validate.outputs.archive_sha256 }}
+          CANDIDATE_ID: ${{ needs.validate.outputs.candidate_id }}
+        run: |
+          python3 - <<'PY'
+          import hashlib
+          import os
+          import stat
+          from pathlib import Path
+
+          directory = Path('candidate')
+          if directory.is_symlink() or not directory.is_dir():
+              raise SystemExit('Invalid candidate directory')
+          if {p.name for p in directory.iterdir()} != {'manifest.json', 'preview.zip'}:
+              raise SystemExit('Unexpected candidate inventory')
+
+          subjects = (
+              ('manifest.json', 'EXPECTED_MANIFEST_SHA', 2 * 1024 * 1024),
+              ('preview.zip', 'EXPECTED_ARCHIVE_SHA', 66 * 1024 * 1024),
+          )
+          lines = []
+          for name, variable, limit in subjects:
+              path = directory / name
+              info = path.lstat()
+              if not stat.S_ISREG(info.st_mode) or info.st_nlink != 1 or not 0 < info.st_size <= limit:
+                  raise SystemExit(f'Invalid candidate file: {name}')
+              digest = hashlib.sha256(path.read_bytes()).hexdigest()
+              if digest != os.environ[variable]:
+                  raise SystemExit(f'Candidate SHA-256 mismatch: {name}')
+              print(f'{name}: SHA-256 {digest}')
+              lines.append(f'- `{name}`: `{digest}`')
+
+          with open(os.environ['GITHUB_STEP_SUMMARY'], 'a', encoding='utf-8') as summary:
+              summary.write('## Validated preview candidate\n\n')
+              summary.write(f"- Commit: `{os.environ['GITHUB_SHA']}`\n")
+              summary.write(f"- Run: `{os.environ['GITHUB_RUN_ID']}`\n")
+              summary.write(f"- Attempt: `{os.environ['GITHUB_RUN_ATTEMPT']}`\n")
+              summary.write(f"- Artifact ID: `{os.environ['CANDIDATE_ID']}`\n")
+              summary.write('\n'.join(lines) + '\n\nCandidate only. Publication NOT authorized.\n')
+          print('ATTESTATION INPUT VERIFIED')
+          PY
+
+      - name: Generate preview build provenance
+        uses: actions/attest@1e69f48acb82d1966a394da916b4c1698aa569d6 # v4.2.2
+        with:
+          subject-path: |
+            candidate/manifest.json
+            candidate/preview.zip
