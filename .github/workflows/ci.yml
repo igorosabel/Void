@@ -117,6 +117,20 @@ jobs:
       - name: Run preview package tests
         run: python3 scripts/test-preview-package.py
 
+      - name: Run preview deployment unit tests
+        run: |
+          python3 scripts/test-preview-transport.py
+          python3 scripts/test-preview-receive.py
+          python3 scripts/test-preview-sender.py
+          python3 scripts/test-preview-quarantine.py
+          python3 scripts/test-preview-prepare.py
+          python3 scripts/test-preview-activate.py
+          python3 scripts/test-preview-recover.py
+          python3 scripts/test-preview-bundles.py
+          python3 scripts/test-preview-retention.py
+          python3 scripts/test-preview-integration.py
+          python3 scripts/test-preview-http-integration.py
+
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
 
