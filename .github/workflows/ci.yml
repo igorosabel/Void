@@ -141,6 +141,7 @@ jobs:
           python3 scripts/test-preview-real-release.py
           python3 scripts/test-preview-mixed-activation.py
           python3 scripts/test-preview-real-http.py
+          python3 scripts/test-preview-ci-candidate.py
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
