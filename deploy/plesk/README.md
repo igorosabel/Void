@@ -232,7 +232,7 @@ CI validates and attests manifest.json and preview.zip. Local verification,
 restricted manual transfer, root quarantine, isolated void-verify evidence,
 private prepared-real and inactive materialization precede activation.
 Evidence is retained at /var/lib/void-preview-deploy/state/provenance.
-No deployment secrets in Actions, no runner transfer or automatic activation.
+At D.5.4.9 no deployment secrets or runner transfer had been configured. No automatic activation.
 
 Root status (read-only):
 
@@ -264,5 +264,50 @@ publicationAuthorized false; exact final operation ID not independently captured
 Look up current state before work. CI 34 success; CI 35 success, 339 deployment unit tests across 17 suites verified in logs.
 No detailed real HTTP totals or Lighthouse deployed metrics recorded.
 Keep Basic Auth, noindex/no-store and A0.5.C. No backend, DB, WebSocket or SW.
-Next review controlled runner transfer (D.5.5); D.6, E and A0.9 pending.
+## A0.8.D.5.5 — Approved runner transfer (completed 2026-12-20)
+
+Manual dispatch of .github/workflows/preview-transfer.yml; select exact CI
+commit/run/attempt/artifact and independent manifest/archive/artifact SHA-256.
+Verify is the default and does not access SSH or the protected environment.
+Probe and transfer require approval in preview-transfer (main only, sole
+operator self-approval permitted; not independent two-person review). Use
+attempt 1; create a new dispatch rather than rerunning SSH steps. Each job
+revalidates the candidate/frame; probe does not upload, transfer sends one
+upload-v1. No automatic retries or privileged operations. SSH acknowledgement
+means receipt only, not validation, activation or publication.
+
+Dedicated ED25519 key for void-deploy, separate from the retained manual key;
+same forced command restrictions. Secret VOID_PREVIEW_SSH_PRIVATE_KEY and
+variable VOID_PREVIEW_SSH_KNOWN_HOSTS (pinned host identity). Never log or
+commit secret values. Operator confirms 8/8 SSH regression checks per key and
+backup of previous authorized_keys. The runner checks key fingerprint and
+host key; ephemeral credentials are cleaned up.
+
+CI 41: https://github.com/igorosabel/Void/actions/runs/50654923398
+(380 deployment tests in 19 suites). Workflow evidence: verify 50655554471
+(success, protected job skipped); rejected approval 50655722036; approved
+probe 50655932781 (no upload); approved transfer 50656661917 (received).
+
+Runner candidate (not active):
+- Commit 09dea7c4d20f06f7f2e98af0519574bee3511c72, CI run 50654923398,
+  attempt 1, artifact 17377856773, main push, github-hosted.
+- Manifest SHA-256: e9453b6e4c3ecc6de0766c1d2b986bb470e553120ef53cf195d7760b4320a26e
+- Archive SHA-256: ba7c57e2606f8c933d2900f319f0110615c0aa5807a9577ab980e81e538a7fb3
+- Artifact SHA-256: 8e8fd6d10de49ae65eceffaaf14888abe224709d9b286e2d39e64d1df166eeea
+- 71 files, 6155689 content bytes; outer ZIP 5898639 bytes.
+
+Root imports and verifies receipt and provenance separately, recording
+isolated verification in /var/lib/void-preview-deploy/state/provenance.
+The operator confirms the new candidate is in root-private quarantine,
+recorded provenance bound to receipt hash, incoming empty, no preparation
+or materialization, and publicationAuthorized false. Do not edit the receipt
+to claim provenance. Same archive as active candidate does not mean same
+manifest or release identity. The active historical release above remains
+confirmed; no pending operation and anonymous HTTPS 401, per operator.
+No detailed server logs independently captured for this checkpoint.
+
+Next D.6: review regression evidence, runbook, recovery and closure. E and
+A0.9 pending. Keep Basic Auth, noindex/nofollow/noarchive, no-store, CSP/HSTS
+and publicationAuthorized false. No backend, DB, WebSocket, SW, automatic
+activation or destructive retention; A0.5.C still blocks public access.
 

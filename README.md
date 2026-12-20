@@ -461,9 +461,15 @@ reactivation and explicit private confirmation. Active real candidate commit
 `cdf0ccc86436e5f42426c15cf9546f7f4da2e7a5`, not latest main. CI 34 passed;
 20 new offline HTTP tests added in `3cdf3eb46332c1fe563e68d448626e612cec976f`,
 CI 35 success, 339 deployment unit tests across 17 suites verified in logs. See docs/implementation/milestones/a0.md and
-deploy/plesk/README.md. No deployment secrets, runner transfer or automatic
-activation. Next D.5.5: review approved runner transfer. A0.5.C, Basic Auth,
-noindex/no-store and publicationAuthorized=false remain mandatory.
+deploy/plesk/README.md. At that checkpoint, no deployment secrets or runner
+transfer had been configured.
+
+A0.8.D.5.5 checkpoint (2026-12-20): GitHub Actions manual approved runner
+transfer validated; CI 41 passed (380 deployment tests across 19 suites).
+Operator confirms the new candidate is quarantined with recorded provenance,
+not prepared or activated. Previous real release remains confirmed in private
+preview. D.1–5 complete (5/6); next D.6. A0.5.C, Basic Auth, noindex/no-store
+and publicationAuthorized=false remain mandatory; no automatic activation.
 
 ### Angular component files
 

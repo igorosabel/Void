@@ -10,7 +10,11 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.8.D.5.5 — Transferencia desde runner y aprobaciones.
+Siguiente tarea técnica: A0.8.D.6 — Pruebas y cierre documental.
+
+A0.8.D.5.5 completada el 20/12/2026: transferencia manualmente aprobada desde GitHub Actions con candidato CI explícito, entorno `preview-transfer`, clave SSH dedicada restringida y host key fijada. CI 41 ([ejecución 50654923398](https://github.com/igorosabel/Void/actions/runs/50654923398)) superada: 380 pruebas de despliegue en 19 suites. Se verificaron los modos verify, probe y transfer, rechazo de aprobación y rechazo de hash incorrecto. El operador confirma importación a cuarentena y procedencia registrada del nuevo candidato; sin preparación, materialización ni activación. La release histórica Angular confirmada permanece activa, sin operación pendiente; acceso anónimo 401. A0.5.C mantiene Basic Auth, noindex/no-store y `publicationAuthorized=false`. No hay activación automática. D.1–5 cerradas (5/6 de D); A0.8 3/5; A0 6/9. Siguiente D.6 — Pruebas y cierre documental.
+
+**Checkpoint histórico D.5.4.9:**
 
 A0.8.D.5.1–4 completadas técnicamente hasta D.5.4.9 (20/12/2026): candidato histórico CI con procedencia GitHub/Sigstore verificada, recepción manual restringida, preparación y materialización real, activación provisional, rollback a A y reactivación confirmada de Angular. El operador confirma estado final sin transacción pendiente, HTTPS anónimo y autenticado, inventario/bytes, rutas, Gzip JS/CSS, navegador y aislamiento privado; no se aportaron logs finales desglosados ni identificadores exactos de las dos operaciones reales. CI 34 y 35 superadas; 339 pruebas de despliegue en 17 suites acreditadas por logs de Ubuntu CI 35. A0.5.C mantiene bloqueo público; no secretos de despliegue en Actions ni activación automática. A0.8 sigue 3/5; A0 sigue 6/9; D.1–4 cerradas (4/6), D.5 en curso. Siguiente D.5.5 — revisar transferencia desde runner y controles de aprobación.
 
@@ -28,7 +32,8 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`3cdf3eb46332c1fe563e68d448626e612cec976f` (regresión HTTP offline; CI 35 success, 339 pruebas de despliegue).
+`09dea7c4d20f06f7f2e98af0519574bee3511c72` (transferencia aprobada; CI 41 success, 380 pruebas de despliegue en 19 suites).
+Checkpoint previo: `3cdf3eb46332c1fe563e68d448626e612cec976f` (regresión HTTP offline; CI 35 success, 339 pruebas de despliegue).
 CI acreditada anterior: `3be5eb3be3f39efbbdc57513735d3da332b74090` (CI 34 success).
 Checkpoint editorial anterior:
 `d0871b1a75903fcedb1cae9f817ca76f33ab3254`.
