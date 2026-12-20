@@ -10,7 +10,13 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.8.D.6 — Pruebas y cierre documental.
+Siguiente tarea técnica: A0.8.E — Validación del entorno privado (autorización pública bloqueada por A0.5.C).
+
+A0.8.D.6 completada técnicamente el 20/12/2026: auditoría de integridad, estado, permisos, credenciales, manual operativo y cobertura de pruebas. CI 42 ([50658446147](https://github.com/igorosabel/Void/actions/runs/50658446147)) superada; logs acreditan 380 pruebas de despliegue en 19 suites, 18 legales, 14 de gate, 16 de paquete, 18 Vitest, 107 E2E desarrollo (3 CSP omitidas en esa modalidad) y 110 E2E sobre compilado (incluidas las tres CSP), npm audit 0 vulnerabilidades. El operador confirma integridad de 15 archivos instalados, estado mixto, plan de retención sin eliminación, 43 comprobaciones de permisos/acceso, 14 restricciones SSH, claves y credenciales, y ausencia de preparación del candidato transferido (ruta real-<manifest> corregida). Release histórica privada confirmada; candidato runner en cuarentena con procedencia registrada, sin nueva activación. No se aportaron IDs finales de operaciones reales, recuentos de bundles/elegibles ni logs administrativos desglosados; no estimarlos. A0.8.D cerrada (6/6); A0.8 4/5; A0 6/9. Siguiente A0.8.E — validación del entorno en modo privado; autorización pública bloqueada por A0.5.C.
+
+[Manual operativo privado](../../deploy/plesk/preview-operations.md). Comprobador HTTP real fijado al histórico: adaptar antes de nueva activación. No aplicar retención destructiva ni autorizar publicación.
+
+**Checkpoint histórico D.5.5.7:**
 
 A0.8.D.5.5 completada el 20/12/2026: transferencia manualmente aprobada desde GitHub Actions con candidato CI explícito, entorno `preview-transfer`, clave SSH dedicada restringida y host key fijada. CI 41 ([ejecución 50654923398](https://github.com/igorosabel/Void/actions/runs/50654923398)) superada: 380 pruebas de despliegue en 19 suites. Se verificaron los modos verify, probe y transfer, rechazo de aprobación y rechazo de hash incorrecto. El operador confirma importación a cuarentena y procedencia registrada del nuevo candidato; sin preparación, materialización ni activación. La release histórica Angular confirmada permanece activa, sin operación pendiente; acceso anónimo 401. A0.5.C mantiene Basic Auth, noindex/no-store y `publicationAuthorized=false`. No hay activación automática. D.1–5 cerradas (5/6 de D); A0.8 3/5; A0 6/9. Siguiente D.6 — Pruebas y cierre documental.
 
@@ -32,7 +38,8 @@ A1/V01–12/A2/A3 pendientes de implementación; A3 además
 condicionado a decisión futura.
 
 Último checkpoint de código:
-`09dea7c4d20f06f7f2e98af0519574bee3511c72` (transferencia aprobada; CI 41 success, 380 pruebas de despliegue en 19 suites).
+`09dea7c4d20f06f7f2e98af0519574bee3511c72` (transferencia aprobada; CI 41 y CI 42 success, 380 pruebas de despliegue en 19 suites).
+Último checkpoint operativo documental: `7a73ff15f34f16606d31c7059334b3ea8ac1f830` (manual privado).
 Checkpoint previo: `3cdf3eb46332c1fe563e68d448626e612cec976f` (regresión HTTP offline; CI 35 success, 339 pruebas de despliegue).
 CI acreditada anterior: `3be5eb3be3f39efbbdc57513735d3da332b74090` (CI 34 success).
 Checkpoint editorial anterior:

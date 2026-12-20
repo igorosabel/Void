@@ -468,8 +468,16 @@ A0.8.D.5.5 checkpoint (2026-12-20): GitHub Actions manual approved runner
 transfer validated; CI 41 passed (380 deployment tests across 19 suites).
 Operator confirms the new candidate is quarantined with recorded provenance,
 not prepared or activated. Previous real release remains confirmed in private
-preview. D.1–5 complete (5/6); next D.6. A0.5.C, Basic Auth, noindex/no-store
-and publicationAuthorized=false remain mandatory; no automatic activation.
+preview. At that checkpoint D.1–5 were complete (5/6).
+
+A0.8.D.6 checkpoint (2026-12-20): deployment infrastructure complete
+for private preview; D.1–6 (6/6), A0.8 (4/5), A0 (6/9). CI 42 passed,
+380 deployment tests in 19 suites confirmed in logs; operator confirms
+integrity, permissions, SSH and private mixed state. See the
+[private preview operations runbook](deploy/plesk/preview-operations.md).
+Next A0.8.E: environment validation in private mode. A0.5.C, Basic Auth,
+noindex/no-store and publicationAuthorized=false remain mandatory. No
+automatic activation, destructive retention or public authorization.
 
 ### Angular component files
 

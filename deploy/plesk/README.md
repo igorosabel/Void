@@ -306,8 +306,36 @@ manifest or release identity. The active historical release above remains
 confirmed; no pending operation and anonymous HTTPS 401, per operator.
 No detailed server logs independently captured for this checkpoint.
 
-Next D.6: review regression evidence, runbook, recovery and closure. E and
-A0.9 pending. Keep Basic Auth, noindex/nofollow/noarchive, no-store, CSP/HSTS
-and publicationAuthorized false. No backend, DB, WebSocket, SW, automatic
+## A0.8.D.6 — Regression, runbook and closure (2026-12-20)
+
+Deployment infrastructure D.1–6 complete for private preview. See the
+[private preview operations runbook](preview-operations.md), commit
+7a73ff15f34f16606d31c7059334b3ea8ac1f830.
+
+CI 42 (https://github.com/igorosabel/Void/actions/runs/50658446147) passed:
+380 deployment tests in 19 suites, 18 legal, 14 publication gate, 16 package,
+18 Vitest; development E2E 107 passed/3 CSP skipped, compiled E2E 110 passed
+(including all three CSP tests), npm audit zero vulnerabilities.
+
+Operator confirms 15 installed file digests, mixed status and non-destructive
+retention plan, 43 access/metadata checks, 14 SSH restrictions, dedicated
+locked identities, two restricted keys, preserved backup, protected environment,
+and verifier credential settings. Corrected check of
+prepared-real/real-<manifest SHA> confirms the runner candidate remains
+unprepared. Active historical real release unchanged; pending null, anonymous
+401. Exact real operation IDs, eligible counts and detailed server logs were
+not independently captured. Do not invent them.
+
+The HTTP checker remains pinned to the historical candidate: adapt and test
+for a future release before activation. Real-to-real switching is covered
+by unit tests, not claimed as exercised on this server. No destructive
+retention, disaster restore, actual credential rotation or regeneration of
+Plesk performed for D.6. The subscription owner remains trusted and sole
+operator self-approval is not two-person review.
+
+Next A0.8.E: environment validation in private mode. Plesk regeneration,
+effective TLS renewal, deployed Lighthouse, public caching and A0.9 pending.
+Keep Basic Auth, noindex/nofollow/noarchive, no-store, CSP/HSTS and
+publicationAuthorized false. No backend, DB, WebSocket, SW, automatic
 activation or destructive retention; A0.5.C still blocks public access.
 
