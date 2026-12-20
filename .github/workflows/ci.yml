@@ -133,7 +133,6 @@ jobs:
           python3 scripts/test-preview-recover.py
           python3 scripts/test-preview-bundles.py
           python3 scripts/test-preview-retention.py
-          python3 scripts/test-preview-retention.py
           python3 scripts/test-preview-integration.py
           python3 scripts/test-preview-http-integration.py
           python3 scripts/test-preview-provenance.py
@@ -141,6 +140,7 @@ jobs:
           python3 scripts/test-preview-prepare-real.py
           python3 scripts/test-preview-real-release.py
           python3 scripts/test-preview-mixed-activation.py
+          python3 scripts/test-preview-real-http.py
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
