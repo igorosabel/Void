@@ -202,18 +202,28 @@ def gh_json(gh: str, arguments: list[str]):
     return json.loads(process.stdout.decode('utf-8'), object_pairs_hook=unique_object)
 
 
-def api(gh: str, endpoint: str):
-    return gh_json(gh, ['api', '--hostname', 'github.com', '--method', 'GET', endpoint])
+def api_arguments(endpoint: str) -> list[str]:
+    """Build the read-only authenticated REST request."""
+    return ['api', '--hostname', 'github.com', '--method', 'GET', endpoint]
 
 
-def attest(gh: str, file: Path, selection: Selection):
-    return gh_json(gh, [
+def attestation_arguments(file: Path, selection: Selection) -> list[str]:
+    """Build the shared cryptographic policy for either platform."""
+    return [
         'attestation', 'verify', str(file), '--hostname', 'github.com', '--repo', REPO,
         '--signer-workflow', f'{REPO}/{WORKFLOW}', '--signer-digest', selection.commit,
         '--source-ref', 'refs/heads/main', '--source-digest', selection.commit,
         '--predicate-type', PREDICATE, '--deny-self-hosted-runners',
         '--format', 'json',
-    ])
+    ]
+
+
+def api(gh: str, endpoint: str):
+    return gh_json(gh, api_arguments(endpoint))
+
+
+def attest(gh: str, file: Path, selection: Selection):
+    return gh_json(gh, attestation_arguments(file, selection))
 
 
 def snapshot(candidate: Path, target: Path, selection: Selection) -> None:
@@ -234,19 +244,8 @@ def snapshot(candidate: Path, target: Path, selection: Selection) -> None:
     verify_package(target, expected_commit=selection.commit, require_clean=True)
 
 
-def verify(candidate: Path, selection: Selection, gh: str) -> dict:
-    """Verify snapshot, CI selection and both signed subjects without publishing anything."""
-    prefix = f'repos/{REPO}/actions'
-    with tempfile.TemporaryDirectory(prefix='void-provenance-') as name:
-        target = Path(name) / 'candidate'
-        snapshot(candidate, target, selection)
-        endpoint = f'{prefix}/runs/{selection.run}/attempts/{selection.attempt}'
-        verify_run(api(gh, endpoint), selection)
-        verify_jobs(api(gh, endpoint + '/jobs?per_page=100'), selection)
-        verify_artifact(api(gh, f'{prefix}/artifacts/{selection.artifact}'), selection)
-        first = matching_statements(attest(gh, target / 'manifest.json', selection), selection)
-        second = matching_statements(attest(gh, target / 'preview.zip', selection), selection)
-        require(bool(first & second), 'Verified subjects do not share the same signed statement')
+def verification_record(selection: Selection) -> dict:
+    """Return the expected result shape, not independent proof of verification."""
     return {'schemaVersion': 1, 'kind': 'preview-provenance-verification',
             'repository': REPO, 'repositoryId': REPO_ID, 'workflowId': WORKFLOW_ID,
             'workflow': WORKFLOW, 'commit': selection.commit, 'event': selection.event,
@@ -254,6 +253,28 @@ def verify(candidate: Path, selection: Selection, gh: str) -> dict:
             'artifactSha256': selection.artifact_sha, 'manifestSha256': selection.manifest_sha,
             'archiveSha256': selection.archive_sha, 'sourceProvenanceVerified': True,
             'publicationAuthorized': False}
+
+
+def verify_selected(target: Path, selection: Selection, request_api, request_attestation) -> dict:
+    """Apply the shared policy to an already integrity-verified private snapshot."""
+    prefix = f'repos/{REPO}/actions'
+    endpoint = f'{prefix}/runs/{selection.run}/attempts/{selection.attempt}'
+    verify_run(request_api(endpoint), selection)
+    verify_jobs(request_api(endpoint + '/jobs?per_page=100'), selection)
+    verify_artifact(request_api(f'{prefix}/artifacts/{selection.artifact}'), selection)
+    first = matching_statements(request_attestation(target / 'manifest.json'), selection)
+    second = matching_statements(request_attestation(target / 'preview.zip'), selection)
+    require(bool(first & second), 'Verified subjects do not share the same signed statement')
+    return verification_record(selection)
+
+
+def verify(candidate: Path, selection: Selection, gh: str) -> dict:
+    """Verify snapshot, CI selection and both signed subjects without publishing anything."""
+    with tempfile.TemporaryDirectory(prefix='void-provenance-') as name:
+        target = Path(name) / 'candidate'
+        snapshot(candidate, target, selection)
+        return verify_selected(target, selection, lambda endpoint: api(gh, endpoint),
+                               lambda file: attest(gh, file, selection))
 
 
 def main() -> int:
