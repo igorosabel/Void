@@ -213,5 +213,56 @@ Operation history: 1 A confirmed, 2 B confirmed, 3 A reverted to B,
 Evidence is operator confirmation, not independently captured final logs.
 No real Angular artifact, no CI provenance, no GitHub secrets or runner
 deployment, no authorization. Keep Basic Auth/no-store/noindex and A0.5.C.
-Next D.5 GitHub Actions integration; D.6 and E remain pending.
+Next D.5 GitHub Actions integration at D.4 close; see the following checkpoint.
+
+## A0.8.D.5 — First private Angular release (checkpoint D.5.4.9, 2026-12-20)
+
+The selected historical candidate is now confirmed in private preview by the
+operator. Do not select HEAD automatically.
+
+- Repository igorosabel/Void, commit cdf0ccc86436e5f42426c15cf9546f7f4da2e7a5,
+  .github/workflows/ci.yml, refs/heads/main, push, github-hosted runner.
+- Run 50558050524, attempt 1, artifact 17338056701.
+- Manifest SHA-256: 16a06938f382bac585dabe441a4a693770d808798d1f346ca21a37b0235d6fa9
+- Archive SHA-256: ba7c57e2606f8c933d2900f319f0110615c0aa5807a9577ab980e81e538a7fb3
+- Artifact SHA-256: 18afdd18204bee174864ed10bc8b3ca42563805a1e363fbb728032e149157fa1
+- Release browser: /var/www/vhosts/osumi.es/void.osumi.es/releases/real-16a06938f382bac585dabe441a4a693770d808798d1f346ca21a37b0235d6fa9/browser
+
+CI validates and attests manifest.json and preview.zip. Local verification,
+restricted manual transfer, root quarantine, isolated void-verify evidence,
+private prepared-real and inactive materialization precede activation.
+Evidence is retained at /var/lib/void-preview-deploy/state/provenance.
+No deployment secrets in Actions, no runner transfer or automatic activation.
+
+Root status (read-only):
+
+```bash
+/usr/bin/python3 -IB /usr/local/lib/void-preview-deploy/preview_recover.py --mixed --status
+```
+
+For a future selected real release, use preview_activate.py --real --check
+with independent manifest/archive hashes; require missingRequiredFiles: [].
+Use preview_recover.py --real --activate with the same hashes for a provisional
+switch; inspect the actual operation ID and phase. Confirm only after independent
+operator HTTP checks: --real --confirm --operation-id ID --http-checked.
+Revert an unconfirmed switched operation with --real --revert --operation-id ID.
+Never assume IDs, edit public/journal or blindly retry after lost SSH.
+Returning to a previously confirmed release requires a fresh activation.
+Do not perform destructive retention against the mixed history.
+
+Windows verifier: python -B scripts/check-preview-real-http.py CANDIDATE
+--phase baseline|real|rollback; --run explicitly performs HTTPS and prompts
+for the existing preview password only after anonymous checks pass. The checker
+is pinned to the historical candidate and A/B fixtures; adapt deliberately to
+a future selection. test-preview-real-http.py is offline. Linux server suites
+may require fcntl, and run in Ubuntu CI, not as root against the live service.
+
+Operator confirms initial real provisional activation, HTTPS and browser,
+rollback to A with real bundles retained, second real activation and private
+confirmation, Gzip JS/CSS and storage/network checks. Active real, pending null,
+publicationAuthorized false; exact final operation ID not independently captured.
+Look up current state before work. CI 34 success; CI 35 success, 339 deployment unit tests across 17 suites verified in logs.
+No detailed real HTTP totals or Lighthouse deployed metrics recorded.
+Keep Basic Auth, noindex/no-store and A0.5.C. No backend, DB, WebSocket or SW.
+Next review controlled runner transfer (D.5.5); D.6, E and A0.9 pending.
 

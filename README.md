@@ -451,11 +451,19 @@ administrative quarantine, positive synthetic transfer and 13/13 negative
 SSH reception tests; at D.3 close incoming/public/releases were empty.
 A0.8.D.4 completed technically: safe synthetic release preparation, provisional
 activation, recovery, rollback and retained bundles; 117 unit tests and 750 HTTP
-checks confirmed by operator. Synthetic A active (operation 4), no pending
-transaction, seven retained bundles, private access maintained. No Angular
-artifact deployed, CI provenance or publication authorized. A0.8.D.5 GitHub
-Actions integration is next.
-A0.5.C still blocks public access.
+checks confirmed by operator. At D.4 close, synthetic A was active (operation 4),
+no pending transaction, seven retained bundles; private access maintained.
+
+A0.8.D.5.4.9 checkpoint (2026-12-20): CI provenance verified, real Angular
+candidate explicitly selected, manually transferred, prepared and materialized.
+Operator confirms provisional activation, HTTPS/browser checks, rollback to A,
+reactivation and explicit private confirmation. Active real candidate commit
+`cdf0ccc86436e5f42426c15cf9546f7f4da2e7a5`, not latest main. CI 34 passed;
+20 new offline HTTP tests added in `3cdf3eb46332c1fe563e68d448626e612cec976f`,
+CI 35 success, 339 deployment unit tests across 17 suites verified in logs. See docs/implementation/milestones/a0.md and
+deploy/plesk/README.md. No deployment secrets, runner transfer or automatic
+activation. Next D.5.5: review approved runner transfer. A0.5.C, Basic Auth,
+noindex/no-store and publicationAuthorized=false remain mandatory.
 
 ### Angular component files
 

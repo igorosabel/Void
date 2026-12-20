@@ -1,12 +1,18 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 20 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Diseño cerrado · Void 0.1.0 de desarrollo · A0 6/9; A0.1–4 y A0.6–7 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente) · A0.8.A–C completadas · A0.8.D.1–4 completadas · Siguiente tarea técnica [A0.8.D.5 — Integración con GitHub Actions](implementation/milestones/a0.md).
+**Punto de recuperación:** 20 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Diseño cerrado · Void 0.1.0 de desarrollo · A0 6/9; A0.1–4 y A0.6–7 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente) · A0.8.A–C completadas · A0.8.D.1–4 completadas · D.5.4.9 consolidado, Angular privado confirmado · Siguiente tarea técnica [A0.8.D.5.5 — Transferencia desde runner y aprobaciones](implementation/milestones/a0.md).
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
 Este documento permite continuar el diseño sin depender de la disponibilidad del chat original. Complementa el GDD y sus documentos especializados; no sustituye sus reglas detalladas. Si se detecta una discrepancia o un acuerdo no documentado, consultar al usuario antes de cambiar reglas.
 
 ## 1. Punto exacto para continuar
+
+**Checkpoint de implementación A0.8.D.5.4.9 — 20/12/2026.**
+
+A0.8.D.5.1–4 completadas técnicamente hasta D.5.4.9 (20/12/2026): candidato histórico CI con procedencia GitHub/Sigstore verificada, recepción manual restringida, preparación y materialización real, activación provisional, rollback a A y reactivación confirmada de Angular. El operador confirma estado final sin transacción pendiente, HTTPS anónimo y autenticado, inventario/bytes, rutas, Gzip JS/CSS, navegador y aislamiento privado; no se aportaron logs finales desglosados ni identificadores exactos de las dos operaciones reales. CI 34 y 35 superadas; 339 pruebas de despliegue en 17 suites acreditadas por logs de Ubuntu CI 35. A0.5.C mantiene bloqueo público; no secretos de despliegue en Actions ni activación automática. A0.8 sigue 3/5; A0 sigue 6/9; D.1–4 cerradas (4/6), D.5 en curso. Siguiente D.5.5 — revisar transferencia desde runner y controles de aprobación.
+
+Candidato activo commit `cdf0ccc86436e5f42426c15cf9546f7f4da2e7a5`, run 50558050524/1, artifact 17338056701, manifest `16a06938f382bac585dabe441a4a693770d808798d1f346ca21a37b0235d6fa9`, archive `ba7c57e2606f8c933d2900f319f0110615c0aa5807a9577ab980e81e538a7fb3`. Código último `3cdf3eb46332c1fe563e68d448626e612cec976f`. Ver [registro A0](implementation/milestones/a0.md) y [operación Plesk](../deploy/plesk/README.md). Consultar estado mixto antes de cualquier intervención; no sustituir candidato por HEAD, repetir trabajo completado, eliminar evidencia ni levantar restricciones. Windows PowerShell multilínea usar & { ... }, variables dentro del bloque y comprobar LASTEXITCODE; Python Windows python, curl.exe y npm.cmd; suites administrativas fcntl en Ubuntu CI. SSH root rutas absolutas y variables por bloque.
 
 **Checkpoint de implementación A0.8.D.4 — 20/12/2026.**
 
