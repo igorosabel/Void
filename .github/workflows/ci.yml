@@ -142,6 +142,7 @@ jobs:
           python3 scripts/test-preview-mixed-activation.py
           python3 scripts/test-preview-real-http.py
           python3 scripts/test-preview-ci-candidate.py
+          python3 scripts/test-preview-runner-transfer.py
 
       - name: Install Chromium
         run: npx playwright install --with-deps chromium
@@ -290,3 +291,4 @@ jobs:
           subject-path: |
             candidate/manifest.json
             candidate/preview.zip
+
