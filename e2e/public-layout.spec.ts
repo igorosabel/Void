@@ -32,9 +32,32 @@ test.describe('Void Universe public layout', (): void => {
 
     await expect(
       page.getByRole('navigation', {
-        name: 'Información legal',
+        name: 'Información legal y contacto',
       }),
     ).toBeVisible();
+  });
+
+  test('should expose the official contact email', async ({
+    page,
+  }: {
+    page: Page;
+  }): Promise<void> => {
+    for (const route of ['/', '/terms', '/privacy']) {
+      await page.goto(route);
+
+      const contact: Locator = page
+        .getByRole('contentinfo')
+        .getByRole('link', {
+          name: 'Contacto: voiduniversegame@gmail.com',
+          exact: true,
+        });
+
+      await expect(contact).toBeVisible();
+      await expect(contact).toHaveAttribute(
+        'href',
+        'mailto:voiduniversegame@gmail.com',
+      );
+    }
   });
 
   test('should navigate between public pages using the footer', async ({

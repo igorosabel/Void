@@ -17,7 +17,8 @@
       "status": "Desarrollo"
     },
     "footer": {
-      "navigationLabel": "Información legal",
+      "navigationLabel": "Información legal y contacto",
+      "contact": "Contacto",
       "language": "Español"
     },
     "legal": {

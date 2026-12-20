@@ -13,233 +13,110 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Esta política describe el tratamiento de datos personales relacionado con el sitio web de presentación de Void Universe."
+          "text": "Iñigo Gorosabel Fernandez, titular del proyecto Void Universe."
         },
         {
-          "type": "list",
-          "items": [
-            "Responsable: [PENDIENTE DE CONFIRMAR]",
-            "Datos de contacto: [PENDIENTE DE CONFIRMAR]",
-            "Sitio web: https://void.osumi.es"
-          ]
+          "type": "paragraph",
+          "text": "Contacto: voiduniversegame@gmail.com"
         }
       ]
     },
     {
-      "heading": "2. Alcance de esta política",
+      "heading": "2. Datos tratados y finalidad",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La presente política se refiere exclusivamente al sitio web de presentación de Void Universe. Actualmente no se ofrecen cuentas de usuario, acceso al videojuego, formularios de contacto, suscripciones ni servicios de pago."
+          "text": "El sitio web tiene carácter exclusivamente informativo. No dispone de registro de usuarios, formularios, suscripciones ni servicios de pago."
         },
         {
           "type": "paragraph",
-          "text": "Cuando se incorporen nuevas funcionalidades que impliquen tratamientos adicionales de datos personales, se facilitará la información correspondiente antes de realizar dichos tratamientos."
+          "text": "La infraestructura de alojamiento puede registrar datos técnicos de navegación, como la dirección IP, la fecha y hora de acceso, los recursos solicitados y la información del navegador, con la finalidad de mantener el funcionamiento y la seguridad del sitio web."
+        },
+        {
+          "type": "paragraph",
+          "text": "Cuando una persona contacte voluntariamente por correo electrónico, se tratarán los datos necesarios para atender su comunicación."
         }
       ]
     },
     {
-      "heading": "3. Datos personales tratados",
+      "heading": "3. Base jurídica",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "La comunicación entre el navegador y la infraestructura de alojamiento requiere el tratamiento de determinados datos técnicos."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Dirección IP de conexión.",
-            "Fecha y hora de las solicitudes.",
-            "Recursos solicitados y datos técnicos de la comunicación.",
-            "Información del navegador y otros datos incluidos en los registros técnicos, cuando corresponda."
-          ]
+          "text": "El tratamiento de datos técnicos y de las comunicaciones recibidas se fundamentará en el interés legítimo de mantener un sitio web seguro y operativo y atender las consultas relacionadas con el proyecto, previa valoración de la necesidad y proporcionalidad del tratamiento."
         },
         {
           "type": "paragraph",
-          "text": "[PENDIENTE DE VERIFICAR: categorías exactas registradas por el servidor, proxy y proveedor de alojamiento.]"
-        },
-        {
-          "type": "paragraph",
-          "text": "Cuando una persona contacte voluntariamente por correo electrónico, podrán tratarse su dirección de correo, el contenido de la comunicación y los datos que haya decidido facilitar."
-        },
-        {
-          "type": "paragraph",
-          "text": "No es necesario facilitar datos de identificación mediante formularios para consultar el contenido de este sitio web."
+          "text": "Cuando corresponda, también podrán tratarse datos para cumplir obligaciones legales."
         }
       ]
     },
     {
-      "heading": "4. Finalidades y bases jurídicas",
+      "heading": "4. Conservación de los datos",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Los tratamientos relacionados con el sitio web se limitarán a las finalidades necesarias para su funcionamiento y la atención de las comunicaciones recibidas."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Servir el contenido solicitado y mantener el funcionamiento del sitio web.",
-            "Proteger la infraestructura, detectar incidencias y prevenir usos abusivos.",
-            "Atender las consultas y comunicaciones recibidas voluntariamente.",
-            "Cumplir las obligaciones legales que resulten aplicables."
-          ]
+          "text": "Los registros técnicos se gestionan mediante mecanismos automáticos de rotación por tamaño."
         },
         {
           "type": "paragraph",
-          "text": "[PENDIENTE DE REVISIÓN: concretar la base jurídica de cada tratamiento. Se propone valorar el interés legítimo para el funcionamiento, seguridad y atención de consultas, previa comprobación de necesidad y ponderación. Las obligaciones legales se fundamentarán en las normas concretas que resulten aplicables.]"
+          "text": "Las comunicaciones por correo electrónico se conservarán durante el tiempo necesario para gestionar las consultas y las posibles responsabilidades derivadas de ellas."
+        },
+        {
+          "type": "paragraph",
+          "text": "El proveedor de alojamiento realiza copias de seguridad diarias y semanales."
         }
       ]
     },
     {
-      "heading": "5. Conservación de los datos",
+      "heading": "5. Proveedores de servicios",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Los datos personales se conservarán durante el tiempo necesario para las finalidades que justifican su tratamiento, teniendo en cuenta las obligaciones legales aplicables."
+          "text": "El alojamiento del sitio web es prestado por Berein. El servidor principal se encuentra en Madrid. Las copias de seguridad se realizan en un servidor local y otro remoto en Francia."
         },
         {
-          "type": "list",
-          "items": [
-            "Registros técnicos del servidor: [PENDIENTE DE CONFIRMAR PLAZO REAL].",
-            "Comunicaciones por correo electrónico: [PENDIENTE DE DEFINIR PLAZO O CRITERIO DE CONSERVACIÓN].",
-            "Copias de seguridad: [PENDIENTE DE VERIFICAR COBERTURA Y RETENCIÓN]."
-          ]
+          "type": "paragraph",
+          "text": "Para atender las comunicaciones recibidas se utiliza Gmail. Este proveedor puede tratar datos fuera del Espacio Económico Europeo conforme a los mecanismos de protección aplicables, descritos en sus políticas de privacidad y transferencia de datos."
+        },
+        {
+          "type": "paragraph",
+          "text": "Información sobre las políticas de Google: https://policies.google.com/privacy y https://policies.google.com/privacy/frameworks."
         }
       ]
     },
     {
-      "heading": "6. Destinatarios y proveedores",
+      "heading": "6. Cookies y seguimiento",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Para el funcionamiento del sitio web y la atención de comunicaciones pueden intervenir proveedores de servicios tecnológicos."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Proveedor de alojamiento: [PENDIENTE DE CONFIRMAR ENTIDAD CONTRACTUAL Y CONDICIONES DEL SERVICIO].",
-            "Proveedor de correo electrónico: [PENDIENTE DE CONFIRMAR]."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "También podrán comunicarse datos a autoridades competentes cuando exista una obligación legal que lo exija."
+          "text": "Void Universe no utiliza cookies de seguimiento, publicidad personalizada, sistemas de analítica ni mecanismos de almacenamiento local introducidos por la aplicación para identificar a sus visitantes."
         }
       ]
     },
     {
-      "heading": "7. Transferencias internacionales",
+      "heading": "7. Derechos de las personas",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "[PENDIENTE DE VERIFICAR: ubicación del tratamiento, proveedores y subencargados, posibles transferencias internacionales y garantías aplicables.]"
+          "text": "Las personas interesadas pueden solicitar el acceso, rectificación, supresión, limitación, oposición y portabilidad de sus datos, cuando dichos derechos resulten aplicables, escribiendo a voiduniversegame@gmail.com."
+        },
+        {
+          "type": "paragraph",
+          "text": "También pueden presentar una reclamación ante la Agencia Española de Protección de Datos, en https://www.aepd.es."
+        },
+        {
+          "type": "paragraph",
+          "text": "El sitio web no realiza elaboración de perfiles ni decisiones automatizadas sobre sus visitantes."
         }
       ]
     },
     {
-      "heading": "8. Cookies y almacenamiento del navegador",
+      "heading": "8. Actualizaciones",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El sitio web de presentación está diseñado para funcionar sin publicidad personalizada, sistemas de seguimiento de visitantes ni herramientas externas de analítica."
-        },
-        {
-          "type": "paragraph",
-          "text": "Los recursos gráficos, las tipografías y las traducciones de la interfaz se sirven desde la propia infraestructura del sitio web."
-        },
-        {
-          "type": "paragraph",
-          "text": "[PENDIENTE DE VERIFICACIÓN EN EL ENTORNO DESPLEGADO: cookies, localStorage, sessionStorage, IndexedDB y cualquier otro mecanismo de almacenamiento o acceso a información del dispositivo.]"
-        },
-        {
-          "type": "paragraph",
-          "text": "El navegador puede utilizar sus mecanismos ordinarios de caché para conservar temporalmente recursos y facilitar su carga posterior."
-        }
-      ]
-    },
-    {
-      "heading": "9. Seguridad",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Se adoptarán medidas técnicas y organizativas proporcionadas a los riesgos del tratamiento, destinadas a proteger la confidencialidad, integridad y disponibilidad de los datos personales."
-        },
-        {
-          "type": "paragraph",
-          "text": "[PENDIENTE DE VALIDACIÓN OPERATIVA: HTTPS, protección del acceso a registros, configuración del alojamiento y gestión segura del correo electrónico.]"
-        }
-      ]
-    },
-    {
-      "heading": "10. Derechos de las personas",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Las personas interesadas podrán ejercer los derechos reconocidos por la normativa de protección de datos, en las condiciones previstas para cada uno de ellos."
-        },
-        {
-          "type": "list",
-          "items": [
-            "Acceso a sus datos personales.",
-            "Rectificación de datos inexactos.",
-            "Supresión de sus datos.",
-            "Limitación del tratamiento.",
-            "Oposición al tratamiento.",
-            "Portabilidad de los datos, cuando proceda.",
-            "Retirada del consentimiento, cuando el tratamiento se fundamente en él."
-          ]
-        },
-        {
-          "type": "paragraph",
-          "text": "Para ejercer estos derechos podrá utilizarse la dirección de contacto [PENDIENTE DE CONFIRMAR]."
-        },
-        {
-          "type": "paragraph",
-          "text": "Las personas interesadas también pueden presentar una reclamación ante la Agencia Española de Protección de Datos, cuya sede electrónica e información están disponibles en https://www.aepd.es."
-        }
-      ]
-    },
-    {
-      "heading": "11. Decisiones automatizadas",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "El sitio web de presentación no incorpora sistemas de elaboración de perfiles ni decisiones automatizadas que produzcan efectos jurídicos o afecten significativamente a las personas visitantes."
-        }
-      ]
-    },
-    {
-      "heading": "12. Enlaces a otros servicios",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "El sitio web contiene enlaces a servicios externos, como GitHub. Cuando una persona acceda a dichos servicios, sus datos podrán ser tratados conforme a las políticas de los respectivos proveedores."
-        }
-      ]
-    },
-    {
-      "heading": "13. Menores de edad",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "El sitio web tiene carácter informativo y no requiere que las personas visitantes faciliten datos personales para crear una cuenta."
-        },
-        {
-          "type": "paragraph",
-          "text": "Las condiciones relativas a la edad y la participación de menores en el videojuego se establecerán antes de habilitar sus funcionalidades de registro y acceso."
-        }
-      ]
-    },
-    {
-      "heading": "14. Actualizaciones de esta política",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Esta política podrá actualizarse cuando cambien los tratamientos de datos, los servicios ofrecidos o las obligaciones legales aplicables."
-        },
-        {
-          "type": "paragraph",
-          "text": "Cada edición tendrá un identificador de versión y sus correspondientes fechas de publicación y entrada en vigor. Las ediciones anteriores permanecerán disponibles para su consulta."
+          "text": "Esta política se actualizará conforme se incorporen nuevas funcionalidades al proyecto. Las versiones anteriores permanecerán disponibles para su consulta."
         }
       ]
     }

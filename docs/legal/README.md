@@ -7,11 +7,25 @@ las traducciones de interfaz y de las versiones de las aplicaciones/GDD/TDD.
 ## Estado editorial A0.5.C
 
 Los dos archivos `terms/1.0/es.json` y `privacy/1.0/es.json` contienen
-borradores de la landing (10 y 14 secciones, respectivamente). Permanecen
-**draft**, con fechas null y marcadores pendientes; no constituyen textos
-aprobados ni condiciones de participación del juego. El identificador 1.0
-es candidato. Catálogo y manifiesto sin ediciones; no copiar borradores a
-public ni activar punteros. El cierre legal sigue pendiente.
+los textos simplificados propuestos para la landing, con 6 y 8 secciones
+respectivamente, aceptados editorialmente por el titular. Permanecen
+**draft**, con fechas null. No constituyen condiciones de participación
+del videojuego ni una revisión jurídica definitiva.
+
+Titular y contacto confirmados por el usuario, que autoriza su
+incorporación a los originales. Cuenta Gmail operativa según prueba
+confirmada por el operador. Proyecto personal no comercial, sin
+monetización, publicidad ni venta de datos declaradas.
+
+Alojamiento Berein en Madrid; copias diarias y semanales, local y remota
+en Francia. El operador confirma rotación Plesk por tamaño de 10240 KB,
+diez archivos como máximo y compresión. No inferir plazo fijo ni
+retención global de todos los registros procesados. Pendientes las
+condiciones aplicables de los proveedores, conservación efectiva,
+valoración de bases jurídicas y autorización final de publicación.
+
+Catálogo y manifiesto sin ediciones; no copiar borradores a public ni
+activar punteros. El cierre legal sigue pendiente.
 
 Antes de publicar, completar los marcadores con información real y revisada:
 identificación del titular/responsable y contacto, obligaciones aplicables,

@@ -9,74 +9,62 @@
   "title": "Términos y condiciones",
   "sections": [
     {
-      "heading": "1. Identificación del titular",
+      "heading": "1. Información del proyecto",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Void Universe es un proyecto independiente de desarrollo de un videojuego web multijugador de ciencia ficción. Su sitio web de presentación se encuentra en https://void.osumi.es."
+          "text": "Void Universe es un proyecto personal e independiente de desarrollo de un videojuego web de ciencia ficción, sin finalidad comercial. Su titular y desarrollador es Iñigo Gorosabel Fernandez."
         },
         {
-          "type": "list",
-          "items": [
-            "Titular: [PENDIENTE DE CONFIRMAR]",
-            "Datos identificativos y domicilio aplicables: [PENDIENTE DE REVISIÓN]",
-            "Correo electrónico de contacto: [PENDIENTE DE CONFIRMAR]"
-          ]
+          "type": "paragraph",
+          "text": "Sitio web: https://void.osumi.es"
+        },
+        {
+          "type": "paragraph",
+          "text": "Contacto: voiduniversegame@gmail.com"
         }
       ]
     },
     {
-      "heading": "2. Objeto del sitio web",
+      "heading": "2. Finalidad y estado del proyecto",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Este sitio web tiene como finalidad presentar Void Universe, informar sobre sus características y facilitar el acceso a la documentación y los repositorios públicos relacionados con su desarrollo."
+          "text": "Este sitio web tiene carácter informativo y presenta las características previstas del videojuego y los avances de su desarrollo."
         },
         {
           "type": "paragraph",
-          "text": "El videojuego se encuentra en desarrollo. La información publicada describe funcionalidades previstas y decisiones de diseño que pueden evolucionar durante el desarrollo del proyecto."
+          "text": "Actualmente no permite jugar, crear cuentas, contratar servicios ni realizar compras. El proyecto no incorpora publicidad ni mecanismos de monetización."
         },
         {
           "type": "paragraph",
-          "text": "El sitio web de presentación no ofrece actualmente acceso al videojuego, registro de cuentas, contratación de servicios ni compras."
+          "text": "Las funcionalidades descritas pueden evolucionar durante el desarrollo y no constituyen un compromiso sobre una fecha de lanzamiento."
         }
       ]
     },
     {
-      "heading": "3. Acceso y utilización",
+      "heading": "3. Utilización del sitio web",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El acceso al contenido informativo del sitio web es gratuito y no requiere la creación de una cuenta."
+          "text": "El acceso a los contenidos informativos es gratuito. Las personas visitantes deberán utilizar el sitio web de forma lícita y respetar los derechos de terceros."
         },
         {
           "type": "paragraph",
-          "text": "Las personas visitantes deberán utilizar el sitio web de conformidad con la legislación aplicable y respetar los derechos de terceros."
-        },
-        {
-          "type": "paragraph",
-          "text": "No está permitido utilizar el sitio web para introducir código malicioso, acceder sin autorización a sistemas restringidos, provocar interrupciones deliberadas del servicio o realizar otras actividades ilícitas."
+          "text": "No se permite el acceso no autorizado a sistemas restringidos ni la realización de actividades que comprometan la seguridad o disponibilidad del servicio."
         }
       ]
     },
     {
-      "heading": "4. Propiedad intelectual",
+      "heading": "4. Propiedad intelectual y licencias",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Los textos, diseños, ilustraciones, elementos gráficos, logotipos, documentación y código relacionados con Void Universe están sujetos a los derechos de propiedad intelectual que resulten aplicables."
+          "text": "El código fuente, la documentación, las ilustraciones y los demás recursos del proyecto se rigen por las licencias y derechos que correspondan a cada elemento."
         },
         {
           "type": "paragraph",
-          "text": "La disponibilidad pública de los repositorios no implica por sí sola una autorización general para reproducir, modificar o distribuir sus contenidos."
-        },
-        {
-          "type": "paragraph",
-          "text": "El uso del código y de los recursos sujetos a una licencia específica se regirá por las condiciones de dicha licencia. Los componentes y recursos de terceros conservarán sus respectivas condiciones de utilización."
-        },
-        {
-          "type": "paragraph",
-          "text": "Nada de lo dispuesto en estas condiciones limita los usos permitidos por la legislación aplicable o por las licencias correspondientes."
+          "text": "La consulta de los repositorios públicos no implica por sí sola la concesión de derechos adicionales. Los componentes de terceros mantienen sus respectivas licencias."
         }
       ]
     },
@@ -85,72 +73,24 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El sitio web contiene enlaces a GitHub y a recursos externos relacionados con el desarrollo del proyecto."
-        },
-        {
-          "type": "paragraph",
-          "text": "Al acceder a servicios externos, la persona visitante estará sujeta a las condiciones y políticas aplicables de sus respectivos proveedores."
+          "text": "El sitio web contiene enlaces a repositorios y servicios externos, sujetos a las condiciones y políticas de sus respectivos proveedores."
         }
       ]
     },
     {
-      "heading": "6. Disponibilidad y evolución del proyecto",
+      "heading": "6. Actualizaciones y contacto",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "El sitio web podrá experimentar interrupciones temporales por mantenimiento, actualización o incidencias técnicas."
+          "text": "Estas condiciones podrán actualizarse conforme evolucione el proyecto. Las versiones anteriores permanecerán disponibles para su consulta."
         },
         {
           "type": "paragraph",
-          "text": "Las características del videojuego descritas durante su desarrollo podrán modificarse. Su presentación no constituye un compromiso de lanzamiento en una fecha determinada ni garantiza la incorporación definitiva de todas las funcionalidades anunciadas."
+          "text": "La futura participación en el videojuego estará sujeta a las condiciones específicas aplicables cuando se habilite dicha funcionalidad."
         },
         {
           "type": "paragraph",
-          "text": "Estas previsiones no limitan las responsabilidades ni los derechos que resulten exigibles conforme a la legislación aplicable."
-        }
-      ]
-    },
-    {
-      "heading": "7. Privacidad",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "La información sobre el tratamiento de datos personales relacionado con este sitio web se encuentra en su política de privacidad, disponible en https://void.osumi.es/privacy."
-        }
-      ]
-    },
-    {
-      "heading": "8. Modificaciones de las condiciones",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Las condiciones del sitio web podrán actualizarse para reflejar cambios en el proyecto, en sus servicios o en las obligaciones legales aplicables."
-        },
-        {
-          "type": "paragraph",
-          "text": "Cada nueva edición identificará su versión, fecha de publicación y fecha de entrada en vigor. Las ediciones anteriores permanecerán disponibles para su consulta."
-        },
-        {
-          "type": "paragraph",
-          "text": "La futura participación en el videojuego estará sujeta a las condiciones específicas que resulten aplicables cuando se habilite dicho servicio."
-        }
-      ]
-    },
-    {
-      "heading": "9. Legislación aplicable",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "El sitio web se regirá por la legislación que resulte aplicable. Las controversias se resolverán de acuerdo con las normas legales de competencia correspondientes, respetando los derechos imperativos de las personas usuarias."
-        }
-      ]
-    },
-    {
-      "heading": "10. Contacto",
-      "blocks": [
-        {
-          "type": "paragraph",
-          "text": "Para consultas relacionadas con el sitio web, sus contenidos o estas condiciones, se podrá utilizar la siguiente dirección de correo electrónico: [PENDIENTE DE CONFIRMAR]."
+          "text": "Para cualquier consulta relacionada con Void Universe puedes escribir a voiduniversegame@gmail.com."
         }
       ]
     }
