@@ -12,10 +12,16 @@ of deep space.
 Void Universe is currently under development.
 
 The functional and technical design phases have been completed.
-The current implementation milestone is A0, the public landing
-page.
+Milestone A0 (the public informational landing) is complete in its
+operational scope as of 21 December 2026. Void 0.1.0 is live at
+https://void.osumi.es. The playable game is not available yet.
 
-The playable game is not publicly available yet.
+Next: plan A1, the first playable vertical. See the [A0 record](docs/implementation/milestones/a0.md)
+and [publication decision](docs/implementation/publication-decision-a0.md)
+for acceptance evidence and outstanding legal/operational review.
+
+Historical development checkpoints below describe their original state;
+the current public landing status above supersedes them.
 
 Website: https://void.osumi.es
 
@@ -175,9 +181,10 @@ Development routes:
 | `/privacy` | Privacy policy viewer |
 | Unknown routes | Not-found page with a link back home |
 
-The legal viewer currently displays an unpublished state: no legal editions
-are authorized and the preview is not ready for public deployment. The SPA fallback and static-resource
-404 behavior must still be verified in the deployment environment.
+The legal viewer displays the initial Spanish terms and privacy editions
+(version 1.0). Direct routes and real static-resource 404 behavior were
+validated by the operator on the public landing. Legal review limitations
+are recorded in the publication decision.
 
 Public interface translations are in `public/i18n/es/public.json` and
 loaded from the same origin using ngx-translate. Application initialization

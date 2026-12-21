@@ -13,11 +13,14 @@ is a separate operator decision. Review the current state and the expected
 result before proceeding. Examples contain intentional selection placeholders.
 No command authorizes public publication.
 
+## Public mode interlock — operator procedure
+
+The landing has been public since 2026-12-21 (operation 8). This runbook applies only to restricted preview mode. Do not use private activation, rollback, confirmation or retention commands while public-nginx.conf is active. The guard is procedural, not an enforced code interlock. Restore preview-nginx.conf through Plesk, verify anonymous HTTP 401 and the private security headers, then inspect mixed deployment status before any private operation. Public updates need a separate candidate-specific authorization, public-only bundle policy and verification.
+
 ## 1. Non-negotiable boundaries
 
 - Repository: `igorosabel/Void`; preview: `https://void.osumi.es`.
-- A0.5.C is open. Keep HTTP Basic, noindex/nofollow/noarchive, no-store,
-  existing CSP/HSTS and HTTPS. `publicationAuthorized` must stay false.
+- In restricted preview mode, keep HTTP Basic, noindex/nofollow/noarchive, no-store, existing CSP/HSTS and HTTPS. `publicationAuthorized` must stay false in signed private candidates and private activation records. The public landing authorization is separate and does not apply to another candidate.
 - No backend, database, WebSocket, registration, playable application or
   service worker is enabled by A0. No public caching or indexing.
 - CI builds and attests a candidate. An approved runner may receive an

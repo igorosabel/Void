@@ -1,4 +1,16 @@
-# Restricted Void Universe landing — Plesk
+# Void Universe landing — Plesk
+
+## Current public landing · 2026-12-21
+
+The operator confirmed the first public landing, operation 8, with the selected candidate and legal editions 1.0.
+The authorized configuration is public-nginx.conf, normalized SHA-256 da76475de3d4437cc5e137aef416d1d7c4a93b44205ab8bf77620276a5490b98.
+The private candidate and activation record remain unchanged.
+Use check-preview-public-http.py with both original local candidates.
+The private snapshot and authorization are stored by the operator under /var/lib/void-preview-deploy/logs/a0-publication-operation-8/.
+Do not switch or roll back a private release while the public vhost is active. Restore preview-nginx.conf in Plesk and verify anonymous 401 first.
+No-store remains active; public caching optimization and public-only bundle retention are future tasks. No automatic public activation.
+
+## Historical restricted preview configuration
 
 A0.8.C configuration snapshot, not an authorized release or a complete Plesk vhost.
 Apply preview-nginx.conf only in the Additional nginx directives field for void.osumi.es.

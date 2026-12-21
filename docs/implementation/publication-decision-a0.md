@@ -86,9 +86,13 @@ la configuración de acceso público esté habilitada.
 
 ## Estado de apertura pública
 
-Pendiente de superar o acreditar el gate técnico positivo,
-aprobar explícitamente la apertura, aplicar la configuración
-pública y verificar sus resultados.
+Apertura efectuada el 21/12/2026, según confirmación del titular.
+Gate técnico positivo, autorización explícita, aplicación de Plesk
+y comprobaciones HTTP y navegador confirmadas por el operador.
+No se aportó el contador HTTP final ni se inspeccionó independientemente
+el sitio con éxito. El commit de configuración es 2d1d6cf6c395dccf593af7cf35764ab34b7a4290.
+SHA-256 normalizado de la configuración pública: da76475de3d4437cc5e137aef416d1d7c4a93b44205ab8bf77620276a5490b98.
 
-La decisión editorial no constituye por sí misma una
-constancia de que la publicación pública se haya efectuado.
+Se selecciona exclusivamente la operación 8 y el candidato indicado.
+Las reservas jurídicas/contractuales anteriores permanecen vigentes.
+No habilitar registro ni funcionalidades jugables bajo esta autorización.

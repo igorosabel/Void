@@ -2,7 +2,7 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void 0.1.0 de desarrollo; A0.1–4 y A0.6–7 completadas; A0.5 cerrada técnicamente (cierre jurídico C pendiente).
+Void 0.1.0 de desarrollo; A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8; apertura pública autorizada y verificada por el operador. Siguiente: preparar A1, sin habilitar todavía acceso jugable.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,7 +10,13 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-Siguiente tarea técnica: A0.9 — Validación conjunta de la preview privada (primera release pública bloqueada por A0.5.C).
+A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8; apertura pública autorizada y verificada por el operador. Siguiente: preparar A1, sin habilitar todavía acceso jugable.
+
+Estado público desde 21/12/2026: operación privada 8 confirmada; vhost público autorizado sólo para el candidato indicado en docs/implementation/publication-decision-a0.md. No ejecutar activación, rollback, confirmación ni retención privada con acceso público activo. Restaurar preview-nginx.conf y verificar 401 antes de cualquier cambio de release. No modificar publicationAuthorized en manifiestos, recibos o journal. Mantener no-store y CSP/HSTS; no servir el pool retenido privado en modo público. Publicación posterior requiere autorización independiente por candidato.
+
+[Registro de la decisión de publicación](publication-decision-a0.md). Los estados anteriores se mantienen como evidencia histórica.
+
+**Checkpoint histórico A0.8.E.5:**
 
 A0.8.E completada en su alcance técnico privado el 20/12/2026 (E.1–5); autorización pública pendiente por A0.5.C. Operación real confirmada ID 6, manifest `16a06938f382bac585dabe441a4a693770d808798d1f346ca21a37b0235d6fa9`, pending null, publicationAuthorized false. 452/452 comprobaciones HTTP reales antes de regenerar Plesk (salida aportada), y repetición satisfactoria tras regeneración específica del dominio confirmada por el operador. Directivas sincronizadas en `755f3ed36c0cd3ce6841bcd3e0f5f1ef2e1a99d9`, únicamente reordenación, SHA-256 normalizado `205dfe0ecdcb1dd980402129909b03a09131718eef5e7769cb004b677e6bebb1`; CI 45 ([50678194784](https://github.com/igorosabel/Void/actions/runs/50678194784)) superada. El operador confirma certificado/hostname/cadena, TLS 1.2 y 1.3 permitidos, 1.0 y 1.1 rechazados, revisión de renovación y DNS, gate legal rechazado como se esperaba, candidato histórico sin ediciones publicadas y 6/6 rutas anónimas 401. No se aportaron nuevas fechas/huella del certificado, NS concretos ni hashes posteriores de configuración generada; no estimarlos. No se ha forzado ni observado una renovación efectiva. A0.8: 5/5 técnicas, 4/5 completamente cerradas; A0: 8/9 técnicas, 6/9 completamente cerradas. Siguiente A0.9 — validación conjunta de la preview privada; publicación y primera release pública bloqueadas por A0.5.C.
 
