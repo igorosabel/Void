@@ -22,16 +22,16 @@ GDD v0.33.4 · TDD v0.52.0 · Void/ApiVoid 0.1.0.
 
 ## Avance de A1.2
 
-| Apartado | Estado |
-| --- | --- |
-| A — Inventario MariaDB y decisiones | Completado |
-| B — Bases de datos, usuarios, permisos y configuración | Completado |
-| C — Conexiones y barreras de aislamiento | Completado |
-| D — Banco de validación ORM sobre MariaDB real | En pausa, 1/6 |
-| E — Fundamentos transaccionales y concurrencia | Pendiente |
-| F — Ejecutor de migraciones y verificación de esquema | Pendiente |
-| G — Grafo, esquema inicial y seeds | Pendiente |
-| H — Integración, validación y documentación | Pendiente |
+| Apartado                                               | Estado        |
+| ------------------------------------------------------ | ------------- |
+| A — Inventario MariaDB y decisiones                    | Completado    |
+| B — Bases de datos, usuarios, permisos y configuración | Completado    |
+| C — Conexiones y barreras de aislamiento               | Completado    |
+| D — Banco de validación ORM sobre MariaDB real         | En pausa, 1/6 |
+| E — Fundamentos transaccionales y concurrencia         | Pendiente     |
+| F — Ejecutor de migraciones y verificación de esquema  | Pendiente     |
+| G — Grafo, esquema inicial y seeds                     | Pendiente     |
+| H — Integración, validación y documentación            | Pendiente     |
 
 Las bases void_dev y void_test están provisionadas con cuatro
 cuentas locales separadas y privilegios mínimos.
@@ -48,7 +48,7 @@ auxiliar desechable del esquema test.
 
 ## Evidencia
 
-- Diagnóstico ApiVoid: `DIAGNOSTIC_SHA`.
+- Diagnóstico ApiVoid: `b1e47a91620da582c145327b260e4e08463e3453`.
 - [Registro técnico del checkpoint](https://github.com/igorosabel/ApiVoid/blob/main/docs/validation/a1.2-ofw10-checkpoint.md).
 - [Cierre de las barreras de aislamiento](https://github.com/igorosabel/ApiVoid/commit/629c10c442972b8819ed5bb9e1d9710183ac1e02).
 - [Validación del esquema ORM auxiliar](https://github.com/igorosabel/ApiVoid/commit/e8f29e47271b3b9ced9be82b7bc2c7bffb7803af).
