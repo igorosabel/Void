@@ -1,11 +1,11 @@
 # Hoja de ruta viva — Void Universe
 
-**Checkpoint A0.9 · 21/12/2026.** [T15 aprobado](../technical/implementation-plan.md) · [Registro](README.md) · [Pendientes](pending.md). No fechas ni estimaciones de esfuerzo. Orden orientativo sujeto a dependencias, no habilitar sin garantías.
+**Checkpoint A1.1 · 22/12/2026.** [T15 aprobado](../technical/implementation-plan.md) · [Registro](README.md) · [Pendientes](pending.md). No fechas ni estimaciones de esfuerzo. Orden orientativo sujeto a dependencias, no habilitar sin garantías.
 
 | ID  | Resultado                                                                                         | Estado                             |
 | --- | ------------------------------------------------------------------------------------------------- | ---------------------------------- |
 | A0 | [Landing pública](milestones/a0.md), autónoma | Completada en alcance operativo 9/9; reserva jurídica A0.5.C documentada; pública desde 21/12/2026 |
-| A1  | [Primera vertical jugable](../technical/implementation/07-a1-first-playable.md), navegación natal | Pendiente                          |
+| A1 | [Primera vertical jugable](milestones/a1.md), navegación natal | En desarrollo: 1/12, A1.1 completada; siguiente A1.2 |
 | V01 | Exploración de cuerpos                                                                            | Pendiente                          |
 | V02 | Extracción e inventarios                                                                          | Pendiente                          |
 | V03 | Economía local y abastecimiento/recuperación                                                      | Pendiente                          |
@@ -23,4 +23,4 @@
 
 [V01–12 detalle](../technical/implementation/08-development-verticals.md) · [VoidAdmin y operación paralelos](../technical/implementation/09-administration-operations.md) · [FT-01–10](../technical/implementation/06-cross-cutting-foundations.md) · [Dependencias](../technical/implementation/02-projects-dependencies.md). Recuperación antes de expansión, Nul antes de expansión libre, bloqueos antes de comercio, efectos/progresión/admin/seguridad desde origen. Correo, privacidad y evidencia independiente de recuperación antes de cuentas reales. A3 cinco puertas, capacidad y decisión expresa; preferencia por nuevo universo público y Osumi laboratorio privado separado, no decisión de reset actual. A0 no requiere backend ni bibliotecas pendientes.
 
-Estado de cada hito se actualiza sólo con evidencias y commits. No sumar cantidades de tareas como esfuerzo. A0.1–9 en su ficha; crear fichas posteriores al comenzar. Los registros de T13/PERF/SEC/INF permanecen fuentes de criterios, no nuevos recuentos por esta tabla.
+Estado de cada hito se actualiza sólo con evidencias y commits. No sumar cantidades de tareas como esfuerzo. A0.1–9 y A1.1–12 en sus fichas; crear fichas de hitos posteriores al comenzar. Los registros de T13/PERF/SEC/INF permanecen fuentes de criterios, no nuevos recuentos por esta tabla.

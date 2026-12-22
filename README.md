@@ -16,9 +16,13 @@ Milestone A0 (the public informational landing) is complete in its
 operational scope as of 21 December 2026. Void 0.1.0 is live at
 https://void.osumi.es. The playable game is not available yet.
 
-Next: plan A1, the first playable vertical. See the [A0 record](docs/implementation/milestones/a0.md)
-and [publication decision](docs/implementation/publication-decision-a0.md)
-for acceptance evidence and outstanding legal/operational review.
+Milestone A1 (the first playable vertical) is in development: 1/12 tasks.
+A1.1, the initial ApiVoid backend foundation, is complete.
+Next: A1.2, migrations, ORM validation and initial persistence.
+See the [A1 record](docs/implementation/milestones/a1.md),
+[A0 record](docs/implementation/milestones/a0.md) and
+[publication decision](docs/implementation/publication-decision-a0.md).
+The backend remains closed to public access; the landing is independent.
 
 Historical development checkpoints below describe their original state;
 the current public landing status above supersedes them.
