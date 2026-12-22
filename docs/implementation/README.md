@@ -2,7 +2,9 @@
 
 **Inicio · 14/12/2026 · GDD v0.33.4 / TDD v0.52.0.**
 Diseño aprobado e implementación en desarrollo.
-Void y ApiVoid 0.1.0 de desarrollo; A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8. A1 en desarrollo (1/12): A1.1 completada (7/7); siguiente A1.2, sin habilitar acceso jugable.
+Void y ApiVoid 0.1.0 de desarrollo; A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8. A1 en desarrollo (1/12): A1.1 completada (7/7);
+A1.2 en desarrollo (3/8), pausa temporal tras D.2.1 hasta
+OFW 10, sin habilitar acceso jugable.
 No confundir código legacy o bibliotecas publicadas
 con funcionalidades de v1 validadas.
 
@@ -10,9 +12,22 @@ con funcionalidades de v1 validadas.
 
 ## Estado actual
 
-A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8. A1 en desarrollo (1/12): A1.1 completada (7/7); siguiente A1.2, sin habilitar acceso jugable.
+A0 completado en el alcance operativo de la landing pública (9/9 tareas; A0.5.C con reserva jurídica expresa del titular). Primera publicación el 21/12/2026, Void 0.1.0, operación privada confirmada 8. A1 en desarrollo (1/12): A1.1 completada (7/7);
+A1.2 en desarrollo (3/8), pausa temporal tras D.2.1 hasta
+OFW 10, sin habilitar acceso jugable.
 
-**Checkpoint A1.1 — 22/12/2026.** [Ficha A1](milestones/a1.md) · [Evidencia backend](https://github.com/igorosabel/ApiVoid/blob/127a22693f20ef5430365763da764585edf0f581/docs/validation/a1.1-initialization.md). Inicialización ApiVoid validada (OConfig, perfiles, CLI/HTTP cerrado, reloj, locks, OLog 9.12.2 y CI sin despliegue). Commit validado `3ba340a81dfb9594f52e2b83dff749a7d182f2f5`, CI [51021201750](https://github.com/igorosabel/ApiVoid/actions/runs/51021201750) success, 83 tests/3057 aserciones, 21 peticiones HTTP, 1056/1056 registros OLog. Sin BD nueva ni API jugable; FPM y permisos efectivos pendientes. No modificar la release pública A0.
+**Checkpoint vigente A1.2.D.2.1 — 22/12/2026.**
+
+Fundamentos de persistencia y barreras de aislamiento completados.
+Banco ORM sobre MariaDB real en desarrollo.
+
+Incompatibilidades OFW-S01 y OFW-S05 reproducidas.
+Pausa temporal aprobada por el titular hasta la publicación
+e integración de OFW 10.
+
+[Checkpoint de pausa y procedimiento de reanudación](a1-2-ofw10-pause.md).
+
+**Checkpoint histórico A1.1 — 22/12/2026.** [Ficha A1](milestones/a1.md) · [Evidencia backend](https://github.com/igorosabel/ApiVoid/blob/127a22693f20ef5430365763da764585edf0f581/docs/validation/a1.1-initialization.md). Inicialización ApiVoid validada (OConfig, perfiles, CLI/HTTP cerrado, reloj, locks, OLog 9.12.2 y CI sin despliegue). Commit validado `3ba340a81dfb9594f52e2b83dff749a7d182f2f5`, CI [51021201750](https://github.com/igorosabel/ApiVoid/actions/runs/51021201750) success, 83 tests/3057 aserciones, 21 peticiones HTTP, 1056/1056 registros OLog. Sin BD nueva ni API jugable; FPM y permisos efectivos pendientes. No modificar la release pública A0.
 
 Estado público desde 21/12/2026: operación privada 8 confirmada; vhost público autorizado sólo para el candidato indicado en docs/implementation/publication-decision-a0.md. No ejecutar activación, rollback, confirmación ni retención privada con acceso público activo. Restaurar preview-nginx.conf y verificar 401 antes de cualquier cambio de release. No modificar publicationAuthorized en manifiestos, recibos o journal. Mantener no-store y CSP/HSTS; no servir el pool retenido privado en modo público. Publicación posterior requiere autorización independiente por candidato.
 

@@ -18,7 +18,13 @@ https://void.osumi.es. The playable game is not available yet.
 
 Milestone A1 (the first playable vertical) is in development: 1/12 tasks.
 A1.1, the initial ApiVoid backend foundation, is complete.
-Next: A1.2, migrations, ORM validation and initial persistence.
+A1.2, migrations, ORM validation and initial persistence, is in
+progress (3/8 completed).
+
+Development is temporarily paused at A1.2.D.2.1 pending the
+publication and validated integration of Osumi Framework 10.
+
+See the [current pause checkpoint](docs/implementation/a1-2-ofw10-pause.md).
 See the [A1 record](docs/implementation/milestones/a1.md),
 [A0 record](docs/implementation/milestones/a0.md) and
 [publication decision](docs/implementation/publication-decision-a0.md).
@@ -102,20 +108,20 @@ Open http://localhost:4200.
 
 ## Development commands
 
-| Command                   | Description                             |
-| ------------------------- | --------------------------------------- |
-| `npm start`               | Start the development server.           |
-| `npm run start:preview`   | Serve the public preview configuration. |
-| `npm run build:preview`   | Build the public landing page.          |
-| `npm run lint`            | Run ESLint.                             |
-| `npm run typecheck`       | Check application and test types.       |
-| `npm test`                | Run unit tests.                         |
-| `npm run test:watch`      | Run unit tests in watch mode.           |
-| `npm run test:e2e`        | Run end-to-end tests.                   |
-| `npm run test:e2e:ui`     | Open the Playwright test interface.     |
-| `npm run test:e2e:report` | Open the latest E2E report.             |
-| `npm run validate`        | Run all baseline validation checks.     |
-| `python scripts/validate-preview.py` | Validate the compiled public preview. |
+| Command                              | Description                             |
+| ------------------------------------ | --------------------------------------- |
+| `npm start`                          | Start the development server.           |
+| `npm run start:preview`              | Serve the public preview configuration. |
+| `npm run build:preview`              | Build the public landing page.          |
+| `npm run lint`                       | Run ESLint.                             |
+| `npm run typecheck`                  | Check application and test types.       |
+| `npm test`                           | Run unit tests.                         |
+| `npm run test:watch`                 | Run unit tests in watch mode.           |
+| `npm run test:e2e`                   | Run end-to-end tests.                   |
+| `npm run test:e2e:ui`                | Open the Playwright test interface.     |
+| `npm run test:e2e:report`            | Open the latest E2E report.             |
+| `npm run validate`                   | Run all baseline validation checks.     |
+| `python scripts/validate-preview.py` | Validate the compiled public preview.   |
 
 ## Public preview
 
@@ -178,12 +184,12 @@ and the not-found page are loaded on demand.
 
 Development routes:
 
-| Path | Page |
-|---|---|
-| `/` | Landing with all seven integrated sections |
-| `/terms` | Terms and conditions viewer |
-| `/privacy` | Privacy policy viewer |
-| Unknown routes | Not-found page with a link back home |
+| Path           | Page                                       |
+| -------------- | ------------------------------------------ |
+| `/`            | Landing with all seven integrated sections |
+| `/terms`       | Terms and conditions viewer                |
+| `/privacy`     | Privacy policy viewer                      |
+| Unknown routes | Not-found page with a link back home       |
 
 The legal viewer displays the initial Spanish terms and privacy editions
 (version 1.0). Direct routes and real static-resource 404 behavior were

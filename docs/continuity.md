@@ -1,6 +1,10 @@
 # Void Universe — Guía de continuidad
 
-**Punto de recuperación:** 22 de diciembre de 2026 · GDD v0.33.4 · TDD v0.52.0 · Void/ApiVoid 0.1.0 · A0 completado (9/9, alcance operativo de la landing pública y reserva jurídica expresa); A1 en desarrollo (1/12), A1.1 completada (7/7). Siguiente: A1.2 — Migraciones, banco ORM y persistencia inicial. ApiVoid permanece suspendido y la landing pública independiente.
+**Punto de recuperación:** 22 de diciembre de 2026 · GDD v0.33.4 ·
+TDD v0.52.0 · Void/ApiVoid 0.1.0 · A0 completado (9/9);
+A1 en desarrollo (1/12), A1.2 en desarrollo (3/8).
+Pausa temporal tras A1.2.D.2.1 hasta la publicación de OFW 10.
+ApiVoid permanece suspendido y la landing pública independiente.
 
 [Índice documental](README.md) · [GDD maestro](void-universe-gdd.md) · [Catálogo de naves](ship-catalog.md) · [TDD](technical-design.md) · [Cierre funcional](block-16-continuity.md)
 
@@ -8,7 +12,25 @@ Este documento permite continuar el diseño sin depender de la disponibilidad de
 
 ## 1. Punto exacto para continuar
 
-**Checkpoint de implementación A1.1 — 22/12/2026.**
+**Checkpoint vigente A1.2.D.2.1 — 22/12/2026.**
+
+A1.2.A–C completados, D.1 completado y D.2.1 diagnosticado.
+299 tests PHPUnit y pruebas adicionales sobre MariaDB real.
+
+Se confirman las incompatibilidades OFW-S01 y OFW-S05.
+
+Por decisión del titular, se pausa Void Universe hasta la
+publicación de OFW 10 y su integración validada en ApiVoid.
+
+Fuente de recuperación prioritaria:
+[checkpoint de pausa](implementation/a1-2-ofw10-pause.md).
+
+Punto exacto de reanudación: A1.2.D.2.2.
+
+Los checkpoints siguientes describen estados históricos y no deben
+interpretarse como el estado actual de MariaDB o ApiVoid.
+
+**Checkpoint histórico de implementación A1.1 — 22/12/2026.**
 
 A1.1 completada en su alcance de inicialización (7/7 de A1.1, 1/12 de A1). A0 sigue completado (9/9) y públicamente disponible desde 21/12/2026, operación confirmada 8. No se ha habilitado el backend ni acceso jugable. [Ficha A1](implementation/milestones/a1.md) · [Evidencia ApiVoid](https://github.com/igorosabel/ApiVoid/blob/127a22693f20ef5430365763da764585edf0f581/docs/validation/a1.1-initialization.md).
 
@@ -312,8 +334,7 @@ Commit de código verificado: `b647b4b4d46e353937d3d546321a8c32d5a3824d`.
 A0.4.A–E completadas: siete secciones implementadas con copy R01.7,
 arte oficial WebP y componentes TS/HTML/SCSS independientes. Ecosistema
 con siete repositorios públicos comprobados, cuatro proyectos y tres
-herramientas; tres rutas candidatas de futuras bibliotecas omitidas por
-404. Cierre informativo y CTA a GitHub, sin porcentajes ni fechas.
+herramientas; tres rutas candidatas de futuras bibliotecas omitidas por 404. Cierre informativo y CTA a GitHub, sin porcentajes ni fechas.
 Anclas de las seis secciones posteriores al Hero y regresiones comprobadas.
 Suite prevista de 11 Vitest y 46 E2E superada según confirmación del
 usuario; revisión visual confirmada, sin logs detallados. A0.4 7/7

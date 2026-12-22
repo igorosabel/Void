@@ -105,15 +105,15 @@ Aceptación: reloj y límite exacto, lectura repetida tras expiry, miss/corrupci
 
 ## Propuesta de priorización y relación con roadmap OFW
 
-| Orden candidato | Sugerencia | Motivo |
-|---|---|---|
-| 1 | S01 | Necesidad concreta de precisión, cambio opt-in y generalizable. |
-| 2 | S02 | Tipos y round-trip imprescindibles antes de generar muchos modelos. |
-| 3 | S03/S04 | Restricciones y atomicidad; primero verificar capacidades existentes. |
-| 4 | S05/S06 | Organización y herramientas, no bloquean migraciones SQL manuales. |
-| 5 | S07 | Validar con pruebas de procesos persistentes. |
-| 6 | S08/S09 | Organización, identidad de servicios y compatibilidad. |
-| 7 | S10–S14 | Contrato HTTP robusto; priorizar según pruebas y necesidades reales de OFW. |
+| Orden candidato | Sugerencia | Motivo                                                                      |
+| --------------- | ---------- | --------------------------------------------------------------------------- |
+| 1               | S01        | Necesidad concreta de precisión, cambio opt-in y generalizable.             |
+| 2               | S02        | Tipos y round-trip imprescindibles antes de generar muchos modelos.         |
+| 3               | S03/S04    | Restricciones y atomicidad; primero verificar capacidades existentes.       |
+| 4               | S05/S06    | Organización y herramientas, no bloquean migraciones SQL manuales.          |
+| 5               | S07        | Validar con pruebas de procesos persistentes.                               |
+| 6               | S08/S09    | Organización, identidad de servicios y compatibilidad.                      |
+| 7               | S10–S14    | Contrato HTTP robusto; priorizar según pruebas y necesidades reales de OFW. |
 
 No asignar sin acuerdo a 10.0, 10.1, 10.2 o 10.3. El roadmap OFW independiente se conserva (MCP, OpenAPI/sitemap/robots/OMetadata, WebSockets según planificación previa); evaluar qué merece entrar en la base de 10 y qué puede esperar. No hacer breaking changes por Void, no forzar dependencias Composer. Comenzar ApiVoid con versión compatible realmente disponible y probar migración. Cada propuesta debe pasar revisión de código OFW, diseño API, tests regresión/integración, benchmarks y documentación antes de publicarse; cerrar o descartar si la rama actual ya resuelve la necesidad. Mantener este documento como backlog independiente y enlazar decisiones de OFW cuando se acuerden.
 
@@ -121,14 +121,11 @@ No asignar sin acuerdo a 10.0, 10.1, 10.2 o 10.3. El roadmap OFW independiente s
 
 17 propuestas acumuladas. S15 alta, especialmente para coherencia ORM/PDO y procesos persistentes de ApiVoid; S16 y S17 media, generalizables. S17 no bloquea Void. Evaluar primero funcionalidades reales de OFW10 y coordinar con S04/S07, no asignar release sin acuerdo. El usuario aprueba incorporar S15/S16 y S17 al backlog independiente; no implementadas ni validadas por este checkpoint.
 
-
-
 ## Consolidación R01.1–3 y T13 — v0.38.0
 
 ## OFW-S18 — Configuración de entorno estricta opcional (media)
 
 Propuesta aceptada por el usuario para backlog independiente, no implementación ni requisito de release. OConfig OFW v9.12.1 carga Config.json y overlay Config_<environment>.json si existe; en su ausencia puede caer a común. Proponer un modo opt-in, p. ej. `require_environment_config: true`, que al especificar perfil no permita inicializar la aplicación si el archivo requerido falta o es inválido. Mantener comportamiento compatible por defecto y errores explícitos sin secretos. Pruebas independientes: perfil presente/válido, ausente, inválido, sin modo estricto; no cambiar config tras iniciar dependencias. Revisar OFW10 actual antes de implementar, no afirmar ausencia de función equivalente. T13.2 ApiVoid debe comprobar su propio perfil, tuple/DB efectiva y permisos incluso con S18. No usar variables de entorno por obligación. Prioridad media, no bloqueante. 18 sugerencias acumuladas; S15–17 permanecen. [T13.2](testing/02-environments-fixtures.md).
-
 
 ## Consolidación R01.4–6 — v0.39.0 (14/12/2026)
 
@@ -143,3 +140,49 @@ Consultar [R01.6](../consolidation/06-engine-consistency.md); comprobar OFW10 an
 ## Checkpoint v0.41.0 — T13.3–5 y cierre gráfico C (14/12/2026)
 
 Aclaración expresa del usuario (T13.4): OFW 10 busca mantener retrocompatibilidad sin breaking changes que obliguen a reescribir aplicaciones existentes; si hay ajustes necesarios, utilizar su sistema de migraciones. Las pruebas verifican regresiones y capacidades de la versión realmente instalada, no presuponen una reescritura. No confundir migración del framework con migraciones SQL de ApiVoid; mantener sus contratos y 18 sugerencias existentes.
+
+## Evidencia de implementación — A1.2.D.2.1 (22/12/2026)
+
+La implementación de ApiVoid sobre OFW 9.12.2, PHP 8.6.1 y
+MariaDB 12.3.3 ha reproducido dos incompatibilidades previamente
+identificadas en este documento.
+
+### OFW-S01: precisión temporal
+
+Los timestamps automáticos contienen segundos completos.
+
+Valor PHP observado: 2026-12-22 16:28:44.
+Valor MariaDB DATETIME(3): 2026-12-22 16:28:44.000.
+
+La precisión de milisegundos sigue pendiente de implementación
+y validación.
+
+### OFW-S05: mapeo plural
+
+La sobrescritura de getTableName() permite insertar, actualizar
+y eliminar registros en la tabla plural orm_bank_records.
+
+findOne(), where(), all(), count() y count() con condiciones
+resuelven incorrectamente el nombre singular orm_bank_record.
+
+Resultado real: SQLSTATE 42S02 / MariaDB 1146 en 5/5 caminos
+de lectura examinados.
+
+La organización del modelo sintético en subdirectorios y su
+autoload mediante namespaces han funcionado correctamente en CLI.
+
+### Decisión de implementación
+
+El titular decide pausar temporalmente Void Universe y retomar
+el desarrollo independiente de OFW 10.
+
+Se revisarán las 18 propuestas existentes contra la rama real
+del framework, sin crear nuevas propuestas por estas dos evidencias.
+
+No se asignan automáticamente las 18 sugerencias a una misma
+versión de OFW.
+
+Consultar el [checkpoint de pausa](../implementation/a1-2-ofw10-pause.md)
+y el [registro técnico de ApiVoid](https://github.com/igorosabel/ApiVoid/blob/main/docs/validation/a1.2-ofw10-checkpoint.md).
+
+GDD v0.33.4 y TDD v0.52.0 permanecen sin cambios.
